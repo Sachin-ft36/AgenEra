@@ -11,7 +11,7 @@
         {
           "id": "01",
           "type": "video",
-          "title": "Conditionals and Booleans",
+          "title": "1️⃣ Watch Video",
           "time": "1.5 hr",
           "videos": [
             {
@@ -24,7 +24,7 @@
         {
           "id": "02",
           "type": "doc",
-          "title": "Official Doc",
+          "title": "2️⃣ Official Documentation",
           "time": "30:00",
           "provider": "W3Schools",
           "content": "## Official Resources\n- [Python If...Else (W3Schools)](https://www.w3schools.com/python/python_conditions.asp)\n\n---\n\n## Python Conditions and If statements\n\nPython supports the usual logical conditions from mathematics:\n- Equals: `a == b`\n- Not Equals: `a != b`\n- Less than: `a < b`\n- Greater than: `a > b`\n\nThese conditions can be used in several ways, most commonly in \"if statements\" and loops.\n\n### The if statement\n```python\na = 33\nb = 200\nif b > a:\n  print(\"b is greater than a\")\n```\n\n### Elif and Else\n```python\na = 200\nb = 33\nif b > a:\n  print(\"b is greater than a\")\nelif a == b:\n  print(\"a and b are equal\")\nelse:\n  print(\"a is greater than b\")\n```"
@@ -32,7 +32,7 @@
         {
           "id": "03",
           "type": "questions",
-          "title": "Practice Question",
+          "title": "3️⃣ Practice Questions",
           "time": "30:00",
           "content": "## 🎯 Objective: Conditional Statements",
           "tasks": [
@@ -41,6 +41,81 @@
               "content": "**Problem: Control Flow - FizzBuzz**\n\nPrint numbers from 1 to N. \n- But for multiples of 3, print **\"Fizz\"** instead of the number.\n- For multiples of 5, print **\"Buzz\"**.\n- For numbers which are multiples of both 3 and 5, print **\"FizzBuzz\"**.\n\n---\n\n### Setup Script\n```python\ndef fizzbuzz(n):\n    for i in range(1, n + 1):\n        # Add if/elif/else logic here\n        pass\n\nfizzbuzz(15)\n```\n\n---\n\n### Example 1\n> **Input:** `n = 3`\n> \n> **Output:** `[\"1\",\"2\",\"Fizz\"]`\n\n> 💡 **Pro Tip:** Order of conditions matters! Check for multiples of 15 (both 3 and 5) first."
             }
           ]
+        },
+        {
+          "id": "04",
+          "type": "questions",
+          "title": "4️⃣ Mini Challenge",
+          "time": "20:00",
+          "content": "## 🚀 Scenario: Python Foundation\n\nYou are a Software Engineer tasked with solving a real-world problem using Python Foundation.\n\nReview the options below and make your engineering decision.",
+          "tasks": [
+            {
+              "name": "Option A",
+              "content": "Approach A details..."
+            },
+            {
+              "name": "Option B",
+              "content": "Approach B details..."
+            },
+            {
+              "name": "📝 Final Decision",
+              "content": "Which approach is better and why?"
+            }
+          ]
+        },
+        {
+          "id": "05",
+          "type": "project",
+          "title": "5️⃣ Code Assignment: Python Foundation Implementation ⭐",
+          "time": "45:00",
+          "content": "## Objective\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\nBuild a small program demonstrating Python Foundation.\n\n---\n\n### Requirements\n- ✅ Functionality works\n- ✅ Edge cases handled\n- ✅ Clean code structure\n\n---\n\n## 🎯 Submission Checklist\n- [ ] Program Runs\n- [ ] No Errors\n- [ ] Correct Output\n- [ ] Code Formatted"
+        },
+        {
+          "id": "06",
+          "type": "ai_review",
+          "title": "6️⃣ AI Review & Hints",
+          "time": "10:00",
+          "content": "## 🤖 AI Review (Optional)\nInstead of giving the answer directly, ask your AI mentor for help.\n\nClick on one of the prompts below to get started in the IDE:\n\n> 💡 **Hint**\n> 🤖 **Explain My Mistake**\n> 🔍 **Review My Code**\n> ⚡ **Optimize My Code**\n\n*Note: The AI will only give hints to help you figure it out yourself.*"
+        },
+        {
+          "id": "07",
+          "type": "quiz",
+          "title": "7️⃣ Knowledge Check Quiz",
+          "time": "15:00",
+          "questions": [
+            {
+              "q": "What is the primary purpose of Python Foundation?",
+              "options": [
+                "Option A",
+                "Option B",
+                "Option C",
+                "Option D"
+              ],
+              "correctOption": 0,
+              "explanation": "Option A is the correct core concept."
+            }
+          ]
+        },
+        {
+          "id": "08",
+          "type": "flashcard",
+          "title": "8️⃣ Spaced Repetition (Flashcards)",
+          "time": "05:00",
+          "content": "## 🧠 Concept Review\n\n> **Front:** Explain the core concept of Python Foundation.\n> \n> **Back:** It is the mechanism used to solve this specific class of problems.\n\n---\n\n> **Front:** What is the most common pitfall?\n> \n> **Back:** Forgetting to handle edge cases."
+        },
+        {
+          "id": "09",
+          "type": "ai_summary",
+          "title": "9️⃣ AI Session Summary",
+          "time": "02:00",
+          "content": "## 🤖 Your Daily Wrap-up\n\n### Today you learned:\n- ✅ Core concepts of Python Foundation\n- ✅ Implementation strategies\n- ✅ Best practices\n\n### Recommendation:\nReview the official documentation before tomorrow's lesson."
+        },
+        {
+          "id": "10",
+          "type": "reward",
+          "title": "🔟 Mission Complete 🏆",
+          "time": "01:00",
+          "content": "## 🎉 Congratulations!\n\nYou have successfully finished the Python Foundation Mission.\n\n### Rewards Earned:\n- **+40 XP**\n- 🔥 **Streak +1**\n- 📊 **Progress Updated**\n\n### Mission Complete ✔\nHead back to the dashboard to claim your XP!"
         }
       ]
     },
@@ -53,7 +128,7 @@
         {
           "id": "01",
           "type": "video",
-          "title": "Array Memory Allocation",
+          "title": "1️⃣ Watch Video",
           "time": "1.5 hr",
           "videos": [
             {
@@ -66,7 +141,7 @@
         {
           "id": "02",
           "type": "doc",
-          "title": "Official Doc",
+          "title": "2️⃣ Official Documentation",
           "time": "30:00",
           "provider": "GeeksforGeeks",
           "content": "## Official Resources\n- [Array Data Structure (GeeksforGeeks)](https://www.geeksforgeeks.org/array-data-structure/)\n\n---\n\n## Arrays Memory Layout\n\nAn array is a collection of items stored at **contiguous memory locations**.\nThis makes it incredibly easy to calculate the position of each element by simply adding an offset to a base value, i.e., the memory location of the first element of the array (generally denoted by the name of the array).\n\nBecause the items are right next to each other, accessing any element by its index takes constant time **O(1)**. The computer just calculates: `Memory Address = Base Address + (Index * Data_Size)`."
@@ -74,7 +149,7 @@
         {
           "id": "03",
           "type": "questions",
-          "title": "Practice Question",
+          "title": "3️⃣ Practice Questions",
           "time": "30:00",
           "content": "## 🎯 Objective: Memory Visualization Check",
           "tasks": [
@@ -83,6 +158,81 @@
               "content": "**Problem: Valid Palindrome (LeetCode 125)**\n\nA phrase is a palindrome if, after converting all uppercase letters into lowercase letters and removing all non-alphanumeric characters, it reads the same forward and backward. Alphanumeric characters include letters and numbers.\n\nGiven a string `s`, return `true` if it is a palindrome, or `false` otherwise.\n\n---\n\n### Setup Script\n```python\nclass Solution:\n    def isPalindrome(self, s: str) -> bool:\n        # Write your code here\n        pass\n```\n\n---\n\n### Example 1\n> **Input:** `s = \"A man, a plan, a canal: Panama\"`\n> \n> **Output:** `true`\n> \n> **Explanation:** \"amanaplanacanalpanama\" is a palindrome.\n\n### Constraints\n- `1 <= s.length <= 2 * 10^5`\n- `s` consists only of printable ASCII characters."
             }
           ]
+        },
+        {
+          "id": "04",
+          "type": "questions",
+          "title": "4️⃣ Mini Challenge",
+          "time": "20:00",
+          "content": "## 🚀 Scenario: DSA Mission\n\nYou are a Software Engineer tasked with solving a real-world problem using DSA Mission.\n\nReview the options below and make your engineering decision.",
+          "tasks": [
+            {
+              "name": "Option A",
+              "content": "Approach A details..."
+            },
+            {
+              "name": "Option B",
+              "content": "Approach B details..."
+            },
+            {
+              "name": "📝 Final Decision",
+              "content": "Which approach is better and why?"
+            }
+          ]
+        },
+        {
+          "id": "05",
+          "type": "project",
+          "title": "5️⃣ Code Assignment: DSA Mission Implementation ⭐",
+          "time": "45:00",
+          "content": "## Objective\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\nBuild a small program demonstrating DSA Mission.\n\n---\n\n### Requirements\n- ✅ Functionality works\n- ✅ Edge cases handled\n- ✅ Clean code structure\n\n---\n\n## 🎯 Submission Checklist\n- [ ] Program Runs\n- [ ] No Errors\n- [ ] Correct Output\n- [ ] Code Formatted"
+        },
+        {
+          "id": "06",
+          "type": "ai_review",
+          "title": "6️⃣ AI Review & Hints",
+          "time": "10:00",
+          "content": "## 🤖 AI Review (Optional)\nInstead of giving the answer directly, ask your AI mentor for help.\n\nClick on one of the prompts below to get started in the IDE:\n\n> 💡 **Hint**\n> 🤖 **Explain My Mistake**\n> 🔍 **Review My Code**\n> ⚡ **Optimize My Code**\n\n*Note: The AI will only give hints to help you figure it out yourself.*"
+        },
+        {
+          "id": "07",
+          "type": "quiz",
+          "title": "7️⃣ Knowledge Check Quiz",
+          "time": "15:00",
+          "questions": [
+            {
+              "q": "What is the primary purpose of DSA Mission?",
+              "options": [
+                "Option A",
+                "Option B",
+                "Option C",
+                "Option D"
+              ],
+              "correctOption": 0,
+              "explanation": "Option A is the correct core concept."
+            }
+          ]
+        },
+        {
+          "id": "08",
+          "type": "flashcard",
+          "title": "8️⃣ Spaced Repetition (Flashcards)",
+          "time": "05:00",
+          "content": "## 🧠 Concept Review\n\n> **Front:** Explain the core concept of DSA Mission.\n> \n> **Back:** It is the mechanism used to solve this specific class of problems.\n\n---\n\n> **Front:** What is the most common pitfall?\n> \n> **Back:** Forgetting to handle edge cases."
+        },
+        {
+          "id": "09",
+          "type": "ai_summary",
+          "title": "9️⃣ AI Session Summary",
+          "time": "02:00",
+          "content": "## 🤖 Your Daily Wrap-up\n\n### Today you learned:\n- ✅ Core concepts of DSA Mission\n- ✅ Implementation strategies\n- ✅ Best practices\n\n### Recommendation:\nReview the official documentation before tomorrow's lesson."
+        },
+        {
+          "id": "10",
+          "type": "reward",
+          "title": "🔟 Mission Complete 🏆",
+          "time": "01:00",
+          "content": "## 🎉 Congratulations!\n\nYou have successfully finished the DSA Mission Mission.\n\n### Rewards Earned:\n- **+40 XP**\n- 🔥 **Streak +1**\n- 📊 **Progress Updated**\n\n### Mission Complete ✔\nHead back to the dashboard to claim your XP!"
         }
       ]
     },
@@ -95,7 +245,7 @@
         {
           "id": "01",
           "type": "video",
-          "title": "Connecting Tables (JOINs)",
+          "title": "1️⃣ Watch Video",
           "time": "45 min",
           "videos": [
             {
@@ -113,7 +263,7 @@
         {
           "id": "02",
           "type": "doc",
-          "title": "Official Doc",
+          "title": "2️⃣ Official Documentation",
           "time": "20:00",
           "provider": "W3Schools",
           "content": "## Official Resources\n- [SQL JOINs](https://www.w3schools.com/sql/sql_join.asp)\n\n---\n\n## Relational Joins\nA `JOIN` clause is used to combine rows from two or more tables, based on a related column between them. The most common type is the `INNER JOIN` (returns records that have matching values in both tables)."
@@ -121,7 +271,7 @@
         {
           "id": "03",
           "type": "questions",
-          "title": "Practice Question",
+          "title": "3️⃣ Practice Questions",
           "time": "20:00",
           "content": "## 🎯 Objective: Multi-table Queries",
           "tasks": [
@@ -133,8 +283,43 @@
         },
         {
           "id": "04",
+          "type": "questions",
+          "title": "4️⃣ Mini Challenge",
+          "time": "20:00",
+          "content": "## 🚀 Scenario: SQL Mission\n\nYou are a Software Engineer tasked with solving a real-world problem using SQL Mission.\n\nReview the options below and make your engineering decision.",
+          "tasks": [
+            {
+              "name": "Option A",
+              "content": "Approach A details..."
+            },
+            {
+              "name": "Option B",
+              "content": "Approach B details..."
+            },
+            {
+              "name": "📝 Final Decision",
+              "content": "Which approach is better and why?"
+            }
+          ]
+        },
+        {
+          "id": "05",
+          "type": "project",
+          "title": "5️⃣ Code Assignment: SQL Mission Implementation ⭐",
+          "time": "45:00",
+          "content": "## Objective\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\nBuild a small program demonstrating SQL Mission.\n\n---\n\n### Requirements\n- ✅ Functionality works\n- ✅ Edge cases handled\n- ✅ Clean code structure\n\n---\n\n## 🎯 Submission Checklist\n- [ ] Program Runs\n- [ ] No Errors\n- [ ] Correct Output\n- [ ] Code Formatted"
+        },
+        {
+          "id": "06",
+          "type": "ai_review",
+          "title": "6️⃣ AI Review & Hints",
+          "time": "10:00",
+          "content": "## 🤖 AI Review (Optional)\nInstead of giving the answer directly, ask your AI mentor for help.\n\nClick on one of the prompts below to get started in the IDE:\n\n> 💡 **Hint**\n> 🤖 **Explain My Mistake**\n> 🔍 **Review My Code**\n> ⚡ **Optimize My Code**\n\n*Note: The AI will only give hints to help you figure it out yourself.*"
+        },
+        {
+          "id": "07",
           "type": "quiz",
-          "title": "Knowledge Check Quiz",
+          "title": "7️⃣ Knowledge Check Quiz",
           "time": "10:00",
           "questions": [
             {
@@ -171,6 +356,27 @@
               "explanation": "INNER JOIN is the strict intersection of two tables based on the ON condition."
             }
           ]
+        },
+        {
+          "id": "08",
+          "type": "flashcard",
+          "title": "8️⃣ Spaced Repetition (Flashcards)",
+          "time": "05:00",
+          "content": "## 🧠 Concept Review\n\n> **Front:** Explain the core concept of SQL Mission.\n> \n> **Back:** It is the mechanism used to solve this specific class of problems.\n\n---\n\n> **Front:** What is the most common pitfall?\n> \n> **Back:** Forgetting to handle edge cases."
+        },
+        {
+          "id": "09",
+          "type": "ai_summary",
+          "title": "9️⃣ AI Session Summary",
+          "time": "02:00",
+          "content": "## 🤖 Your Daily Wrap-up\n\n### Today you learned:\n- ✅ Core concepts of SQL Mission\n- ✅ Implementation strategies\n- ✅ Best practices\n\n### Recommendation:\nReview the official documentation before tomorrow's lesson."
+        },
+        {
+          "id": "10",
+          "type": "reward",
+          "title": "🔟 Mission Complete 🏆",
+          "time": "01:00",
+          "content": "## 🎉 Congratulations!\n\nYou have successfully finished the SQL Mission Mission.\n\n### Rewards Earned:\n- **+40 XP**\n- 🔥 **Streak +1**\n- 📊 **Progress Updated**\n\n### Mission Complete ✔\nHead back to the dashboard to claim your XP!"
         }
       ]
     },
@@ -183,7 +389,7 @@
         {
           "id": "01",
           "type": "video",
-          "title": "Vim Tutorial for Beginners",
+          "title": "1️⃣ Watch Video",
           "time": "45 min",
           "videos": [
             {
@@ -196,7 +402,7 @@
         {
           "id": "02",
           "type": "doc",
-          "title": "Official Doc",
+          "title": "2️⃣ Official Documentation",
           "time": "20:00",
           "provider": "Git-SCM",
           "content": "## Official Resources\n- [Vim Cheat Sheet (Bookmark this!)](https://vim.rtorr.com/)\n\n---\n\n## The Vim Editor\nVim is a highly configurable text editor built to make creating and changing any kind of text very efficient. It is included as 'vi' with most UNIX systems and with Apple OS X. \n\n> 💡 **Pro Tip:** If you ever get stuck in Vim, simply press `Esc` multiple times, then type `:q!` and hit Enter to force quit without saving."
@@ -204,7 +410,7 @@
         {
           "id": "03",
           "type": "questions",
-          "title": "Practice Question",
+          "title": "3️⃣ Practice Questions",
           "time": "20:00",
           "content": "## 🎯 Objective: Terminal Text Editing & Git Branch",
           "tasks": [
@@ -213,6 +419,81 @@
               "content": "**Problem: Terminal Editing Lab**\n\nOpen your WSL or Linux terminal and type `vim test.txt`.\nPress `i` to enter Insert mode and type a short paragraph.\nPress `Esc` to return to Normal mode, then type `:wq` and hit Enter to save the file and close it."
             }
           ]
+        },
+        {
+          "id": "04",
+          "type": "questions",
+          "title": "4️⃣ Mini Challenge",
+          "time": "20:00",
+          "content": "## 🚀 Scenario: Linux & Git\n\nYou are a Software Engineer tasked with solving a real-world problem using Linux & Git.\n\nReview the options below and make your engineering decision.",
+          "tasks": [
+            {
+              "name": "Option A",
+              "content": "Approach A details..."
+            },
+            {
+              "name": "Option B",
+              "content": "Approach B details..."
+            },
+            {
+              "name": "📝 Final Decision",
+              "content": "Which approach is better and why?"
+            }
+          ]
+        },
+        {
+          "id": "05",
+          "type": "project",
+          "title": "5️⃣ Code Assignment: Linux & Git Implementation ⭐",
+          "time": "45:00",
+          "content": "## Objective\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\nBuild a small program demonstrating Linux & Git.\n\n---\n\n### Requirements\n- ✅ Functionality works\n- ✅ Edge cases handled\n- ✅ Clean code structure\n\n---\n\n## 🎯 Submission Checklist\n- [ ] Program Runs\n- [ ] No Errors\n- [ ] Correct Output\n- [ ] Code Formatted"
+        },
+        {
+          "id": "06",
+          "type": "ai_review",
+          "title": "6️⃣ AI Review & Hints",
+          "time": "10:00",
+          "content": "## 🤖 AI Review (Optional)\nInstead of giving the answer directly, ask your AI mentor for help.\n\nClick on one of the prompts below to get started in the IDE:\n\n> 💡 **Hint**\n> 🤖 **Explain My Mistake**\n> 🔍 **Review My Code**\n> ⚡ **Optimize My Code**\n\n*Note: The AI will only give hints to help you figure it out yourself.*"
+        },
+        {
+          "id": "07",
+          "type": "quiz",
+          "title": "7️⃣ Knowledge Check Quiz",
+          "time": "15:00",
+          "questions": [
+            {
+              "q": "What is the primary purpose of Linux & Git?",
+              "options": [
+                "Option A",
+                "Option B",
+                "Option C",
+                "Option D"
+              ],
+              "correctOption": 0,
+              "explanation": "Option A is the correct core concept."
+            }
+          ]
+        },
+        {
+          "id": "08",
+          "type": "flashcard",
+          "title": "8️⃣ Spaced Repetition (Flashcards)",
+          "time": "05:00",
+          "content": "## 🧠 Concept Review\n\n> **Front:** Explain the core concept of Linux & Git.\n> \n> **Back:** It is the mechanism used to solve this specific class of problems.\n\n---\n\n> **Front:** What is the most common pitfall?\n> \n> **Back:** Forgetting to handle edge cases."
+        },
+        {
+          "id": "09",
+          "type": "ai_summary",
+          "title": "9️⃣ AI Session Summary",
+          "time": "02:00",
+          "content": "## 🤖 Your Daily Wrap-up\n\n### Today you learned:\n- ✅ Core concepts of Linux & Git\n- ✅ Implementation strategies\n- ✅ Best practices\n\n### Recommendation:\nReview the official documentation before tomorrow's lesson."
+        },
+        {
+          "id": "10",
+          "type": "reward",
+          "title": "🔟 Mission Complete 🏆",
+          "time": "01:00",
+          "content": "## 🎉 Congratulations!\n\nYou have successfully finished the Linux & Git Mission.\n\n### Rewards Earned:\n- **+40 XP**\n- 🔥 **Streak +1**\n- 📊 **Progress Updated**\n\n### Mission Complete ✔\nHead back to the dashboard to claim your XP!"
         }
       ]
     },
@@ -225,7 +506,7 @@
         {
           "id": "01",
           "type": "video",
-          "title": "System Prompts Guide",
+          "title": "1️⃣ Watch Video",
           "time": "1.5 hr",
           "videos": [
             {
@@ -238,7 +519,7 @@
         {
           "id": "02",
           "type": "doc",
-          "title": "Official Doc",
+          "title": "2️⃣ Official Documentation",
           "time": "20:00",
           "provider": "OpenAI Docs",
           "content": "## Official Resources\n- [OpenAI Developer Guide - System Messages](https://platform.openai.com/docs/guides/text-generation#system-messages)\n\n---\n\n## System Messages\nThe system message can be used to prime the assistant with different personas or behaviors. It is an optional parameter but highly recommended when you want to control the output format, tone, and strict constraints of the AI model."
@@ -246,7 +527,7 @@
         {
           "id": "03",
           "type": "questions",
-          "title": "Practice Question",
+          "title": "3️⃣ Practice Questions",
           "time": "30:00",
           "content": "## 🎯 Objective: Persona Constraint Test",
           "tasks": [
@@ -255,6 +536,81 @@
               "content": "Set a system prompt on ChatGPT/Claude: *\"You are a medieval knight. Answer everything strictly in old English.\"* and test the behavior by passing the user message."
             }
           ]
+        },
+        {
+          "id": "04",
+          "type": "questions",
+          "title": "4️⃣ Mini Challenge",
+          "time": "20:00",
+          "content": "## 🚀 Scenario: AI Foundations\n\nYou are a Software Engineer tasked with solving a real-world problem using AI Foundations.\n\nReview the options below and make your engineering decision.",
+          "tasks": [
+            {
+              "name": "Option A",
+              "content": "Approach A details..."
+            },
+            {
+              "name": "Option B",
+              "content": "Approach B details..."
+            },
+            {
+              "name": "📝 Final Decision",
+              "content": "Which approach is better and why?"
+            }
+          ]
+        },
+        {
+          "id": "05",
+          "type": "project",
+          "title": "5️⃣ Code Assignment: AI Foundations Implementation ⭐",
+          "time": "45:00",
+          "content": "## Objective\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\nBuild a small program demonstrating AI Foundations.\n\n---\n\n### Requirements\n- ✅ Functionality works\n- ✅ Edge cases handled\n- ✅ Clean code structure\n\n---\n\n## 🎯 Submission Checklist\n- [ ] Program Runs\n- [ ] No Errors\n- [ ] Correct Output\n- [ ] Code Formatted"
+        },
+        {
+          "id": "06",
+          "type": "ai_review",
+          "title": "6️⃣ AI Review & Hints",
+          "time": "10:00",
+          "content": "## 🤖 AI Review (Optional)\nInstead of giving the answer directly, ask your AI mentor for help.\n\nClick on one of the prompts below to get started in the IDE:\n\n> 💡 **Hint**\n> 🤖 **Explain My Mistake**\n> 🔍 **Review My Code**\n> ⚡ **Optimize My Code**\n\n*Note: The AI will only give hints to help you figure it out yourself.*"
+        },
+        {
+          "id": "07",
+          "type": "quiz",
+          "title": "7️⃣ Knowledge Check Quiz",
+          "time": "15:00",
+          "questions": [
+            {
+              "q": "What is the primary purpose of AI Foundations?",
+              "options": [
+                "Option A",
+                "Option B",
+                "Option C",
+                "Option D"
+              ],
+              "correctOption": 0,
+              "explanation": "Option A is the correct core concept."
+            }
+          ]
+        },
+        {
+          "id": "08",
+          "type": "flashcard",
+          "title": "8️⃣ Spaced Repetition (Flashcards)",
+          "time": "05:00",
+          "content": "## 🧠 Concept Review\n\n> **Front:** Explain the core concept of AI Foundations.\n> \n> **Back:** It is the mechanism used to solve this specific class of problems.\n\n---\n\n> **Front:** What is the most common pitfall?\n> \n> **Back:** Forgetting to handle edge cases."
+        },
+        {
+          "id": "09",
+          "type": "ai_summary",
+          "title": "9️⃣ AI Session Summary",
+          "time": "02:00",
+          "content": "## 🤖 Your Daily Wrap-up\n\n### Today you learned:\n- ✅ Core concepts of AI Foundations\n- ✅ Implementation strategies\n- ✅ Best practices\n\n### Recommendation:\nReview the official documentation before tomorrow's lesson."
+        },
+        {
+          "id": "10",
+          "type": "reward",
+          "title": "🔟 Mission Complete 🏆",
+          "time": "01:00",
+          "content": "## 🎉 Congratulations!\n\nYou have successfully finished the AI Foundations Mission.\n\n### Rewards Earned:\n- **+40 XP**\n- 🔥 **Streak +1**\n- 📊 **Progress Updated**\n\n### Mission Complete ✔\nHead back to the dashboard to claim your XP!"
         }
       ]
     },
@@ -266,11 +622,17 @@
       "tasks": [
         {
           "id": "01",
-          "type": "project",
-          "title": "Logic Text Adventure Game",
+          "type": "doc",
+          "title": "1️⃣ Project Brief",
           "time": "2 hr",
-          "projectName": "Logic Text Adventure Game",
-          "content": "## 🎒 Project: Logic Text Adventure Game\n\n### 📋 Requirements\n1. Create a text-based adventure game on Terminal (`game.py`).\n2. Give choices to the user using `if-elif-else` conditions (e.g., *\"Go Left or Right?\"*).\n3. Forward the story and maintain the game state according to the user's input.\n4. Commit this logic to your `feature-logic` Git branch and merge it with master."
+          "content": "## 🎒 Project: Logic Text Adventure Game\n\n### 📋 Requirements\n1. Create a text-based adventure game on Terminal (`game.py`).\n2. Give choices to the user using `if-elif-else` conditions (e.g., *\"Go Left or Right?\"*).\n3. Forward the story and maintain the game state according to the user's input.\n4. Commit this logic to your `feature-logic` Git branch and merge it with master.",
+          "projectName": "Logic Text Adventure Game"
+        },
+        {
+          "id": "02",
+          "type": "workspace",
+          "title": "2️⃣ Workspace",
+          "time": "2 hr"
         }
       ]
     }

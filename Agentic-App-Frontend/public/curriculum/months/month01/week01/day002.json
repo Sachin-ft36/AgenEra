@@ -11,7 +11,7 @@
         {
           "id": "01",
           "type": "video",
-          "title": "Watch Videos",
+          "title": "1️⃣ Watch Video",
           "time": "1.5 hr",
           "videos": [
             {
@@ -24,7 +24,7 @@
         {
           "id": "02",
           "type": "doc",
-          "title": "Official Doc",
+          "title": "2️⃣ Official Documentation",
           "time": "30:00",
           "provider": "W3Schools",
           "content": "## Official Resources\n- [Python Lists (W3Schools)](https://www.w3schools.com/python/python_lists.asp)\n- [Python Tuples (W3Schools)](https://www.w3schools.com/python/python_tuples.asp)\n\n---\n\n## Python Lists\n\nLists are used to store multiple items in a single variable.\nLists are created using square brackets: `thislist = [\"apple\", \"banana\", \"cherry\"]`\n\n- **Mutable:** You can change, add, and remove items in a list after it has been created.\n- **Ordered:** The items have a defined order, and that order will not change.\n- **Allow Duplicates:** Lists can have items with the same value.\n\n### List Methods\n- `append(item)`: Adds an item to the end of the list.\n- `insert(index, item)`: Adds an item at a specific index.\n- `remove(item)`: Removes the first item with the specified value.\n- `pop(index)`: Removes the element at the specified position.\n\n---\n\n## Python Tuples\n\nTuples are used to store multiple items in a single variable.\nTuples are written with round brackets: `thistuple = (\"apple\", \"banana\", \"cherry\")`\n\n- **Immutable (Unchangeable):** You cannot change, add, or remove items after the tuple has been created.\n- **Ordered:** The items have a defined order.\n- **Allow Duplicates:** Tuples can have items with the same value.\n\nSince tuples are unchangeable, they are slightly faster than lists and protect data from accidental modification.\n\n---\n\n## Python Sets\n\nSets are used to store multiple items in a single variable.\nSets are written with curly brackets: `thisset = {\"apple\", \"banana\", \"cherry\"}`\n\n- **Unordered:** Set items can appear in a different order every time you use them, and cannot be referred to by index or key.\n- **Unchangeable:** Set items are unchangeable, but you can add new items or remove existing ones.\n- **No Duplicates Allowed:** Sets cannot have two items with the same value."
@@ -32,7 +32,7 @@
         {
           "id": "03",
           "type": "questions",
-          "title": "Practice Question",
+          "title": "3️⃣ Practice Questions",
           "time": "30:00",
           "content": "## 🎯 Objective: Basic List Operations\n\nIn this task, you will learn how to manipulate a Python list using various built-in methods. You will read commands and execute them step-by-step.",
           "tasks": [
@@ -44,8 +44,43 @@
         },
         {
           "id": "04",
+          "type": "questions",
+          "title": "4️⃣ Mini Challenge",
+          "time": "20:00",
+          "content": "## 🚀 Scenario: Python Foundation\n\nYou are a Software Engineer tasked with solving a real-world problem using Python Foundation.\n\nReview the options below and make your engineering decision.",
+          "tasks": [
+            {
+              "name": "Option A",
+              "content": "Approach A details..."
+            },
+            {
+              "name": "Option B",
+              "content": "Approach B details..."
+            },
+            {
+              "name": "📝 Final Decision",
+              "content": "Which approach is better and why?"
+            }
+          ]
+        },
+        {
+          "id": "05",
+          "type": "project",
+          "title": "5️⃣ Code Assignment: Python Foundation Implementation ⭐",
+          "time": "45:00",
+          "content": "## Objective\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\nBuild a small program demonstrating Python Foundation.\n\n---\n\n### Requirements\n- ✅ Functionality works\n- ✅ Edge cases handled\n- ✅ Clean code structure\n\n---\n\n## 🎯 Submission Checklist\n- [ ] Program Runs\n- [ ] No Errors\n- [ ] Correct Output\n- [ ] Code Formatted"
+        },
+        {
+          "id": "06",
+          "type": "ai_review",
+          "title": "6️⃣ AI Review & Hints",
+          "time": "10:00",
+          "content": "## 🤖 AI Review (Optional)\nInstead of giving the answer directly, ask your AI mentor for help.\n\nClick on one of the prompts below to get started in the IDE:\n\n> 💡 **Hint**\n> 🤖 **Explain My Mistake**\n> 🔍 **Review My Code**\n> ⚡ **Optimize My Code**\n\n*Note: The AI will only give hints to help you figure it out yourself.*"
+        },
+        {
+          "id": "07",
           "type": "quiz",
-          "title": "Quiz",
+          "title": "7️⃣ Knowledge Check Quiz",
           "time": "15:00",
           "questions": [
             {
@@ -71,6 +106,27 @@
               "explanation": "Sets are collections of unique elements. If you try to add a duplicate item to a set, it simply ignores it."
             }
           ]
+        },
+        {
+          "id": "08",
+          "type": "flashcard",
+          "title": "8️⃣ Spaced Repetition (Flashcards)",
+          "time": "05:00",
+          "content": "## 🧠 Concept Review\n\n> **Front:** Explain the core concept of Python Foundation.\n> \n> **Back:** It is the mechanism used to solve this specific class of problems.\n\n---\n\n> **Front:** What is the most common pitfall?\n> \n> **Back:** Forgetting to handle edge cases."
+        },
+        {
+          "id": "09",
+          "type": "ai_summary",
+          "title": "9️⃣ AI Session Summary",
+          "time": "02:00",
+          "content": "## 🤖 Your Daily Wrap-up\n\n### Today you learned:\n- ✅ Core concepts of Python Foundation\n- ✅ Implementation strategies\n- ✅ Best practices\n\n### Recommendation:\nReview the official documentation before tomorrow's lesson."
+        },
+        {
+          "id": "10",
+          "type": "reward",
+          "title": "🔟 Mission Complete 🏆",
+          "time": "01:00",
+          "content": "## 🎉 Congratulations!\n\nYou have successfully finished the Python Foundation Mission.\n\n### Rewards Earned:\n- **+40 XP**\n- 🔥 **Streak +1**\n- 📊 **Progress Updated**\n\n### Mission Complete ✔\nHead back to the dashboard to claim your XP!"
         }
       ]
     },
@@ -83,7 +139,7 @@
         {
           "id": "01",
           "type": "video",
-          "title": "Watch Videos",
+          "title": "1️⃣ Watch Video",
           "time": "1.5 hr",
           "videos": [
             {
@@ -96,7 +152,7 @@
         {
           "id": "02",
           "type": "doc",
-          "title": "Official Doc",
+          "title": "2️⃣ Official Documentation",
           "time": "20:00",
           "provider": "GeeksforGeeks",
           "content": "## Official Resources\n- [Two Pointers Technique (GeeksforGeeks)](https://www.geeksforgeeks.org/two-pointers-technique/)\n\n---\n\n## Two Pointers Technique\n\n> **Note:** Ignore any code using `while` or `def` in the docs/videos for now. Just focus on the theory of a left pointer and a right pointer moving towards each other.\n\nThe **Two Pointers** technique is a simple and effective strategy for optimizing solutions to problems involving arrays or strings.\n\nAs the name suggests, it involves using two pointers (usually integer variables representing indices) that iterate through the data structure.\n\n### Why use Two Pointers?\nMany problems can be solved with nested loops (brute-force), taking **O(n²)** time. Two Pointers often reduce this to **O(n)** time by iterating through the structure only once or twice, while maintaining **O(1)** constant space complexity since you only store two integers.\n\n### Common Scenarios\n1. **Collision / Opposite Ends:** One pointer starts at the beginning (index `0`) and the other at the end (index `n-1`). They move towards each other until they meet. Ideal for reversing strings, checking palindromes, or finding pairs in sorted arrays.\n2. **Sliding / Same Direction:** Both pointers start at the beginning. One moves faster or jumps ahead based on certain conditions (often used for removing duplicates or finding subarrays). We will explore this more in the \"Sliding Window\" technique later."
@@ -104,7 +160,7 @@
         {
           "id": "03",
           "type": "questions",
-          "title": "Practice Question",
+          "title": "3️⃣ Practice Questions",
           "time": "30:00",
           "content": "## 🎯 Objective: List Element Swap (Manual)\n\nBefore we dive into loops, let's manually execute the core logic of the **Two Pointers** technique by swapping the outer boundaries of an array.",
           "tasks": [
@@ -116,8 +172,43 @@
         },
         {
           "id": "04",
+          "type": "questions",
+          "title": "4️⃣ Mini Challenge",
+          "time": "20:00",
+          "content": "## 🚀 Scenario: DSA Mission\n\nYou are a Software Engineer tasked with solving a real-world problem using DSA Mission.\n\nReview the options below and make your engineering decision.",
+          "tasks": [
+            {
+              "name": "Option A",
+              "content": "Approach A details..."
+            },
+            {
+              "name": "Option B",
+              "content": "Approach B details..."
+            },
+            {
+              "name": "📝 Final Decision",
+              "content": "Which approach is better and why?"
+            }
+          ]
+        },
+        {
+          "id": "05",
+          "type": "project",
+          "title": "5️⃣ Code Assignment: DSA Mission Implementation ⭐",
+          "time": "45:00",
+          "content": "## Objective\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\nBuild a small program demonstrating DSA Mission.\n\n---\n\n### Requirements\n- ✅ Functionality works\n- ✅ Edge cases handled\n- ✅ Clean code structure\n\n---\n\n## 🎯 Submission Checklist\n- [ ] Program Runs\n- [ ] No Errors\n- [ ] Correct Output\n- [ ] Code Formatted"
+        },
+        {
+          "id": "06",
+          "type": "ai_review",
+          "title": "6️⃣ AI Review & Hints",
+          "time": "10:00",
+          "content": "## 🤖 AI Review (Optional)\nInstead of giving the answer directly, ask your AI mentor for help.\n\nClick on one of the prompts below to get started in the IDE:\n\n> 💡 **Hint**\n> 🤖 **Explain My Mistake**\n> 🔍 **Review My Code**\n> ⚡ **Optimize My Code**\n\n*Note: The AI will only give hints to help you figure it out yourself.*"
+        },
+        {
+          "id": "07",
           "type": "quiz",
-          "title": "Quiz",
+          "title": "7️⃣ Knowledge Check Quiz",
           "time": "15:00",
           "questions": [
             {
@@ -143,6 +234,27 @@
               "explanation": "Since it only uses two integer variables for tracking indices regardless of data size, it requires constant **O(1)** Space Complexity."
             }
           ]
+        },
+        {
+          "id": "08",
+          "type": "flashcard",
+          "title": "8️⃣ Spaced Repetition (Flashcards)",
+          "time": "05:00",
+          "content": "## 🧠 Concept Review\n\n> **Front:** Explain the core concept of DSA Mission.\n> \n> **Back:** It is the mechanism used to solve this specific class of problems.\n\n---\n\n> **Front:** What is the most common pitfall?\n> \n> **Back:** Forgetting to handle edge cases."
+        },
+        {
+          "id": "09",
+          "type": "ai_summary",
+          "title": "9️⃣ AI Session Summary",
+          "time": "02:00",
+          "content": "## 🤖 Your Daily Wrap-up\n\n### Today you learned:\n- ✅ Core concepts of DSA Mission\n- ✅ Implementation strategies\n- ✅ Best practices\n\n### Recommendation:\nReview the official documentation before tomorrow's lesson."
+        },
+        {
+          "id": "10",
+          "type": "reward",
+          "title": "🔟 Mission Complete 🏆",
+          "time": "01:00",
+          "content": "## 🎉 Congratulations!\n\nYou have successfully finished the DSA Mission Mission.\n\n### Rewards Earned:\n- **+40 XP**\n- 🔥 **Streak +1**\n- 📊 **Progress Updated**\n\n### Mission Complete ✔\nHead back to the dashboard to claim your XP!"
         }
       ]
     },
@@ -155,7 +267,7 @@
         {
           "id": "01",
           "type": "video",
-          "title": "Watch Videos",
+          "title": "1️⃣ Watch Video",
           "time": "45 min",
           "videos": [
             {
@@ -173,7 +285,7 @@
         {
           "id": "02",
           "type": "doc",
-          "title": "Official Doc",
+          "title": "2️⃣ Official Documentation",
           "time": "20:00",
           "provider": "W3Schools",
           "content": "## Official Resources\n- [SQL SELECT Statement](https://www.w3schools.com/sql/sql_select.asp)\n\n---\n\n## The SELECT Statement\nThe `SELECT` statement is used to select data from a database. The data returned is stored in a result table, called the result-set. You can select specific columns or use `*` to select all columns."
@@ -181,7 +293,7 @@
         {
           "id": "03",
           "type": "questions",
-          "title": "Practice Question",
+          "title": "3️⃣ Practice Questions",
           "time": "20:00",
           "content": "## 🎯 Objective: SQLBolt Interactive Lesson 1 & 2\n\nGet hands-on with real databases directly in your browser!",
           "tasks": [
@@ -193,8 +305,43 @@
         },
         {
           "id": "04",
+          "type": "questions",
+          "title": "4️⃣ Mini Challenge",
+          "time": "20:00",
+          "content": "## 🚀 Scenario: SQL Mission\n\nYou are a Software Engineer tasked with solving a real-world problem using SQL Mission.\n\nReview the options below and make your engineering decision.",
+          "tasks": [
+            {
+              "name": "Option A",
+              "content": "Approach A details..."
+            },
+            {
+              "name": "Option B",
+              "content": "Approach B details..."
+            },
+            {
+              "name": "📝 Final Decision",
+              "content": "Which approach is better and why?"
+            }
+          ]
+        },
+        {
+          "id": "05",
+          "type": "project",
+          "title": "5️⃣ Code Assignment: SQL Mission Implementation ⭐",
+          "time": "45:00",
+          "content": "## Objective\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\nBuild a small program demonstrating SQL Mission.\n\n---\n\n### Requirements\n- ✅ Functionality works\n- ✅ Edge cases handled\n- ✅ Clean code structure\n\n---\n\n## 🎯 Submission Checklist\n- [ ] Program Runs\n- [ ] No Errors\n- [ ] Correct Output\n- [ ] Code Formatted"
+        },
+        {
+          "id": "06",
+          "type": "ai_review",
+          "title": "6️⃣ AI Review & Hints",
+          "time": "10:00",
+          "content": "## 🤖 AI Review (Optional)\nInstead of giving the answer directly, ask your AI mentor for help.\n\nClick on one of the prompts below to get started in the IDE:\n\n> 💡 **Hint**\n> 🤖 **Explain My Mistake**\n> 🔍 **Review My Code**\n> ⚡ **Optimize My Code**\n\n*Note: The AI will only give hints to help you figure it out yourself.*"
+        },
+        {
+          "id": "07",
           "type": "quiz",
-          "title": "Quiz",
+          "title": "7️⃣ Knowledge Check Quiz",
           "time": "10:00",
           "questions": [
             {
@@ -231,6 +378,27 @@
               "explanation": "SELECT DISTINCT removes duplicate rows from the result set."
             }
           ]
+        },
+        {
+          "id": "08",
+          "type": "flashcard",
+          "title": "8️⃣ Spaced Repetition (Flashcards)",
+          "time": "05:00",
+          "content": "## 🧠 Concept Review\n\n> **Front:** Explain the core concept of SQL Mission.\n> \n> **Back:** It is the mechanism used to solve this specific class of problems.\n\n---\n\n> **Front:** What is the most common pitfall?\n> \n> **Back:** Forgetting to handle edge cases."
+        },
+        {
+          "id": "09",
+          "type": "ai_summary",
+          "title": "9️⃣ AI Session Summary",
+          "time": "02:00",
+          "content": "## 🤖 Your Daily Wrap-up\n\n### Today you learned:\n- ✅ Core concepts of SQL Mission\n- ✅ Implementation strategies\n- ✅ Best practices\n\n### Recommendation:\nReview the official documentation before tomorrow's lesson."
+        },
+        {
+          "id": "10",
+          "type": "reward",
+          "title": "🔟 Mission Complete 🏆",
+          "time": "01:00",
+          "content": "## 🎉 Congratulations!\n\nYou have successfully finished the SQL Mission Mission.\n\n### Rewards Earned:\n- **+40 XP**\n- 🔥 **Streak +1**\n- 📊 **Progress Updated**\n\n### Mission Complete ✔\nHead back to the dashboard to claim your XP!"
         }
       ]
     },
@@ -243,7 +411,7 @@
         {
           "id": "01",
           "type": "video",
-          "title": "Watch Videos",
+          "title": "1️⃣ Watch Video",
           "time": "1.5 hr",
           "videos": [
             {
@@ -256,7 +424,7 @@
         {
           "id": "02",
           "type": "doc",
-          "title": "Official Doc",
+          "title": "2️⃣ Official Documentation",
           "time": "30:00",
           "provider": "OpenAI / PyPI",
           "content": "## Official Resources\n- [OpenAI Developer Quickstart](https://platform.openai.com/docs/quickstart)\n- [python-dotenv library (PyPI)](https://pypi.org/project/python-dotenv/)\n\n---\n\n## API Keys & Security (.env)\n\nAn API (Application Programming Interface) allows your code to communicate with another software system. To access premium AI models like GPT-4 or Claude, you need an **API Key**.\n\nAn API Key is like a password. If someone gets your key, they can make requests on your behalf and run up your billing statement. **Therefore, you must never hardcode your API key in your main Python script.**\n\n### The `.env` File Solution\nA `.env` (environment) file is a simple text file used to store sensitive configuration variables.\n\n1. Create a file named exactly `.env` in your project folder.\n2. Add your key: `OPENAI_API_KEY=\"sk-your-secret-key-here\"`\n\n### Using `python-dotenv`\nThe `python-dotenv` library allows Python to read the `.env` file and load its contents securely into your script.\n\n```python\nimport os\nfrom dotenv import load_dotenv\n\n# Load variables from .env\nload_dotenv()\n\n# Securely retrieve the key\napi_key = os.getenv(\"OPENAI_API_KEY\")\nprint(\"API Key loaded securely!\")\n```\n\n### The `.gitignore` File\nIf you are using Git and GitHub, you must ensure your `.env` file is never uploaded to the internet.\nCreate a file named `.gitignore` and simply type `.env` inside it. Git will now pretend the `.env` file doesn't exist, keeping your secrets safe locally."
@@ -264,7 +432,7 @@
         {
           "id": "03",
           "type": "questions",
-          "title": "Practice Question",
+          "title": "3️⃣ Practice Questions",
           "time": "30:00",
           "content": "## 🔐 Objective: Secure Environment Setup\n\nSecurity is paramount in AI development. In this task, you will secure your API credentials locally to prevent them from leaking onto the public internet.",
           "tasks": [
@@ -276,8 +444,43 @@
         },
         {
           "id": "04",
+          "type": "questions",
+          "title": "4️⃣ Mini Challenge",
+          "time": "20:00",
+          "content": "## 🚀 Scenario: AI Foundations\n\nYou are a Software Engineer tasked with solving a real-world problem using AI Foundations.\n\nReview the options below and make your engineering decision.",
+          "tasks": [
+            {
+              "name": "Option A",
+              "content": "Approach A details..."
+            },
+            {
+              "name": "Option B",
+              "content": "Approach B details..."
+            },
+            {
+              "name": "📝 Final Decision",
+              "content": "Which approach is better and why?"
+            }
+          ]
+        },
+        {
+          "id": "05",
+          "type": "project",
+          "title": "5️⃣ Code Assignment: AI Foundations Implementation ⭐",
+          "time": "45:00",
+          "content": "## Objective\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\nBuild a small program demonstrating AI Foundations.\n\n---\n\n### Requirements\n- ✅ Functionality works\n- ✅ Edge cases handled\n- ✅ Clean code structure\n\n---\n\n## 🎯 Submission Checklist\n- [ ] Program Runs\n- [ ] No Errors\n- [ ] Correct Output\n- [ ] Code Formatted"
+        },
+        {
+          "id": "06",
+          "type": "ai_review",
+          "title": "6️⃣ AI Review & Hints",
+          "time": "10:00",
+          "content": "## 🤖 AI Review (Optional)\nInstead of giving the answer directly, ask your AI mentor for help.\n\nClick on one of the prompts below to get started in the IDE:\n\n> 💡 **Hint**\n> 🤖 **Explain My Mistake**\n> 🔍 **Review My Code**\n> ⚡ **Optimize My Code**\n\n*Note: The AI will only give hints to help you figure it out yourself.*"
+        },
+        {
+          "id": "07",
           "type": "quiz",
-          "title": "Quiz",
+          "title": "7️⃣ Knowledge Check Quiz",
           "time": "15:00",
           "questions": [
             {
@@ -303,6 +506,27 @@
               "explanation": "A `.gitignore` file prevents sensitive files like `.env` from being accidentally committed and pushed to a remote repository."
             }
           ]
+        },
+        {
+          "id": "08",
+          "type": "flashcard",
+          "title": "8️⃣ Spaced Repetition (Flashcards)",
+          "time": "05:00",
+          "content": "## 🧠 Concept Review\n\n> **Front:** Explain the core concept of AI Foundations.\n> \n> **Back:** It is the mechanism used to solve this specific class of problems.\n\n---\n\n> **Front:** What is the most common pitfall?\n> \n> **Back:** Forgetting to handle edge cases."
+        },
+        {
+          "id": "09",
+          "type": "ai_summary",
+          "title": "9️⃣ AI Session Summary",
+          "time": "02:00",
+          "content": "## 🤖 Your Daily Wrap-up\n\n### Today you learned:\n- ✅ Core concepts of AI Foundations\n- ✅ Implementation strategies\n- ✅ Best practices\n\n### Recommendation:\nReview the official documentation before tomorrow's lesson."
+        },
+        {
+          "id": "10",
+          "type": "reward",
+          "title": "🔟 Mission Complete 🏆",
+          "time": "01:00",
+          "content": "## 🎉 Congratulations!\n\nYou have successfully finished the AI Foundations Mission.\n\n### Rewards Earned:\n- **+40 XP**\n- 🔥 **Streak +1**\n- 📊 **Progress Updated**\n\n### Mission Complete ✔\nHead back to the dashboard to claim your XP!"
         }
       ]
     },
@@ -314,11 +538,17 @@
       "tasks": [
         {
           "id": "01",
-          "type": "project",
-          "title": "CLI AI Task Categorizer",
+          "type": "doc",
+          "title": "1️⃣ Project Brief",
           "time": "2 hr",
-          "projectName": "CLI AI Task Categorizer",
-          "content": "## 🤖 Project: CLI AI Task Categorizer\n\nMerge your new knowledge of Python Lists with external AI intelligence to build an automated categorization engine!\n\n### 📋 Requirements\n1. **Initialize Data**: Open your web IDE and create an empty Python list: `tasks = []`.\n2. **Gather Input**: Use the `input()` function in a loop or sequentially to ask the user for **3 different tasks**. Use the `.append()` method to add each task string into your `tasks` list.\n3. **Prepare AI Connection**: Using what you learned from Tech With Tim, initialize the OpenAI SDK (or Groq/Gemini free alternatives) and securely load your API key from `.env`.\n4. **The Prompt Engineering**: Send a request to the AI with a prompt similar to this:\n   *\"Here is my task list: {tasks}. Please categorize them into 'Urgent', 'Work', and 'Personal' based on the context.\"*\n   *(Hint: Use f-strings to inject your `tasks` list directly into the string!)*\n5. **Output**: Print the AI's intelligent response directly to your terminal.\n\n---\n\n> **Goal:** This project perfectly merges Data Structures (Lists) and external AI capabilities. Welcome to Agentic Programming!"
+          "content": "## 🤖 Project: CLI AI Task Categorizer\n\nMerge your new knowledge of Python Lists with external AI intelligence to build an automated categorization engine!\n\n### 📋 Requirements\n1. **Initialize Data**: Open your web IDE and create an empty Python list: `tasks = []`.\n2. **Gather Input**: Use the `input()` function in a loop or sequentially to ask the user for **3 different tasks**. Use the `.append()` method to add each task string into your `tasks` list.\n3. **Prepare AI Connection**: Using what you learned from Tech With Tim, initialize the OpenAI SDK (or Groq/Gemini free alternatives) and securely load your API key from `.env`.\n4. **The Prompt Engineering**: Send a request to the AI with a prompt similar to this:\n   *\"Here is my task list: {tasks}. Please categorize them into 'Urgent', 'Work', and 'Personal' based on the context.\"*\n   *(Hint: Use f-strings to inject your `tasks` list directly into the string!)*\n5. **Output**: Print the AI's intelligent response directly to your terminal.\n\n---\n\n> **Goal:** This project perfectly merges Data Structures (Lists) and external AI capabilities. Welcome to Agentic Programming!",
+          "projectName": "CLI AI Task Categorizer"
+        },
+        {
+          "id": "02",
+          "type": "workspace",
+          "title": "2️⃣ Workspace",
+          "time": "2 hr"
         }
       ]
     }

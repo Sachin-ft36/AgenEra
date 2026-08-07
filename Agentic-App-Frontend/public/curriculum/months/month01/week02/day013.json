@@ -11,7 +11,7 @@
         {
           "id": "01",
           "type": "video",
-          "title": "Try/Except Blocks - Error Handling",
+          "title": "1️⃣ Watch Video",
           "time": "1.5 hr",
           "videos": [
             {
@@ -24,7 +24,7 @@
         {
           "id": "02",
           "type": "doc",
-          "title": "Official Doc",
+          "title": "2️⃣ Official Documentation",
           "time": "30:00",
           "provider": "Python.org",
           "content": "## Official Resources\n- [Python Errors and Exceptions (Python.org)](https://docs.python.org/3/tutorial/errors.html)\n\n---\n\n## Exceptions\n\nEven if a statement or expression is syntactically correct, it may cause an error when an attempt is made to execute it. Errors detected during execution are called *exceptions*.\n\n### Handling Exceptions\nIt is possible to write programs that handle selected exceptions.\n\n```python\nwhile True:\n    try:\n        x = int(input(\"Please enter a number: \"))\n        break\n    except ValueError:\n        print(\"Oops!  That was no valid number.  Try again...\")\n```"
@@ -32,7 +32,7 @@
         {
           "id": "03",
           "type": "questions",
-          "title": "Practice Question",
+          "title": "3️⃣ Practice Questions",
           "time": "30:00",
           "content": "## 🎯 Objective: Safe Division Calculator",
           "tasks": [
@@ -41,6 +41,81 @@
               "content": "**Problem: Exception Handling**\n\nWrite a division script that takes two inputs from the user. Use `try/except` blocks to gracefully catch `ZeroDivisionError` and `ValueError`.\n\n---\n\n### Setup Script\n```python\ndef safe_divide():\n    # Add your try/except logic here\n    a = int(input(\"Enter numerator: \"))\n    b = int(input(\"Enter denominator: \"))\n    print(f\"Result: {a / b}\")\n\nsafe_divide()\n```\n\n---\n\n### Expected Behavior\n- If the user enters a letter instead of a number, print: `\"Invalid input! Please enter numbers.\"`\n- If the user tries to divide by zero, print: `\"Cannot divide by zero!\"`"
             }
           ]
+        },
+        {
+          "id": "04",
+          "type": "questions",
+          "title": "4️⃣ Mini Challenge",
+          "time": "20:00",
+          "content": "## 🚀 Scenario: Python Foundation\n\nYou are a Software Engineer tasked with solving a real-world problem using Python Foundation.\n\nReview the options below and make your engineering decision.",
+          "tasks": [
+            {
+              "name": "Option A",
+              "content": "Approach A details..."
+            },
+            {
+              "name": "Option B",
+              "content": "Approach B details..."
+            },
+            {
+              "name": "📝 Final Decision",
+              "content": "Which approach is better and why?"
+            }
+          ]
+        },
+        {
+          "id": "05",
+          "type": "project",
+          "title": "5️⃣ Code Assignment: Python Foundation Implementation ⭐",
+          "time": "45:00",
+          "content": "## Objective\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\nBuild a small program demonstrating Python Foundation.\n\n---\n\n### Requirements\n- ✅ Functionality works\n- ✅ Edge cases handled\n- ✅ Clean code structure\n\n---\n\n## 🎯 Submission Checklist\n- [ ] Program Runs\n- [ ] No Errors\n- [ ] Correct Output\n- [ ] Code Formatted"
+        },
+        {
+          "id": "06",
+          "type": "ai_review",
+          "title": "6️⃣ AI Review & Hints",
+          "time": "10:00",
+          "content": "## 🤖 AI Review (Optional)\nInstead of giving the answer directly, ask your AI mentor for help.\n\nClick on one of the prompts below to get started in the IDE:\n\n> 💡 **Hint**\n> 🤖 **Explain My Mistake**\n> 🔍 **Review My Code**\n> ⚡ **Optimize My Code**\n\n*Note: The AI will only give hints to help you figure it out yourself.*"
+        },
+        {
+          "id": "07",
+          "type": "quiz",
+          "title": "7️⃣ Knowledge Check Quiz",
+          "time": "15:00",
+          "questions": [
+            {
+              "q": "What is the primary purpose of Python Foundation?",
+              "options": [
+                "Option A",
+                "Option B",
+                "Option C",
+                "Option D"
+              ],
+              "correctOption": 0,
+              "explanation": "Option A is the correct core concept."
+            }
+          ]
+        },
+        {
+          "id": "08",
+          "type": "flashcard",
+          "title": "8️⃣ Spaced Repetition (Flashcards)",
+          "time": "05:00",
+          "content": "## 🧠 Concept Review\n\n> **Front:** Explain the core concept of Python Foundation.\n> \n> **Back:** It is the mechanism used to solve this specific class of problems.\n\n---\n\n> **Front:** What is the most common pitfall?\n> \n> **Back:** Forgetting to handle edge cases."
+        },
+        {
+          "id": "09",
+          "type": "ai_summary",
+          "title": "9️⃣ AI Session Summary",
+          "time": "02:00",
+          "content": "## 🤖 Your Daily Wrap-up\n\n### Today you learned:\n- ✅ Core concepts of Python Foundation\n- ✅ Implementation strategies\n- ✅ Best practices\n\n### Recommendation:\nReview the official documentation before tomorrow's lesson."
+        },
+        {
+          "id": "10",
+          "type": "reward",
+          "title": "🔟 Mission Complete 🏆",
+          "time": "01:00",
+          "content": "## 🎉 Congratulations!\n\nYou have successfully finished the Python Foundation Mission.\n\n### Rewards Earned:\n- **+40 XP**\n- 🔥 **Streak +1**\n- 📊 **Progress Updated**\n\n### Mission Complete ✔\nHead back to the dashboard to claim your XP!"
         }
       ]
     },
@@ -53,7 +128,7 @@
         {
           "id": "01",
           "type": "video",
-          "title": "Valid Palindrome - LeetCode 125",
+          "title": "1️⃣ Watch Video",
           "time": "1.5 hr",
           "videos": [
             {
@@ -66,7 +141,7 @@
         {
           "id": "02",
           "type": "doc",
-          "title": "Official Doc",
+          "title": "2️⃣ Official Documentation",
           "time": "30:00",
           "provider": "W3Schools",
           "content": "## Official Resources\n- [Python String Methods (W3Schools)](https://www.w3schools.com/python/python_ref_string.asp)\n\n---\n\n## Helpful String Methods\n\nWhen dealing with string parsing problems like Valid Palindrome, these methods are crucial:\n- `isalnum()`: Returns True if all characters in the string are alphanumeric (either alphabets or numbers).\n- `lower()`: Converts a string into lower case."
@@ -74,7 +149,7 @@
         {
           "id": "03",
           "type": "questions",
-          "title": "Practice Question",
+          "title": "3️⃣ Practice Questions",
           "time": "45:00",
           "content": "## 🎯 Objective: Valid Palindrome",
           "tasks": [
@@ -83,6 +158,81 @@
               "content": "**Problem: Linked List Cycle (LeetCode 141)**\n\nGiven `head`, the head of a linked list, determine if the linked list has a cycle in it.\n\nThere is a cycle in a linked list if there is some node in the list that can be reached again by continuously following the `next` pointer. Internally, `pos` is used to denote the index of the node that tail's `next` pointer is connected to. Note that `pos` is not passed as a parameter.\n\nReturn `true` if there is a cycle in the linked list. Otherwise, return `false`.\n\n---\n\n### Setup Script\n```python\n# Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, x):\n#         self.val = x\n#         self.next = None\nclass Solution:\n    def hasCycle(self, head: Optional[ListNode]) -> bool:\n        # Write your code here\n        pass\n```\n\n---\n\n### Example 1\n> **Input:** `head = [3,2,0,-4], pos = 1`\n> \n> **Output:** `true`\n> \n> **Explanation:** There is a cycle in the linked list, where the tail connects to the 1st node (0-indexed).\n\n### Constraints\n- The number of the nodes in the list is in the range `[0, 10^4]`."
             }
           ]
+        },
+        {
+          "id": "04",
+          "type": "questions",
+          "title": "4️⃣ Mini Challenge",
+          "time": "20:00",
+          "content": "## 🚀 Scenario: DSA Mission\n\nYou are a Software Engineer tasked with solving a real-world problem using DSA Mission.\n\nReview the options below and make your engineering decision.",
+          "tasks": [
+            {
+              "name": "Option A",
+              "content": "Approach A details..."
+            },
+            {
+              "name": "Option B",
+              "content": "Approach B details..."
+            },
+            {
+              "name": "📝 Final Decision",
+              "content": "Which approach is better and why?"
+            }
+          ]
+        },
+        {
+          "id": "05",
+          "type": "project",
+          "title": "5️⃣ Code Assignment: DSA Mission Implementation ⭐",
+          "time": "45:00",
+          "content": "## Objective\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\nBuild a small program demonstrating DSA Mission.\n\n---\n\n### Requirements\n- ✅ Functionality works\n- ✅ Edge cases handled\n- ✅ Clean code structure\n\n---\n\n## 🎯 Submission Checklist\n- [ ] Program Runs\n- [ ] No Errors\n- [ ] Correct Output\n- [ ] Code Formatted"
+        },
+        {
+          "id": "06",
+          "type": "ai_review",
+          "title": "6️⃣ AI Review & Hints",
+          "time": "10:00",
+          "content": "## 🤖 AI Review (Optional)\nInstead of giving the answer directly, ask your AI mentor for help.\n\nClick on one of the prompts below to get started in the IDE:\n\n> 💡 **Hint**\n> 🤖 **Explain My Mistake**\n> 🔍 **Review My Code**\n> ⚡ **Optimize My Code**\n\n*Note: The AI will only give hints to help you figure it out yourself.*"
+        },
+        {
+          "id": "07",
+          "type": "quiz",
+          "title": "7️⃣ Knowledge Check Quiz",
+          "time": "15:00",
+          "questions": [
+            {
+              "q": "What is the primary purpose of DSA Mission?",
+              "options": [
+                "Option A",
+                "Option B",
+                "Option C",
+                "Option D"
+              ],
+              "correctOption": 0,
+              "explanation": "Option A is the correct core concept."
+            }
+          ]
+        },
+        {
+          "id": "08",
+          "type": "flashcard",
+          "title": "8️⃣ Spaced Repetition (Flashcards)",
+          "time": "05:00",
+          "content": "## 🧠 Concept Review\n\n> **Front:** Explain the core concept of DSA Mission.\n> \n> **Back:** It is the mechanism used to solve this specific class of problems.\n\n---\n\n> **Front:** What is the most common pitfall?\n> \n> **Back:** Forgetting to handle edge cases."
+        },
+        {
+          "id": "09",
+          "type": "ai_summary",
+          "title": "9️⃣ AI Session Summary",
+          "time": "02:00",
+          "content": "## 🤖 Your Daily Wrap-up\n\n### Today you learned:\n- ✅ Core concepts of DSA Mission\n- ✅ Implementation strategies\n- ✅ Best practices\n\n### Recommendation:\nReview the official documentation before tomorrow's lesson."
+        },
+        {
+          "id": "10",
+          "type": "reward",
+          "title": "🔟 Mission Complete 🏆",
+          "time": "01:00",
+          "content": "## 🎉 Congratulations!\n\nYou have successfully finished the DSA Mission Mission.\n\n### Rewards Earned:\n- **+40 XP**\n- 🔥 **Streak +1**\n- 📊 **Progress Updated**\n\n### Mission Complete ✔\nHead back to the dashboard to claim your XP!"
         }
       ]
     },
@@ -95,7 +245,7 @@
         {
           "id": "01",
           "type": "video",
-          "title": "SQL Practice Exercises",
+          "title": "1️⃣ Watch Video",
           "time": "45 min",
           "videos": [
             {
@@ -108,7 +258,7 @@
         {
           "id": "02",
           "type": "doc",
-          "title": "Official Doc",
+          "title": "2️⃣ Official Documentation",
           "time": "20:00",
           "provider": "W3Schools",
           "content": "## Official Resources\n- [SQL Tutorial Summary (W3Schools)](https://www.w3schools.com/sql/sql_intro.asp)\n\n---\n\n## The Big Picture\n\nCombining clauses makes SQL incredibly powerful. The general execution order is:\n1. `FROM` & `JOIN`\n2. `WHERE`\n3. `GROUP BY`\n4. `HAVING`\n5. `SELECT`\n6. `ORDER BY`\n7. `LIMIT`"
@@ -116,7 +266,7 @@
         {
           "id": "03",
           "type": "questions",
-          "title": "Practice Question",
+          "title": "3️⃣ Practice Questions",
           "time": "20:00",
           "content": "## 🎯 Objective: SQLBolt Lessons Review",
           "tasks": [
@@ -125,6 +275,81 @@
               "content": "**Problem: Interactive SQL Refresher**\n\nPractice your complex query writing muscles by clearing random interactive tests.\n\n---\n\n> 💡 **Action Item:** Complete any 3 random lessons on SQLBolt and ensure you use aggregate functions like `COUNT` or `SUM`."
             }
           ]
+        },
+        {
+          "id": "04",
+          "type": "questions",
+          "title": "4️⃣ Mini Challenge",
+          "time": "20:00",
+          "content": "## 🚀 Scenario: SQL Mission\n\nYou are a Software Engineer tasked with solving a real-world problem using SQL Mission.\n\nReview the options below and make your engineering decision.",
+          "tasks": [
+            {
+              "name": "Option A",
+              "content": "Approach A details..."
+            },
+            {
+              "name": "Option B",
+              "content": "Approach B details..."
+            },
+            {
+              "name": "📝 Final Decision",
+              "content": "Which approach is better and why?"
+            }
+          ]
+        },
+        {
+          "id": "05",
+          "type": "project",
+          "title": "5️⃣ Code Assignment: SQL Mission Implementation ⭐",
+          "time": "45:00",
+          "content": "## Objective\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\nBuild a small program demonstrating SQL Mission.\n\n---\n\n### Requirements\n- ✅ Functionality works\n- ✅ Edge cases handled\n- ✅ Clean code structure\n\n---\n\n## 🎯 Submission Checklist\n- [ ] Program Runs\n- [ ] No Errors\n- [ ] Correct Output\n- [ ] Code Formatted"
+        },
+        {
+          "id": "06",
+          "type": "ai_review",
+          "title": "6️⃣ AI Review & Hints",
+          "time": "10:00",
+          "content": "## 🤖 AI Review (Optional)\nInstead of giving the answer directly, ask your AI mentor for help.\n\nClick on one of the prompts below to get started in the IDE:\n\n> 💡 **Hint**\n> 🤖 **Explain My Mistake**\n> 🔍 **Review My Code**\n> ⚡ **Optimize My Code**\n\n*Note: The AI will only give hints to help you figure it out yourself.*"
+        },
+        {
+          "id": "07",
+          "type": "quiz",
+          "title": "7️⃣ Knowledge Check Quiz",
+          "time": "15:00",
+          "questions": [
+            {
+              "q": "What is the primary purpose of SQL Mission?",
+              "options": [
+                "Option A",
+                "Option B",
+                "Option C",
+                "Option D"
+              ],
+              "correctOption": 0,
+              "explanation": "Option A is the correct core concept."
+            }
+          ]
+        },
+        {
+          "id": "08",
+          "type": "flashcard",
+          "title": "8️⃣ Spaced Repetition (Flashcards)",
+          "time": "05:00",
+          "content": "## 🧠 Concept Review\n\n> **Front:** Explain the core concept of SQL Mission.\n> \n> **Back:** It is the mechanism used to solve this specific class of problems.\n\n---\n\n> **Front:** What is the most common pitfall?\n> \n> **Back:** Forgetting to handle edge cases."
+        },
+        {
+          "id": "09",
+          "type": "ai_summary",
+          "title": "9️⃣ AI Session Summary",
+          "time": "02:00",
+          "content": "## 🤖 Your Daily Wrap-up\n\n### Today you learned:\n- ✅ Core concepts of SQL Mission\n- ✅ Implementation strategies\n- ✅ Best practices\n\n### Recommendation:\nReview the official documentation before tomorrow's lesson."
+        },
+        {
+          "id": "10",
+          "type": "reward",
+          "title": "🔟 Mission Complete 🏆",
+          "time": "01:00",
+          "content": "## 🎉 Congratulations!\n\nYou have successfully finished the SQL Mission Mission.\n\n### Rewards Earned:\n- **+40 XP**\n- 🔥 **Streak +1**\n- 📊 **Progress Updated**\n\n### Mission Complete ✔\nHead back to the dashboard to claim your XP!"
         }
       ]
     },
@@ -137,7 +362,7 @@
         {
           "id": "01",
           "type": "video",
-          "title": "Env Variables & AI Debugging",
+          "title": "1️⃣ Watch Video",
           "time": "1.5 hr",
           "videos": [
             {
@@ -150,7 +375,7 @@
         {
           "id": "02",
           "type": "doc",
-          "title": "Official Doc",
+          "title": "2️⃣ Official Documentation",
           "time": "20:00",
           "provider": "Git-SCM",
           "content": "## Official Resources\n- [Git Ignoring Files (Git-SCM)](https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository#_ignoring)\n\n---\n\n## Ignoring Files\n\nOften, you'll have a class of files that you don't want Git to automatically add or even show you as being untracked.\nThese are typically automatically generated files like log files, compiled code, or sensitive configuration files like `.env` containing API keys.\n\nYou can create a file named `.gitignore` listing the patterns to match them."
@@ -158,7 +383,7 @@
         {
           "id": "03",
           "type": "questions",
-          "title": "Practice Question",
+          "title": "3️⃣ Practice Questions",
           "time": "30:00",
           "content": "## 🎯 Objective: GitIgnore Setup & AI Bug Fixing",
           "tasks": [
@@ -167,6 +392,81 @@
               "content": "**Problem: Ignored Files & Broken Code Prompting**\n\nExclude environment variables from version control and debug code via LLM.\n\n---\n\n### Tasks\n1. Create a `.gitignore` file in your project.\n2. Add `.env` and `build/` to it.\n3. **AI Task:** Feed an intentionally broken Python snippet to an LLM and prompt it to only respond with the fixed code, no explanations."
             }
           ]
+        },
+        {
+          "id": "04",
+          "type": "questions",
+          "title": "4️⃣ Mini Challenge",
+          "time": "20:00",
+          "content": "## 🚀 Scenario: Linux, Git & AI\n\nYou are a Software Engineer tasked with solving a real-world problem using Linux, Git & AI.\n\nReview the options below and make your engineering decision.",
+          "tasks": [
+            {
+              "name": "Option A",
+              "content": "Approach A details..."
+            },
+            {
+              "name": "Option B",
+              "content": "Approach B details..."
+            },
+            {
+              "name": "📝 Final Decision",
+              "content": "Which approach is better and why?"
+            }
+          ]
+        },
+        {
+          "id": "05",
+          "type": "project",
+          "title": "5️⃣ Code Assignment: Linux, Git & AI Implementation ⭐",
+          "time": "45:00",
+          "content": "## Objective\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\nBuild a small program demonstrating Linux, Git & AI.\n\n---\n\n### Requirements\n- ✅ Functionality works\n- ✅ Edge cases handled\n- ✅ Clean code structure\n\n---\n\n## 🎯 Submission Checklist\n- [ ] Program Runs\n- [ ] No Errors\n- [ ] Correct Output\n- [ ] Code Formatted"
+        },
+        {
+          "id": "06",
+          "type": "ai_review",
+          "title": "6️⃣ AI Review & Hints",
+          "time": "10:00",
+          "content": "## 🤖 AI Review (Optional)\nInstead of giving the answer directly, ask your AI mentor for help.\n\nClick on one of the prompts below to get started in the IDE:\n\n> 💡 **Hint**\n> 🤖 **Explain My Mistake**\n> 🔍 **Review My Code**\n> ⚡ **Optimize My Code**\n\n*Note: The AI will only give hints to help you figure it out yourself.*"
+        },
+        {
+          "id": "07",
+          "type": "quiz",
+          "title": "7️⃣ Knowledge Check Quiz",
+          "time": "15:00",
+          "questions": [
+            {
+              "q": "What is the primary purpose of Linux, Git & AI?",
+              "options": [
+                "Option A",
+                "Option B",
+                "Option C",
+                "Option D"
+              ],
+              "correctOption": 0,
+              "explanation": "Option A is the correct core concept."
+            }
+          ]
+        },
+        {
+          "id": "08",
+          "type": "flashcard",
+          "title": "8️⃣ Spaced Repetition (Flashcards)",
+          "time": "05:00",
+          "content": "## 🧠 Concept Review\n\n> **Front:** Explain the core concept of Linux, Git & AI.\n> \n> **Back:** It is the mechanism used to solve this specific class of problems.\n\n---\n\n> **Front:** What is the most common pitfall?\n> \n> **Back:** Forgetting to handle edge cases."
+        },
+        {
+          "id": "09",
+          "type": "ai_summary",
+          "title": "9️⃣ AI Session Summary",
+          "time": "02:00",
+          "content": "## 🤖 Your Daily Wrap-up\n\n### Today you learned:\n- ✅ Core concepts of Linux, Git & AI\n- ✅ Implementation strategies\n- ✅ Best practices\n\n### Recommendation:\nReview the official documentation before tomorrow's lesson."
+        },
+        {
+          "id": "10",
+          "type": "reward",
+          "title": "🔟 Mission Complete 🏆",
+          "time": "01:00",
+          "content": "## 🎉 Congratulations!\n\nYou have successfully finished the Linux, Git & AI Mission.\n\n### Rewards Earned:\n- **+40 XP**\n- 🔥 **Streak +1**\n- 📊 **Progress Updated**\n\n### Mission Complete ✔\nHead back to the dashboard to claim your XP!"
         }
       ]
     },
@@ -178,11 +478,17 @@
       "tasks": [
         {
           "id": "01",
-          "type": "project",
-          "title": "Safe File Parser & AI Debugger CLI",
+          "type": "doc",
+          "title": "1️⃣ Project Brief",
           "time": "2 hr",
-          "projectName": "Safe File Parser Project",
-          "content": "## 🎒 Project: Safe File Parser & AI Debugger CLI\n\n### 📋 Requirements\n1. Combine Python file handling and exception handling (`try-except`) to create a robust file parser that gracefully handles missing files (`FileNotFoundError`) or corrupt JSON formats.\n2. Search for palindromes or specific text sequences in the parsed text data using the two-pointer algorithm.\n3. If any error occurs, apply custom logic and send the error traceback to the LLM/AI API and generate automated debugging suggestion on the console.\n4. Commit your code to Git (`git add .`, `git commit -m \"Day 013: Safe File Parser Project completed\"`)."
+          "content": "## 🎒 Project: Safe File Parser & AI Debugger CLI\n\n### 📋 Requirements\n1. Combine Python file handling and exception handling (`try-except`) to create a robust file parser that gracefully handles missing files (`FileNotFoundError`) or corrupt JSON formats.\n2. Search for palindromes or specific text sequences in the parsed text data using the two-pointer algorithm.\n3. If any error occurs, apply custom logic and send the error traceback to the LLM/AI API and generate automated debugging suggestion on the console.\n4. Commit your code to Git (`git add .`, `git commit -m \"Day 013: Safe File Parser Project completed\"`).",
+          "projectName": "Safe File Parser Project"
+        },
+        {
+          "id": "02",
+          "type": "workspace",
+          "title": "2️⃣ Workspace",
+          "time": "2 hr"
         }
       ]
     }

@@ -11,7 +11,7 @@
         {
           "id": "01",
           "type": "video",
-          "title": "Functions - Writing Your First Function",
+          "title": "1️⃣ Watch Video",
           "time": "1.5 hr",
           "videos": [
             {
@@ -24,7 +24,7 @@
         {
           "id": "02",
           "type": "doc",
-          "title": "Official Doc",
+          "title": "2️⃣ Official Documentation",
           "time": "30:00",
           "provider": "W3Schools",
           "content": "## Official Resources\n- [Python Functions (W3Schools)](https://www.w3schools.com/python/python_functions.asp)\n\n---\n\n## Python Functions\n\nA function is a block of code which only runs when it is called.\nYou can pass data, known as parameters, into a function.\nA function can return data as a result.\n\n### Creating and Calling a Function\nIn Python a function is defined using the `def` keyword:\n\n```python\ndef my_function():\n  print(\"Hello from a function\")\n\nmy_function()\n```\n\n### Arguments\nInformation can be passed into functions as arguments.\n\n```python\ndef my_function(fname):\n  print(fname + \" Refsnes\")\n\nmy_function(\"Emil\")\n```"
@@ -32,7 +32,7 @@
         {
           "id": "03",
           "type": "questions",
-          "title": "Practice Question",
+          "title": "3️⃣ Practice Questions",
           "time": "30:00",
           "content": "## 🎯 Objective: Write a Function",
           "tasks": [
@@ -41,6 +41,81 @@
               "content": "**Problem: Valid Anagram (LC 242)**\n\nGiven two strings `s` and `t`, return `true` if `t` is an anagram of `s`, and `false` otherwise.\n\n---\n\n### Setup Script\n```python\ndef is_anagram(s: str, t: str) -> bool:\n    if len(s) != len(t): return False\n    \n    # Use a dictionary or array to count character frequencies\n    count = {}\n    for char in s:\n        count[char] = count.get(char, 0) + 1\n    for char in t:\n        if char not in count or count[char] == 0:\n            return False\n        count[char] -= 1\n    return True\n\n# Test the function\nprint(is_anagram(\"anagram\", \"nagaram\"))\n```\n\n---\n\n### Example 1\n> **Input:** `s = \"anagram\", t = \"nagaram\"`\n> \n> **Output:** `true`\n\n### Example 2\n> **Input:** `s = \"rat\", t = \"car\"`\n> \n> **Output:** `false`\n\n### Constraints\n- Solve it in **O(N) Time** and **O(1) Space** (if character set is fixed size 26)."
             }
           ]
+        },
+        {
+          "id": "04",
+          "type": "questions",
+          "title": "4️⃣ Mini Challenge",
+          "time": "20:00",
+          "content": "## 🚀 Scenario: Python Foundation\n\nYou are a Software Engineer tasked with solving a real-world problem using Python Foundation.\n\nReview the options below and make your engineering decision.",
+          "tasks": [
+            {
+              "name": "Option A",
+              "content": "Approach A details..."
+            },
+            {
+              "name": "Option B",
+              "content": "Approach B details..."
+            },
+            {
+              "name": "📝 Final Decision",
+              "content": "Which approach is better and why?"
+            }
+          ]
+        },
+        {
+          "id": "05",
+          "type": "project",
+          "title": "5️⃣ Code Assignment: Python Foundation Implementation ⭐",
+          "time": "45:00",
+          "content": "## Objective\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\nBuild a small program demonstrating Python Foundation.\n\n---\n\n### Requirements\n- ✅ Functionality works\n- ✅ Edge cases handled\n- ✅ Clean code structure\n\n---\n\n## 🎯 Submission Checklist\n- [ ] Program Runs\n- [ ] No Errors\n- [ ] Correct Output\n- [ ] Code Formatted"
+        },
+        {
+          "id": "06",
+          "type": "ai_review",
+          "title": "6️⃣ AI Review & Hints",
+          "time": "10:00",
+          "content": "## 🤖 AI Review (Optional)\nInstead of giving the answer directly, ask your AI mentor for help.\n\nClick on one of the prompts below to get started in the IDE:\n\n> 💡 **Hint**\n> 🤖 **Explain My Mistake**\n> 🔍 **Review My Code**\n> ⚡ **Optimize My Code**\n\n*Note: The AI will only give hints to help you figure it out yourself.*"
+        },
+        {
+          "id": "07",
+          "type": "quiz",
+          "title": "7️⃣ Knowledge Check Quiz",
+          "time": "15:00",
+          "questions": [
+            {
+              "q": "What is the primary purpose of Python Foundation?",
+              "options": [
+                "Option A",
+                "Option B",
+                "Option C",
+                "Option D"
+              ],
+              "correctOption": 0,
+              "explanation": "Option A is the correct core concept."
+            }
+          ]
+        },
+        {
+          "id": "08",
+          "type": "flashcard",
+          "title": "8️⃣ Spaced Repetition (Flashcards)",
+          "time": "05:00",
+          "content": "## 🧠 Concept Review\n\n> **Front:** Explain the core concept of Python Foundation.\n> \n> **Back:** It is the mechanism used to solve this specific class of problems.\n\n---\n\n> **Front:** What is the most common pitfall?\n> \n> **Back:** Forgetting to handle edge cases."
+        },
+        {
+          "id": "09",
+          "type": "ai_summary",
+          "title": "9️⃣ AI Session Summary",
+          "time": "02:00",
+          "content": "## 🤖 Your Daily Wrap-up\n\n### Today you learned:\n- ✅ Core concepts of Python Foundation\n- ✅ Implementation strategies\n- ✅ Best practices\n\n### Recommendation:\nReview the official documentation before tomorrow's lesson."
+        },
+        {
+          "id": "10",
+          "type": "reward",
+          "title": "🔟 Mission Complete 🏆",
+          "time": "01:00",
+          "content": "## 🎉 Congratulations!\n\nYou have successfully finished the Python Foundation Mission.\n\n### Rewards Earned:\n- **+40 XP**\n- 🔥 **Streak +1**\n- 📊 **Progress Updated**\n\n### Mission Complete ✔\nHead back to the dashboard to claim your XP!"
         }
       ]
     },
@@ -53,7 +128,7 @@
         {
           "id": "01",
           "type": "video",
-          "title": "Valid Anagram - LeetCode 242",
+          "title": "1️⃣ Watch Video",
           "time": "1.5 hr",
           "videos": [
             {
@@ -66,7 +141,7 @@
         {
           "id": "02",
           "type": "doc",
-          "title": "Official Doc",
+          "title": "2️⃣ Official Documentation",
           "time": "20:00",
           "provider": "W3Schools",
           "content": "## Official Resources\n- [Python Dictionary get() Method (W3Schools)](https://www.w3schools.com/python/ref_dictionary_get.asp)\n\n---\n\n## Hash Maps & Counting Frequencies\n\nWhen counting frequencies of characters, dictionaries (hash maps) are incredibly powerful.\n\nThe `get()` method returns the value of the item with the specified key. If the key does not exist, it returns the default value.\n\n```python\nchar_count = {}\n# Safely increment count. If 'a' doesn't exist, default to 0 and add 1.\nchar_count['a'] = char_count.get('a', 0) + 1\n```\nThis one-liner prevents `KeyError` exceptions and makes frequency maps very elegant."
@@ -74,7 +149,7 @@
         {
           "id": "03",
           "type": "questions",
-          "title": "Practice Question",
+          "title": "3️⃣ Practice Questions",
           "time": "40:00",
           "content": "## 🎯 Objective: Valid Anagram",
           "tasks": [
@@ -83,6 +158,81 @@
               "content": "**Problem: Two Sum (LeetCode 1)**\n\nGiven an array of integers `nums` and an integer `target`, return indices of the two numbers such that they add up to `target`.\n\nYou may assume that each input would have exactly one solution, and you may not use the same element twice.\n\nYou can return the answer in any order.\n\n---\n\n### Setup Script\n```python\nclass Solution:\n    def twoSum(self, nums: list[int], target: int) -> list[int]:\n        # Write your code here\n        pass\n```\n\n---\n\n### Example 1\n> **Input:** `nums = [2,7,11,15], target = 9`\n> \n> **Output:** `[0,1]`\n> \n> **Explanation:** Because nums[0] + nums[1] == 9, we return [0, 1].\n\n### Constraints\n- `2 <= nums.length <= 10^4`\n- `-10^9 <= nums[i] <= 10^9`\n- `-10^9 <= target <= 10^9`\n- Only one valid answer exists."
             }
           ]
+        },
+        {
+          "id": "04",
+          "type": "questions",
+          "title": "4️⃣ Mini Challenge",
+          "time": "20:00",
+          "content": "## 🚀 Scenario: DSA Mission\n\nYou are a Software Engineer tasked with solving a real-world problem using DSA Mission.\n\nReview the options below and make your engineering decision.",
+          "tasks": [
+            {
+              "name": "Option A",
+              "content": "Approach A details..."
+            },
+            {
+              "name": "Option B",
+              "content": "Approach B details..."
+            },
+            {
+              "name": "📝 Final Decision",
+              "content": "Which approach is better and why?"
+            }
+          ]
+        },
+        {
+          "id": "05",
+          "type": "project",
+          "title": "5️⃣ Code Assignment: DSA Mission Implementation ⭐",
+          "time": "45:00",
+          "content": "## Objective\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\nBuild a small program demonstrating DSA Mission.\n\n---\n\n### Requirements\n- ✅ Functionality works\n- ✅ Edge cases handled\n- ✅ Clean code structure\n\n---\n\n## 🎯 Submission Checklist\n- [ ] Program Runs\n- [ ] No Errors\n- [ ] Correct Output\n- [ ] Code Formatted"
+        },
+        {
+          "id": "06",
+          "type": "ai_review",
+          "title": "6️⃣ AI Review & Hints",
+          "time": "10:00",
+          "content": "## 🤖 AI Review (Optional)\nInstead of giving the answer directly, ask your AI mentor for help.\n\nClick on one of the prompts below to get started in the IDE:\n\n> 💡 **Hint**\n> 🤖 **Explain My Mistake**\n> 🔍 **Review My Code**\n> ⚡ **Optimize My Code**\n\n*Note: The AI will only give hints to help you figure it out yourself.*"
+        },
+        {
+          "id": "07",
+          "type": "quiz",
+          "title": "7️⃣ Knowledge Check Quiz",
+          "time": "15:00",
+          "questions": [
+            {
+              "q": "What is the primary purpose of DSA Mission?",
+              "options": [
+                "Option A",
+                "Option B",
+                "Option C",
+                "Option D"
+              ],
+              "correctOption": 0,
+              "explanation": "Option A is the correct core concept."
+            }
+          ]
+        },
+        {
+          "id": "08",
+          "type": "flashcard",
+          "title": "8️⃣ Spaced Repetition (Flashcards)",
+          "time": "05:00",
+          "content": "## 🧠 Concept Review\n\n> **Front:** Explain the core concept of DSA Mission.\n> \n> **Back:** It is the mechanism used to solve this specific class of problems.\n\n---\n\n> **Front:** What is the most common pitfall?\n> \n> **Back:** Forgetting to handle edge cases."
+        },
+        {
+          "id": "09",
+          "type": "ai_summary",
+          "title": "9️⃣ AI Session Summary",
+          "time": "02:00",
+          "content": "## 🤖 Your Daily Wrap-up\n\n### Today you learned:\n- ✅ Core concepts of DSA Mission\n- ✅ Implementation strategies\n- ✅ Best practices\n\n### Recommendation:\nReview the official documentation before tomorrow's lesson."
+        },
+        {
+          "id": "10",
+          "type": "reward",
+          "title": "🔟 Mission Complete 🏆",
+          "time": "01:00",
+          "content": "## 🎉 Congratulations!\n\nYou have successfully finished the DSA Mission Mission.\n\n### Rewards Earned:\n- **+40 XP**\n- 🔥 **Streak +1**\n- 📊 **Progress Updated**\n\n### Mission Complete ✔\nHead back to the dashboard to claim your XP!"
         }
       ]
     },
@@ -95,7 +245,7 @@
         {
           "id": "01",
           "type": "video",
-          "title": "SQL Aggregate Functions",
+          "title": "1️⃣ Watch Video",
           "time": "45 min",
           "videos": [
             {
@@ -108,7 +258,7 @@
         {
           "id": "02",
           "type": "doc",
-          "title": "Official Doc",
+          "title": "2️⃣ Official Documentation",
           "time": "20:00",
           "provider": "W3Schools",
           "content": "## Official Resources\n- [Database Normalization Concepts](https://www.postgresql.org/docs/current/tutorial-start.html)\n\n---\n\n## Database Design\nDatabase normalization is the process of organizing data to minimize redundancy. This usually involves dividing large tables into smaller, less redundant tables and defining relationships between them."
@@ -116,7 +266,7 @@
         {
           "id": "03",
           "type": "questions",
-          "title": "Practice Question",
+          "title": "3️⃣ Practice Questions",
           "time": "20:00",
           "content": "## 🎯 Objective: SQL Aggregate Practice",
           "tasks": [
@@ -128,8 +278,43 @@
         },
         {
           "id": "04",
+          "type": "questions",
+          "title": "4️⃣ Mini Challenge",
+          "time": "20:00",
+          "content": "## 🚀 Scenario: SQL Mission\n\nYou are a Software Engineer tasked with solving a real-world problem using SQL Mission.\n\nReview the options below and make your engineering decision.",
+          "tasks": [
+            {
+              "name": "Option A",
+              "content": "Approach A details..."
+            },
+            {
+              "name": "Option B",
+              "content": "Approach B details..."
+            },
+            {
+              "name": "📝 Final Decision",
+              "content": "Which approach is better and why?"
+            }
+          ]
+        },
+        {
+          "id": "05",
+          "type": "project",
+          "title": "5️⃣ Code Assignment: SQL Mission Implementation ⭐",
+          "time": "45:00",
+          "content": "## Objective\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\nBuild a small program demonstrating SQL Mission.\n\n---\n\n### Requirements\n- ✅ Functionality works\n- ✅ Edge cases handled\n- ✅ Clean code structure\n\n---\n\n## 🎯 Submission Checklist\n- [ ] Program Runs\n- [ ] No Errors\n- [ ] Correct Output\n- [ ] Code Formatted"
+        },
+        {
+          "id": "06",
+          "type": "ai_review",
+          "title": "6️⃣ AI Review & Hints",
+          "time": "10:00",
+          "content": "## 🤖 AI Review (Optional)\nInstead of giving the answer directly, ask your AI mentor for help.\n\nClick on one of the prompts below to get started in the IDE:\n\n> 💡 **Hint**\n> 🤖 **Explain My Mistake**\n> 🔍 **Review My Code**\n> ⚡ **Optimize My Code**\n\n*Note: The AI will only give hints to help you figure it out yourself.*"
+        },
+        {
+          "id": "07",
           "type": "quiz",
-          "title": "Knowledge Check Quiz",
+          "title": "7️⃣ Knowledge Check Quiz",
           "time": "10:00",
           "questions": [
             {
@@ -166,6 +351,27 @@
               "explanation": "DROP TABLE completely deletes the table structure and its data. TRUNCATE only removes the data."
             }
           ]
+        },
+        {
+          "id": "08",
+          "type": "flashcard",
+          "title": "8️⃣ Spaced Repetition (Flashcards)",
+          "time": "05:00",
+          "content": "## 🧠 Concept Review\n\n> **Front:** Explain the core concept of SQL Mission.\n> \n> **Back:** It is the mechanism used to solve this specific class of problems.\n\n---\n\n> **Front:** What is the most common pitfall?\n> \n> **Back:** Forgetting to handle edge cases."
+        },
+        {
+          "id": "09",
+          "type": "ai_summary",
+          "title": "9️⃣ AI Session Summary",
+          "time": "02:00",
+          "content": "## 🤖 Your Daily Wrap-up\n\n### Today you learned:\n- ✅ Core concepts of SQL Mission\n- ✅ Implementation strategies\n- ✅ Best practices\n\n### Recommendation:\nReview the official documentation before tomorrow's lesson."
+        },
+        {
+          "id": "10",
+          "type": "reward",
+          "title": "🔟 Mission Complete 🏆",
+          "time": "01:00",
+          "content": "## 🎉 Congratulations!\n\nYou have successfully finished the SQL Mission Mission.\n\n### Rewards Earned:\n- **+40 XP**\n- 🔥 **Streak +1**\n- 📊 **Progress Updated**\n\n### Mission Complete ✔\nHead back to the dashboard to claim your XP!"
         }
       ]
     },
@@ -178,7 +384,7 @@
         {
           "id": "01",
           "type": "video",
-          "title": "Linux Grep Command & Pipes",
+          "title": "1️⃣ Watch Video",
           "time": "1.5 hr",
           "videos": [
             {
@@ -191,7 +397,7 @@
         {
           "id": "02",
           "type": "doc",
-          "title": "Official Doc",
+          "title": "2️⃣ Official Documentation",
           "time": "20:00",
           "provider": "Git-SCM",
           "content": "## Official Resources\n- [Grep Command in Linux (GeeksforGeeks)](https://www.geeksforgeeks.org/grep-command-in-unixlinux/)\n- [Pipes in Linux (GeeksforGeeks)](https://www.geeksforgeeks.org/piping-in-unix-or-linux/)\n\n---\n\n## Piping & Filtering\nThe Pipe `|` operator passes the output of one command as input to another. `grep` is a powerful command-line utility for searching plain-text data sets for lines that match a regular expression."
@@ -199,7 +405,7 @@
         {
           "id": "03",
           "type": "questions",
-          "title": "Practice Question",
+          "title": "3️⃣ Practice Questions",
           "time": "30:00",
           "content": "## 🎯 Objective: Grep Pipeline & Prompt Iteration",
           "tasks": [
@@ -208,6 +414,81 @@
               "content": "**Problem: Filtering Text Lab**\n\nOpen your terminal (WSL/Linux). Type `ls -la /etc | grep 'network'` and press Enter.\n\n---\n\n> 💡 **Observation:** Notice how `ls -la /etc` generates a massive list of files, and the pipe `|` sends that output to `grep`, which then beautifully filters the list to show only the lines containing the word 'network'."
             }
           ]
+        },
+        {
+          "id": "04",
+          "type": "questions",
+          "title": "4️⃣ Mini Challenge",
+          "time": "20:00",
+          "content": "## 🚀 Scenario: Linux, Git & AI\n\nYou are a Software Engineer tasked with solving a real-world problem using Linux, Git & AI.\n\nReview the options below and make your engineering decision.",
+          "tasks": [
+            {
+              "name": "Option A",
+              "content": "Approach A details..."
+            },
+            {
+              "name": "Option B",
+              "content": "Approach B details..."
+            },
+            {
+              "name": "📝 Final Decision",
+              "content": "Which approach is better and why?"
+            }
+          ]
+        },
+        {
+          "id": "05",
+          "type": "project",
+          "title": "5️⃣ Code Assignment: Linux, Git & AI Implementation ⭐",
+          "time": "45:00",
+          "content": "## Objective\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\nBuild a small program demonstrating Linux, Git & AI.\n\n---\n\n### Requirements\n- ✅ Functionality works\n- ✅ Edge cases handled\n- ✅ Clean code structure\n\n---\n\n## 🎯 Submission Checklist\n- [ ] Program Runs\n- [ ] No Errors\n- [ ] Correct Output\n- [ ] Code Formatted"
+        },
+        {
+          "id": "06",
+          "type": "ai_review",
+          "title": "6️⃣ AI Review & Hints",
+          "time": "10:00",
+          "content": "## 🤖 AI Review (Optional)\nInstead of giving the answer directly, ask your AI mentor for help.\n\nClick on one of the prompts below to get started in the IDE:\n\n> 💡 **Hint**\n> 🤖 **Explain My Mistake**\n> 🔍 **Review My Code**\n> ⚡ **Optimize My Code**\n\n*Note: The AI will only give hints to help you figure it out yourself.*"
+        },
+        {
+          "id": "07",
+          "type": "quiz",
+          "title": "7️⃣ Knowledge Check Quiz",
+          "time": "15:00",
+          "questions": [
+            {
+              "q": "What is the primary purpose of Linux, Git & AI?",
+              "options": [
+                "Option A",
+                "Option B",
+                "Option C",
+                "Option D"
+              ],
+              "correctOption": 0,
+              "explanation": "Option A is the correct core concept."
+            }
+          ]
+        },
+        {
+          "id": "08",
+          "type": "flashcard",
+          "title": "8️⃣ Spaced Repetition (Flashcards)",
+          "time": "05:00",
+          "content": "## 🧠 Concept Review\n\n> **Front:** Explain the core concept of Linux, Git & AI.\n> \n> **Back:** It is the mechanism used to solve this specific class of problems.\n\n---\n\n> **Front:** What is the most common pitfall?\n> \n> **Back:** Forgetting to handle edge cases."
+        },
+        {
+          "id": "09",
+          "type": "ai_summary",
+          "title": "9️⃣ AI Session Summary",
+          "time": "02:00",
+          "content": "## 🤖 Your Daily Wrap-up\n\n### Today you learned:\n- ✅ Core concepts of Linux, Git & AI\n- ✅ Implementation strategies\n- ✅ Best practices\n\n### Recommendation:\nReview the official documentation before tomorrow's lesson."
+        },
+        {
+          "id": "10",
+          "type": "reward",
+          "title": "🔟 Mission Complete 🏆",
+          "time": "01:00",
+          "content": "## 🎉 Congratulations!\n\nYou have successfully finished the Linux, Git & AI Mission.\n\n### Rewards Earned:\n- **+40 XP**\n- 🔥 **Streak +1**\n- 📊 **Progress Updated**\n\n### Mission Complete ✔\nHead back to the dashboard to claim your XP!"
         }
       ]
     },
@@ -219,11 +500,17 @@
       "tasks": [
         {
           "id": "01",
-          "type": "project",
-          "title": "Data Aggregator & Analytics CLI",
+          "type": "doc",
+          "title": "1️⃣ Project Brief",
           "time": "2 hr",
-          "projectName": "Data Aggregator Project",
-          "content": "## 🎒 Project: Data Aggregator & Analytics CLI\n\n### 📋 Requirements\n1. Write a script using Python functions that takes a list of numbers or CSV-style raw data input.\n2. Calculate `total count`, `sum`, `average`, `minimum`, and `maximum` through functions (like SQL aggregate functions).\n3. Save the resulting structured summary into a text file.\n4. Merge your code on Git (`git checkout main`, `git merge feature-logic`, `git add .`, `git commit -m \"Day 006: Data Aggregator Project completed\"`)."
+          "content": "## 🎒 Project: Data Aggregator & Analytics CLI\n\n### 📋 Requirements\n1. Write a script using Python functions that takes a list of numbers or CSV-style raw data input.\n2. Calculate `total count`, `sum`, `average`, `minimum`, and `maximum` through functions (like SQL aggregate functions).\n3. Save the resulting structured summary into a text file.\n4. Merge your code on Git (`git checkout main`, `git merge feature-logic`, `git add .`, `git commit -m \"Day 006: Data Aggregator Project completed\"`).",
+          "projectName": "Data Aggregator Project"
+        },
+        {
+          "id": "02",
+          "type": "workspace",
+          "title": "2️⃣ Workspace",
+          "time": "2 hr"
         }
       ]
     }

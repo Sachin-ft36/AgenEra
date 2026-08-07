@@ -11,7 +11,7 @@
         {
           "id": "01",
           "type": "video",
-          "title": "Working with JSON Data",
+          "title": "1️⃣ Watch Video",
           "time": "1.5 hr",
           "videos": [
             {
@@ -24,7 +24,7 @@
         {
           "id": "02",
           "type": "doc",
-          "title": "Official Doc",
+          "title": "2️⃣ Official Documentation",
           "time": "30:00",
           "provider": "Python.org",
           "content": "## Official Resources\n- [Python JSON Module (Python.org)](https://docs.python.org/3/library/json.html)\n\n---\n\n## Python JSON Module\n\nJSON (JavaScript Object Notation) is a popular data format used for representing structured data. It's common for transmitting data in web applications.\n\nPython has a built-in package called `json`, which can be used to work with JSON data.\n- `json.loads(json_string)`: Parse JSON to a Python dictionary.\n- `json.dumps(dict)`: Convert a Python dictionary to a JSON string.\n- `json.load(file)`: Read JSON directly from a file.\n- `json.dump(dict, file)`: Write JSON directly to a file."
@@ -32,7 +32,7 @@
         {
           "id": "03",
           "type": "questions",
-          "title": "Practice Question",
+          "title": "3️⃣ Practice Questions",
           "time": "30:00",
           "content": "## 🎯 Objective: JSON File Encoder/Decoder",
           "tasks": [
@@ -41,6 +41,81 @@
               "content": "**Problem: Working with JSON Data**\n\nCreate a nested Python dictionary, write it to a `.json` file using `json.dump`, and then read it back using `json.load`.\n\n---\n\n### Setup Script\n```python\nimport json\n\ndef write_and_read_json():\n    data = {\n        \"user\": \"Alice\",\n        \"skills\": [\"Python\", \"SQL\"]\n    }\n    \n    # Dump to data.json, then read it back and print\n    pass\n\nwrite_and_read_json()\n```\n\n---\n\n### Constraints\n- Ensure the generated JSON file uses indentation for readability (`indent=4`)."
             }
           ]
+        },
+        {
+          "id": "04",
+          "type": "questions",
+          "title": "4️⃣ Mini Challenge",
+          "time": "20:00",
+          "content": "## 🚀 Scenario: Python Foundation\n\nYou are a Software Engineer tasked with solving a real-world problem using Python Foundation.\n\nReview the options below and make your engineering decision.",
+          "tasks": [
+            {
+              "name": "Option A",
+              "content": "Approach A details..."
+            },
+            {
+              "name": "Option B",
+              "content": "Approach B details..."
+            },
+            {
+              "name": "📝 Final Decision",
+              "content": "Which approach is better and why?"
+            }
+          ]
+        },
+        {
+          "id": "05",
+          "type": "project",
+          "title": "5️⃣ Code Assignment: Python Foundation Implementation ⭐",
+          "time": "45:00",
+          "content": "## Objective\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\nBuild a small program demonstrating Python Foundation.\n\n---\n\n### Requirements\n- ✅ Functionality works\n- ✅ Edge cases handled\n- ✅ Clean code structure\n\n---\n\n## 🎯 Submission Checklist\n- [ ] Program Runs\n- [ ] No Errors\n- [ ] Correct Output\n- [ ] Code Formatted"
+        },
+        {
+          "id": "06",
+          "type": "ai_review",
+          "title": "6️⃣ AI Review & Hints",
+          "time": "10:00",
+          "content": "## 🤖 AI Review (Optional)\nInstead of giving the answer directly, ask your AI mentor for help.\n\nClick on one of the prompts below to get started in the IDE:\n\n> 💡 **Hint**\n> 🤖 **Explain My Mistake**\n> 🔍 **Review My Code**\n> ⚡ **Optimize My Code**\n\n*Note: The AI will only give hints to help you figure it out yourself.*"
+        },
+        {
+          "id": "07",
+          "type": "quiz",
+          "title": "7️⃣ Knowledge Check Quiz",
+          "time": "15:00",
+          "questions": [
+            {
+              "q": "What is the primary purpose of Python Foundation?",
+              "options": [
+                "Option A",
+                "Option B",
+                "Option C",
+                "Option D"
+              ],
+              "correctOption": 0,
+              "explanation": "Option A is the correct core concept."
+            }
+          ]
+        },
+        {
+          "id": "08",
+          "type": "flashcard",
+          "title": "8️⃣ Spaced Repetition (Flashcards)",
+          "time": "05:00",
+          "content": "## 🧠 Concept Review\n\n> **Front:** Explain the core concept of Python Foundation.\n> \n> **Back:** It is the mechanism used to solve this specific class of problems.\n\n---\n\n> **Front:** What is the most common pitfall?\n> \n> **Back:** Forgetting to handle edge cases."
+        },
+        {
+          "id": "09",
+          "type": "ai_summary",
+          "title": "9️⃣ AI Session Summary",
+          "time": "02:00",
+          "content": "## 🤖 Your Daily Wrap-up\n\n### Today you learned:\n- ✅ Core concepts of Python Foundation\n- ✅ Implementation strategies\n- ✅ Best practices\n\n### Recommendation:\nReview the official documentation before tomorrow's lesson."
+        },
+        {
+          "id": "10",
+          "type": "reward",
+          "title": "🔟 Mission Complete 🏆",
+          "time": "01:00",
+          "content": "## 🎉 Congratulations!\n\nYou have successfully finished the Python Foundation Mission.\n\n### Rewards Earned:\n- **+40 XP**\n- 🔥 **Streak +1**\n- 📊 **Progress Updated**\n\n### Mission Complete ✔\nHead back to the dashboard to claim your XP!"
         }
       ]
     },
@@ -53,7 +128,7 @@
         {
           "id": "01",
           "type": "video",
-          "title": "Two Pointers Pattern",
+          "title": "1️⃣ Watch Video",
           "time": "1.5 hr",
           "videos": [
             {
@@ -66,7 +141,7 @@
         {
           "id": "02",
           "type": "doc",
-          "title": "Official Doc",
+          "title": "2️⃣ Official Documentation",
           "time": "30:00",
           "provider": "GeeksforGeeks",
           "content": "## Official Resources\n- [Two Pointers Technique (GeeksforGeeks)](https://www.geeksforgeeks.org/two-pointers-technique/)\n\n---\n\n## The Two Pointers Technique\n\nTwo pointers is really an easy and effective technique which is typically used for searching pairs in a sorted array.\nGiven a sorted array, you place one pointer at the start (index 0) and another at the end (index N-1).\nDepending on whether the sum is less than or greater than the target, you shift the left pointer to the right or the right pointer to the left."
@@ -74,7 +149,7 @@
         {
           "id": "03",
           "type": "questions",
-          "title": "Practice Question",
+          "title": "3️⃣ Practice Questions",
           "time": "45:00",
           "content": "## 🎯 Objective: Manual Pointer Traversal",
           "tasks": [
@@ -83,6 +158,81 @@
               "content": "**Problem: Reverse Linked List (LeetCode 206)**\n\nGiven the `head` of a singly linked list, reverse the list, and return the reversed list.\n\n---\n\n### Setup Script\n```python\n# Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\nclass Solution:\n    def reverseList(self, head: Optional[ListNode]) -> Optional[ListNode]:\n        # Write your code here\n        pass\n```\n\n---\n\n### Example 1\n> **Input:** `head = [1,2,3,4,5]`\n> \n> **Output:** `[5,4,3,2,1]`\n\n### Constraints\n- The number of nodes in the list is the range `[0, 5000]`.\n- `-5000 <= Node.val <= 5000`"
             }
           ]
+        },
+        {
+          "id": "04",
+          "type": "questions",
+          "title": "4️⃣ Mini Challenge",
+          "time": "20:00",
+          "content": "## 🚀 Scenario: DSA Mission\n\nYou are a Software Engineer tasked with solving a real-world problem using DSA Mission.\n\nReview the options below and make your engineering decision.",
+          "tasks": [
+            {
+              "name": "Option A",
+              "content": "Approach A details..."
+            },
+            {
+              "name": "Option B",
+              "content": "Approach B details..."
+            },
+            {
+              "name": "📝 Final Decision",
+              "content": "Which approach is better and why?"
+            }
+          ]
+        },
+        {
+          "id": "05",
+          "type": "project",
+          "title": "5️⃣ Code Assignment: DSA Mission Implementation ⭐",
+          "time": "45:00",
+          "content": "## Objective\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\nBuild a small program demonstrating DSA Mission.\n\n---\n\n### Requirements\n- ✅ Functionality works\n- ✅ Edge cases handled\n- ✅ Clean code structure\n\n---\n\n## 🎯 Submission Checklist\n- [ ] Program Runs\n- [ ] No Errors\n- [ ] Correct Output\n- [ ] Code Formatted"
+        },
+        {
+          "id": "06",
+          "type": "ai_review",
+          "title": "6️⃣ AI Review & Hints",
+          "time": "10:00",
+          "content": "## 🤖 AI Review (Optional)\nInstead of giving the answer directly, ask your AI mentor for help.\n\nClick on one of the prompts below to get started in the IDE:\n\n> 💡 **Hint**\n> 🤖 **Explain My Mistake**\n> 🔍 **Review My Code**\n> ⚡ **Optimize My Code**\n\n*Note: The AI will only give hints to help you figure it out yourself.*"
+        },
+        {
+          "id": "07",
+          "type": "quiz",
+          "title": "7️⃣ Knowledge Check Quiz",
+          "time": "15:00",
+          "questions": [
+            {
+              "q": "What is the primary purpose of DSA Mission?",
+              "options": [
+                "Option A",
+                "Option B",
+                "Option C",
+                "Option D"
+              ],
+              "correctOption": 0,
+              "explanation": "Option A is the correct core concept."
+            }
+          ]
+        },
+        {
+          "id": "08",
+          "type": "flashcard",
+          "title": "8️⃣ Spaced Repetition (Flashcards)",
+          "time": "05:00",
+          "content": "## 🧠 Concept Review\n\n> **Front:** Explain the core concept of DSA Mission.\n> \n> **Back:** It is the mechanism used to solve this specific class of problems.\n\n---\n\n> **Front:** What is the most common pitfall?\n> \n> **Back:** Forgetting to handle edge cases."
+        },
+        {
+          "id": "09",
+          "type": "ai_summary",
+          "title": "9️⃣ AI Session Summary",
+          "time": "02:00",
+          "content": "## 🤖 Your Daily Wrap-up\n\n### Today you learned:\n- ✅ Core concepts of DSA Mission\n- ✅ Implementation strategies\n- ✅ Best practices\n\n### Recommendation:\nReview the official documentation before tomorrow's lesson."
+        },
+        {
+          "id": "10",
+          "type": "reward",
+          "title": "🔟 Mission Complete 🏆",
+          "time": "01:00",
+          "content": "## 🎉 Congratulations!\n\nYou have successfully finished the DSA Mission Mission.\n\n### Rewards Earned:\n- **+40 XP**\n- 🔥 **Streak +1**\n- 📊 **Progress Updated**\n\n### Mission Complete ✔\nHead back to the dashboard to claim your XP!"
         }
       ]
     },
@@ -95,7 +245,7 @@
         {
           "id": "01",
           "type": "video",
-          "title": "SQL RIGHT JOIN Tutorial",
+          "title": "1️⃣ Watch Video",
           "time": "45 min",
           "videos": [
             {
@@ -108,7 +258,7 @@
         {
           "id": "02",
           "type": "doc",
-          "title": "Official Doc",
+          "title": "2️⃣ Official Documentation",
           "time": "20:00",
           "provider": "W3Schools",
           "content": "## Official Resources\n- [SQL RIGHT JOIN (W3Schools)](https://www.w3schools.com/sql/sql_join_right.asp)\n\n---\n\n## The SQL RIGHT JOIN Keyword\n\nThe `RIGHT JOIN` keyword returns all records from the right table (table2), and the matched records from the left table (table1). The result is 0 records from the left side, if there is no match.\n\n```sql\nSELECT column_name(s)\nFROM table1\nRIGHT JOIN table2\nON table1.column_name = table2.column_name;\n```"
@@ -116,7 +266,7 @@
         {
           "id": "03",
           "type": "questions",
-          "title": "Practice Question",
+          "title": "3️⃣ Practice Questions",
           "time": "20:00",
           "content": "## 🎯 Objective: SQLBolt Lesson on JOIN Variations",
           "tasks": [
@@ -125,6 +275,81 @@
               "content": "**Problem: RIGHT JOIN Operations**\n\nExtract data by running a `RIGHT JOIN` query to see how NULL values are populated for missing left-table data.\n\n---\n\n### Setup Script\n```sql\n-- Run this against your local Departments schema\nSELECT e.name, d.name AS department\nFROM Employees e\nRIGHT JOIN Departments d ON e.dept_id = d.id;\n```"
             }
           ]
+        },
+        {
+          "id": "04",
+          "type": "questions",
+          "title": "4️⃣ Mini Challenge",
+          "time": "20:00",
+          "content": "## 🚀 Scenario: SQL Mission\n\nYou are a Software Engineer tasked with solving a real-world problem using SQL Mission.\n\nReview the options below and make your engineering decision.",
+          "tasks": [
+            {
+              "name": "Option A",
+              "content": "Approach A details..."
+            },
+            {
+              "name": "Option B",
+              "content": "Approach B details..."
+            },
+            {
+              "name": "📝 Final Decision",
+              "content": "Which approach is better and why?"
+            }
+          ]
+        },
+        {
+          "id": "05",
+          "type": "project",
+          "title": "5️⃣ Code Assignment: SQL Mission Implementation ⭐",
+          "time": "45:00",
+          "content": "## Objective\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\nBuild a small program demonstrating SQL Mission.\n\n---\n\n### Requirements\n- ✅ Functionality works\n- ✅ Edge cases handled\n- ✅ Clean code structure\n\n---\n\n## 🎯 Submission Checklist\n- [ ] Program Runs\n- [ ] No Errors\n- [ ] Correct Output\n- [ ] Code Formatted"
+        },
+        {
+          "id": "06",
+          "type": "ai_review",
+          "title": "6️⃣ AI Review & Hints",
+          "time": "10:00",
+          "content": "## 🤖 AI Review (Optional)\nInstead of giving the answer directly, ask your AI mentor for help.\n\nClick on one of the prompts below to get started in the IDE:\n\n> 💡 **Hint**\n> 🤖 **Explain My Mistake**\n> 🔍 **Review My Code**\n> ⚡ **Optimize My Code**\n\n*Note: The AI will only give hints to help you figure it out yourself.*"
+        },
+        {
+          "id": "07",
+          "type": "quiz",
+          "title": "7️⃣ Knowledge Check Quiz",
+          "time": "15:00",
+          "questions": [
+            {
+              "q": "What is the primary purpose of SQL Mission?",
+              "options": [
+                "Option A",
+                "Option B",
+                "Option C",
+                "Option D"
+              ],
+              "correctOption": 0,
+              "explanation": "Option A is the correct core concept."
+            }
+          ]
+        },
+        {
+          "id": "08",
+          "type": "flashcard",
+          "title": "8️⃣ Spaced Repetition (Flashcards)",
+          "time": "05:00",
+          "content": "## 🧠 Concept Review\n\n> **Front:** Explain the core concept of SQL Mission.\n> \n> **Back:** It is the mechanism used to solve this specific class of problems.\n\n---\n\n> **Front:** What is the most common pitfall?\n> \n> **Back:** Forgetting to handle edge cases."
+        },
+        {
+          "id": "09",
+          "type": "ai_summary",
+          "title": "9️⃣ AI Session Summary",
+          "time": "02:00",
+          "content": "## 🤖 Your Daily Wrap-up\n\n### Today you learned:\n- ✅ Core concepts of SQL Mission\n- ✅ Implementation strategies\n- ✅ Best practices\n\n### Recommendation:\nReview the official documentation before tomorrow's lesson."
+        },
+        {
+          "id": "10",
+          "type": "reward",
+          "title": "🔟 Mission Complete 🏆",
+          "time": "01:00",
+          "content": "## 🎉 Congratulations!\n\nYou have successfully finished the SQL Mission Mission.\n\n### Rewards Earned:\n- **+40 XP**\n- 🔥 **Streak +1**\n- 📊 **Progress Updated**\n\n### Mission Complete ✔\nHead back to the dashboard to claim your XP!"
         }
       ]
     },
@@ -137,7 +362,7 @@
         {
           "id": "01",
           "type": "video",
-          "title": "SSH Key Generation & Remote Connections",
+          "title": "1️⃣ Watch Video",
           "time": "1.5 hr",
           "videos": [
             {
@@ -150,7 +375,7 @@
         {
           "id": "02",
           "type": "doc",
-          "title": "Official Doc",
+          "title": "2️⃣ Official Documentation",
           "time": "20:00",
           "provider": "Git-SCM",
           "content": "## Official Resources\n- [Git Basics - Tagging (Git-SCM)](https://git-scm.com/book/en/v2/Git-Basics-Tagging)\n\n---\n\n## Tagging in Git\n\nLike most VCSs, Git has the ability to tag specific points in a repository's history as being important. Typically, people use this functionality to mark release points (v1.0, v2.0 and so on).\n\n```bash\n# Creating an annotated tag\ngit tag -a v1.4 -m \"my version 1.4\"\n```"
@@ -158,7 +383,7 @@
         {
           "id": "03",
           "type": "questions",
-          "title": "Practice Question",
+          "title": "3️⃣ Practice Questions",
           "time": "30:00",
           "content": "## 🎯 Objective: SSH Key Gen & Git Tagging",
           "tasks": [
@@ -167,6 +392,81 @@
               "content": "**Problem: SSH Keys & Git Tagging**\n\nSet up secure SSH authentication and semantic version tags.\n\n---\n\n### Tasks\n1. Run `ssh-keygen -t ed25519 -C \"your_email@example.com\"` to generate a new SSH key pair.\n2. Create a semantic version tag in your Git repo by running `git tag v1.0.0`.\n3. Push the tag to your remote repo using `git push origin v1.0.0`."
             }
           ]
+        },
+        {
+          "id": "04",
+          "type": "questions",
+          "title": "4️⃣ Mini Challenge",
+          "time": "20:00",
+          "content": "## 🚀 Scenario: Linux, Git & AI\n\nYou are a Software Engineer tasked with solving a real-world problem using Linux, Git & AI.\n\nReview the options below and make your engineering decision.",
+          "tasks": [
+            {
+              "name": "Option A",
+              "content": "Approach A details..."
+            },
+            {
+              "name": "Option B",
+              "content": "Approach B details..."
+            },
+            {
+              "name": "📝 Final Decision",
+              "content": "Which approach is better and why?"
+            }
+          ]
+        },
+        {
+          "id": "05",
+          "type": "project",
+          "title": "5️⃣ Code Assignment: Linux, Git & AI Implementation ⭐",
+          "time": "45:00",
+          "content": "## Objective\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\nBuild a small program demonstrating Linux, Git & AI.\n\n---\n\n### Requirements\n- ✅ Functionality works\n- ✅ Edge cases handled\n- ✅ Clean code structure\n\n---\n\n## 🎯 Submission Checklist\n- [ ] Program Runs\n- [ ] No Errors\n- [ ] Correct Output\n- [ ] Code Formatted"
+        },
+        {
+          "id": "06",
+          "type": "ai_review",
+          "title": "6️⃣ AI Review & Hints",
+          "time": "10:00",
+          "content": "## 🤖 AI Review (Optional)\nInstead of giving the answer directly, ask your AI mentor for help.\n\nClick on one of the prompts below to get started in the IDE:\n\n> 💡 **Hint**\n> 🤖 **Explain My Mistake**\n> 🔍 **Review My Code**\n> ⚡ **Optimize My Code**\n\n*Note: The AI will only give hints to help you figure it out yourself.*"
+        },
+        {
+          "id": "07",
+          "type": "quiz",
+          "title": "7️⃣ Knowledge Check Quiz",
+          "time": "15:00",
+          "questions": [
+            {
+              "q": "What is the primary purpose of Linux, Git & AI?",
+              "options": [
+                "Option A",
+                "Option B",
+                "Option C",
+                "Option D"
+              ],
+              "correctOption": 0,
+              "explanation": "Option A is the correct core concept."
+            }
+          ]
+        },
+        {
+          "id": "08",
+          "type": "flashcard",
+          "title": "8️⃣ Spaced Repetition (Flashcards)",
+          "time": "05:00",
+          "content": "## 🧠 Concept Review\n\n> **Front:** Explain the core concept of Linux, Git & AI.\n> \n> **Back:** It is the mechanism used to solve this specific class of problems.\n\n---\n\n> **Front:** What is the most common pitfall?\n> \n> **Back:** Forgetting to handle edge cases."
+        },
+        {
+          "id": "09",
+          "type": "ai_summary",
+          "title": "9️⃣ AI Session Summary",
+          "time": "02:00",
+          "content": "## 🤖 Your Daily Wrap-up\n\n### Today you learned:\n- ✅ Core concepts of Linux, Git & AI\n- ✅ Implementation strategies\n- ✅ Best practices\n\n### Recommendation:\nReview the official documentation before tomorrow's lesson."
+        },
+        {
+          "id": "10",
+          "type": "reward",
+          "title": "🔟 Mission Complete 🏆",
+          "time": "01:00",
+          "content": "## 🎉 Congratulations!\n\nYou have successfully finished the Linux, Git & AI Mission.\n\n### Rewards Earned:\n- **+40 XP**\n- 🔥 **Streak +1**\n- 📊 **Progress Updated**\n\n### Mission Complete ✔\nHead back to the dashboard to claim your XP!"
         }
       ]
     },
@@ -178,11 +478,17 @@
       "tasks": [
         {
           "id": "01",
-          "type": "project",
-          "title": "JSON Config Manager & AI Code Generator CLI",
+          "type": "doc",
+          "title": "1️⃣ Project Brief",
           "time": "2 hr",
-          "projectName": "Config Manager CLI Project",
-          "content": "## 🎒 Project: JSON Config Manager & AI Code Generator CLI\n\n### 📋 Requirements\n1. Create a configuration management tool using Python file handling and `json` module that reads/writes app settings into `config.json`.\n2. Efficiently process/validate configuration keys or settings list (array/list with any sorted constraints) using **Two-pointer algorithm**.\n3. Prompt do to AI API: *\"Generate a robust Python function that validates JSON configuration schemas.\"*\n4. Integrate the code generated by AI into your project and commit it with Git tag (`git add .`, `git commit -m \"Day 012: JSON Config Manager completed\"`, `git tag v0.1.2`)."
+          "content": "## 🎒 Project: JSON Config Manager & AI Code Generator CLI\n\n### 📋 Requirements\n1. Create a configuration management tool using Python file handling and `json` module that reads/writes app settings into `config.json`.\n2. Efficiently process/validate configuration keys or settings list (array/list with any sorted constraints) using **Two-pointer algorithm**.\n3. Prompt do to AI API: *\"Generate a robust Python function that validates JSON configuration schemas.\"*\n4. Integrate the code generated by AI into your project and commit it with Git tag (`git add .`, `git commit -m \"Day 012: JSON Config Manager completed\"`, `git tag v0.1.2`).",
+          "projectName": "Config Manager CLI Project"
+        },
+        {
+          "id": "02",
+          "type": "workspace",
+          "title": "2️⃣ Workspace",
+          "time": "2 hr"
         }
       ]
     }

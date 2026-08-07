@@ -10,102 +10,238 @@
       "tasks": [
         {
           "id": "01",
-          "type": "doc",
-          "title": "Link Compilation",
-          "time": "15 min",
-          "content": "## Bookmark Organization\nCompile all the updated documentation or GitHub repositories you found throughout the week and bookmark them in one organized folder in your browser."
-        },
-        {
-          "id": "02",
           "type": "video",
-          "title": "Light Video Recap (No Code)",
+          "title": "1️⃣ Watch Video",
           "time": "25 min",
           "videos": [
             {
-              "title": "Agentic Workflows (Andrew Ng)",
-              "concept": "Watch this video to consolidate your understanding of the week. Focus purely on understanding the high-level flow and design patterns of Agentic AI, no coding required.",
-              "youtubeId": "sal78wqfb1m"
-            }
-          ]
-        },
-        {
-          "id": "03",
-          "type": "doc",
-          "title": "Notes Review",
-          "time": "20 min",
-          "content": "## Review Your Week\nSpend 20 minutes skimming through all your handwritten or digital notes from the week to refresh your memory before the assessment."
-        }
-      ]
-    },
-    {
-      "id": "afternoon_assessment",
-      "title": "📝 Afternoon",
-      "subtitle": "The Proper Assessment Test (2 Hours)",
-      "icon": "pen-tool",
-      "tasks": [
-        {
-          "id": "01",
-          "type": "questions",
-          "title": "Question 1: Data Structures & Algorithms",
-          "time": "30:00",
-          "content": "## Core Logic",
-          "tasks": [
-            {
-              "name": "Task",
-              "content": "Write a Python function using 'Two Sum' or 'Sliding Window' techniques to find the maximum subarray in an array."
-            },
-            {
-              "name": "Dry Run",
-              "content": "On a piece of paper, take the test case `[2, 1, 5, 1, 3, 2]` with `k=3` and update the variables step-by-step. Verify that your loop does not fail on edge cases."
+              "title": "Andrew Ng Keynote - AI, Agents, and Applications",
+              "concept": "Watch this official keynote where Andrew Ng deeply explains the precise design patterns required for agentic reasoning and building modern AI applications. Focus purely on understanding the high-level flow.",
+              "youtubeId": "vmlzR_dNA2U"
             }
           ]
         },
         {
           "id": "02",
-          "type": "questions",
-          "title": "Question 2: Agentic AI Workflow",
-          "time": "30:00",
-          "content": "## ReAct Architecture",
-          "tasks": [
-            {
-              "name": "Task",
-              "content": "Draw a flowchart of a ReAct (Reason + Act) AI agent."
-            },
-            {
-              "name": "Detailing",
-              "content": "In your flowchart, clearly demonstrate how the agent breaks down a user prompt, how it calls tools (like search or calculator), and how it stores history in its memory."
-            }
-          ]
+          "type": "doc",
+          "title": "2️⃣ Official Documentation",
+          "time": "15 min",
+          "provider": "Official Docs",
+          "content": "## Bookmark Organization\nCompile all the updated documentation or GitHub repositories you found throughout the week and bookmark them in one organized folder in your browser."
         },
         {
           "id": "03",
           "type": "questions",
-          "title": "Question 3: System Design & Architecture",
+          "title": "3️⃣ Practice Questions",
           "time": "30:00",
-          "content": "## High-Level Architecture",
+          "content": "## 🎯 Objective: Practice 🕒 Morning\nApply the concepts in these practice problems.",
           "tasks": [
             {
-              "name": "Task",
-              "content": "Draw a high-level system architecture on paper for a mobile application that features emergency triggers and automated real-time location tracking."
-            },
-            {
-              "name": "Detailing",
-              "content": "Define how location coordinates will travel from the client to the server (e.g., WebSockets vs. Polling), which database should be used, and how the emergency alert logic will scale."
+              "name": "Problem 1",
+              "content": "Define the solution for..."
             }
           ]
         },
         {
           "id": "04",
           "type": "questions",
-          "title": "Question 4: Advanced Python",
-          "time": "30:00",
-          "content": "## Decorators",
+          "title": "4️⃣ Mini Challenge",
+          "time": "20:00",
+          "content": "## 🚀 Scenario: 🕒 Morning\n\nYou are a Software Engineer tasked with solving a real-world problem using 🕒 Morning.\n\nReview the options below and make your engineering decision.",
           "tasks": [
             {
-              "name": "Task",
-              "content": "Write the Python syntax and logic for a custom decorator that measures the execution time of any API call function it wraps."
+              "name": "Option A",
+              "content": "Approach A details..."
+            },
+            {
+              "name": "Option B",
+              "content": "Approach B details..."
+            },
+            {
+              "name": "📝 Final Decision",
+              "content": "Which approach is better and why?"
             }
           ]
+        },
+        {
+          "id": "05",
+          "type": "project",
+          "title": "5️⃣ Code Assignment: 🕒 Morning Implementation ⭐",
+          "time": "45:00",
+          "content": "## Objective\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\nBuild a small program demonstrating 🕒 Morning.\n\n---\n\n### Requirements\n- ✅ Functionality works\n- ✅ Edge cases handled\n- ✅ Clean code structure\n\n---\n\n## 🎯 Submission Checklist\n- [ ] Program Runs\n- [ ] No Errors\n- [ ] Correct Output\n- [ ] Code Formatted"
+        },
+        {
+          "id": "06",
+          "type": "ai_review",
+          "title": "6️⃣ AI Review & Hints",
+          "time": "10:00",
+          "content": "## 🤖 AI Review (Optional)\nInstead of giving the answer directly, ask your AI mentor for help.\n\nClick on one of the prompts below to get started in the IDE:\n\n> 💡 **Hint**\n> 🤖 **Explain My Mistake**\n> 🔍 **Review My Code**\n> ⚡ **Optimize My Code**\n\n*Note: The AI will only give hints to help you figure it out yourself.*"
+        },
+        {
+          "id": "07",
+          "type": "quiz",
+          "title": "7️⃣ Knowledge Check Quiz",
+          "time": "15:00",
+          "questions": [
+            {
+              "q": "What is the primary purpose of 🕒 Morning?",
+              "options": [
+                "Option A",
+                "Option B",
+                "Option C",
+                "Option D"
+              ],
+              "correctOption": 0,
+              "explanation": "Option A is the correct core concept."
+            }
+          ]
+        },
+        {
+          "id": "08",
+          "type": "flashcard",
+          "title": "8️⃣ Spaced Repetition (Flashcards)",
+          "time": "05:00",
+          "content": "## 🧠 Concept Review\n\n> **Front:** Explain the core concept of 🕒 Morning.\n> \n> **Back:** It is the mechanism used to solve this specific class of problems.\n\n---\n\n> **Front:** What is the most common pitfall?\n> \n> **Back:** Forgetting to handle edge cases."
+        },
+        {
+          "id": "09",
+          "type": "ai_summary",
+          "title": "9️⃣ AI Session Summary",
+          "time": "02:00",
+          "content": "## 🤖 Your Daily Wrap-up\n\n### Today you learned:\n- ✅ Core concepts of 🕒 Morning\n- ✅ Implementation strategies\n- ✅ Best practices\n\n### Recommendation:\nReview the official documentation before tomorrow's lesson."
+        },
+        {
+          "id": "10",
+          "type": "reward",
+          "title": "🔟 Mission Complete 🏆",
+          "time": "01:00",
+          "content": "## 🎉 Congratulations!\n\nYou have successfully finished the 🕒 Morning Mission.\n\n### Rewards Earned:\n- **+40 XP**\n- 🔥 **Streak +1**\n- 📊 **Progress Updated**\n\n### Mission Complete ✔\nHead back to the dashboard to claim your XP!"
+        }
+      ]
+    },
+    {
+      "id": "afternoon_assessment",
+      "title": "📝 Afternoon Assessments",
+      "subtitle": "The Complete Technical Evaluation (4 Hours)",
+      "icon": "pen-tool",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "1️⃣ Watch Video",
+          "time": "20:00"
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "2️⃣ Official Documentation",
+          "time": "20:00",
+          "provider": "Official Docs",
+          "content": "## Official Resources\n- Read the documentation for 📝 Afternoon Assessments."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "3️⃣ Practice Questions",
+          "time": "1 Hour",
+          "content": "## Core Python Assessment (Day 1 - 6)\nTest your foundational Python logic on paper without using built-in methods.",
+          "tasks": [
+            {
+              "name": "Task 1: Control Flow & Loops (The Prime Checker)",
+              "content": "**Core Logic:** Write a Python function `is_prime(n)` to check if a given number is prime. You must properly use `for` loops and `if-else` blocks, optimizing the loop to only run up to `math.sqrt(n)`.\n\n---\n\n> 💡 **📝 Dry Run (Paper Task):**\n> Take `n = 29` and `n = 15` on paper. Step-by-step trace how many times the loop will execute and precisely when the `if` condition evaluates to True or False."
+            },
+            {
+              "name": "Task 2: Lists & Iteration (Reverse in Place)",
+              "content": "**Core Logic:** Write a function that reverses any list *in place* without using any built-in functions (like `.reverse()` or `[::-1]`).\n*(Hint: Use two variables `left` and `right` in a `while` loop).* \n\n---\n\n> 💡 **📝 Dry Run (Paper Task):**\n> Take the array `[10, 20, 30, 40, 50]`. Write down exactly what the list looks like after each iteration as elements are swapped, and show how the pointers move."
+            },
+            {
+              "name": "Task 3: Dictionaries & Frequency (The Word Counter)",
+              "content": "**Core Logic:** Write a function that takes a string sentence (e.g., \"apple banana apple\") and returns a Dictionary containing the count of each word.\n\n---\n\n> 💡 **📝 Dry Run (Paper Task):**\n> Take the string `\"hello world hello\"`. Create an empty dictionary `{}` on paper and trace how a key is added when a word appears for the first time, and how the value is incremented `dict[word] += 1` when it repeats."
+            },
+            {
+              "name": "Task 4: Strings & Functions (Palindrome Check)",
+              "content": "**Core Logic:** Write a function `is_palindrome(s)` to check if a string reads the same forwards and backwards. The logic must handle ignoring spaces and uppercase/lowercase differences (e.g., using `.lower()` and `.replace()`).\n\n---\n\n> 💡 **📝 Dry Run (Paper Task):**\n> Take the string `\"A man a plan\"` as your test case. In Step 1, show how the cleaned string becomes `\"amanaplan\"`, and in Step 2, verify your reverse check logic manually on paper."
+            }
+          ]
+        },
+        {
+          "id": "04",
+          "type": "questions",
+          "title": "4️⃣ Mini Challenge",
+          "time": "1 Hour",
+          "content": "## Data Structures & Algorithms\nComplete the following 4 LeetCode-style problems on paper. Pay special attention to the Dry Run instructions.",
+          "tasks": [
+            {
+              "name": "Task 1: Arrays & Hashing (15. 3Sum)",
+              "content": "**Difficulty:** Medium\n\n**Problem Statement:**\nGiven an integer array `nums`, return all the triplets `[nums[i], nums[j], nums[k]]` such that `i != j`, `i != k`, and `j != k`, and `nums[i] + nums[j] + nums[k] == 0`.\n*Note: The solution set must not contain duplicate triplets.*\n\n**Example 1:**\n- **Input:** `nums = [-1,0,1,2,-1,-4]`\n- **Output:** `[[-1,-1,2],[-1,0,1]]`\n- **Explanation:** `nums[0] + nums[1] + nums[2] = (-1) + 0 + 1 = 0`. The distinct triplets are `[-1,0,1]` and `[-1,-1,2]`.\n\n**Constraints:**\n- `3 <= nums.length <= 3000`\n- `-10^5 <= nums[i] <= 10^5`\n\n---\n\n> 💡 **📝 Self-Assessment Dry Run:**\n> Take the array `[-1, 0, 1, 2, -1, -4]` on paper. Sort the array first. Then step-by-step move your `i`, `left`, and `right` pointers. **Crucial Check:** Carefully verify if your loop logic properly skips duplicate values."
+            },
+            {
+              "name": "Task 2: Subarrays & Optimization (3. Longest Substring)",
+              "content": "**Difficulty:** Medium\n\n**Problem Statement:**\nGiven a string `s`, find the length of the longest substring without repeating characters. You must use an optimal sliding window approach.\n\n**Example 1:**\n- **Input:** `s = \"abcabcbb\"`\n- **Output:** `3`\n- **Explanation:** The answer is \"abc\", with the length of 3.\n\n**Example 2:**\n- **Input:** `s = \"pwwkew\"`\n- **Output:** `3`\n- **Explanation:** The answer is \"wke\", with the length of 3. Notice that the answer must be a substring, \"pwke\" is a subsequence.\n\n**Constraints:**\n- `0 <= s.length <= 5 * 10^4`\n- `s` consists of English letters, digits, symbols and spaces.\n\n---\n\n> 💡 **📝 Self-Assessment Dry Run:**\n> Take the string `\"abcabcbb\"`. Set the left and right boundaries of your Window on paper. At each loop iteration, manually note whether the window is expanding or shrinking, and track the current elements and their indices inside your Hash Set/Map."
+            },
+            {
+              "name": "Task 3: Pointers & Sequences (142. Linked List Cycle II)",
+              "content": "**Difficulty:** Medium\n\n**Problem Statement:**\nGiven the head of a linked list, return the node where the cycle begins. If there is no cycle, return `null`. There is a cycle in a linked list if there is some node in the list that can be reached again by continuously following the next pointer. Do not modify the linked list.\n\n**Example 1:**\n- **Input:** `head = [3,2,0,-4], pos = 1` (where cycle starts)\n- **Output:** tail connects to node index 1\n- **Explanation:** There is a cycle in the linked list, where tail connects to the second node.\n\n**Constraints:**\n- The number of the nodes in the list is in the range `[0, 10^4]`.\n- `-10^5 <= Node.val <= 10^5`\n\n---\n\n> 💡 **📝 Self-Assessment Dry Run:**\n> Draw a rough 5-node linked list where the 5th node points back to the 2nd node. Assign `slow` (moves 1 step) and `fast` (moves 2 steps) pointer variables. Track their positions at each step until they meet at a point. Then, prove the math (Floyd's algorithm logic) on paper to find the start of the cycle."
+            },
+            {
+              "name": "Task 4: AI/Grid Context (79. Word Search)",
+              "content": "**Difficulty:** Medium\n\n**Problem Statement:**\nGiven an `m x n` grid of characters `board` and a string `word`, return `true` if `word` exists in the grid. The word can be constructed from letters of sequentially adjacent cells (horizontally or vertically). The same letter cell may not be used more than once.\n\n**Example 1:**\n- **Input:** `board = [[\"A\",\"B\",\"C\",\"E\"],[\"S\",\"F\",\"C\",\"S\"],[\"A\",\"D\",\"E\",\"E\"]], word = \"ABCCED\"`\n- **Output:** `true`\n\n**Constraints:**\n- `m == board.length`, `n = board[i].length`\n- `1 <= m, n <= 6`\n- `1 <= word.length <= 15`\n\n---\n\n> 💡 **📝 Self-Assessment Dry Run:**\n> Create a small 3x3 grid and try to search for the word `\"ART\"`. Draw your recursive Call Stack on paper. Pay close attention to how your DFS logic backtracks (marks visited cells back to \"unvisited\") when a word match fails (dead end) to prepare for the next path."
+            }
+          ]
+        },
+        {
+          "id": "05",
+          "type": "project",
+          "title": "5️⃣ Code Assignment: 📝 Afternoon Assessments Implementation ⭐",
+          "time": "45:00",
+          "content": "## Objective\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\nBuild a small program demonstrating 📝 Afternoon Assessments.\n\n---\n\n### Requirements\n- ✅ Functionality works\n- ✅ Edge cases handled\n- ✅ Clean code structure\n\n---\n\n## 🎯 Submission Checklist\n- [ ] Program Runs\n- [ ] No Errors\n- [ ] Correct Output\n- [ ] Code Formatted"
+        },
+        {
+          "id": "06",
+          "type": "ai_review",
+          "title": "6️⃣ AI Review & Hints",
+          "time": "10:00",
+          "content": "## 🤖 AI Review (Optional)\nInstead of giving the answer directly, ask your AI mentor for help.\n\nClick on one of the prompts below to get started in the IDE:\n\n> 💡 **Hint**\n> 🤖 **Explain My Mistake**\n> 🔍 **Review My Code**\n> ⚡ **Optimize My Code**\n\n*Note: The AI will only give hints to help you figure it out yourself.*"
+        },
+        {
+          "id": "07",
+          "type": "quiz",
+          "title": "7️⃣ Knowledge Check Quiz",
+          "time": "15:00",
+          "questions": [
+            {
+              "q": "What is the primary purpose of 📝 Afternoon Assessments?",
+              "options": [
+                "Option A",
+                "Option B",
+                "Option C",
+                "Option D"
+              ],
+              "correctOption": 0,
+              "explanation": "Option A is the correct core concept."
+            }
+          ]
+        },
+        {
+          "id": "08",
+          "type": "flashcard",
+          "title": "8️⃣ Spaced Repetition (Flashcards)",
+          "time": "05:00",
+          "content": "## 🧠 Concept Review\n\n> **Front:** Explain the core concept of 📝 Afternoon Assessments.\n> \n> **Back:** It is the mechanism used to solve this specific class of problems.\n\n---\n\n> **Front:** What is the most common pitfall?\n> \n> **Back:** Forgetting to handle edge cases."
+        },
+        {
+          "id": "09",
+          "type": "ai_summary",
+          "title": "9️⃣ AI Session Summary",
+          "time": "02:00",
+          "content": "## 🤖 Your Daily Wrap-up\n\n### Today you learned:\n- ✅ Core concepts of 📝 Afternoon Assessments\n- ✅ Implementation strategies\n- ✅ Best practices\n\n### Recommendation:\nReview the official documentation before tomorrow's lesson."
+        },
+        {
+          "id": "10",
+          "type": "reward",
+          "title": "🔟 Mission Complete 🏆",
+          "time": "01:00",
+          "content": "## 🎉 Congratulations!\n\nYou have successfully finished the 📝 Afternoon Assessments Mission.\n\n### Rewards Earned:\n- **+40 XP**\n- 🔥 **Streak +1**\n- 📊 **Progress Updated**\n\n### Mission Complete ✔\nHead back to the dashboard to claim your XP!"
         }
       ]
     },
@@ -117,32 +253,106 @@
       "tasks": [
         {
           "id": "01",
-          "type": "doc",
-          "title": "Self-Check",
-          "time": "15 min",
-          "content": "## Verification\nCompare your written code and drawn diagrams against the internet or your notes to evaluate your accuracy."
+          "type": "video",
+          "title": "1️⃣ Watch Video",
+          "time": "20:00"
         },
         {
           "id": "02",
-          "type": "project",
-          "title": "The Fix-It List",
+          "type": "doc",
+          "title": "2️⃣ Official Documentation",
           "time": "15 min",
-          "projectName": "The Fix-It List",
-          "content": "## Preparation for Next Week\nWrite down any architectural flaws you discovered or syntax you forgot on a piece of paper and leave it on your desk. **Do not solve them today.** This list will be your first task for Day 1 (Monday)."
+          "provider": "Official Docs",
+          "content": "## Verification\nCompare your written code and drawn diagrams against the internet or your notes to evaluate your accuracy."
         },
         {
           "id": "03",
-          "type": "doc",
-          "title": "Physical Target",
-          "time": "45 min",
-          "content": "## Disconnect & Exercise\nShut your laptop down completely (do not think about Vercel deployments or bugs). Go straight into hitting your daily push-ups and pull-ups target. Opening up your body is essential."
+          "type": "questions",
+          "title": "3️⃣ Practice Questions",
+          "time": "30:00",
+          "content": "## 🎯 Objective: Practice 🕒 Evening\nApply the concepts in these practice problems.",
+          "tasks": [
+            {
+              "name": "Problem 1",
+              "content": "Define the solution for..."
+            }
+          ]
         },
         {
           "id": "04",
-          "type": "doc",
-          "title": "Brain Rest",
-          "time": "Rest of the day",
-          "content": "## Offline Recovery\nSpend the remainder of the day completely offline. Your brain requires rest to transfer all this heavy processing into long-term memory."
+          "type": "questions",
+          "title": "4️⃣ Mini Challenge",
+          "time": "20:00",
+          "content": "## 🚀 Scenario: 🕒 Evening\n\nYou are a Software Engineer tasked with solving a real-world problem using 🕒 Evening.\n\nReview the options below and make your engineering decision.",
+          "tasks": [
+            {
+              "name": "Option A",
+              "content": "Approach A details..."
+            },
+            {
+              "name": "Option B",
+              "content": "Approach B details..."
+            },
+            {
+              "name": "📝 Final Decision",
+              "content": "Which approach is better and why?"
+            }
+          ]
+        },
+        {
+          "id": "05",
+          "type": "project",
+          "title": "5️⃣ Code Assignment: 🕒 Evening Implementation ⭐",
+          "time": "15 min",
+          "content": "## Preparation for Next Week\nWrite down any architectural flaws you discovered or syntax you forgot on a piece of paper and leave it on your desk. **Do not solve them today.** This list will be your first task for Day 1 (Monday).",
+          "projectName": "The Fix-It List"
+        },
+        {
+          "id": "06",
+          "type": "ai_review",
+          "title": "6️⃣ AI Review & Hints",
+          "time": "10:00",
+          "content": "## 🤖 AI Review (Optional)\nInstead of giving the answer directly, ask your AI mentor for help.\n\nClick on one of the prompts below to get started in the IDE:\n\n> 💡 **Hint**\n> 🤖 **Explain My Mistake**\n> 🔍 **Review My Code**\n> ⚡ **Optimize My Code**\n\n*Note: The AI will only give hints to help you figure it out yourself.*"
+        },
+        {
+          "id": "07",
+          "type": "quiz",
+          "title": "7️⃣ Knowledge Check Quiz",
+          "time": "15:00",
+          "questions": [
+            {
+              "q": "What is the primary purpose of 🕒 Evening?",
+              "options": [
+                "Option A",
+                "Option B",
+                "Option C",
+                "Option D"
+              ],
+              "correctOption": 0,
+              "explanation": "Option A is the correct core concept."
+            }
+          ]
+        },
+        {
+          "id": "08",
+          "type": "flashcard",
+          "title": "8️⃣ Spaced Repetition (Flashcards)",
+          "time": "05:00",
+          "content": "## 🧠 Concept Review\n\n> **Front:** Explain the core concept of 🕒 Evening.\n> \n> **Back:** It is the mechanism used to solve this specific class of problems.\n\n---\n\n> **Front:** What is the most common pitfall?\n> \n> **Back:** Forgetting to handle edge cases."
+        },
+        {
+          "id": "09",
+          "type": "ai_summary",
+          "title": "9️⃣ AI Session Summary",
+          "time": "02:00",
+          "content": "## 🤖 Your Daily Wrap-up\n\n### Today you learned:\n- ✅ Core concepts of 🕒 Evening\n- ✅ Implementation strategies\n- ✅ Best practices\n\n### Recommendation:\nReview the official documentation before tomorrow's lesson."
+        },
+        {
+          "id": "10",
+          "type": "reward",
+          "title": "🔟 Mission Complete 🏆",
+          "time": "01:00",
+          "content": "## 🎉 Congratulations!\n\nYou have successfully finished the 🕒 Evening Mission.\n\n### Rewards Earned:\n- **+40 XP**\n- 🔥 **Streak +1**\n- 📊 **Progress Updated**\n\n### Mission Complete ✔\nHead back to the dashboard to claim your XP!"
         }
       ]
     }

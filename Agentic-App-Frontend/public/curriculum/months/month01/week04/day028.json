@@ -10,8 +10,22 @@
       "tasks": [
         {
           "id": "01",
+          "type": "video",
+          "title": "1️⃣ Watch Video",
+          "time": "20:00"
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "2️⃣ Official Documentation",
+          "time": "20:00",
+          "provider": "Official Docs",
+          "content": "## Official Resources\n- Read the documentation for Python Assessment."
+        },
+        {
+          "id": "03",
           "type": "questions",
-          "title": "Python Grand Test",
+          "title": "3️⃣ Practice Questions",
           "time": "30:00",
           "content": "## 🏆 Assessment: Python Logic, OOP & Debugging",
           "tasks": [
@@ -20,6 +34,81 @@
               "content": "**Problem: The Python Mega-Challenge**\n\nSolve 3 complex debugging challenges based on core constructs, constructors (`__init__`), custom exceptions, and modular file handling.\n\n---\n\n> 💡 **Action Item:** Without looking at documentation, try to build a small CLI application that reads a JSON file, modifies the data, and writes it back, while catching any `FileNotFoundError`."
             }
           ]
+        },
+        {
+          "id": "04",
+          "type": "questions",
+          "title": "4️⃣ Mini Challenge",
+          "time": "20:00",
+          "content": "## 🚀 Scenario: Python Assessment\n\nYou are a Software Engineer tasked with solving a real-world problem using Python Assessment.\n\nReview the options below and make your engineering decision.",
+          "tasks": [
+            {
+              "name": "Option A",
+              "content": "Approach A details..."
+            },
+            {
+              "name": "Option B",
+              "content": "Approach B details..."
+            },
+            {
+              "name": "📝 Final Decision",
+              "content": "Which approach is better and why?"
+            }
+          ]
+        },
+        {
+          "id": "05",
+          "type": "project",
+          "title": "5️⃣ Code Assignment: Python Assessment Implementation ⭐",
+          "time": "45:00",
+          "content": "## Objective\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\nBuild a small program demonstrating Python Assessment.\n\n---\n\n### Requirements\n- ✅ Functionality works\n- ✅ Edge cases handled\n- ✅ Clean code structure\n\n---\n\n## 🎯 Submission Checklist\n- [ ] Program Runs\n- [ ] No Errors\n- [ ] Correct Output\n- [ ] Code Formatted"
+        },
+        {
+          "id": "06",
+          "type": "ai_review",
+          "title": "6️⃣ AI Review & Hints",
+          "time": "10:00",
+          "content": "## 🤖 AI Review (Optional)\nInstead of giving the answer directly, ask your AI mentor for help.\n\nClick on one of the prompts below to get started in the IDE:\n\n> 💡 **Hint**\n> 🤖 **Explain My Mistake**\n> 🔍 **Review My Code**\n> ⚡ **Optimize My Code**\n\n*Note: The AI will only give hints to help you figure it out yourself.*"
+        },
+        {
+          "id": "07",
+          "type": "quiz",
+          "title": "7️⃣ Knowledge Check Quiz",
+          "time": "15:00",
+          "questions": [
+            {
+              "q": "What is the primary purpose of Python Assessment?",
+              "options": [
+                "Option A",
+                "Option B",
+                "Option C",
+                "Option D"
+              ],
+              "correctOption": 0,
+              "explanation": "Option A is the correct core concept."
+            }
+          ]
+        },
+        {
+          "id": "08",
+          "type": "flashcard",
+          "title": "8️⃣ Spaced Repetition (Flashcards)",
+          "time": "05:00",
+          "content": "## 🧠 Concept Review\n\n> **Front:** Explain the core concept of Python Assessment.\n> \n> **Back:** It is the mechanism used to solve this specific class of problems.\n\n---\n\n> **Front:** What is the most common pitfall?\n> \n> **Back:** Forgetting to handle edge cases."
+        },
+        {
+          "id": "09",
+          "type": "ai_summary",
+          "title": "9️⃣ AI Session Summary",
+          "time": "02:00",
+          "content": "## 🤖 Your Daily Wrap-up\n\n### Today you learned:\n- ✅ Core concepts of Python Assessment\n- ✅ Implementation strategies\n- ✅ Best practices\n\n### Recommendation:\nReview the official documentation before tomorrow's lesson."
+        },
+        {
+          "id": "10",
+          "type": "reward",
+          "title": "🔟 Mission Complete 🏆",
+          "time": "01:00",
+          "content": "## 🎉 Congratulations!\n\nYou have successfully finished the Python Assessment Mission.\n\n### Rewards Earned:\n- **+40 XP**\n- 🔥 **Streak +1**\n- 📊 **Progress Updated**\n\n### Mission Complete ✔\nHead back to the dashboard to claim your XP!"
         }
       ]
     },
@@ -31,8 +120,22 @@
       "tasks": [
         {
           "id": "01",
+          "type": "video",
+          "title": "1️⃣ Watch Video",
+          "time": "20:00"
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "2️⃣ Official Documentation",
+          "time": "20:00",
+          "provider": "Official Docs",
+          "content": "## Official Resources\n- Read the documentation for DSA Assessment."
+        },
+        {
+          "id": "03",
           "type": "questions",
-          "title": "DSA Timed Challenge",
+          "title": "3️⃣ Practice Questions",
           "time": "30:00",
           "content": "## 🏆 Assessment: DSA Timed Challenge",
           "tasks": [
@@ -41,6 +144,81 @@
               "content": "**Problem: Speed Drill**\n\nSolve the following three problems without looking at hints within 45 minutes:\n1. **Two Sum**: Find two numbers that add up to target.\n2. **Valid Parentheses**: Verify bracket matching using a stack.\n3. **Binary Search**: Find target in a sorted array in O(log N)."
             }
           ]
+        },
+        {
+          "id": "04",
+          "type": "questions",
+          "title": "4️⃣ Mini Challenge",
+          "time": "20:00",
+          "content": "## 🚀 Scenario: DSA Assessment\n\nYou are a Software Engineer tasked with solving a real-world problem using DSA Assessment.\n\nReview the options below and make your engineering decision.",
+          "tasks": [
+            {
+              "name": "Option A",
+              "content": "Approach A details..."
+            },
+            {
+              "name": "Option B",
+              "content": "Approach B details..."
+            },
+            {
+              "name": "📝 Final Decision",
+              "content": "Which approach is better and why?"
+            }
+          ]
+        },
+        {
+          "id": "05",
+          "type": "project",
+          "title": "5️⃣ Code Assignment: DSA Assessment Implementation ⭐",
+          "time": "45:00",
+          "content": "## Objective\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\nBuild a small program demonstrating DSA Assessment.\n\n---\n\n### Requirements\n- ✅ Functionality works\n- ✅ Edge cases handled\n- ✅ Clean code structure\n\n---\n\n## 🎯 Submission Checklist\n- [ ] Program Runs\n- [ ] No Errors\n- [ ] Correct Output\n- [ ] Code Formatted"
+        },
+        {
+          "id": "06",
+          "type": "ai_review",
+          "title": "6️⃣ AI Review & Hints",
+          "time": "10:00",
+          "content": "## 🤖 AI Review (Optional)\nInstead of giving the answer directly, ask your AI mentor for help.\n\nClick on one of the prompts below to get started in the IDE:\n\n> 💡 **Hint**\n> 🤖 **Explain My Mistake**\n> 🔍 **Review My Code**\n> ⚡ **Optimize My Code**\n\n*Note: The AI will only give hints to help you figure it out yourself.*"
+        },
+        {
+          "id": "07",
+          "type": "quiz",
+          "title": "7️⃣ Knowledge Check Quiz",
+          "time": "15:00",
+          "questions": [
+            {
+              "q": "What is the primary purpose of DSA Assessment?",
+              "options": [
+                "Option A",
+                "Option B",
+                "Option C",
+                "Option D"
+              ],
+              "correctOption": 0,
+              "explanation": "Option A is the correct core concept."
+            }
+          ]
+        },
+        {
+          "id": "08",
+          "type": "flashcard",
+          "title": "8️⃣ Spaced Repetition (Flashcards)",
+          "time": "05:00",
+          "content": "## 🧠 Concept Review\n\n> **Front:** Explain the core concept of DSA Assessment.\n> \n> **Back:** It is the mechanism used to solve this specific class of problems.\n\n---\n\n> **Front:** What is the most common pitfall?\n> \n> **Back:** Forgetting to handle edge cases."
+        },
+        {
+          "id": "09",
+          "type": "ai_summary",
+          "title": "9️⃣ AI Session Summary",
+          "time": "02:00",
+          "content": "## 🤖 Your Daily Wrap-up\n\n### Today you learned:\n- ✅ Core concepts of DSA Assessment\n- ✅ Implementation strategies\n- ✅ Best practices\n\n### Recommendation:\nReview the official documentation before tomorrow's lesson."
+        },
+        {
+          "id": "10",
+          "type": "reward",
+          "title": "🔟 Mission Complete 🏆",
+          "time": "01:00",
+          "content": "## 🎉 Congratulations!\n\nYou have successfully finished the DSA Assessment Mission.\n\n### Rewards Earned:\n- **+40 XP**\n- 🔥 **Streak +1**\n- 📊 **Progress Updated**\n\n### Mission Complete ✔\nHead back to the dashboard to claim your XP!"
         }
       ]
     },
@@ -52,8 +230,22 @@
       "tasks": [
         {
           "id": "01",
+          "type": "video",
+          "title": "1️⃣ Watch Video",
+          "time": "20:00"
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "2️⃣ Official Documentation",
+          "time": "20:00",
+          "provider": "Official Docs",
+          "content": "## Official Resources\n- Read the documentation for SQL Assessment."
+        },
+        {
+          "id": "03",
           "type": "questions",
-          "title": "SQL Challenge",
+          "title": "3️⃣ Practice Questions",
           "time": "30:00",
           "content": "## 🏆 Assessment: SQL 25-Query Challenge",
           "tasks": [
@@ -62,6 +254,81 @@
               "content": "**Problem: The SQL Marathon**\n\nExecute a series of complex queries from basic SELECTs to `GROUP BY`, `HAVING`, `JOINs`, and `Subqueries` on a local PostgreSQL database in a continuous sprint.\n\n---\n\n### Setup Script\n```sql\n-- Find the top 3 highest spending customers:\nSELECT u.name, SUM(p.price) as total_spent\nFROM Users u\nJOIN Orders o ON u.id = o.user_id\nJOIN Products p ON o.product_id = p.id\nGROUP BY u.name\nHAVING SUM(p.price) > 500\nORDER BY total_spent DESC\nLIMIT 3;\n```"
             }
           ]
+        },
+        {
+          "id": "04",
+          "type": "questions",
+          "title": "4️⃣ Mini Challenge",
+          "time": "20:00",
+          "content": "## 🚀 Scenario: SQL Assessment\n\nYou are a Software Engineer tasked with solving a real-world problem using SQL Assessment.\n\nReview the options below and make your engineering decision.",
+          "tasks": [
+            {
+              "name": "Option A",
+              "content": "Approach A details..."
+            },
+            {
+              "name": "Option B",
+              "content": "Approach B details..."
+            },
+            {
+              "name": "📝 Final Decision",
+              "content": "Which approach is better and why?"
+            }
+          ]
+        },
+        {
+          "id": "05",
+          "type": "project",
+          "title": "5️⃣ Code Assignment: SQL Assessment Implementation ⭐",
+          "time": "45:00",
+          "content": "## Objective\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\nBuild a small program demonstrating SQL Assessment.\n\n---\n\n### Requirements\n- ✅ Functionality works\n- ✅ Edge cases handled\n- ✅ Clean code structure\n\n---\n\n## 🎯 Submission Checklist\n- [ ] Program Runs\n- [ ] No Errors\n- [ ] Correct Output\n- [ ] Code Formatted"
+        },
+        {
+          "id": "06",
+          "type": "ai_review",
+          "title": "6️⃣ AI Review & Hints",
+          "time": "10:00",
+          "content": "## 🤖 AI Review (Optional)\nInstead of giving the answer directly, ask your AI mentor for help.\n\nClick on one of the prompts below to get started in the IDE:\n\n> 💡 **Hint**\n> 🤖 **Explain My Mistake**\n> 🔍 **Review My Code**\n> ⚡ **Optimize My Code**\n\n*Note: The AI will only give hints to help you figure it out yourself.*"
+        },
+        {
+          "id": "07",
+          "type": "quiz",
+          "title": "7️⃣ Knowledge Check Quiz",
+          "time": "15:00",
+          "questions": [
+            {
+              "q": "What is the primary purpose of SQL Assessment?",
+              "options": [
+                "Option A",
+                "Option B",
+                "Option C",
+                "Option D"
+              ],
+              "correctOption": 0,
+              "explanation": "Option A is the correct core concept."
+            }
+          ]
+        },
+        {
+          "id": "08",
+          "type": "flashcard",
+          "title": "8️⃣ Spaced Repetition (Flashcards)",
+          "time": "05:00",
+          "content": "## 🧠 Concept Review\n\n> **Front:** Explain the core concept of SQL Assessment.\n> \n> **Back:** It is the mechanism used to solve this specific class of problems.\n\n---\n\n> **Front:** What is the most common pitfall?\n> \n> **Back:** Forgetting to handle edge cases."
+        },
+        {
+          "id": "09",
+          "type": "ai_summary",
+          "title": "9️⃣ AI Session Summary",
+          "time": "02:00",
+          "content": "## 🤖 Your Daily Wrap-up\n\n### Today you learned:\n- ✅ Core concepts of SQL Assessment\n- ✅ Implementation strategies\n- ✅ Best practices\n\n### Recommendation:\nReview the official documentation before tomorrow's lesson."
+        },
+        {
+          "id": "10",
+          "type": "reward",
+          "title": "🔟 Mission Complete 🏆",
+          "time": "01:00",
+          "content": "## 🎉 Congratulations!\n\nYou have successfully finished the SQL Assessment Mission.\n\n### Rewards Earned:\n- **+40 XP**\n- 🔥 **Streak +1**\n- 📊 **Progress Updated**\n\n### Mission Complete ✔\nHead back to the dashboard to claim your XP!"
         }
       ]
     },
@@ -73,8 +340,22 @@
       "tasks": [
         {
           "id": "01",
+          "type": "video",
+          "title": "1️⃣ Watch Video",
+          "time": "20:00"
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "2️⃣ Official Documentation",
+          "time": "20:00",
+          "provider": "Official Docs",
+          "content": "## Official Resources\n- Read the documentation for Linux, Git & AI Assessment."
+        },
+        {
+          "id": "03",
           "type": "questions",
-          "title": "Terminal Challenge",
+          "title": "3️⃣ Practice Questions",
           "time": "30:00",
           "content": "## 🏆 Assessment: Linux & Git Terminal Challenge",
           "tasks": [
@@ -85,9 +366,9 @@
           ]
         },
         {
-          "id": "02",
+          "id": "04",
           "type": "questions",
-          "title": "AI Prompt Challenge",
+          "title": "4️⃣ Mini Challenge",
           "time": "30:00",
           "content": "## 🏆 Assessment: AI Prompt Engineering & JSON Extraction",
           "tasks": [
@@ -96,6 +377,60 @@
               "content": "**Problem: DevOps Workflow Simulation**\n\nExecute a full development workflow.\n\n---\n\n### Tasks\n1. Manage active processes (`ps`, `htop`, `kill`).\n2. Check service status (`systemctl`).\n3. Execute a full Git workflow (`stash`, `rebase`, `tag`, `cherry-pick`) on a mock repository."
             }
           ]
+        },
+        {
+          "id": "05",
+          "type": "project",
+          "title": "5️⃣ Code Assignment: Linux, Git & AI Assessment Implementation ⭐",
+          "time": "45:00",
+          "content": "## Objective\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\nBuild a small program demonstrating Linux, Git & AI Assessment.\n\n---\n\n### Requirements\n- ✅ Functionality works\n- ✅ Edge cases handled\n- ✅ Clean code structure\n\n---\n\n## 🎯 Submission Checklist\n- [ ] Program Runs\n- [ ] No Errors\n- [ ] Correct Output\n- [ ] Code Formatted"
+        },
+        {
+          "id": "06",
+          "type": "ai_review",
+          "title": "6️⃣ AI Review & Hints",
+          "time": "10:00",
+          "content": "## 🤖 AI Review (Optional)\nInstead of giving the answer directly, ask your AI mentor for help.\n\nClick on one of the prompts below to get started in the IDE:\n\n> 💡 **Hint**\n> 🤖 **Explain My Mistake**\n> 🔍 **Review My Code**\n> ⚡ **Optimize My Code**\n\n*Note: The AI will only give hints to help you figure it out yourself.*"
+        },
+        {
+          "id": "07",
+          "type": "quiz",
+          "title": "7️⃣ Knowledge Check Quiz",
+          "time": "15:00",
+          "questions": [
+            {
+              "q": "What is the primary purpose of Linux, Git & AI Assessment?",
+              "options": [
+                "Option A",
+                "Option B",
+                "Option C",
+                "Option D"
+              ],
+              "correctOption": 0,
+              "explanation": "Option A is the correct core concept."
+            }
+          ]
+        },
+        {
+          "id": "08",
+          "type": "flashcard",
+          "title": "8️⃣ Spaced Repetition (Flashcards)",
+          "time": "05:00",
+          "content": "## 🧠 Concept Review\n\n> **Front:** Explain the core concept of Linux, Git & AI Assessment.\n> \n> **Back:** It is the mechanism used to solve this specific class of problems.\n\n---\n\n> **Front:** What is the most common pitfall?\n> \n> **Back:** Forgetting to handle edge cases."
+        },
+        {
+          "id": "09",
+          "type": "ai_summary",
+          "title": "9️⃣ AI Session Summary",
+          "time": "02:00",
+          "content": "## 🤖 Your Daily Wrap-up\n\n### Today you learned:\n- ✅ Core concepts of Linux, Git & AI Assessment\n- ✅ Implementation strategies\n- ✅ Best practices\n\n### Recommendation:\nReview the official documentation before tomorrow's lesson."
+        },
+        {
+          "id": "10",
+          "type": "reward",
+          "title": "🔟 Mission Complete 🏆",
+          "time": "01:00",
+          "content": "## 🎉 Congratulations!\n\nYou have successfully finished the Linux, Git & AI Assessment Mission.\n\n### Rewards Earned:\n- **+40 XP**\n- 🔥 **Streak +1**\n- 📊 **Progress Updated**\n\n### Mission Complete ✔\nHead back to the dashboard to claim your XP!"
         }
       ]
     },
@@ -107,11 +442,17 @@
       "tasks": [
         {
           "id": "01",
-          "type": "project",
-          "title": "CLI AI Assistant (Month 1 Capstone Project)",
+          "type": "doc",
+          "title": "1️⃣ Project Brief",
           "time": "3.5 hr",
-          "projectName": "CLI AI Assistant",
-          "content": "## 🎒 Grand Capstone: CLI AI Assistant\n\n### 📋Task Architecture & Requirements\n\n1. **Modular Architecture (`src/` structure):** Clean package layout with separation of concerns (`calculator`, `contact_manager`, `storage`, `ai_module`).\n2. **Calculator Module:** Test-driven calculator supporting standard operations and Reverse Polish Notation (RPN) via Stack data structure.\n3. **Contact Manager Module:** Dictionary & Set-based contact management system with robust exception handling and custom errors.\n4. **JSON & File Handling Storage:** Persistent configuration and state management using `json` modules and context managers (with `open`).\n5. **SQL Database Integration:** Relational database storage for logs and history, optimized with primary/foreign keys and indexes.\n6. **AI Prompt & Response Module:** Integrated LLM connector using structured prompts, role-play constraints, and JSON response parsing.\n7. **GitHub Repository & Documentation:** Fully committed codebase pushed to GitHub with release tags (`v1.0.0-capstone`) and a comprehensive professional `README.md`."
+          "content": "## 🎒 Grand Capstone: CLI AI Assistant\n\n### 📋Task Architecture & Requirements\n\n1. **Modular Architecture (`src/` structure):** Clean package layout with separation of concerns (`calculator`, `contact_manager`, `storage`, `ai_module`).\n2. **Calculator Module:** Test-driven calculator supporting standard operations and Reverse Polish Notation (RPN) via Stack data structure.\n3. **Contact Manager Module:** Dictionary & Set-based contact management system with robust exception handling and custom errors.\n4. **JSON & File Handling Storage:** Persistent configuration and state management using `json` modules and context managers (with `open`).\n5. **SQL Database Integration:** Relational database storage for logs and history, optimized with primary/foreign keys and indexes.\n6. **AI Prompt & Response Module:** Integrated LLM connector using structured prompts, role-play constraints, and JSON response parsing.\n7. **GitHub Repository & Documentation:** Fully committed codebase pushed to GitHub with release tags (`v1.0.0-capstone`) and a comprehensive professional `README.md`.",
+          "projectName": "CLI AI Assistant"
+        },
+        {
+          "id": "02",
+          "type": "workspace",
+          "title": "2️⃣ Workspace",
+          "time": "2 hr"
         }
       ]
     }

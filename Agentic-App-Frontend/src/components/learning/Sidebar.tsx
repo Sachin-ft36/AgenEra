@@ -1,5 +1,5 @@
 import React from 'react';
-import { ChevronDown, ChevronRight, CheckCircle, Timer, Star, Play, BookOpen, Code, Database, BrainCircuit, GitBranch, Rocket, Layers } from 'lucide-react';
+import { ChevronDown, ChevronRight, CheckCircle, Timer, Star, Play, BookOpen, Code, Database, BrainCircuit, GitBranch, Rocket, Layers, ClipboardList, Target, SquareTerminal, HelpCircle, FileText, Trophy, Clock } from 'lucide-react';
 import { useLearningStore } from '../../store/useLearningStore';
 
 export const Sidebar: React.FC = () => {
@@ -14,7 +14,7 @@ export const Sidebar: React.FC = () => {
   } = useLearningStore();
 
   return (
-    <div style={{ width: '250px', flexShrink: 0, display: 'flex', flexDirection: 'column', gap: '15px' }}>
+    <div style={{ width: '340px', flexShrink: 0, display: 'flex', flexDirection: 'column', gap: '15px' }}>
       
       {/* Missions List */}
       <div style={{ flex: 1, background: '#12121a', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.03)', overflowY: 'auto', display: 'flex', flexDirection: 'column' }}>
@@ -44,39 +44,67 @@ export const Sidebar: React.FC = () => {
               
               {/* Mission Tasks */}
               {isOpen && (
-              <div style={{ display: 'flex', flexDirection: 'column' }}>
-                {mission.tasks?.map((task: any) => {
+              <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', gap: '12px', padding: '10px 15px 15px 45px' }}>
+                {/* Vertical Timeline Line */}
+                <div style={{ position: 'absolute', top: '25px', bottom: '25px', left: '21px', width: '2px', borderLeft: '2px dashed rgba(255,255,255,0.1)', zIndex: 0 }} />
+                
+                {mission.tasks?.map((task: any, idx: number) => {
                   const isActive = activeMissionId === mission.id && activeTaskId === task.id;
+                  const taskNumber = idx + 1;
+                  
+                  const stepConfig = [
+                    { color: '#a855f7', icon: Play, subtitle: 'Learn core concepts with clear examples' },
+                    { color: '#3b82f6', icon: BookOpen, subtitle: 'Read official docs and deep dive' },
+                    { color: '#14b8a6', icon: ClipboardList, subtitle: 'Solve and analyze practice problems' },
+                    { color: '#f59e0b', icon: Target, subtitle: 'Apply concepts in a hands-on challenge' },
+                    { color: '#d946ef', icon: SquareTerminal, subtitle: 'Build a project to solidify learning' },
+                    { color: '#10b981', icon: BrainCircuit, subtitle: 'Get AI feedback and smart hints' },
+                    { color: '#e11d48', icon: HelpCircle, subtitle: 'Test your understanding' },
+                    { color: '#eab308', icon: Layers, subtitle: 'Reinforce important concepts' },
+                    { color: '#38bdf8', icon: FileText, subtitle: "AI-powered summary of today's learning" },
+                    { color: '#22c55e', icon: Trophy, subtitle: 'Complete all tasks and earn XP' },
+                  ];
+                  const step = stepConfig[(taskNumber - 1) % stepConfig.length];
+                  const Icon = step.icon;
+                  const cleanTitle = task.title ? task.title.replace(/^.*?️⃣\s*/, '').replace(/ ⭐$/, '').trim() : task.id;
+
                   return (
-                    <div key={task.id} 
-                    onClick={() => {
-                      setActiveMissionId(mission.id);
-                      setActiveTaskId(task.id);
-                    }}
-                    style={{ 
-                      display: 'flex', alignItems: 'center', gap: '15px', padding: '10px 20px', 
-                      cursor: 'pointer', 
-                      background: isActive ? 'rgba(168, 85, 247, 0.08)' : 'transparent', 
-                      borderLeft: isActive ? '4px solid #a855f7' : '4px solid transparent',
-                      transition: 'background 0.2s'
-                    }}
-                    onMouseEnter={(e) => { if (!isActive) e.currentTarget.style.background = 'rgba(255,255,255,0.02)' }}
-                    onMouseLeave={(e) => { if (!isActive) e.currentTarget.style.background = 'transparent' }}
-                    >
-                      <div style={{ 
-                          width: '36px', height: '36px', borderRadius: '50%', 
-                          background: isActive ? '#a855f7' : 'rgba(255,255,255,0.03)', 
-                          display: 'flex', alignItems: 'center', justifyContent: 'center', 
-                          fontSize: '0.8rem', fontWeight: 600, color: isActive ? '#fff' : '#71717a', flexShrink: 0 
-                      }}>
-                          {task.type === 'video' ? <Play size={14} color={isActive ? '#fff' : '#71717a'} fill={isActive ? '#fff' : 'transparent'} /> : 
-                          task.type === 'doc' ? <BookOpen size={14} color={isActive ? '#fff' : '#71717a'} /> :
-                          task.type === 'practice' ? <Code size={14} color={isActive ? '#fff' : '#71717a'} /> : task.id}
+                    <div key={task.id} style={{ position: 'relative', zIndex: 1, display: 'flex', alignItems: 'center', width: '100%' }}>
+                      {/* Timeline Circle */}
+                      <div style={{ position: 'absolute', left: '-23px', top: '50%', transform: 'translate(-50%, -50%)', width: isActive ? '14px' : '10px', height: isActive ? '14px' : '10px', borderRadius: '50%', background: isActive ? 'transparent' : '#12121a', border: isActive ? `2px solid ${step.color}` : '2px solid #3f3f46', boxShadow: isActive ? `0 0 10px ${step.color}` : 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 2 }}>
+                         {isActive && <div style={{ width: '5px', height: '5px', borderRadius: '50%', background: step.color }} />}
                       </div>
-                      
-                      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '2px' }}>
-                          <span style={{ fontSize: '0.85rem', fontWeight: 600, color: isActive ? '#fff' : '#e4e4e7' }}>{task.title}</span>
-                          <span style={{ fontSize: '0.75rem', color: '#71717a' }}>{task.time}</span>
+
+                      {/* Task Card */}
+                      <div 
+                        onClick={() => {
+                          setActiveMissionId(mission.id);
+                          setActiveTaskId(task.id);
+                        }}
+                        style={{ marginLeft: '0px', flex: 1, background: isActive ? 'rgba(168, 85, 247, 0.04)' : '#16161f', border: isActive ? '1px solid rgba(168, 85, 247, 0.2)' : '1px solid transparent', borderRadius: '10px', padding: '8px 12px', display: 'flex', alignItems: 'center', gap: '12px', cursor: 'pointer', transition: 'all 0.2s' }}
+                        onMouseEnter={(e) => { if (!isActive) e.currentTarget.style.background = '#1c1c24' }}
+                        onMouseLeave={(e) => { if (!isActive) e.currentTarget.style.background = '#16161f' }}
+                      >
+                        {/* Icon Box */}
+                        <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: `${step.color}15`, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                           <Icon size={14} color={step.color} fill={taskNumber === 1 && isActive ? step.color : 'none'} />
+                        </div>
+
+                        {/* Content */}
+                        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '2px', minWidth: 0, overflow: 'hidden' }}>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', width: '100%', minWidth: 0 }}>
+                            <div style={{ background: step.color, color: '#fff', fontSize: '0.6rem', fontWeight: 800, padding: '2px 5px', borderRadius: '4px', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>{taskNumber}</div>
+                            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#fff', lineHeight: '1.2', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', flex: 1 }}>{cleanTitle}</span>
+                          </div>
+                          <span style={{ fontSize: '0.65rem', color: '#a1a1aa', lineHeight: '1.2', marginTop: '2px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', width: '100%' }}>{step.subtitle}</span>
+                        </div>
+
+                        {/* Time */}
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '4px', color: '#71717a', flexShrink: 0 }}>
+                          <Clock size={10} />
+                          <span style={{ fontSize: '0.65rem' }}>{task.time || '10:00'}</span>
+                        </div>
+
                       </div>
                     </div>
                   )
