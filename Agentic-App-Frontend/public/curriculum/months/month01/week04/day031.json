@@ -1,0 +1,190 @@
+{
+  "id": "Day-031",
+  "title": "Day 031: Asyncio, Full-Text & Systemd",
+  "missions": [
+    {
+      "id": "python_mission",
+      "title": "Python Foundation",
+      "subtitle": "Asyncio & Asynchronous Programming",
+      "icon": "python",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Python Asyncio Tutorial",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "Python Asyncio Tutorial - Asynchronous Programming in Python (FreeCodeCamp)",
+              "concept": "Making I/O-bound operations superfast through event loops, coroutines (async/await), and concurrent task execution.",
+              "youtubeId": "tSLDcRkgvrg"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "30:00",
+          "provider": "Python.org",
+          "content": "## Official Resources\n- [Python asyncio Library Documentation](https://docs.python.org/3/library/asyncio.html)\n\n---\n\n## Async/Await\n\n`asyncio` is a library to write concurrent code using the `async/await` syntax.\nIt is a perfect fit for IO-bound and high-level structured network code (like making hundreds of API calls or database queries simultaneously without blocking the main thread)."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "30:00",
+          "content": "## 🎯 Objective: Async Concurrent Task Runner",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "**Problem: Asynchronous Programming (Asyncio)**\n\nWrite an async script in your IDE (`async def main():`) that uses `asyncio.gather()` to execute multiple mock API calls concurrently and print their results.\n\n---\n\n### Setup Script\n```python\nimport asyncio\n\nasync def fetch_data(id: int):\n    await asyncio.sleep(1) # Simulate network delay\n    return f\"Data {id}\"\n\nasync def main():\n    # Run 3 fetches concurrently\n    results = await asyncio.gather(fetch_data(1), fetch_data(2), fetch_data(3))\n    print(results)\n\nasyncio.run(main())\n```\n\n---\n\n> 💡 **Pro Tip:** `asyncio` allows Python to handle thousands of concurrent I/O operations on a single thread!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dsa_mission",
+      "title": "DSA Mission",
+      "subtitle": "LC 424 - Character Replacement",
+      "icon": "dsa",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Character Replacement Problem",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "Longest Repeating Character Replacement - LeetCode 424 (NeetCode)",
+              "concept": "Find the longest valid substring with maximum replacement constraint using variable size sliding window and frequency map in O(N) time.",
+              "youtubeId": "gqXU1vAMhYA"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "30:00",
+          "provider": "GeeksforGeeks",
+          "content": "## Official Resources\n- [Sliding Window Technique (GeeksforGeeks)](https://www.geeksforgeeks.org/window-sliding-technique/)\n\n---\n\n## Advanced Variable Window\n\nIn this problem, the condition for a valid window is:\n`window_len - max_frequency_in_window <= k`.\nIf the condition breaks, you shrink the window from the left (`left += 1`) and decrement the count of the character that just exited the window."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "30:00",
+          "content": "## 🎯 Objective: Character Replacement Problem",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "**Problem: Longest Repeating Character Replacement (LeetCode 424)**\n\nYou are given a string `s` and an integer `k`. You can choose any character of the string and change it to any other uppercase English character. You can perform this operation at most `k` times.\n\nReturn the length of the longest substring containing the same letter you can get after performing the above operations.\n\n---\n\n### Setup Script\n```python\nclass Solution:\n    def characterReplacement(self, s: str, k: int) -> int:\n        # Write your advanced sliding window logic here\n        pass\n```\n\n---\n\n### Example 1\n> **Input:** `s = \"ABAB\", k = 2`\n> \n> **Output:** `4`\n> \n> **Explanation:** Replace the two 'A's with two 'B's or vice versa.\n\n### Example 2\n> **Input:** `s = \"AABABBA\", k = 1`\n> \n> **Output:** `4`\n> \n> **Explanation:** Replace the one 'A' in the middle with 'B' and form \"AABBBBA\". The substring \"BBBB\" has the longest repeating letters, which is 4.\n\n### Constraints\n- `1 <= s.length <= 10^5`\n- `s` consists of only uppercase English letters.\n- `0 <= k <= s.length`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sql_mission",
+      "title": "SQL Mission",
+      "subtitle": "PostgreSQL Full-Text Search",
+      "icon": "database",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "PostgreSQL Full-Text Search",
+          "time": "45 min",
+          "videos": [
+            {
+              "title": "PostgreSQL Full-Text Search Tutorial (Programming with Mosh / FreeCodeCamp)",
+              "concept": "Use tsvector, tsquery, and @@ operators to execute natural language search queries on text columns.",
+              "youtubeId": "7S_tz1z_5vk"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "20:00",
+          "provider": "PostgreSQL",
+          "content": "## Official Resources\n- [PostgreSQL Full Text Search](https://www.postgresql.org/docs/current/textsearch.html)\n\n---\n\n## Full Text Search in Postgres\n\nUnlike `LIKE '%word%'`, Postgres provides `tsvector` (a sorted list of distinct lexemes) and `tsquery` (search terms with boolean operators). When combined with a **GIN Index**, it allows lightning-fast natural language search over millions of rows."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "20:00",
+          "content": "## 🎯 Objective: Full-Text Search Index Lab",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "**Problem: Full-Text Search & GIN Indexes**\n\nCreate a large text table on your local PostgreSQL database, create a **GIN index** on it, and run instant text search queries using the `@@ to_tsquery()` operator.\n\n---\n\n### Setup Script\n```sql\n-- Create a table with a text column\nCREATE TABLE Articles (id SERIAL PRIMARY KEY, content TEXT);\n\n-- Add a GIN index for full-text search (Requires specific PostgreSQL setup)\n-- CREATE INDEX idx_fts_content ON Articles USING GIN (to_tsvector('english', content));\n```"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git_ai_mission",
+      "title": "Linux, Git & AI",
+      "subtitle": "Systemd Services & Prompt Chaining",
+      "icon": "ai",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Systemd Services & AI Prompts",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "Linux Systemd Service Files - Creating Custom Daemons (NetworkChuck)",
+              "concept": "Creating custom Linux background services (daemons) (/etc/systemd/system/), managing Git submodules, and understanding the LLM Prompt Chaining technique.",
+              "youtubeId": "o5gkb_cWkCU"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "20:00",
+          "provider": "Git-SCM",
+          "content": "## Official Resources\n- [Git Submodules Documentation](https://git-scm.com/book/en/v2/Git-Tools-Submodules)\n\n---\n\n## System Daemons & Prompt Chaining\n\n- **systemd:** When you deploy your python backend to a server, you don't run it in a terminal. You write a `.service` file so it runs in the background and auto-restarts on crash.\n- **Prompt Chaining:** Breaking a complex task into multiple sequential LLM prompts, where the output of Prompt 1 becomes the input for Prompt 2."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "30:00",
+          "content": "## 🎯 Objective: Custom Systemd Service & Prompt Chain",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "**Problem: Systemd Daemons & Agentic AI**\n\nCreate background services and explore Agentic AI architectures.\n\n---\n\n### Tasks\n1. Write a custom `myapp.service` file on your Linux system (`/etc/systemd/system/`) that will start a basic python script in daemon mode.\n2. **AI Task:** Design a 2-step prompt where Agent 1 generates a plan, and Agent 2 executes it. This is the foundation of Agentic AI!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "project_mission",
+      "title": "Core Project",
+      "subtitle": "Async Web Scraper & Text Search",
+      "icon": "project",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "project",
+          "title": "Asynchronous Web Scraper & Full-Text Search CLI",
+          "time": "2 hr",
+          "projectName": "Async Scraper CLI",
+          "content": "## 🎒 Project: Asynchronous Web Scraper & Full-Text Search CLI\n\n### 📋 Requirements\n1. Use Python **`asyncio` and `aiohttp`** to create a high-performance asynchronous web scraping tool that fetches multiple URLs simultaneously.\n2. Efficiently search target keyword patterns or dense keyword areas in scraped raw text streams using **Sliding window** algorithm.\n3. Implement **Full-Text Search (`tsvector`)** in Relational database (PostgreSQL) and setup the scraped content to index and fast query.\n4. Generate a `.service` file for your scraper script so that it can run in the server background.\n5. Commit and push your code to Git (`git commit -m \"Day 031: Asynchronous Web Scraper Project completed\"`)."
+        }
+      ]
+    }
+  ]
+}

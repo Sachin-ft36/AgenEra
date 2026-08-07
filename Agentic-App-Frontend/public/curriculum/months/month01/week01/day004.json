@@ -1,0 +1,278 @@
+{
+  "id": "Day-004",
+  "title": "Day 004: If-Else, Arrays Memory Layout & System Prompts",
+  "missions": [
+    {
+      "id": "python_mission",
+      "title": "Python Foundation",
+      "subtitle": "Conditional Branching (If-Else)",
+      "icon": "python",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Conditionals and Booleans",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "Python Tutorial for Beginners 5: Conditionals and Booleans (Corey Schafer)",
+              "concept": "Conditional logic, boolean evaluations, and program flow control using if, elif, and else.",
+              "youtubeId": "DZwmZ8Usvnk"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "30:00",
+          "provider": "W3Schools",
+          "content": "## Official Resources\n- [Python If...Else (W3Schools)](https://www.w3schools.com/python/python_conditions.asp)\n\n---\n\n## Python Conditions and If statements\n\nPython supports the usual logical conditions from mathematics:\n- Equals: `a == b`\n- Not Equals: `a != b`\n- Less than: `a < b`\n- Greater than: `a > b`\n\nThese conditions can be used in several ways, most commonly in \"if statements\" and loops.\n\n### The if statement\n```python\na = 33\nb = 200\nif b > a:\n  print(\"b is greater than a\")\n```\n\n### Elif and Else\n```python\na = 200\nb = 33\nif b > a:\n  print(\"b is greater than a\")\nelif a == b:\n  print(\"a and b are equal\")\nelse:\n  print(\"a is greater than b\")\n```"
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "30:00",
+          "content": "## 🎯 Objective: Conditional Statements",
+          "tasks": [
+            {
+              "name": "📝 The Challenge",
+              "content": "**Problem: Control Flow - FizzBuzz**\n\nPrint numbers from 1 to N. \n- But for multiples of 3, print **\"Fizz\"** instead of the number.\n- For multiples of 5, print **\"Buzz\"**.\n- For numbers which are multiples of both 3 and 5, print **\"FizzBuzz\"**.\n\n---\n\n### Setup Script\n```python\ndef fizzbuzz(n):\n    for i in range(1, n + 1):\n        # Add if/elif/else logic here\n        pass\n\nfizzbuzz(15)\n```\n\n---\n\n### Example 1\n> **Input:** `n = 3`\n> \n> **Output:** `[\"1\",\"2\",\"Fizz\"]`\n\n> 💡 **Pro Tip:** Order of conditions matters! Check for multiples of 15 (both 3 and 5) first."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dsa_mission",
+      "title": "DSA Mission",
+      "subtitle": "Arrays Memory Layout",
+      "icon": "dsa",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Array Memory Allocation",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "1.1 Arrays in Data Structure | Declaration, Initialization, Memory representation",
+              "concept": "Learn how memory cells (blocks) are allocated in arrays and how the next address is calculated from the base address via whiteboard explanations.",
+              "youtubeId": "AT14lCXuMKI"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "30:00",
+          "provider": "GeeksforGeeks",
+          "content": "## Official Resources\n- [Array Data Structure (GeeksforGeeks)](https://www.geeksforgeeks.org/array-data-structure/)\n\n---\n\n## Arrays Memory Layout\n\nAn array is a collection of items stored at **contiguous memory locations**.\nThis makes it incredibly easy to calculate the position of each element by simply adding an offset to a base value, i.e., the memory location of the first element of the array (generally denoted by the name of the array).\n\nBecause the items are right next to each other, accessing any element by its index takes constant time **O(1)**. The computer just calculates: `Memory Address = Base Address + (Index * Data_Size)`."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "30:00",
+          "content": "## 🎯 Objective: Memory Visualization Check",
+          "tasks": [
+            {
+              "name": "📝 The Challenge",
+              "content": "**Problem: Valid Palindrome (LeetCode 125)**\n\nA phrase is a palindrome if, after converting all uppercase letters into lowercase letters and removing all non-alphanumeric characters, it reads the same forward and backward. Alphanumeric characters include letters and numbers.\n\nGiven a string `s`, return `true` if it is a palindrome, or `false` otherwise.\n\n---\n\n### Setup Script\n```python\nclass Solution:\n    def isPalindrome(self, s: str) -> bool:\n        # Write your code here\n        pass\n```\n\n---\n\n### Example 1\n> **Input:** `s = \"A man, a plan, a canal: Panama\"`\n> \n> **Output:** `true`\n> \n> **Explanation:** \"amanaplanacanalpanama\" is a palindrome.\n\n### Constraints\n- `1 <= s.length <= 2 * 10^5`\n- `s` consists only of printable ASCII characters."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sql_mission",
+      "title": "SQL Mission",
+      "subtitle": "Connecting Tables (JOINs)",
+      "icon": "database",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Connecting Tables (JOINs)",
+          "time": "45 min",
+          "videos": [
+            {
+              "title": "Intro to Joins (Socratica)",
+              "concept": "Understand the concept of Primary and Foreign keys and how to connect two different tables.",
+              "youtubeId": "c7AAkX39_Wo"
+            },
+            {
+              "title": "More on Joins (Socratica)",
+              "concept": "Deep dive into INNER, LEFT, and RIGHT JOINs to extract relational data.",
+              "youtubeId": "9yeOJ0ZMUYw"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "20:00",
+          "provider": "W3Schools",
+          "content": "## Official Resources\n- [SQL JOINs](https://www.w3schools.com/sql/sql_join.asp)\n\n---\n\n## Relational Joins\nA `JOIN` clause is used to combine rows from two or more tables, based on a related column between them. The most common type is the `INNER JOIN` (returns records that have matching values in both tables)."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "20:00",
+          "content": "## 🎯 Objective: Multi-table Queries",
+          "tasks": [
+            {
+              "name": "📝 Problem Challenge",
+              "content": "**Problem: Connecting the Dots**\n\nComplete Lessons 6 & 7 on [SQLBolt](https://sqlbolt.com/) to master Multi-table queries with JOINs."
+            }
+          ]
+        },
+        {
+          "id": "04",
+          "type": "quiz",
+          "title": "Knowledge Check Quiz",
+          "time": "10:00",
+          "questions": [
+            {
+              "q": "Which type of JOIN returns all records from the right table, and the matched records from the left table?",
+              "options": [
+                "INNER JOIN",
+                "LEFT JOIN",
+                "RIGHT JOIN",
+                "FULL JOIN"
+              ],
+              "correctOption": 2,
+              "explanation": "A RIGHT JOIN ensures every record from the right-side table is included, filling with NULLs if the left side has no match."
+            },
+            {
+              "q": "What is a Foreign Key?",
+              "options": [
+                "A key used for encryption.",
+                "A field that uniquely identifies each row in its own table.",
+                "A field in one table that refers to the Primary Key in another table.",
+                "A keyword used to connect to external databases."
+              ],
+              "correctOption": 2,
+              "explanation": "Foreign Keys create the relationships between tables that make JOINs possible."
+            },
+            {
+              "q": "What does an INNER JOIN do?",
+              "options": [
+                "Returns only rows that have matching values in both tables.",
+                "Returns all rows from both tables.",
+                "Returns unmatched rows only.",
+                "Deletes duplicate rows."
+              ],
+              "correctOption": 0,
+              "explanation": "INNER JOIN is the strict intersection of two tables based on the ON condition."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linux_git_mission",
+      "title": "Linux & Git",
+      "subtitle": "Vim/Nano & Branching",
+      "icon": "git",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Vim Tutorial for Beginners",
+          "time": "45 min",
+          "videos": [
+            {
+              "title": "Vim Tutorial for Beginners",
+              "concept": "Understanding Vim modes: Normal Mode for navigation and Insert Mode for typing. Learn how to write code without a mouse, save files using `:w`, and exit using `:q` or `:wq`. (Focus on the first 20-25 minutes).",
+              "youtubeId": "RZ4p-saaQkc"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "20:00",
+          "provider": "Git-SCM",
+          "content": "## Official Resources\n- [Vim Cheat Sheet (Bookmark this!)](https://vim.rtorr.com/)\n\n---\n\n## The Vim Editor\nVim is a highly configurable text editor built to make creating and changing any kind of text very efficient. It is included as 'vi' with most UNIX systems and with Apple OS X. \n\n> 💡 **Pro Tip:** If you ever get stuck in Vim, simply press `Esc` multiple times, then type `:q!` and hit Enter to force quit without saving."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "20:00",
+          "content": "## 🎯 Objective: Terminal Text Editing & Git Branch",
+          "tasks": [
+            {
+              "name": "📝 Problem Challenge",
+              "content": "**Problem: Terminal Editing Lab**\n\nOpen your WSL or Linux terminal and type `vim test.txt`.\nPress `i` to enter Insert mode and type a short paragraph.\nPress `Esc` to return to Normal mode, then type `:wq` and hit Enter to save the file and close it."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai_mission",
+      "title": "AI Foundations",
+      "subtitle": "System Prompts Architecture",
+      "icon": "ai",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "System Prompts Guide",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "You SUCK at Prompting AI (Here's the secret)",
+              "concept": "NetworkChuck brings high energy to this tutorial on prompt engineering. Learn the secret of assigning a 'Role' or 'Persona' to the AI (e.g., 'Act as a Senior Python Developer who strictly uses PEP-8') and see how it improves your prompt results by 10x. This is a masterclass in understanding the magic of System Instructions.",
+              "youtubeId": "pwWBcsxEoLk"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "20:00",
+          "provider": "OpenAI Docs",
+          "content": "## Official Resources\n- [OpenAI Developer Guide - System Messages](https://platform.openai.com/docs/guides/text-generation#system-messages)\n\n---\n\n## System Messages\nThe system message can be used to prime the assistant with different personas or behaviors. It is an optional parameter but highly recommended when you want to control the output format, tone, and strict constraints of the AI model."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "30:00",
+          "content": "## 🎯 Objective: Persona Constraint Test",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "Set a system prompt on ChatGPT/Claude: *\"You are a medieval knight. Answer everything strictly in old English.\"* and test the behavior by passing the user message."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "project_mission",
+      "title": "Core Project",
+      "subtitle": "Logic Text Adventure Game",
+      "icon": "project",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "project",
+          "title": "Logic Text Adventure Game",
+          "time": "2 hr",
+          "projectName": "Logic Text Adventure Game",
+          "content": "## 🎒 Project: Logic Text Adventure Game\n\n### 📋 Requirements\n1. Create a text-based adventure game on Terminal (`game.py`).\n2. Give choices to the user using `if-elif-else` conditions (e.g., *\"Go Left or Right?\"*).\n3. Forward the story and maintain the game state according to the user's input.\n4. Commit this logic to your `feature-logic` Git branch and merge it with master."
+        }
+      ]
+    }
+  ]
+}

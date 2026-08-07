@@ -1,0 +1,779 @@
+{
+  "id": "month01",
+  "title": "Programming Foundation",
+  "duration": "31 Days",
+  "weeks": [
+    {
+      "id": "week01",
+      "title": "Python Fundamentals",
+      "progress": 0,
+      "days": [
+        {
+          "id": "day001",
+          "title": "Variables & Numeric Data",
+          "status": "in-progress",
+          "subjects": {
+            "python": [
+              "Variables, Data Types & I/O"
+            ],
+            "dsa": [
+              "Big O & Arrays Intro"
+            ],
+            "sql": [
+              "PostgreSQL Setup"
+            ],
+            "git": [
+              "Terminal & Version Control"
+            ],
+            "project": [
+              "CLI Calculator MVP"
+            ],
+            "ai": [],
+            "revision": []
+          }
+        },
+        {
+          "id": "day002",
+          "title": "Collections",
+          "status": "in-progress",
+          "subjects": {
+            "python": [
+              "Lists, Tuples & Sets"
+            ],
+            "dsa": [
+              "Two Pointers Concept - Lists"
+            ],
+            "sql": [
+              "Intro to Relational Data"
+            ],
+            "ai": [
+              "API Setup & Security"
+            ],
+            "project": [
+              "CLI AI Task Categorizer"
+            ],
+            "git": [],
+            "revision": []
+          }
+        },
+        {
+          "id": "day003",
+          "title": "Dictionaries & Loops",
+          "status": "in-progress",
+          "subjects": {
+            "python": [
+              "Dictionaries & Loops"
+            ],
+            "dsa": [
+              "Sliding Window Concept"
+            ],
+            "sql": [
+              "Filtering & Sorting"
+            ],
+            "ai": [
+              "System Prompts & Chain of Thought"
+            ],
+            "project": [
+              "CLI Task Manager & Persona Bot"
+            ],
+            "git": [],
+            "revision": []
+          }
+        },
+        {
+          "id": "day004",
+          "title": "If-Else, Arrays & AI Prompts",
+          "status": "in-progress",
+          "subjects": {
+            "python": [
+              "Conditional Branching (If-Else)"
+            ],
+            "dsa": [
+              "Arrays Memory Layout"
+            ],
+            "git": [
+              "Vim/Nano & Branching"
+            ],
+            "ai": [
+              "System Prompts Architecture"
+            ],
+            "project": [
+              "Logic Text Adventure Game"
+            ],
+            "sql": [],
+            "revision": []
+          }
+        },
+        {
+          "id": "day005",
+          "title": "Loops & Contains Duplicate",
+          "status": "in-progress",
+          "subjects": {
+            "python": [
+              "Loops - For & While"
+            ],
+            "dsa": [
+              "LC 217 - Contains Duplicate"
+            ],
+            "sql": [
+              "SQL LIMIT"
+            ],
+            "ai": [
+              "Structured JSON Output & Commands"
+            ],
+            "project": [
+              "Number Guess Game"
+            ],
+            "git": [],
+            "revision": []
+          }
+        },
+        {
+          "id": "day006",
+          "title": "Functions, Valid Anagram & Prompts",
+          "status": "in-progress",
+          "subjects": {
+            "python": [
+              "Functions & Scope"
+            ],
+            "dsa": [
+              "LC 242 - Valid Anagram"
+            ],
+            "sql": [
+              "Aggregate Functions"
+            ],
+            "ai": [
+              "Pipes, Grep, Merge & Prompt Refinement"
+            ],
+            "project": [
+              "Data Aggregator & Analytics CLI"
+            ],
+            "git": [],
+            "revision": []
+          }
+        },
+        {
+          "id": "day007",
+          "title": "Weekly Assessment & Refactoring",
+          "status": "in-progress",
+          "subjects": {
+            "revision": [
+              "Python & DSA Mock"
+            ],
+            "sql": [
+              "Database Practice - 20 Queries"
+            ],
+            "git": [
+              "Terminal Challenge & Workflow"
+            ],
+            "ai": [
+              "Prompt Challenge & Refinement"
+            ],
+            "project": [
+              "Week 1 Codebase Clean-up"
+            ],
+            "python": [],
+            "dsa": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "week02",
+      "title": "Working With Data",
+      "progress": 0,
+      "days": [
+        {
+          "id": "day008",
+          "title": "Scope, Hash Maps, GROUP BY & Curl",
+          "status": "in-progress",
+          "subjects": {
+            "python": [
+              "Scope, *args, **kwargs"
+            ],
+            "dsa": [
+              "Hash Map Introduction"
+            ],
+            "sql": [
+              "SQL GROUP BY"
+            ],
+            "ai": [
+              "Curl, Merge Conflicts & Prompt Injection"
+            ],
+            "project": [
+              "Mock API Fetcher & CLI Summarizer"
+            ],
+            "git": [],
+            "revision": []
+          }
+        },
+        {
+          "id": "day009",
+          "title": "LC Two Sum, Sets & Role Prompting",
+          "status": "in-progress",
+          "subjects": {
+            "python": [
+              "Dictionaries & Sets Deep Dive"
+            ],
+            "dsa": [
+              "LC 1 - Two Sum"
+            ],
+            "sql": [
+              "SQL HAVING Clause"
+            ],
+            "ai": [
+              "Wget, Rebase & Role Prompting"
+            ],
+            "project": [
+              "CLI Contact Book & Search Engine"
+            ],
+            "git": [],
+            "revision": []
+          }
+        },
+        {
+          "id": "day010",
+          "title": "Modules, LC Group Anagrams & INNER JOIN",
+          "status": "in-progress",
+          "subjects": {
+            "python": [
+              "Modules & Imports"
+            ],
+            "dsa": [
+              "LC 49 - Group Anagrams"
+            ],
+            "sql": [
+              "SQL INNER JOIN"
+            ],
+            "ai": [
+              "File Permissions, Stash & Extraction"
+            ],
+            "project": [
+              "Text Analyzer & Extractor CLI"
+            ],
+            "git": [],
+            "revision": []
+          }
+        },
+        {
+          "id": "day011",
+          "title": "File Handling, LC Top K Frequent & LEFT JOIN",
+          "status": "in-progress",
+          "subjects": {
+            "python": [
+              "File Handling & Context Managers"
+            ],
+            "dsa": [
+              "LC 347 - Top K Frequent Elements"
+            ],
+            "sql": [
+              "SQL LEFT JOIN"
+            ],
+            "ai": [
+              "Chown, Cherry-Pick & AI Summarization"
+            ],
+            "project": [
+              "Log Reader & AI Summarizer CLI"
+            ],
+            "git": [],
+            "revision": []
+          }
+        },
+        {
+          "id": "day012",
+          "title": "JSON, Two Pointers, RIGHT JOIN & SSH",
+          "status": "in-progress",
+          "subjects": {
+            "python": [
+              "JSON Parsing & Serialization"
+            ],
+            "dsa": [
+              "Two Pointers Pattern Introduction"
+            ],
+            "sql": [
+              "SQL RIGHT JOIN"
+            ],
+            "ai": [
+              "SSH Basics, Git Tags & AI Code Gen"
+            ],
+            "project": [
+              "JSON Config Manager & AI Code Generator CLI"
+            ],
+            "git": [],
+            "revision": []
+          }
+        },
+        {
+          "id": "day013",
+          "title": "Exceptions, Valid Palindrome & AI Debugging",
+          "status": "in-progress",
+          "subjects": {
+            "python": [
+              "Exception Handling"
+            ],
+            "dsa": [
+              "LC 125 - Valid Palindrome"
+            ],
+            "sql": [
+              "SQL Practice Queries"
+            ],
+            "ai": [
+              "Env Variables, GitIgnore & AI Debugging"
+            ],
+            "project": [
+              "Safe File Parser & AI Debugger CLI"
+            ],
+            "git": [],
+            "revision": []
+          }
+        },
+        {
+          "id": "day014",
+          "title": "Weekly Assessment & Review",
+          "status": "in-progress",
+          "subjects": {
+            "revision": [
+              "Python & DSA Mock"
+            ],
+            "sql": [
+              "Advanced JOINs & Practice Queries"
+            ],
+            "git": [
+              "Terminal Diagnostics & Git Workflow"
+            ],
+            "ai": [
+              "Prompt Optimization & Debugging"
+            ],
+            "project": [
+              "Week 2 Project Refactoring & Polish"
+            ],
+            "python": [],
+            "dsa": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "week03",
+      "title": "Object Oriented Programming",
+      "progress": 0,
+      "days": [
+        {
+          "id": "day015",
+          "title": "OOP, LC Two Sum II & SQL Subqueries",
+          "status": "in-progress",
+          "subjects": {
+            "python": [
+              "Object-Oriented Programming"
+            ],
+            "dsa": [
+              "LC 167 - Two Sum II"
+            ],
+            "sql": [
+              "SQL Subqueries"
+            ],
+            "ai": [
+              "Linux Processes, GitHub & AI Explanation"
+            ],
+            "project": [
+              "OOP Bank Account System & AI Explainer"
+            ],
+            "git": [],
+            "revision": []
+          }
+        },
+        {
+          "id": "day016",
+          "title": "Constructors, LC 3Sum & SQL CASE",
+          "status": "in-progress",
+          "subjects": {
+            "python": [
+              "Constructors & Instance Methods"
+            ],
+            "dsa": [
+              "LC 15 - 3Sum"
+            ],
+            "sql": [
+              "SQL CASE Statements"
+            ],
+            "ai": [
+              "Process Kill, GitHub Issues & Unit Tests"
+            ],
+            "project": [
+              "Student Manager CLI & AI Unit Test Suite"
+            ],
+            "git": [],
+            "revision": []
+          }
+        },
+        {
+          "id": "day017",
+          "title": "Inheritance, LC Container Water & PRs",
+          "status": "in-progress",
+          "subjects": {
+            "python": [
+              "Inheritance & Method Overriding"
+            ],
+            "dsa": [
+              "LC 11 - Container With Most Water"
+            ],
+            "sql": [
+              "SQL Constraints"
+            ],
+            "ai": [
+              "htop, Pull Requests & Hallucination Checks"
+            ],
+            "project": [
+              "Employee Manager CLI & PR Workflow"
+            ],
+            "git": [],
+            "revision": []
+          }
+        },
+        {
+          "id": "day018",
+          "title": "Polymorphism, Stacks & PK/FK",
+          "status": "in-progress",
+          "subjects": {
+            "python": [
+              "Polymorphism & Duck Typing"
+            ],
+            "dsa": [
+              "Stack Data Structure Intro"
+            ],
+            "sql": [
+              "Primary Key & Foreign Key"
+            ],
+            "ai": [
+              "Networking, Code Review & Context Windows"
+            ],
+            "project": [
+              "Shape Calculator & Polymorphic Engine"
+            ],
+            "git": [],
+            "revision": []
+          }
+        },
+        {
+          "id": "day019",
+          "title": "Packages, LC Valid Parentheses & DB Design",
+          "status": "in-progress",
+          "subjects": {
+            "python": [
+              "Modules & Packages"
+            ],
+            "dsa": [
+              "LC 20 - Valid Parentheses"
+            ],
+            "sql": [
+              "Relational Schema Architecture"
+            ],
+            "ai": [
+              "SSH Workflow & Token Optimization"
+            ],
+            "project": [
+              "Modular CLI & Database Schema Manager"
+            ],
+            "git": [],
+            "revision": []
+          }
+        },
+        {
+          "id": "day020",
+          "title": "Custom Exceptions, Min Stack & PostgreSQL",
+          "status": "in-progress",
+          "subjects": {
+            "python": [
+              "Custom Exceptions"
+            ],
+            "dsa": [
+              "LC 155 - Min Stack"
+            ],
+            "sql": [
+              "PostgreSQL Mini Lab"
+            ],
+            "ai": [
+              "Bash Scripting & Tree of Thoughts"
+            ],
+            "project": [
+              "Error-Safe Banking CLI with Min Stack"
+            ],
+            "git": [],
+            "revision": []
+          }
+        },
+        {
+          "id": "day021",
+          "title": "Weekly Assessment & Review",
+          "status": "in-progress",
+          "subjects": {
+            "revision": [
+              "OOP Principles & Stack Revision"
+            ],
+            "sql": [
+              "Subqueries & Constraints Revision"
+            ],
+            "git": [
+              "Diagnostics & PR Workflow"
+            ],
+            "ai": [
+              "Hallucination Detection & Context"
+            ],
+            "project": [
+              "Week 3 Project Refactoring & Polish"
+            ],
+            "python": [],
+            "dsa": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "week04",
+      "title": "Professional Python",
+      "progress": 0,
+      "days": [
+        {
+          "id": "day022",
+          "title": "PyTest, RPN, SQL Index & tmux",
+          "status": "in-progress",
+          "subjects": {
+            "python": [
+              "Testing - assert & PyTest"
+            ],
+            "dsa": [
+              "LC 150 - Evaluate RPN"
+            ],
+            "sql": [
+              "SQL Index Basics"
+            ],
+            "ai": [
+              "tmux, GitHub PRs & AI Self-Correction"
+            ],
+            "project": [
+              "Test-Driven Calculator & RPN Engine"
+            ],
+            "git": [],
+            "revision": []
+          }
+        },
+        {
+          "id": "day023",
+          "title": "PEP8, Backtracking & SQL Views",
+          "status": "in-progress",
+          "subjects": {
+            "python": [
+              "PEP8 Code Style & Linting"
+            ],
+            "dsa": [
+              "LC 22 - Generate Parentheses"
+            ],
+            "sql": [
+              "SQL Views"
+            ],
+            "ai": [
+              "systemctl, Tags & AI Constraints"
+            ],
+            "project": [
+              "Code Refactoring & PEP8 Engine"
+            ],
+            "git": [],
+            "revision": []
+          }
+        },
+        {
+          "id": "day024",
+          "title": "Architecture, Binary Search & ACID",
+          "status": "in-progress",
+          "subjects": {
+            "python": [
+              "File & Project Architecture"
+            ],
+            "dsa": [
+              "LC 704 - Binary Search"
+            ],
+            "sql": [
+              "Transactions (ACID)"
+            ],
+            "ai": [
+              "Open Source & Regex Generation"
+            ],
+            "project": [
+              "Project Template Generator & CLI Tool"
+            ],
+            "git": [],
+            "revision": []
+          }
+        },
+        {
+          "id": "day025",
+          "title": "Packaging, LC 74, Normalization & cron",
+          "status": "in-progress",
+          "subjects": {
+            "python": [
+              "Project Structure & Packaging"
+            ],
+            "dsa": [
+              "LC 74 - Search a 2D Matrix"
+            ],
+            "sql": [
+              "Database Normalization"
+            ],
+            "ai": [
+              "cron Jobs, GitHub Flow & AI Docs"
+            ],
+            "project": [
+              "Markdown Generator & Documentation Tool"
+            ],
+            "git": [],
+            "revision": []
+          }
+        },
+        {
+          "id": "day026",
+          "title": "Python Review, Koko & Mega Prompt",
+          "status": "in-progress",
+          "subjects": {
+            "python": [
+              "Final Python & Core Concepts Review"
+            ],
+            "dsa": [
+              "LC 875 - Koko Eating Bananas"
+            ],
+            "sql": [
+              "Advanced SQL & Complex Joins"
+            ],
+            "ai": [
+              "Linux Review, PR Workflow & Mega Prompt"
+            ],
+            "project": [
+              "Mini CLI Framework & Advanced Engine"
+            ],
+            "git": [],
+            "revision": []
+          }
+        },
+        {
+          "id": "day027",
+          "title": "Portfolio, Polish & Revision",
+          "status": "in-progress",
+          "subjects": {
+            "revision": [
+              "Core Concepts & Problem Solving"
+            ],
+            "sql": [
+              "Mock Interview & Advanced Query"
+            ],
+            "git": [
+              "Terminal Challenge & Git Cleanup"
+            ],
+            "ai": [
+              "Ethics, Bias & Prompting Review"
+            ],
+            "project": [
+              "Month 1 Portfolio Consolidation"
+            ],
+            "python": [],
+            "dsa": []
+          }
+        },
+        {
+          "id": "day028",
+          "title": "Month 1 Grand Capstone",
+          "status": "in-progress",
+          "subjects": {
+            "python": [
+              "Logic, OOP & Debugging Test"
+            ],
+            "dsa": [
+              "Timed Problem Solving"
+            ],
+            "sql": [
+              "25-Query Challenge"
+            ],
+            "ai": [
+              "Terminal & Mega Prompting"
+            ],
+            "project": [
+              "CLI AI Assistant"
+            ],
+            "git": [],
+            "revision": []
+          }
+        },
+        {
+          "id": "day029",
+          "title": "Generators & Sliding Window",
+          "status": "in-progress",
+          "subjects": {
+            "python": [
+              "Advanced Generators & Iterators"
+            ],
+            "dsa": [
+              "Sliding Window Pattern"
+            ],
+            "sql": [
+              "Transactions & Concurrency"
+            ],
+            "ai": [
+              "Networking, ufw & Function Calling"
+            ],
+            "project": [
+              "Stream Processor & CLI"
+            ],
+            "git": [],
+            "revision": []
+          }
+        },
+        {
+          "id": "day030",
+          "title": "Decorators & Indexing",
+          "status": "in-progress",
+          "subjects": {
+            "python": [
+              "Decorators & Higher-Order Functions"
+            ],
+            "dsa": [
+              "LC 3 - Longest Substring"
+            ],
+            "sql": [
+              "Advanced Indexing & Tuning"
+            ],
+            "ai": [
+              "Tuning, Worktrees & Embeddings"
+            ],
+            "project": [
+              "Log Alerting & Vector CLI"
+            ],
+            "git": [],
+            "revision": []
+          }
+        },
+        {
+          "id": "day031",
+          "title": "Asyncio, Full-Text & Systemd",
+          "status": "in-progress",
+          "subjects": {
+            "python": [
+              "Asyncio & Asynchronous Programming"
+            ],
+            "dsa": [
+              "LC 424 - Character Replacement"
+            ],
+            "sql": [
+              "PostgreSQL Full-Text Search"
+            ],
+            "ai": [
+              "Systemd Services & Prompt Chaining"
+            ],
+            "project": [
+              "Async Web Scraper & Text Search"
+            ],
+            "git": [],
+            "revision": []
+          }
+        }
+      ]
+    }
+  ]
+}

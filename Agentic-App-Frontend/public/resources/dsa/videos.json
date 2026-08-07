@@ -1,0 +1,10 @@
+{
+  "videos": {
+    "dsa_vid_001": {
+      "id": "dsa_vid_001",
+      "youtubeId": "8hly31xKli0",
+      "title": "Arrays Intro",
+      "duration": "20 min"
+    }
+  }
+}

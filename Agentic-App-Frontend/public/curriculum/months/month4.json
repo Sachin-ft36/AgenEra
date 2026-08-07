@@ -1,0 +1,427 @@
+{
+  "id": "month04",
+  "title": "AI & Machine Learning",
+  "duration": "28 Days",
+  "weeks": [
+    {
+      "id": "week13",
+      "title": "Upcoming Phase",
+      "progress": 0,
+      "days": [
+        {
+          "id": "day088",
+          "title": "Upcoming Concept",
+          "status": "locked",
+          "subjects": {
+            "python": [],
+            "dsa": [],
+            "sql": [],
+            "ai": [],
+            "project": [],
+            "git": [],
+            "revision": []
+          }
+        },
+        {
+          "id": "day089",
+          "title": "Upcoming Concept",
+          "status": "locked",
+          "subjects": {
+            "python": [],
+            "dsa": [],
+            "sql": [],
+            "ai": [],
+            "project": [],
+            "git": [],
+            "revision": []
+          }
+        },
+        {
+          "id": "day090",
+          "title": "Upcoming Concept",
+          "status": "locked",
+          "subjects": {
+            "python": [],
+            "dsa": [],
+            "sql": [],
+            "ai": [],
+            "project": [],
+            "git": [],
+            "revision": []
+          }
+        },
+        {
+          "id": "day091",
+          "title": "Upcoming Concept",
+          "status": "locked",
+          "subjects": {
+            "python": [],
+            "dsa": [],
+            "sql": [],
+            "ai": [],
+            "project": [],
+            "git": [],
+            "revision": []
+          }
+        },
+        {
+          "id": "day092",
+          "title": "Upcoming Concept",
+          "status": "locked",
+          "subjects": {
+            "python": [],
+            "dsa": [],
+            "sql": [],
+            "ai": [],
+            "project": [],
+            "git": [],
+            "revision": []
+          }
+        },
+        {
+          "id": "day093",
+          "title": "Upcoming Concept",
+          "status": "locked",
+          "subjects": {
+            "python": [],
+            "dsa": [],
+            "sql": [],
+            "ai": [],
+            "project": [],
+            "git": [],
+            "revision": []
+          }
+        },
+        {
+          "id": "day094",
+          "title": "Upcoming Concept",
+          "status": "locked",
+          "subjects": {
+            "python": [],
+            "dsa": [],
+            "sql": [],
+            "ai": [],
+            "project": [],
+            "git": [],
+            "revision": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "week14",
+      "title": "Upcoming Phase",
+      "progress": 0,
+      "days": [
+        {
+          "id": "day095",
+          "title": "Upcoming Concept",
+          "status": "locked",
+          "subjects": {
+            "python": [],
+            "dsa": [],
+            "sql": [],
+            "ai": [],
+            "project": [],
+            "git": [],
+            "revision": []
+          }
+        },
+        {
+          "id": "day096",
+          "title": "Upcoming Concept",
+          "status": "locked",
+          "subjects": {
+            "python": [],
+            "dsa": [],
+            "sql": [],
+            "ai": [],
+            "project": [],
+            "git": [],
+            "revision": []
+          }
+        },
+        {
+          "id": "day097",
+          "title": "Upcoming Concept",
+          "status": "locked",
+          "subjects": {
+            "python": [],
+            "dsa": [],
+            "sql": [],
+            "ai": [],
+            "project": [],
+            "git": [],
+            "revision": []
+          }
+        },
+        {
+          "id": "day098",
+          "title": "Upcoming Concept",
+          "status": "locked",
+          "subjects": {
+            "python": [],
+            "dsa": [],
+            "sql": [],
+            "ai": [],
+            "project": [],
+            "git": [],
+            "revision": []
+          }
+        },
+        {
+          "id": "day099",
+          "title": "Upcoming Concept",
+          "status": "locked",
+          "subjects": {
+            "python": [],
+            "dsa": [],
+            "sql": [],
+            "ai": [],
+            "project": [],
+            "git": [],
+            "revision": []
+          }
+        },
+        {
+          "id": "day100",
+          "title": "Upcoming Concept",
+          "status": "locked",
+          "subjects": {
+            "python": [],
+            "dsa": [],
+            "sql": [],
+            "ai": [],
+            "project": [],
+            "git": [],
+            "revision": []
+          }
+        },
+        {
+          "id": "day101",
+          "title": "Upcoming Concept",
+          "status": "locked",
+          "subjects": {
+            "python": [],
+            "dsa": [],
+            "sql": [],
+            "ai": [],
+            "project": [],
+            "git": [],
+            "revision": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "week15",
+      "title": "Upcoming Phase",
+      "progress": 0,
+      "days": [
+        {
+          "id": "day102",
+          "title": "Upcoming Concept",
+          "status": "locked",
+          "subjects": {
+            "python": [],
+            "dsa": [],
+            "sql": [],
+            "ai": [],
+            "project": [],
+            "git": [],
+            "revision": []
+          }
+        },
+        {
+          "id": "day103",
+          "title": "Upcoming Concept",
+          "status": "locked",
+          "subjects": {
+            "python": [],
+            "dsa": [],
+            "sql": [],
+            "ai": [],
+            "project": [],
+            "git": [],
+            "revision": []
+          }
+        },
+        {
+          "id": "day104",
+          "title": "Upcoming Concept",
+          "status": "locked",
+          "subjects": {
+            "python": [],
+            "dsa": [],
+            "sql": [],
+            "ai": [],
+            "project": [],
+            "git": [],
+            "revision": []
+          }
+        },
+        {
+          "id": "day105",
+          "title": "Upcoming Concept",
+          "status": "locked",
+          "subjects": {
+            "python": [],
+            "dsa": [],
+            "sql": [],
+            "ai": [],
+            "project": [],
+            "git": [],
+            "revision": []
+          }
+        },
+        {
+          "id": "day106",
+          "title": "Upcoming Concept",
+          "status": "locked",
+          "subjects": {
+            "python": [],
+            "dsa": [],
+            "sql": [],
+            "ai": [],
+            "project": [],
+            "git": [],
+            "revision": []
+          }
+        },
+        {
+          "id": "day107",
+          "title": "Upcoming Concept",
+          "status": "locked",
+          "subjects": {
+            "python": [],
+            "dsa": [],
+            "sql": [],
+            "ai": [],
+            "project": [],
+            "git": [],
+            "revision": []
+          }
+        },
+        {
+          "id": "day108",
+          "title": "Upcoming Concept",
+          "status": "locked",
+          "subjects": {
+            "python": [],
+            "dsa": [],
+            "sql": [],
+            "ai": [],
+            "project": [],
+            "git": [],
+            "revision": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "week16",
+      "title": "Upcoming Phase",
+      "progress": 0,
+      "days": [
+        {
+          "id": "day109",
+          "title": "Upcoming Concept",
+          "status": "locked",
+          "subjects": {
+            "python": [],
+            "dsa": [],
+            "sql": [],
+            "ai": [],
+            "project": [],
+            "git": [],
+            "revision": []
+          }
+        },
+        {
+          "id": "day110",
+          "title": "Upcoming Concept",
+          "status": "locked",
+          "subjects": {
+            "python": [],
+            "dsa": [],
+            "sql": [],
+            "ai": [],
+            "project": [],
+            "git": [],
+            "revision": []
+          }
+        },
+        {
+          "id": "day111",
+          "title": "Upcoming Concept",
+          "status": "locked",
+          "subjects": {
+            "python": [],
+            "dsa": [],
+            "sql": [],
+            "ai": [],
+            "project": [],
+            "git": [],
+            "revision": []
+          }
+        },
+        {
+          "id": "day112",
+          "title": "Upcoming Concept",
+          "status": "locked",
+          "subjects": {
+            "python": [],
+            "dsa": [],
+            "sql": [],
+            "ai": [],
+            "project": [],
+            "git": [],
+            "revision": []
+          }
+        },
+        {
+          "id": "day113",
+          "title": "Upcoming Concept",
+          "status": "locked",
+          "subjects": {
+            "python": [],
+            "dsa": [],
+            "sql": [],
+            "ai": [],
+            "project": [],
+            "git": [],
+            "revision": []
+          }
+        },
+        {
+          "id": "day114",
+          "title": "Upcoming Concept",
+          "status": "locked",
+          "subjects": {
+            "python": [],
+            "dsa": [],
+            "sql": [],
+            "ai": [],
+            "project": [],
+            "git": [],
+            "revision": []
+          }
+        },
+        {
+          "id": "day115",
+          "title": "Upcoming Concept",
+          "status": "locked",
+          "subjects": {
+            "python": [],
+            "dsa": [],
+            "sql": [],
+            "ai": [],
+            "project": [],
+            "git": [],
+            "revision": []
+          }
+        }
+      ]
+    }
+  ]
+}

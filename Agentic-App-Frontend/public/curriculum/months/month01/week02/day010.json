@@ -1,0 +1,231 @@
+{
+  "id": "Day-010",
+  "title": "Day 010: Modules, LC Group Anagrams & INNER JOIN",
+  "missions": [
+    {
+      "id": "python_mission",
+      "title": "Python Foundation",
+      "subtitle": "Modules & Imports",
+      "icon": "python",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Modules & Importing Standard Library",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "Python Tutorial for Beginners 12: Modules (Corey Schafer)",
+              "concept": "Easy usage of Python built-in modules (math, os, sys), importing custom files, and import vs from ... import ....",
+              "youtubeId": "CqvZ3vGoGs0"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "30:00",
+          "provider": "W3Schools",
+          "content": "## Official Resources\n- [Python Modules (W3Schools)](https://www.w3schools.com/python/python_modules.asp)\n\n---\n\n## What is a Module?\n\nConsider a module to be the same as a code library.\nA file containing a set of functions you want to include in your application.\n\n### Create and Use a Module\nTo create a module just save the code you want in a file with the file extension `.py`.\nTo use the module, we use the `import` statement.\n\n```python\n# mymodule.py\ndef greeting(name):\n  print(\"Hello, \" + name)\n\n# main.py\nimport mymodule\nmymodule.greeting(\"Jonathan\")\n```"
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "30:00",
+          "content": "## 🎯 Objective: Custom Module Creation",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "Create a `math_utils.py` file in your IDE that contains custom functions (e.g. add, subtract, multiply), and import them into another `main.py` file to execute the functions."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dsa_mission",
+      "title": "DSA Mission",
+      "subtitle": "LC 49 - Group Anagrams",
+      "icon": "dsa",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Group Anagrams - LeetCode 49",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "Group Anagrams - LeetCode 49 - Python (NeetCode)",
+              "concept": "To efficiently map groups of strings into anagram categories using Hash Maps and frequency arrays.",
+              "youtubeId": "vSczTbgc8Aj"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "30:00",
+          "provider": "Python.org",
+          "content": "## Official Resources\n- [Python collections - defaultdict (Python.org)](https://docs.python.org/3/library/collections.html#collections.defaultdict)\n\n---\n\n## The `defaultdict` Dictionary\n\nA `defaultdict` works exactly like a normal dictionary, but it is initialized with a function (\"default factory\") that takes no arguments and provides the default value for a nonexistent key.\n\nA `defaultdict` will never raise a `KeyError`.\n\n```python\nfrom collections import defaultdict\n\n# Automatically creates an empty list for missing keys\nanagram_map = defaultdict(list)\nanagram_map['aet'].append('eat')\nanagram_map['aet'].append('tea')\n```"
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "45:00",
+          "content": "## 🎯 Objective: Group Anagrams Problem",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "**Problem: Merge Two Sorted Lists (LeetCode 21)**\n\nYou are given the heads of two sorted linked lists `list1` and `list2`.\n\nMerge the two lists into one sorted list. The list should be made by splicing together the nodes of the first two lists.\n\nReturn the head of the merged linked list.\n\n---\n\n### Setup Script\n```python\n# Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\nclass Solution:\n    def mergeTwoLists(self, list1: Optional[ListNode], list2: Optional[ListNode]) -> Optional[ListNode]:\n        # Write your code here\n        pass\n```\n\n---\n\n### Example 1\n> **Input:** `list1 = [1,2,4], list2 = [1,3,4]`\n> \n> **Output:** `[1,1,2,3,4,4]`\n\n### Constraints\n- The number of nodes in both lists is in the range `[0, 50]`.\n- `-100 <= Node.val <= 100`\n- Both `list1` and `list2` are sorted in non-decreasing order."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sql_mission",
+      "title": "SQL Mission",
+      "subtitle": "pgvector & Vector Databases (The Heart of RAG)",
+      "icon": "database",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "SQL INNER JOIN Tutorial",
+          "time": "45 min",
+          "videos": [
+            {
+              "title": "Supabase Postgres Vector DB Crash Course (aiwithbrandon)",
+              "concept": "Convert text into vector embeddings and perform semantic search using the pgvector extension. This is the core functionality behind RAG (Retrieval-Augmented Generation) systems.",
+              "youtubeId": "cyPZsbO5i5U"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "20:00",
+          "provider": "W3Schools",
+          "content": "## Official Resources\n- [pgvector Documentation](https://github.com/pgvector/pgvector)\n\n---\n\n## Vector Databases & pgvector\n`pgvector` is an open-source extension for PostgreSQL that enables vector similarity search. By storing text embeddings (high-dimensional arrays of floats) in PostgreSQL, you can easily build robust Retrieval-Augmented Generation (RAG) AI applications."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "20:00",
+          "content": "## 🎯 Objective: SQLBolt Lesson on JOINs",
+          "tasks": [
+            {
+              "name": "📝 Problem Challenge",
+              "content": "**Problem: Vector Embeddings**\n\nRun `CREATE EXTENSION vector;` and create a table containing a `vector` datatype column to store LLM embeddings."
+            }
+          ]
+        },
+        {
+          "id": "04",
+          "type": "quiz",
+          "title": "Knowledge Check Quiz",
+          "time": "10:00",
+          "questions": [
+            {
+              "q": "What does an AI Embedding represent?",
+              "options": [
+                "A compressed zip file of an image.",
+                "A mathematical vector (array of numbers) representing the semantic meaning of text.",
+                "A SQL injection attack vector.",
+                "A type of database index."
+              ],
+              "correctOption": 1,
+              "explanation": "Embeddings capture the underlying meaning of text. Texts with similar meanings will have vectors that are mathematically close to each other."
+            },
+            {
+              "q": "Which Postgres extension enables storing and searching vector embeddings?",
+              "options": [
+                "pgcrypto",
+                "postgis",
+                "pgvector",
+                "pg_stat_statements"
+              ],
+              "correctOption": 2,
+              "explanation": "pgvector adds a 'vector' data type and specialized indexes for nearest-neighbor similarity search."
+            },
+            {
+              "q": "What is Semantic Search?",
+              "options": [
+                "Searching for exact keyword matches using LIKE '%word%'.",
+                "Searching for data based on the mathematical proximity of their meanings (vectors).",
+                "Searching through source code syntax.",
+                "Alphabetical sorting."
+              ],
+              "correctOption": 1,
+              "explanation": "Semantic search understands context (e.g., 'dog' and 'puppy' are related) rather than relying on exact word matches."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git_ai_mission",
+      "title": "Linux, Git & AI",
+      "subtitle": "File Permissions, Stash & Extraction",
+      "icon": "ai",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Permissions & Git Stash",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "Linux File Permissions Explained - chmod & chown (NetworkChuck)",
+              "concept": "Linux file permissions (chmod), Git stash for temporarily saving uncommitted changes in Git, and techniques for extracting specific data from unstructured text from LLM.",
+              "youtubeId": "Hbd6_JV5pkE"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "20:00",
+          "provider": "Git-SCM",
+          "content": "## Official Resources\n- [Git Stashing (Git-SCM)](https://git-scm.com/book/en/v2/Git-Tools-Stashing-and-Cleaning)\n\n---\n\n## Stashing and Cleaning\n\nOften, when you've been working on part of your project, things are in a messy state and you want to switch branches for a bit to work on something else.\nThe command `git stash` takes the dirty state of your working directory — that is, your modified tracked files and staged changes — and saves it on a stack of unfinished changes that you can reapply at any time (`git stash pop`)."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "30:00",
+          "content": "## 🎯 Objective: Chmod Permission Test & Git Stash",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "1. Make a script file executable by applying `chmod +x` on the terminal.\n2. Put half-finished code in a repository, use `git stash` to clean the directory, check out in another branch, come back, and resume using `git stash pop`."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "project_mission",
+      "title": "Core Project",
+      "subtitle": "Text Analyzer & Extractor CLI",
+      "icon": "project",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "project",
+          "title": "Text Analyzer & Information Extractor CLI",
+          "time": "2 hr",
+          "projectName": "Text Analyzer Project",
+          "content": "## 🎒 Project: Text Analyst & Information Extractor CLI\n\n### 📋 Requirements\n1. Create a multi-file script using Python's modular structure (`main.py` and text processing modules).\n2. Read a large text file and analyze word frequencies and statistics using Hash Maps (Dictionaries) / `defaultdict`.\n3. Designing an AI prompt that extracts key information (entities, dates, summary) from unstructured text and gives it in clean format.\n4. Do `git stash` to test your half-written code, and when finally completed commit it to Git (`git add .`, `git commit -m \"Day 010: Text Analyst Project completed\"`)."
+        }
+      ]
+    }
+  ]
+}

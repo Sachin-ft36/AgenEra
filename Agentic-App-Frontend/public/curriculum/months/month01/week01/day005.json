@@ -1,0 +1,237 @@
+{
+  "id": "Day-005",
+  "title": "Day 005: Loops, LC Contains Duplicate & Structured JSON Output",
+  "missions": [
+    {
+      "id": "python_mission",
+      "title": "Python Foundation",
+      "subtitle": "Loops - For & While",
+      "icon": "python",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Loops and Iterations",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "Python Tutorial for Beginners 7: Loops and Iterations (Corey Schafer)",
+              "concept": "Using for and while loops to iterate sequences, handling break and continue statements.",
+              "youtubeId": "6iF8Xb7Z3wQ"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "30:00",
+          "provider": "W3Schools",
+          "content": "## Official Resources\n- [Python For Loops (W3Schools)](https://www.w3schools.com/python/python_for_loops.asp)\n- [Python While Loops (W3Schools)](https://www.w3schools.com/python/python_while_loops.asp)\n\n---\n\n## Python Loops\n\nPython has two primitive loop commands:\n- `while` loops\n- `for` loops\n\n### The while Loop\nWith the `while` loop we can execute a set of statements as long as a condition is true.\n\n```python\ni = 1\nwhile i < 6:\n  print(i)\n  i += 1\n```\n\n### The for Loop\nA `for` loop is used for iterating over a sequence (that is either a list, a tuple, a dictionary, a set, or a string).\n\n```python\nfruits = [\"apple\", \"banana\", \"cherry\"]\nfor x in fruits:\n  print(x)\n```"
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "30:00",
+          "content": "## 🎯 Objective: Loops Practice",
+          "tasks": [
+            {
+              "name": "📝 The Challenge",
+              "content": "**Problem: Python Loops Challenge**\n\nTake an integer `N` as input. Use a `for` loop to print the square of each number from 0 to N-1.\n\n---\n\n### Setup Script\n```python\nif __name__ == '__main__':\n    n = int(input(\"Enter a number: \"))\n    for i in range(n):\n        print(i * i)\n```\n\n---\n\n### Example\n> **Input:** `n = 3`\n> \n> **Output:**\n> `0`\n> `1`\n> `4`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dsa_mission",
+      "title": "DSA Mission",
+      "subtitle": "Arrays & Hashing - Contains Duplicate",
+      "icon": "dsa",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Contains Duplicate - LeetCode 217",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "Contains Duplicate - Leetcode 217 - Python (NeetCode)",
+              "concept": "In this video, NeetCode explains how to use a Hash Set to find duplicate numbers in an array with an O(n) time complexity, instead of relying on inefficient O(n^2) nested loops.",
+              "youtubeId": "3OamzN90kPg"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "20:00",
+          "provider": "W3Schools",
+          "content": "## Official Resources\n- [Hashing Data Structure (GeeksforGeeks)](https://www.geeksforgeeks.org/hashing-data-structure/)\n\n---\n\n## Hashing\nHashing is a technique or process of mapping keys, values into the hash table by using a hash function. It is done for faster access to elements."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "40:00",
+          "content": "## 🎯 Objective: Contains Duplicate",
+          "tasks": [
+            {
+              "name": "📝 Problem Challenge",
+              "content": "**Problem: Contains Duplicate (LeetCode 217)**\n\nNavigate directly to LeetCode and apply the `set()` logic in Python to submit an optimal O(n) solution for this problem.",
+              "link": "https://leetcode.com/problems/contains-duplicate/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sql_mission",
+      "title": "SQL Mission",
+      "subtitle": "Advanced Basics (Views & Indexes)",
+      "icon": "database",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "SQL LIMIT Clause",
+          "time": "45 min",
+          "videos": [
+            {
+              "title": "SQL Views (Socratica)",
+              "concept": "Learn how to save long, complex queries as 'Views' so you don't have to rewrite them.",
+              "youtubeId": "Jh_pvk48jHA"
+            },
+            {
+              "title": "SQL Indexes (Socratica)",
+              "concept": "Learn how to apply 'Indexes' to tables to drastically improve search speed.",
+              "youtubeId": "8jU8SrAPn9c"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "20:00",
+          "provider": "W3Schools",
+          "content": "## Official Resources\n- [PostgreSQL Views & Indexes](https://www.postgresql.org/docs/current/tutorial-views.html)\n\n---\n\n## Views & Indexes\n- **VIEW**: A virtual table based on the result-set of an SQL statement. It simplifies complex queries.\n- **INDEX**: A special lookup table that the database search engine can use to speed up data retrieval."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "20:00",
+          "content": "## 🎯 Objective: SQL LIMIT Practice",
+          "tasks": [
+            {
+              "name": "📝 Problem Challenge",
+              "content": "**Problem: Creating Virtual Tables**\n\nWrite a complex `JOIN` query on your local database and save it as a VIEW (`CREATE VIEW my_report AS ...`). Then `SELECT` from it."
+            }
+          ]
+        },
+        {
+          "id": "04",
+          "type": "quiz",
+          "title": "Knowledge Check Quiz",
+          "time": "10:00",
+          "questions": [
+            {
+              "q": "What is the primary purpose of an SQL Index?",
+              "options": [
+                "To automatically back up the database.",
+                "To speed up data retrieval operations.",
+                "To enforce foreign key constraints.",
+                "To create virtual tables."
+              ],
+              "correctOption": 1,
+              "explanation": "Indexes work like an index in a book, allowing the DB to find data without scanning every single row."
+            },
+            {
+              "q": "What is an SQL View?",
+              "options": [
+                "A physical copy of a table.",
+                "A GUI application for the database.",
+                "A virtual table based on the result-set of an SQL statement.",
+                "An automated trigger."
+              ],
+              "correctOption": 2,
+              "explanation": "Views store the query logic, not the data itself. They act exactly like tables when queried."
+            },
+            {
+              "q": "Can creating too many indexes be a bad thing?",
+              "options": [
+                "No, more indexes always mean faster performance.",
+                "Yes, because indexes take up disk space and slow down INSERT/UPDATE operations.",
+                "No, they only take up RAM temporarily.",
+                "Yes, because they corrupt the data."
+              ],
+              "correctOption": 1,
+              "explanation": "Every time a row is inserted or updated, all associated indexes must also be updated, which adds write latency."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git_ai_mission",
+      "title": "Linux, Git & AI",
+      "subtitle": "Structured JSON Output & Commands",
+      "icon": "ai",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Git Switch & Linux Commands",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "Git Checkout & Switch Explained (freeCodeCamp)",
+              "concept": "Linux commands (find, history) and how to switch between Git branches (git checkout / git switch).",
+              "youtubeId": "Uszj_k0DGsg"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "20:00",
+          "provider": "OpenAI Docs",
+          "content": "## Official Resources\n- [OpenAI Guide - JSON Mode / Structured Outputs](https://platform.openai.com/docs/guides/structured-outputs)\n\n---\n\n## Structured JSON Outputs\n\nWhen building AI applications, you often want the AI model to output data in a structured format like JSON so your code can easily parse it.\n\nYou can use \"JSON mode\" or explicit system instructions to guarantee the LLM responds only in valid JSON, allowing seamless integration with traditional software systems."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "30:00",
+          "content": "## 🎯 Objective: Structured Output Prompting & Git Switch",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "1. Try `git switch` command in Terminal.\n2. Prompt LLM (ChatGPT/Claude) to return the response in pure valid JSON schema format and test it."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "project_mission",
+      "title": "Core Project",
+      "subtitle": "Number Guess Game",
+      "icon": "project",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "project",
+          "title": "Number Guess Game",
+          "time": "2 hr",
+          "projectName": "Number Guess Game",
+          "content": "## 🎒 Project: Number Guess Game\n\n### 📋 Requirements\n1. Generate a random number between 1 to 100 by importing the `random` module in Python.\n2. Take the guesses from the user using `while` loop and check whether the guess is high or low using `if-else`.\n3. By tracking the user's total attempts and saving the score record when the game is won.\n4. Commit your code to Git (`git add .`, `git commit -m \"Day 005: Number Guess Game completed\"`)."
+        }
+      ]
+    }
+  ]
+}

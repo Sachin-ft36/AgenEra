@@ -1,0 +1,22 @@
+{
+  "docs": {
+    "python_doc_intro": {
+      "id": "python_doc_intro",
+      "type": "official",
+      "title": "Using Python as a Calculator",
+      "url": "https://docs.python.org/3/tutorial/introduction.html#using-python-as-a-calculator"
+    },
+    "python_doc_variables": {
+      "id": "python_doc_variables",
+      "type": "learn",
+      "title": "Python Variables",
+      "url": "https://www.w3schools.com/python/python_variables.asp"
+    },
+    "python_doc_strings": {
+      "id": "python_doc_strings",
+      "type": "official",
+      "title": "Python Strings",
+      "url": "https://docs.python.org/3/tutorial/introduction.html#strings"
+    }
+  }
+}

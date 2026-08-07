@@ -1,0 +1,190 @@
+{
+  "id": "Day-018",
+  "title": "Day 018: Polymorphism, Stacks & PK/FK",
+  "missions": [
+    {
+      "id": "python_mission",
+      "title": "Python Foundation",
+      "subtitle": "Polymorphism & Duck Typing",
+      "icon": "python",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "OOP - Polymorphism",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "Python OOP - Polymorphism (Corey Schafer)",
+              "concept": "To execute different behaviors using the same method name in different classes (Polymorphism and Duck Typing).",
+              "youtubeId": "RSl87lqOXDE"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "30:00",
+          "provider": "W3Schools",
+          "content": "## Official Resources\n- [Python Polymorphism (W3Schools)](https://www.w3schools.com/python/python_polymorphism.asp)\n\n---\n\n## Python Polymorphism\nThe word \"polymorphism\" means \"many forms\", and in programming it refers to methods/functions/operators with the same name that can be executed on many objects or classes.\n\n### Class Polymorphism\nPolymorphism is often used in Class methods, where we can have multiple classes with the same method name. For example, say we have three classes: `Car`, `Boat`, and `Plane`, and they all have a method called `move()`:"
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "30:00",
+          "content": "## 🎯 Objective: Polymorphic Shape Area Calculator",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "**Problem: Polymorphism in Action**\n\nCreate `Circle` and `Square` classes, both containing an `area()` method. Put both objects in a list and calculate their areas using a single loop.\n\n---\n\n### Setup Script\n```python\nimport math\n\nclass Circle:\n    def __init__(self, radius: float):\n        self.radius = radius\n    def area(self) -> float:\n        return math.pi * (self.radius ** 2)\n\nclass Square:\n    def __init__(self, side: float):\n        self.side = side\n    def area(self) -> float:\n        return self.side ** 2\n\nshapes = [Circle(5), Square(4)]\nfor shape in shapes:\n    print(shape.area())\n```\n\n---\n\n> 💡 **Pro Tip:** Python uses 'Duck Typing'. As long as the object has an `area()` method, the loop won't crash!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dsa_mission",
+      "title": "DSA Mission",
+      "subtitle": "Stack Data Structure Intro",
+      "icon": "dsa",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Stack Data Structure - LIFO Principle",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "Stack Data Structure - LIFO Principle & Operations (FreeCodeCamp)",
+              "concept": "Implementing Last-In-First-Out (LIFO) data structure, and performing push, pop, peak operations in O(1) time.",
+              "youtubeId": "F1F2imiOJfk"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "30:00",
+          "provider": "GeeksforGeeks",
+          "content": "## Official Resources\n- [Stack Data Structure (GeeksforGeeks)](https://www.geeksforgeeks.org/stack-data-structure/)\n\n---\n\n## Stack Data Structure\n\nA Stack is a linear data structure that follows a particular order in which the operations are performed. The order may be LIFO (Last In First Out).\nMain operations:\n- **Push**: Adds an item in the stack.\n- **Pop**: Removes an item from the stack.\n- **Peek/Top**: Returns the top element of the stack."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "45:00",
+          "content": "## 🎯 Objective: Manual Stack Implementation using Lists",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "**Problem: Implement a Stack Class**\n\nUsing a Python `list`, create a `Stack` class that has `push()`, `pop()`, `peek()`, and `is_empty()` methods. All these methods should operate in **O(1)** time.\n\n---\n\n### Setup Script\n```python\nclass Stack:\n    def __init__(self):\n        self.items = []\n        \n    def push(self, item):\n        pass\n        \n    def pop(self):\n        pass\n        \n    def peek(self):\n        pass\n        \n    def is_empty(self) -> bool:\n        pass\n```\n\n---\n\n### Constraints\n- Ensure `pop()` raises an exception if the stack is empty."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sql_mission",
+      "title": "SQL Mission",
+      "subtitle": "Primary Key & Foreign Key",
+      "icon": "database",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "SQL Primary and Foreign Key",
+          "time": "45 min",
+          "videos": [
+            {
+              "title": "SQL Primary Key and Foreign Key Explained (Programming with Mosh)",
+              "concept": "Using Primary Key and Foreign Key constraints to maintain relational integrity between tables.",
+              "youtubeId": "7S_tz1z_5vk"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "20:00",
+          "provider": "W3Schools",
+          "content": "## Official Resources\n- [SQL Foreign Key (W3Schools)](https://www.w3schools.com/sql/sql_foreignkey.asp)\n\n---\n\n## Relational Links\n\nThe `FOREIGN KEY` constraint is used to prevent actions that would destroy links between tables.\nA `FOREIGN KEY` is a field in one table, that refers to the `PRIMARY KEY` in another table.\n\nThe table with the foreign key is called the child table, and the table with the primary key is called the referenced or parent table."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "20:00",
+          "content": "## 🎯 Objective: SQLBolt Relational Mapping Lab",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "**Problem: SQLBolt Relational Mapping Lab**\n\nWork on more complex queries mapping relational data using aggregation.\n\n---\n\n### Setup Script\n```sql\n-- Use the Movies and BoxOffice schema\n-- 1. Find the total domestic and international sales that can be attributed to each director\n-- 2. Find the total domestic sales per movie\n```"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git_ai_mission",
+      "title": "Linux, Git & AI",
+      "subtitle": "Networking, Code Review & Context Windows",
+      "icon": "ai",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Linux Networking & Context Windows",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "Linux Networking Basics - ip, ping, netstat (NetworkChuck)",
+              "concept": "Linux networking commands (ping, ip a), peer code reviews on GitHub, and understanding the limitations of the LLM's 'Context Window'.",
+              "youtubeId": "h_yqXzX_o6o"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "20:00",
+          "provider": "GitHub",
+          "content": "## Official Resources\n- [About Pull Request Reviews (GitHub Docs)](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews)\n\n---\n\n## The Context Window\n\nIn Large Language Models, the \"Context Window\" is the maximum amount of text (measured in tokens) the model can process at once. If you paste a 10,000-line codebase into an AI prompt, it may forget earlier instructions or truncate output. Always optimize your prompts by passing only relevant code snippets."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "30:00",
+          "content": "## 🎯 Objective: Network Diagnostic & Context Optimization",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "**Problem: Networking & Context Compression**\n\nCheck network health and practice AI prompt engineering.\n\n---\n\n### Tasks\n1. Check the network state by running `ping google.com` and `ipconfig` (or `ip a`) on the terminal.\n2. **AI Task:** Practice compressing a large block of text by prompting the LLM: `\"Extract only the key bullet points from the text below, maintaining 100% factual accuracy.\"`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "project_mission",
+      "title": "Core Project",
+      "subtitle": "Shape Calculator & Polymorphic Engine",
+      "icon": "project",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "project",
+          "title": "Shape Calculator CLI & Polymorphic Engine",
+          "time": "2 hr",
+          "projectName": "Shape Calculator Project",
+          "content": "## 🎒 Project: Shape Calculator CLI & Polymorphic Engine\n\n### 📋 Requirements\n1. Create a shape calculation system using Python OOP Polymorphism to calculate `area()`/`perimeter()` of different geometric shapes (`Circle`, `Rectangle`, `Triangle`).\n2. Using **Stack** data structure (using lists) to track (`push` / `pop`) the user's calculation history so that other features can be implemented.\n3. With Relational database schema design (dummy schema print) store the calculated records with `Primary Key` and `Foreign Key`.\n4. Merge your code on GitHub after PR review (get it reviewed by a friend or approve it yourself) (`git add .`, `git commit -m \"Day 018: Shape Calculator Project completed\"`)."
+        }
+      ]
+    }
+  ]
+}

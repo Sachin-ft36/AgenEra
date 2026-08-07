@@ -1,0 +1,71 @@
+{
+  "phases": [
+    {
+      "id": "phase-1",
+      "title": "Phase 1: Foundation",
+      "months": [
+        {
+          "id": "month-1",
+          "title": "Month 1: The Core",
+          "weeks": [
+            {
+              "id": "week-1",
+              "title": "Week 1: Fundamentals",
+              "days": [
+                {
+                  "id": "Day-001",
+                  "title": "Day 001",
+                  "mission": {
+                    "goal_title": "Today you will learn Variables, Strings and Arrays.",
+                    "estimated_time": "5 Hours",
+                    "difficulty": "Beginner",
+                    "xp_reward": 250
+                  },
+                  "schedule": [
+                    { "time": "07:00–08:30", "subject": "Python" },
+                    { "time": "08:45–09:45", "subject": "DSA" },
+                    { "time": "10:00–10:30", "subject": "Git" },
+                    { "time": "10:30–11:15", "subject": "SQL" },
+                    { "time": "11:30–01:00", "subject": "Project" },
+                    { "time": "02:00–02:30", "subject": "Revision" }
+                  ],
+                  "videos": [
+                    { "id": "kCc8FmEb1nY", "title": "Intro to Python & Variables", "duration": "45:00" },
+                    { "id": "W8KRzm-HUcc", "title": "Understanding Arrays/Lists", "duration": "22:15" }
+                  ],
+                  "documentation": {
+                    "title": "Python Basics (Ch 1-3)",
+                    "estimated_time": "30 mins",
+                    "content": "# Python Basics\n\nVariables are used to store data.\n\n## Strings\nStrings are text surrounded by quotes. Example: `name = \"Agentic AI\"`\n\n## Arrays\nIn Python, arrays are called Lists. Example: `fruits = [\"apple\", \"banana\"]`"
+                  },
+                  "interactive_practice": [
+                    { "title": "Exercism", "description": "Python track: Basics", "link": "#" },
+                    { "title": "SQLBolt", "description": "Lesson 1: SELECT queries", "link": "#" }
+                  ],
+                  "coding_practice": [
+                    { "id": "cp1", "title": "Print & Variables", "default_code": "# Create a variable name='Agentic' and print it\n" }
+                  ],
+                  "dsa": [
+                    { "id": "lc1", "title": "1. Two Sum", "difficulty": "Easy", "topic": "Arrays", "description": "Given an array of integers nums and an integer target, return indices of the two numbers such that they add up to target.\n\n**Example:**\nInput: nums = [2,7,11,15], target = 9\nOutput: [0,1]" }
+                  ],
+                  "project": {
+                    "goal": "Build a CLI Student Directory",
+                    "folder_structure": "project/\n ├── main.py\n └── utils.py",
+                    "requirements": "1. Store student names in a list.\n2. Add a new student via input.\n3. Print all students.",
+                    "bonus": "Allow removing a student."
+                  },
+                  "revision": "## Quick Summary\n- `x = 5` creates an integer.\n- `name = 'John'` creates a string.\n- `nums = [1, 2, 3]` creates a list (array).\n- Comments start with `#`.",
+                  "interview_questions": [
+                    { "level": "Beginner", "question": "What is a dynamically typed language?", "answer": "Types are checked during execution, not compilation. You don't need to declare types explicitly in Python." },
+                    { "level": "Intermediate", "question": "How are lists implemented in Python under the hood?", "answer": "They are dynamic arrays, which means they can grow and shrink in size automatically." }
+                  ],
+                  "homework": "### Extra Challenge\nOptional: Write a script that reverses a string without using the built-in `[::-1]` trick (try using a loop)."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

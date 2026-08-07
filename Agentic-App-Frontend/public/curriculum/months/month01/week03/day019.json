@@ -1,0 +1,190 @@
+{
+  "id": "Day-019",
+  "title": "Day 019: Packages, LC Valid Parentheses & DB Design",
+  "missions": [
+    {
+      "id": "python_mission",
+      "title": "Python Foundation",
+      "subtitle": "Modules & Packages",
+      "icon": "python",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Modules and Packages",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "Python Tutorials - Modules and Packages (Corey Schafer)",
+              "concept": "Python packages structure (__init__.py), modular code organization, and importing functions across multi-folder directory hierarchies.",
+              "youtubeId": "CqvZ3vGoGs0"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "30:00",
+          "provider": "Python.org",
+          "content": "## Official Resources\n- [Python Packages (Python.org)](https://docs.python.org/3/tutorial/modules.html#packages)\n\n---\n\n## Packages\n\nPackages are a way of structuring Python's module namespace by using \"dotted module names\". For example, the module name `A.B` designates a submodule named `B` in a package named `A`.\n\nThe `__init__.py` files are required to make Python treat directories containing the file as packages. In the simplest case, `__init__.py` can just be an empty file."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "30:00",
+          "content": "## 🎯 Objective: Package Directory Structuring",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "**Problem: Custom Python Packages**\n\nCreate a custom package folder (`my_package/`), place an `__init__.py` file in it, and create some utility modules. Execute the functions from outside the package.\n\n---\n\n### Directory Structure\n```text\nmain.py\nmy_package/\n  ├── __init__.py\n  └── math_utils.py\n```\n\n### Setup Script (main.py)\n```python\nfrom my_package.math_utils import add_numbers\n\nprint(add_numbers(10, 20))\n```\n\n---\n\n> 💡 **Pro Tip:** The `__init__.py` file tells Python that the directory should be treated as a package!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dsa_mission",
+      "title": "DSA Mission",
+      "subtitle": "LC 20 - Valid Parentheses",
+      "icon": "dsa",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Valid Parentheses - LeetCode 20",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "Valid Parentheses - LeetCode 20 - Python (NeetCode)",
+              "concept": "Validating opening and closing brackets matching in O(N) time complexity using Stack data structure.",
+              "youtubeId": "WTzjTskDFMg"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "30:00",
+          "provider": "Python.org",
+          "content": "## Official Resources\n- [Python List as Stack (Python.org)](https://docs.python.org/3/tutorial/datastructures.html#using-lists-as-stacks)\n\n---\n\n## Using Lists as Stacks\n\nThe list methods make it very easy to use a list as a stack, where the last element added is the first element retrieved (LIFO).\nTo add an item to the top of the stack, use `append()`.\nTo retrieve an item from the top of the stack, use `pop()` without an explicit index."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "45:00",
+          "content": "## 🎯 Objective: Valid Parentheses Problem",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "**Problem: Valid Parentheses (LeetCode 20)**\n\nGiven a string `s` containing just the characters `'('`, `')'`, `'{'`, `'}'`, `'['` and `']'`, determine if the input string is valid.\n\nAn input string is valid if:\n1. Open brackets must be closed by the same type of brackets.\n2. Open brackets must be closed in the correct order.\n3. Every close bracket has a corresponding open bracket of the same type.\n\n---\n\n### Setup Script\n```python\nclass Solution:\n    def isValid(self, s: str) -> bool:\n        # Write your code here\n        pass\n```\n\n---\n\n### Example 1\n> **Input:** `s = \"()\"`\n> \n> **Output:** `true`\n\n### Example 2\n> **Input:** `s = \"()[]{}\"`\n> \n> **Output:** `true`\n\n### Example 3\n> **Input:** `s = \"(]\"`\n> \n> **Output:** `false`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sql_mission",
+      "title": "Database Design",
+      "subtitle": "Relational Schema Architecture",
+      "icon": "database",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Database Design Course",
+          "time": "45 min",
+          "videos": [
+            {
+              "title": "Database Design Course - Learn how to design a relational database (FreeCodeCamp)",
+              "concept": "Entities, attributes, normalization, and relational database schema mapping (1:1, 1:N, M:N).",
+              "youtubeId": "ztHopE5Wnpc"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "20:00",
+          "provider": "PostgreSQL",
+          "content": "## Official Resources\n- [PostgreSQL Tutorial - Database Concepts](https://www.postgresql.org/docs/current/tutorial-start.html)\n\n---\n\n## Relational Schema Design\n\nDesigning a database requires identifying Entities (Tables) and their attributes (Columns).\n- **One-to-One (1:1):** User to User Profile.\n- **One-to-Many (1:N):** User to multiple Orders.\n- **Many-to-Many (M:N):** Students to Classes (requires a mapping table)."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "20:00",
+          "content": "## 🎯 Objective: Relational ER Diagram Design",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "**Problem: Relational Schema Design**\n\nDesign the relational schema of a `users`, `products`, and `orders` table and map the foreign key dependencies.\n\n---\n\n### Setup Script\n```sql\nCREATE TABLE Users (id SERIAL PRIMARY KEY, name VARCHAR(100));\nCREATE TABLE Products (id SERIAL PRIMARY KEY, price DECIMAL);\n\n-- Design the Orders table below to link Users and Products:\nCREATE TABLE Orders (\n  id SERIAL PRIMARY KEY,\n  user_id INTEGER REFERENCES Users(id),\n  product_id INTEGER REFERENCES Products(id)\n);\n```"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git_ai_mission",
+      "title": "Linux, Git & AI",
+      "subtitle": "SSH Workflow & Token Optimization",
+      "icon": "ai",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "SSH Config & AI Token Optimization",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "SSH Config & Remote Workflow Mastery (NetworkChuck)",
+              "concept": "SSH configuration file management, Git release workflows (git tag / GitHub releases), and LLM token optimization techniques (reducing payload sizes).",
+              "youtubeId": "gLDZu5Q9LGs"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "20:00",
+          "provider": "OpenAI Docs",
+          "content": "## Official Resources\n- [Prompt Engineering - Token Optimization (OpenAI Docs)](https://platform.openai.com/docs/guides/prompt-engineering)\n\n---\n\n## Token Optimization\n\nLanguage models read text in chunks called tokens. Because APIs charge per token and have max token limits, sending 500 lines of unneeded boilerplate code is wasteful.\nAlways truncate payloads and remove unnecessary logs, empty spaces, or unneeded methods before prompting the AI."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "30:00",
+          "content": "## 🎯 Objective: SSH Config Setup & Token Reduction",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "**Problem: SSH Configs & Context Windows**\n\nOptimize SSH logins and understand LLM token limits.\n\n---\n\n### Tasks\n1. Configure the `~/.ssh/config` file on your local system (Host, HostName, User, IdentityFile) so that you can login quickly using just `ssh my-server`.\n2. **AI Task:** Practice manual truncation of an extremely large context prompt. Monitor how the LLM starts 'forgetting' details when the context limit is breached."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "project_mission",
+      "title": "Core Project",
+      "subtitle": "Modular CLI & Database Schema Manager",
+      "icon": "project",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "project",
+          "title": "Modular CLI & Database Schema Manager",
+          "time": "2 hr",
+          "projectName": "Modular CLI Project",
+          "content": "## 🎒 Project: Modular CLI & Database Schema Manager\n\n### 📋 Requirements\n1. Build a clean, production-style modular CLI application structure using Python packages (`my_package/`) and sub-modules (`__init__.py`).\n2. Implement CLI input history or command `undo`/`redo` features using Stack data structure (Lists).\n3. According to your relational database design, SQL query strings (schema scripts) are written into a file that defines the structure for persisting application states.\n4. Optimize your codebase and commit it to GitHub and push version `v0.3.0` to the remote repo through the new tag-release workflow (`git push origin main --tags`)."
+        }
+      ]
+    }
+  ]
+}

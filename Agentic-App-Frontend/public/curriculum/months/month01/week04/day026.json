@@ -1,0 +1,190 @@
+{
+  "id": "Day-026",
+  "title": "Day 026: Python Review, Koko & Mega Prompt",
+  "missions": [
+    {
+      "id": "python_mission",
+      "title": "Python Foundation",
+      "subtitle": "Final Python & Core Concepts Review",
+      "icon": "python",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Python Full Course Review",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "Python Full Course - Core Concepts, OOP, Error Handling & Architecture (FreeCodeCamp)",
+              "concept": "Month 1's comprehensive review of all core python concepts (Syntax, Dictionaries, File Handling, OOP, Exceptions, and Packaging).",
+              "youtubeId": "rfscVS0vtbw"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "30:00",
+          "provider": "Python.org",
+          "content": "## Official Resources\n- [Python Tutorial - Standard Library Overview](https://docs.python.org/3/tutorial/index.html)\n\n---\n\n## The Journey So Far\n\nYou have mastered the core syntax, loops, functions, lists, dicts, file handling, error handling, OOP, PyTest, and Packaging.\nYou are no longer a beginner; you now know how production code is structured, tested, and distributed."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "30:00",
+          "content": "## 🎯 Objective: Comprehensive Python Syntax Review",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "**Problem: Scope & Closure Review**\n\nReview the core modules of your last 25 days of code and ensure that you fully understand the LEGB (Local, Enclosing, Global, Built-in) rule for variable scopes.\n\n---\n\n### Setup Script\n```python\nx = \"Global\"\ndef outer():\n    x = \"Enclosing\"\n    def inner():\n        x = \"Local\"\n        print(x)\n    inner()\nouter()\n```\n\n> 💡 **Pro Tip:** Avoid using the `global` keyword unless absolutely necessary, as it leads to messy state management."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dsa_mission",
+      "title": "DSA Mission",
+      "subtitle": "LC 875 - Koko Eating Bananas",
+      "icon": "dsa",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Koko Eating Bananas",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "Koko Eating Bananas - LeetCode 875 - Python (NeetCode)",
+              "concept": "Find optimal eating speed using Binary Search on Answers pattern in O(N log M) time complexity.",
+              "youtubeId": "U2SozDwuyVU"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "30:00",
+          "provider": "GeeksforGeeks",
+          "content": "## Official Resources\n- [Binary Search on Answer Pattern (GeeksforGeeks)](https://www.geeksforgeeks.org/allocate-minimum-number-of-pages/)\n\n---\n\n## Binary Search on Answers\n\nSometimes, the array isn't sorted, but the *range of possible answers* is sorted (e.g. speed can be from 1 to max_banana_pile). You can apply Binary Search on this range.\nGuess a speed (`mid`), verify if it's possible in `O(N)` time. If it is possible, try a slower speed (`right = mid - 1`). If it's not possible, you must eat faster (`left = mid + 1`)."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "45:00",
+          "content": "## 🎯 Objective: Koko Eating Bananas Problem",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "**Problem: Koko Eating Bananas (LeetCode 875)**\n\nKoko loves to eat bananas. There are `n` piles of bananas, the `ith` pile has `piles[i]` bananas. The guards have gone and will come back in `h` hours.\n\nKoko can decide her bananas-per-hour eating speed of `k`. Each hour, she chooses some pile of bananas and eats `k` bananas from that pile. If the pile has less than `k` bananas, she eats all of them instead and will not eat any more bananas during this hour.\n\nReturn the minimum integer `k` such that she can eat all the bananas within `h` hours.\n\n---\n\n### Setup Script\n```python\nclass Solution:\n    def minEatingSpeed(self, piles: list[int], h: int) -> int:\n        # Write your code here\n        pass\n```\n\n---\n\n### Example 1\n> **Input:** `piles = [3,6,7,11], h = 8`\n> \n> **Output:** `4`\n\n### Example 2\n> **Input:** `piles = [30,11,23,4,20], h = 5`\n> \n> **Output:** `30`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sql_mission",
+      "title": "SQL Mission",
+      "subtitle": "Advanced SQL & Complex Joins",
+      "icon": "database",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Advanced SQL Queries",
+          "time": "45 min",
+          "videos": [
+            {
+              "title": "Advanced SQL Queries - CTEs, Window Functions & Complex Joins (Programming with Mosh)",
+              "concept": "To practice Common Table Expressions (CTEs), advanced aggregations, and multi-table queries.",
+              "youtubeId": "7S_tz1z_5vk"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "20:00",
+          "provider": "PostgreSQL",
+          "content": "## Official Resources\n- [PostgreSQL Tutorial - Window Functions](https://www.postgresql.org/docs/current/tutorial-window.html)\n\n---\n\n## Advanced Querying\n\n- **CTEs (`WITH` clause):** Make complex queries readable by splitting them into logical blocks.\n- **Window Functions:** Perform calculations across a set of table rows that are somehow related to the current row (unlike aggregate functions, they do not cause rows to become grouped into a single output row)."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "20:00",
+          "content": "## 🎯 Objective: Complex Query Execution",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "**Problem: Deeply Nested JOINs**\n\nPractice extracting deeply nested data by running advanced filtering, aggregations, and multi-table `JOIN` queries on your local PostgreSQL database.\n\n---\n\n### Setup Script\n```sql\n-- Try joining 4 tables together!\nSELECT u.name, o.order_date, p.product_name, c.category_name\nFROM Users u\nJOIN Orders o ON u.id = o.user_id\nJOIN Products p ON o.product_id = p.id\nJOIN Categories c ON p.category_id = c.id;\n```"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git_ai_mission",
+      "title": "Linux, Git & AI",
+      "subtitle": "Linux Review, PR Workflow & Mega Prompt",
+      "icon": "ai",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Command Line Review & Mega Prompt",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "Linux Command Line Complete Review & Git Collaboration Masterclass (NetworkChuck)",
+              "concept": "Linux core commands (processes, permissions, networking), GitHub Pull Request workflow, and 'Mega Prompt Engineering' (combining role-play, context, constraints, and JSON schema output).",
+              "youtubeId": "ZtqBQAkMhME"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "20:00",
+          "provider": "GitHub",
+          "content": "## Official Resources\n- [Managing Pull Requests Guide (GitHub)](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests)\n\n---\n\n## The Mega Prompt\n\nTo build highly robust AI agents, combine everything you've learned into one prompt template:\n1. **Role-play:** \"You are a senior python engineer...\"\n2. **Context:** \"We are building a scalable REST API...\"\n3. **Task:** \"Review the following code...\"\n4. **Constraints:** \"Do not use external libraries.\"\n5. **Output Format:** \"Provide only a valid JSON response matching this schema...\""
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "30:00",
+          "content": "## 🎯 Objective: Terminal Check & Mega Prompt Design",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "**Problem: Mega Prompts & Diagnostics**\n\nRun system diagnostics and craft complex AI prompts.\n\n---\n\n### Tasks\n1. Run core diagnostics (`htop`, `ping`, `df -h`) on your Linux environment.\n2. **AI Task:** Send a structured **Mega Prompt** (Role + Context + Task + Constraints + Format) to an LLM to generate a full boilerplate for a specific application."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "project_mission",
+      "title": "Core Project",
+      "subtitle": "Mini CLI Framework & Advanced Engine",
+      "icon": "project",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "project",
+          "title": "Mini CLI Framework & Advanced Search Engine",
+          "time": "2 hr",
+          "projectName": "Mini CLI Framework Project",
+          "content": "## 🎒 Project: Mini CLI Framework & Advanced Search Engine\n\n### 📋 Requirements\n1. Design a lightweight CLI framework using Python modular architecture that can parse multiple user commands.\n2. Integrate Binary search on answers algorithm (Koko Eating Bananas style resource allocation logic) into the engine like a utility module.\n3. Persist and optimize the current state of the framework in the PostgreSQL database using advanced SQL queries and indexing.\n4. Raise your Pull Request by pushing your code to a new branch on GitHub and successfully merge it into main using it to simulate code review (`git checkout -b feature-cli`, `git push origin feature-cli`)."
+        }
+      ]
+    }
+  ]
+}

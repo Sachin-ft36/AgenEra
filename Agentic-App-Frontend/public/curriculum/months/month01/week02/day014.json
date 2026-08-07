@@ -1,0 +1,190 @@
+{
+  "id": "Day-014",
+  "title": "Day 014: Weekly Assessment & Review",
+  "missions": [
+    {
+      "id": "revision_mission",
+      "title": "Python & DSA",
+      "subtitle": "Revision & Hash Maps/Two Pointers Mock",
+      "icon": "revision",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Advanced Data Structures & Code Review",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "Python Advanced Data Structures & Code Review (Corey Schafer)",
+              "concept": "Quick revision of Week 2's Dictionaries, Sets, File Handling, Exception Handling, and Hash Map / Two Pointers pattern.",
+              "youtubeId": "daefaLgNkw0"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "30:00",
+          "provider": "Python.org",
+          "content": "## Official Resources\n- [Python Built-in Exceptions (Python.org)](https://docs.python.org/3/library/exceptions.html)\n\n---\n\n## Week 2 Python & DSA Review\n\nThis week you leveled up your algorithmic thinking. You learned to use **Hash Maps** (Dictionaries) to achieve `O(1)` lookups, turning nested loops (`O(N^2)`) into linear time algorithms (`O(N)`).\nYou also mastered the **Two Pointers** pattern for traversing sorted data.\nFinally, you learned to handle file streams (`open()`, `with`) and gracefully manage runtime crashes using `try-except` blocks."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "30:00",
+          "content": "## 🎯 Objective: Hash Map & Two Pointers Mock Test",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "**Problem: Week 2 Refactoring Challenge**\n\nReview all Python and DSA solutions from Week 2.\n\n---\n\n> 💡 **Action Item:** Check if edge cases (empty strings, single elements, identical elements) are being properly handled in your existing solutions like Top K Frequent Elements and Merge Two Sorted Lists. Refactor any messy `if-else` logic into cleaner, more Pythonic code."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sql_mission",
+      "title": "SQL Mission",
+      "subtitle": "Advanced JOINs & Practice Queries",
+      "icon": "database",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "SQL JOINs Deep Dive",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "SQL JOINs Deep Dive (INNER, LEFT, RIGHT) - Programming with Mosh",
+              "concept": "Combined query practice of GROUP BY, HAVING, and other JOIN types (INNER, LEFT, RIGHT).",
+              "youtubeId": "7S_tz1z_5vk"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "20:00",
+          "provider": "W3Schools",
+          "content": "## Official Resources\n- [SQL JOIN Tutorial Summary (W3Schools)](https://www.w3schools.com/sql/sql_join.asp)\n\n---\n\n## Relational Database Mastery\n\nYou now understand how databases connect data. \n- `INNER JOIN`: Matching records only.\n- `LEFT JOIN`: Everything from the left, matches from the right.\n- `RIGHT JOIN`: Everything from the right, matches from the left.\nCombined with `GROUP BY` and `HAVING`, you can answer virtually any business logic question."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "40:00",
+          "content": "## 🎯 Objective: SQLBolt Complex JOIN Exercises",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "**Problem: SQL JOINs**\n\nGiven `Movies` and `BoxOffice` tables:\n1. Write a query to find the domestic and international sales for each movie.\n2. Write a query to show the sales numbers for each movie that did better internationally rather than domestically.\n3. Write a query to list all the movies by their ratings in descending order."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git_mission",
+      "title": "Linux & Git",
+      "subtitle": "Terminal Diagnostics & Git Workflow Review",
+      "icon": "git",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Git Workflow Mastery",
+          "time": "45 min",
+          "videos": [
+            {
+              "title": "Git Workflow Mastery: Stash, Rebase & Cherry-Pick (FreeCodeCamp)",
+              "concept": "Complete review of file permissions (chmod, chown), environment variables, and Git advanced commands (stash, rebase, cherry-pick, tag).",
+              "youtubeId": "ElRzTuW0W3c"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "20:00",
+          "provider": "Git-SCM",
+          "content": "## Official Resources\n- [Git Tools Documentation (Git-SCM)](https://git-scm.com/book/en/v2/Git-Tools-Rewriting-History)\n\n---\n\n## Git Advanced Tools Revision\n\n- Need a linear history? Use `git rebase`.\n- Need just one specific commit from another branch? Use `git cherry-pick`.\n- Need to quickly save uncommitted work? Use `git stash`.\n- Need to mark a stable version? Use `git tag`."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "20:00",
+          "content": "## 🎯 Objective: Git Workflow Simulation",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "**Problem: Git Lifecycle Mock Run**\n\nSolidify your Git concepts by running through a complete mock cycle.\n\n---\n\n### Tasks\n1. Initialize a test repository locally (`git init`).\n2. Make a change, then use `git stash` to hide it.\n3. Create a branch, make a commit, then `git rebase` it onto the main branch.\n4. Apply a version tag (`git tag v1.1.0`)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai_mission",
+      "title": "AI Foundations",
+      "subtitle": "Prompt Optimization & Debugging Challenge",
+      "icon": "ai",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Advanced AI Debugging Strategies",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "Advanced AI Prompting & Error Debugging Strategies (IBM Technology)",
+              "concept": "Combining the techniques of role prompting, chain-of-thought, structured JSON output, and automated code debugging.",
+              "youtubeId": "2eWuYf-aZE4"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "20:00",
+          "provider": "OpenAI Docs",
+          "content": "## Official Resources\n- [OpenAI Developer Guide - Error Handling & Best Practices](https://platform.openai.com/docs/guides/error-codes)\n\n---\n\n## AI in your Workflow\n\nYou have integrated AI as your companion this week.\nYou used it for Data Extraction, Information Summarization, Code Generation, and Automated Debugging. Perfecting your context window and prompt structure is key to getting deterministic results."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "30:00",
+          "content": "## 🎯 Objective: End-to-End AI Debugging Challenge",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "**Problem: Persona-Based Prompting**\n\nUtilize system prompts to control AI behavior.\n\n---\n\n### Task\nGive an LLM a system prompt (e.g. `\"Act as an expert QA Engineer\"`) and provide a specific JSON debugging constraint to fix a bug in a snippet of code. Verify if the LLM output strictly adheres to the JSON schema constraint."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "project_mission",
+      "title": "Core Project",
+      "subtitle": "Week 2 Project Refactoring & Polish",
+      "icon": "project",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "project",
+          "title": "Week 2 Codebase Clean-up & GitHub Tag Release",
+          "time": "2 hr",
+          "projectName": "Week 2 Clean-up Project",
+          "content": "## 🎒 Project: Week 2 Codebase Clean-up & GitHub Tag Release\n\n### 📋 Requirements\n1. Organize all the mini projects you have created from Days 008 to Day 013 (Mock API Fetcher, Contact Book, Text Analyser, Log Reader, JSON Config Manager, Safe File Parser) in a clean folder structure (`week_02_projects/`).\n2. Add robust exception handling (`try-except`) and proper `docstrings` to every script.\n3. Merge all your changes on the `main` branch.\n4. Create a version tag (`git tag v0.2.0`) and do a remote push on your repository (`git push origin main --tags`)."
+        }
+      ]
+    }
+  ]
+}

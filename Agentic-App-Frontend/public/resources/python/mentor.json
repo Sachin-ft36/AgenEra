@@ -1,0 +1,13 @@
+{
+  "mentors": {
+    "python_day001": {
+      "id": "python_day001",
+      "prompts": [
+        "Teach me Variables like I'm 10 years old.",
+        "Explain Arrays with animation.",
+        "Give me interview questions.",
+        "Give me coding challenge."
+      ]
+    }
+  }
+}

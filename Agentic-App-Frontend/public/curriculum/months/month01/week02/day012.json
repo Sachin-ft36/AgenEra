@@ -1,0 +1,190 @@
+{
+  "id": "Day-012",
+  "title": "Day 012: JSON, Two Pointers, RIGHT JOIN & SSH",
+  "missions": [
+    {
+      "id": "python_mission",
+      "title": "Python Foundation",
+      "subtitle": "JSON Parsing & Serialization",
+      "icon": "python",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Working with JSON Data",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "Python Tutorial: Working with JSON Data using the json Module (Corey Schafer)",
+              "concept": "Converting Python dictionaries/lists to JSON strings (json.dumps()) and parsing JSON data to create Python objects (json.loads()).",
+              "youtubeId": "9N6lsgycuWk"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "30:00",
+          "provider": "Python.org",
+          "content": "## Official Resources\n- [Python JSON Module (Python.org)](https://docs.python.org/3/library/json.html)\n\n---\n\n## Python JSON Module\n\nJSON (JavaScript Object Notation) is a popular data format used for representing structured data. It's common for transmitting data in web applications.\n\nPython has a built-in package called `json`, which can be used to work with JSON data.\n- `json.loads(json_string)`: Parse JSON to a Python dictionary.\n- `json.dumps(dict)`: Convert a Python dictionary to a JSON string.\n- `json.load(file)`: Read JSON directly from a file.\n- `json.dump(dict, file)`: Write JSON directly to a file."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "30:00",
+          "content": "## 🎯 Objective: JSON File Encoder/Decoder",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "**Problem: Working with JSON Data**\n\nCreate a nested Python dictionary, write it to a `.json` file using `json.dump`, and then read it back using `json.load`.\n\n---\n\n### Setup Script\n```python\nimport json\n\ndef write_and_read_json():\n    data = {\n        \"user\": \"Alice\",\n        \"skills\": [\"Python\", \"SQL\"]\n    }\n    \n    # Dump to data.json, then read it back and print\n    pass\n\nwrite_and_read_json()\n```\n\n---\n\n### Constraints\n- Ensure the generated JSON file uses indentation for readability (`indent=4`)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dsa_mission",
+      "title": "DSA Mission",
+      "subtitle": "Two Pointers Pattern Introduction",
+      "icon": "dsa",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Two Pointers Pattern",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "Two Pointers Pattern - Core Framework & Intuition (NeetCode)",
+              "concept": "Solving problems in O(N) time complexity by moving two pointers (left and right) on sorted arrays or strings from opposite ends.",
+              "youtubeId": "On03HWe2tZM"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "30:00",
+          "provider": "GeeksforGeeks",
+          "content": "## Official Resources\n- [Two Pointers Technique (GeeksforGeeks)](https://www.geeksforgeeks.org/two-pointers-technique/)\n\n---\n\n## The Two Pointers Technique\n\nTwo pointers is really an easy and effective technique which is typically used for searching pairs in a sorted array.\nGiven a sorted array, you place one pointer at the start (index 0) and another at the end (index N-1).\nDepending on whether the sum is less than or greater than the target, you shift the left pointer to the right or the right pointer to the left."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "45:00",
+          "content": "## 🎯 Objective: Manual Pointer Traversal",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "**Problem: Reverse Linked List (LeetCode 206)**\n\nGiven the `head` of a singly linked list, reverse the list, and return the reversed list.\n\n---\n\n### Setup Script\n```python\n# Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\nclass Solution:\n    def reverseList(self, head: Optional[ListNode]) -> Optional[ListNode]:\n        # Write your code here\n        pass\n```\n\n---\n\n### Example 1\n> **Input:** `head = [1,2,3,4,5]`\n> \n> **Output:** `[5,4,3,2,1]`\n\n### Constraints\n- The number of nodes in the list is the range `[0, 5000]`.\n- `-5000 <= Node.val <= 5000`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sql_mission",
+      "title": "SQL Mission",
+      "subtitle": "SQL RIGHT JOIN",
+      "icon": "database",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "SQL RIGHT JOIN Tutorial",
+          "time": "45 min",
+          "videos": [
+            {
+              "title": "SQL RIGHT JOIN Tutorial (Programming with Mosh)",
+              "concept": "Use RIGHT JOIN clause to fetch all the records of right table and matching records of left table.",
+              "youtubeId": "7S_tz1z_5vk"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "20:00",
+          "provider": "W3Schools",
+          "content": "## Official Resources\n- [SQL RIGHT JOIN (W3Schools)](https://www.w3schools.com/sql/sql_join_right.asp)\n\n---\n\n## The SQL RIGHT JOIN Keyword\n\nThe `RIGHT JOIN` keyword returns all records from the right table (table2), and the matched records from the left table (table1). The result is 0 records from the left side, if there is no match.\n\n```sql\nSELECT column_name(s)\nFROM table1\nRIGHT JOIN table2\nON table1.column_name = table2.column_name;\n```"
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "20:00",
+          "content": "## 🎯 Objective: SQLBolt Lesson on JOIN Variations",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "**Problem: RIGHT JOIN Operations**\n\nExtract data by running a `RIGHT JOIN` query to see how NULL values are populated for missing left-table data.\n\n---\n\n### Setup Script\n```sql\n-- Run this against your local Departments schema\nSELECT e.name, d.name AS department\nFROM Employees e\nRIGHT JOIN Departments d ON e.dept_id = d.id;\n```"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git_ai_mission",
+      "title": "Linux, Git & AI",
+      "subtitle": "SSH Basics, Git Tags & AI Code Gen",
+      "icon": "ai",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "SSH Key Generation & Remote Connections",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "SSH Key Generation & Remote Connection Tutorial (NetworkChuck)",
+              "concept": "Connecting remote servers with Secure Shell (ssh) basics, using git tag for release tagging in Git, and generating clean code with AI.",
+              "youtubeId": "gLDZu5Q9LGs"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "20:00",
+          "provider": "Git-SCM",
+          "content": "## Official Resources\n- [Git Basics - Tagging (Git-SCM)](https://git-scm.com/book/en/v2/Git-Basics-Tagging)\n\n---\n\n## Tagging in Git\n\nLike most VCSs, Git has the ability to tag specific points in a repository's history as being important. Typically, people use this functionality to mark release points (v1.0, v2.0 and so on).\n\n```bash\n# Creating an annotated tag\ngit tag -a v1.4 -m \"my version 1.4\"\n```"
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "30:00",
+          "content": "## 🎯 Objective: SSH Key Gen & Git Tagging",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "**Problem: SSH Keys & Git Tagging**\n\nSet up secure SSH authentication and semantic version tags.\n\n---\n\n### Tasks\n1. Run `ssh-keygen -t ed25519 -C \"your_email@example.com\"` to generate a new SSH key pair.\n2. Create a semantic version tag in your Git repo by running `git tag v1.0.0`.\n3. Push the tag to your remote repo using `git push origin v1.0.0`."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "project_mission",
+      "title": "Core Project",
+      "subtitle": "JSON Config Manager & AI Code Generator",
+      "icon": "project",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "project",
+          "title": "JSON Config Manager & AI Code Generator CLI",
+          "time": "2 hr",
+          "projectName": "Config Manager CLI Project",
+          "content": "## 🎒 Project: JSON Config Manager & AI Code Generator CLI\n\n### 📋 Requirements\n1. Create a configuration management tool using Python file handling and `json` module that reads/writes app settings into `config.json`.\n2. Efficiently process/validate configuration keys or settings list (array/list with any sorted constraints) using **Two-pointer algorithm**.\n3. Prompt do to AI API: *\"Generate a robust Python function that validates JSON configuration schemas.\"*\n4. Integrate the code generated by AI into your project and commit it with Git tag (`git add .`, `git commit -m \"Day 012: JSON Config Manager completed\"`, `git tag v0.1.2`)."
+        }
+      ]
+    }
+  ]
+}

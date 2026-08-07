@@ -1,0 +1,190 @@
+{
+  "id": "Day-030",
+  "title": "Day 030: Decorators & Indexing",
+  "missions": [
+    {
+      "id": "python_mission",
+      "title": "Python Foundation",
+      "subtitle": "Decorators & Higher-Order Functions",
+      "icon": "python",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Python Decorators",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "Python Decorators - Beginner to Expert (Corey Schafer)",
+              "concept": "Modify or wrap functions (logging, timing, authentication) using higher-order functions, closures, and @decorator syntax.",
+              "youtubeId": "FsAPt_9Bf3U"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "30:00",
+          "provider": "Python.org",
+          "content": "## Official Resources\n- [Python Function Decorators (Python.org)](https://docs.python.org/3/reference/compound_stmts.html#function)\n\n---\n\n## Understanding Decorators\n\nDecorators dynamically alter the functionality of a function, method, or class without having to directly use subclasses or change the source code of the function being decorated. \nThey are extensively used in frameworks like Flask/Django for routing, authentication, and logging."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "30:00",
+          "content": "## 🎯 Objective: Execution Timer Decorator",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "**Problem: Custom Decorators**\n\nWrite a custom decorator `@time_it` in your IDE that will measure the execution speed of any slow function and print the elapsed time to the terminal.\n\n---\n\n### Setup Script\n```python\nimport time\n\ndef time_it(func):\n    def wrapper(*args, **kwargs):\n        start = time.time()\n        result = func(*args, **kwargs)\n        end = time.time()\n        print(f\"{func.__name__} took {end - start:.4f} seconds\")\n        return result\n    return wrapper\n\n@time_it\ndef slow_function():\n    time.sleep(1)\n\nslow_function()\n```"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dsa_mission",
+      "title": "DSA Mission",
+      "subtitle": "LC 3 - Longest Substring",
+      "icon": "dsa",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Longest Substring Problem",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "Longest Substring Without Repeating Characters - LeetCode 3 (NeetCode)",
+              "concept": "Find duplicate-free longest substring using variable size sliding window and hash set in O(N) time.",
+              "youtubeId": "wiGpQwVHdAE"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "30:00",
+          "provider": "GeeksforGeeks",
+          "content": "## Official Resources\n- [Sliding Window Technique (GeeksforGeeks)](https://www.geeksforgeeks.org/window-sliding-technique/)\n\n---\n\n## Variable Size Window\n\nUnlike fixed-size sliding windows, variable-size windows expand (`right` pointer moves) until a condition is broken (e.g., duplicate character found). Then they shrink from the left (`left` pointer moves) until the condition is valid again. This guarantees $O(N)$ runtime."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "30:00",
+          "content": "## 🎯 Objective: Longest Substring Problem",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "**Problem: Longest Substring Without Repeating Characters (LeetCode 3)**\n\nGiven a string `s`, find the length of the longest substring without repeating characters.\n\n---\n\n### Setup Script\n```python\nclass Solution:\n    def lengthOfLongestSubstring(self, s: str) -> int:\n        # Write your variable sliding window logic here\n        pass\n```\n\n---\n\n### Example 1\n> **Input:** `s = \"abcabcbb\"`\n> \n> **Output:** `3`\n> \n> **Explanation:** The answer is \"abc\", with the length of 3.\n\n### Example 2\n> **Input:** `s = \"pwwkew\"`\n> \n> **Output:** `3`\n> \n> **Explanation:** The answer is \"wke\", with the length of 3.\n\n### Constraints\n- `0 <= s.length <= 5 * 10^4`\n- `s` consists of English letters, digits, symbols and spaces."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sql_mission",
+      "title": "SQL Mission",
+      "subtitle": "Advanced Indexing & Tuning",
+      "icon": "database",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Advanced SQL Indexing",
+          "time": "45 min",
+          "videos": [
+            {
+              "title": "Advanced SQL Indexing & Query Performance Tuning (Programming with Mosh)",
+              "concept": "Optimizing queries using composite indexes, partial indexes, and EXPLAIN ANALYZE.",
+              "youtubeId": "7S_tz1z_5vk"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "20:00",
+          "provider": "PostgreSQL",
+          "content": "## Official Resources\n- [PostgreSQL Performance Tips](https://www.postgresql.org/docs/current/performance-tips.html)\n\n---\n\n## EXPLAIN ANALYZE\n\nThe `EXPLAIN` command displays the execution plan that the PostgreSQL planner generates for the supplied statement. Adding `ANALYZE` actually executes the statement and shows true run times and row counts."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "20:00",
+          "content": "## 🎯 Objective: Execution Plan Analysis",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "**Problem: Query Optimization (EXPLAIN ANALYZE)**\n\nRun any complex query on your local database and prefix it with `EXPLAIN ANALYZE`. Then, by adding an **Index** on the table, observe how the query execution cost decreases dramatically.\n\n---\n\n### Setup Script\n```sql\nEXPLAIN ANALYZE SELECT * FROM Users WHERE email = 'test@example.com';\n```"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git_ai_mission",
+      "title": "Linux, Git & AI",
+      "subtitle": "Tuning, Worktrees & Embeddings",
+      "icon": "ai",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Performance Tuning & AI Vector Search",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "Linux Performance Monitoring & Tuning Guide (NetworkChuck)",
+              "concept": "Diagnosing Linux resource bottlenecks (vmstat, iostat), understanding git worktree for working on parallel branches, and AI Embeddings & Vector Search concepts.",
+              "youtubeId": "q8g7uPI5xVA"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "20:00",
+          "provider": "Git-SCM",
+          "content": "## Official Resources\n- [Git Worktree Documentation](https://git-scm.com/docs/git-worktree)\n\n---\n\n## Git Worktrees & Embeddings\n\n- **Git Worktree:** Allows you to check out multiple branches of a single repository in different folders simultaneously.\n- **Embeddings:** Text is converted to a vector (an array of numbers). Similar text will have vectors that are closer together in space. This powers \"Vector Search\" used in RAG (Retrieval-Augmented Generation)."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "30:00",
+          "content": "## 🎯 Objective: Git Worktree Setup & Vector Concepts",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "**Problem: Git Worktrees & AI Embeddings**\n\nManage advanced Git flows and understand vector embeddings.\n\n---\n\n### Tasks\n1. Manage multiple working directories without stashing by running the `git worktree add` command on the terminal.\n2. **AI Task:** Study how AI Embeddings work by prompting an LLM to explain how text is converted into high-dimensional vector arrays for semantic search."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "project_mission",
+      "title": "Core Project",
+      "subtitle": "Log Alerting & Vector CLI",
+      "icon": "project",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "project",
+          "title": "Real-Time Log Alerting Engine & Vector Search CLI",
+          "time": "2 hr",
+          "projectName": "Log Alerting CLI",
+          "content": "## 🎒 Project: Real-Time Log Alerting Engine\n\n### 📋 Requirements\n1. Using Python **decorators**, create a logging and error-tracking wrapper system that monitors the speed and output of critical functions.\n2. Find abnormally long string sequences or pattern spikes in the log streams generated using the **Sliding window** algorithm.\n3. Store system logs in Relational database (PostgreSQL) with optimized **Composite Indexing**.\n4. By implementing basic simulation of **AI Embeddings / Vector Search** so that similar types of log errors can be queried using LLM.\n5. Commit your code to a separate **worktree** directory in the Git repository (`git commit -m \"Day 030: Real-Time Log Alerting Engine completed\"`)."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,190 @@
+{
+  "id": "Day-027",
+  "title": "Day 027: Portfolio, Polish & Revision",
+  "missions": [
+    {
+      "id": "python_mission",
+      "title": "Python & DSA Mission",
+      "subtitle": "Core Concepts & Problem Solving",
+      "icon": "python",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Python & DSA Interview Prep",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "Python & Data Structures Interview Preparation - Top Patterns & Review (FreeCodeCamp)",
+              "concept": "Month 1 rapid-fire revision of all core python constructs, Dictionaries, Sets, OOP, and DSA patterns (Two Pointers, Stack, Binary Search).",
+              "youtubeId": "pkYVzmOMaqg"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "30:00",
+          "provider": "Python.org",
+          "content": "## Official Resources\n- [Python Standard Library Quick Reference](https://docs.python.org/3/library/)\n\n---\n\n## The Final Review\n\nTake a moment to appreciate how far you've come. You can now use Hash Maps for $O(1)$ lookups, Stacks for string parsing, Binary Search for $O(\\log N)$ optimization, and Object-Oriented design to structure it all cleanly."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "30:00",
+          "content": "## 🎯 Objective: Concept Quick-Check",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "**Problem: DSA Complexity Review**\n\nRe-review your previous DSA solutions (Two Sum, Valid Parentheses, Binary Search). Check whether the Time and Space complexity (e.g., $O(N)$, $O(1)$) of each solution is actually optimized.\n\n---\n\n> 💡 **Action Item:** Can you write Binary Search from memory in under 2 minutes? Try it now in your IDE without looking at past code."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sql_mission",
+      "title": "SQL Mission",
+      "subtitle": "Mock Interview & Advanced Query",
+      "icon": "database",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "SQL Interview Questions",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "SQL Interview Questions and Answers - Database Design & Joins (Programming with Mosh)",
+              "concept": "To solve mock interview questions based on Relational schema design, JOIN variations, Subqueries, and Indexing.",
+              "youtubeId": "7S_tz1z_5vk"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "30:00",
+          "provider": "PostgreSQL",
+          "content": "## Official Resources\n- [PostgreSQL Official Tutorial & Best Practices](https://www.postgresql.org/docs/current/tutorial.html)\n\n---\n\n## SQL Mastery Checklist\n\nAre you comfortable with:\n- `INNER/LEFT/RIGHT JOIN` syntax and logic?\n- Aggregations (`GROUP BY`, `HAVING`) vs `WHERE`?\n- Subqueries inside `SELECT` or `WHERE` clauses?\n- The concept of `PRIMARY KEY` and `FOREIGN KEY` for Normalization?"
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "30:00",
+          "content": "## 🎯 Objective: SQL Query Speed Run",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "**Problem: Complex Aggregations**\n\nWrite SQL queries to:\n1. Find the total box office sales for each director (JOIN Movies and BoxOffice, GROUP BY director).\n2. Find all directors who have directed movies with an average rating higher than 8.0 (use HAVING).\n3. List the top 3 most profitable movies of all time."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git_mission",
+      "title": "Linux & Git",
+      "subtitle": "Terminal Challenge & Git Cleanup",
+      "icon": "git",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Linux Mastery & Troubleshooting",
+          "time": "45 min",
+          "videos": [
+            {
+              "title": "Linux Command Line Mastery & Advanced Troubleshooting (NetworkChuck)",
+              "concept": "Linux core diagnostic commands (ps, htop, systemctl, journalctl, chmod), and GitHub repository cleanup / README restructuring.",
+              "youtubeId": "ZtqBQAkMhME"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "20:00",
+          "provider": "Git-SCM",
+          "content": "## Official Resources\n- [Git Branching & Repository Maintenance (Git-SCM)](https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging)\n\n---\n\n## Repository Polish\n\nYour GitHub profile is your digital resume. A repository without a good `README.md`, clear branch names, and clean commit history looks unprofessional. Make sure you merge all feature branches and clean up stray files."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "20:00",
+          "content": "## 🎯 Objective: Terminal Challenge & README Polish",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "**Problem: System Permissions & GitHub Profiles**\n\nManage file permissions and open-source presence.\n\n---\n\n### Tasks\n1. Run a custom diagnostic script on the terminal and check/modify file permissions using `chmod 755 script.sh`.\n2. Update the `README.md` files of your GitHub repositories to ensure they look professional to recruiters."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai_mission",
+      "title": "AI Foundations",
+      "subtitle": "Ethics, Bias & Prompting Review",
+      "icon": "ai",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "AI Ethics & Guardrails",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "AI Ethics, Bias, and Responsible Prompt Engineering (IBM Technology)",
+              "concept": "Detecting bias in AI models, setting ethical guardrails, and mastering multi-constraint structured prompting.",
+              "youtubeId": "2eWuYf-aZE4"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "20:00",
+          "provider": "OpenAI Docs",
+          "content": "## Official Resources\n- [OpenAI Safety Best Practices Guide](https://platform.openai.com/docs/guides/safety-best-practices)\n\n---\n\n## Responsible AI\n\nAs you use LLMs to generate code, data, and logic, you must be aware of hallucinations and systemic bias.\nAlways enforce constraints: *\"Do not assume gender. Do not generate PII. Answer objectively based ONLY on the provided context.\"*"
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "30:00",
+          "content": "## 🎯 Objective: Ethical Prompt Audit",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "**Problem: LLM Hallucination Testing**\n\nFeed the LLM a culturally or technically ambiguous scenario. Then try to extract an objective, hallucination-free response by applying strict system prompts and constraints.\n\n---\n\n> 💡 **Pro Tip:** Hallucinations often happen when the LLM is asked to generate facts about niche or fake topics. Ask it to \"only use the provided text, and if the answer is not present, reply with 'I don't know'\"."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "project_mission",
+      "title": "Core Project",
+      "subtitle": "Month 1 Portfolio Consolidation",
+      "icon": "project",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "project",
+          "title": "Month 1 Portfolio Consolidation & Clean-up",
+          "time": "2 hr",
+          "projectName": "Month 1 Portfolio Release",
+          "content": "## 🎒 Project: Month 1 Portfolio Consolidation & Clean-up\n\n### 📋 Requirements\n1. Create all the mini projects and core CLI tools (Bank system, Calculator, File Parser, etc.) in Month 1 and structure them cleanly in a unified directory (`month_01_portfolio/`).\n2. Ensure strict **PEP8 compliance** (by running `ruff`), proper exception handling, and robust unit tests (`pytest`) in every repository/folder.\n3. Merge all your working branches onto the `main` branch, add the final README, and push an official release tag (`git tag v1.0.0-month1`, `git push origin main --tags`)."
+        }
+      ]
+    }
+  ]
+}

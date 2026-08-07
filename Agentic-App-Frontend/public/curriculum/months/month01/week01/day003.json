@@ -1,0 +1,241 @@
+{
+  "id": "Day-003",
+  "title": "Day 003: Dictionaries, Sliding Window & System Prompts",
+  "missions": [
+    {
+      "id": "python_mission",
+      "title": "Python Foundation",
+      "subtitle": "Dictionaries & Loops",
+      "icon": "python",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Python Dictionaries & Loops",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "Python Tutorial for Beginners 6: Dictionaries (Corey Schafer)",
+              "concept": "Storing data in Key-Value pairs, performing lookups, and running iterators using for/while loops.",
+              "youtubeId": "daefaLgNkw0"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "30:00",
+          "provider": "W3Schools",
+          "content": "## Official Resources\n- [Python Dictionaries (W3Schools)](https://www.w3schools.com/python/python_dictionaries.asp)\n- [Python For Loops (W3Schools)](https://www.w3schools.com/python/python_for_loops.asp)\n\n---\n\n## Python Dictionaries\n\nDictionaries are used to store data values in key:value pairs.\nA dictionary is a collection which is ordered, changeable and do not allow duplicates.\n\n```python\nthisdict = {\n  \"brand\": \"Ford\",\n  \"model\": \"Mustang\",\n  \"year\": 1964\n}\n```\n\n---\n\n## Python For Loops\n\nA for loop is used for iterating over a sequence (that is either a list, a tuple, a dictionary, a set, or a string).\n\n```python\nfruits = [\"apple\", \"banana\", \"cherry\"]\nfor x in fruits:\n  print(x)\n```"
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "30:00",
+          "content": "## 🎯 Objective: Python Loops Challenge",
+          "tasks": [
+            {
+              "name": "📝 The Challenge",
+              "content": "**Problem: Dictionary Mapping & Retrieval**\n\nGiven a list of student names and their scores, create a dictionary that maps names to scores. Then, query the dictionary to find a specific student's score.\n\n---\n\n### Setup Script\n```python\ndef get_student_score(students_data, query_name):\n    score_map = {}\n    # Populate dictionary from students_data\n    \n    # Return the score or 'Not Found'\n    return score_map.get(query_name, \"Not Found\")\n\n# Test the function\nprint(get_student_score([(\"Alice\", 85), (\"Bob\", 92)], \"Bob\"))\n```\n\n---\n\n### Constraints\n- **Time Complexity:** Retrieval must be O(1) average time complexity."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dsa_mission",
+      "title": "DSA Mission",
+      "subtitle": "Sliding Window Concept",
+      "icon": "dsa",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Sliding Window Algorithm",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "Sliding Window Algorithm - Core Framework (NeetCode)",
+              "concept": "Create a fixed size \"window\" and slide through the array to avoid redundant calculations (O(N) time).",
+              "youtubeId": "MK-NZ4hN7rs"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "20:00",
+          "provider": "GeeksforGeeks",
+          "content": "## Official Resources\n- [Window Sliding Technique (GeeksforGeeks)](https://www.geeksforgeeks.org/window-sliding-technique/)\n\n---\n\n## Window Sliding Technique\n\n> **Note:** Concept par focus kar. Code blocks me `def` aur functions ignore kar, bas loop ka logic samajh.\n\nThe Sliding Window technique shows how a nested `for` loop in some problems can be converted to a single `for` loop to reduce time complexity.\n\n### When to use it?\nThis technique is used when we need to find subarrays or substrings of a given size that satisfy certain conditions, such as maximizing or minimizing the sum.\n\n### How it works\nImagine a window of size `k` over an array. \nTo compute the sum of the next window, you don't need to add all `k` elements again. \nYou simply add the new element that enters the window, and subtract the element that left the window. This takes **O(1)** time instead of **O(k)**!"
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "30:00",
+          "content": "## 🎯 Objective: Manual Sliding Window (Max Sum)",
+          "tasks": [
+            {
+              "name": "📝 The Challenge",
+              "content": "**Problem: Valid Anagram (LeetCode 242)**\n\nGiven two strings `s` and `t`, return `true` if `t` is an anagram of `s`, and `false` otherwise.\n\n---\n\n### Setup Script\n```python\nclass Solution:\n    def isAnagram(self, s: str, t: str) -> bool:\n        # Write your code here\n        pass\n```\n\n---\n\n### Example 1\n> **Input:** `s = \"anagram\", t = \"nagaram\"`\n> \n> **Output:** `true`\n\n### Example 2\n> **Input:** `s = \"rat\", t = \"car\"`\n> \n> **Output:** `false`\n\n### Constraints\n- `1 <= s.length, t.length <= 5 * 10^4`\n- `s` and `t` consist of lowercase English letters."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sql_mission",
+      "title": "SQL Mission",
+      "subtitle": "Modifying Data (INSERT, UPDATE, DELETE)",
+      "icon": "database",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Filtering & Sorting",
+          "time": "45 min",
+          "videos": [
+            {
+              "title": "INSERT Statement (Socratica)",
+              "concept": "Learn how to add new records into a database.",
+              "youtubeId": "PkJKzR_sClM"
+            },
+            {
+              "title": "UPDATE Statement (Socratica)",
+              "concept": "Learn how to modify existing records safely.",
+              "youtubeId": "VkabxQgtGsA"
+            },
+            {
+              "title": "DELETE Statement (Socratica)",
+              "concept": "Learn how to safely remove obsolete data.",
+              "youtubeId": "cd-hSl7_pGQ"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "20:00",
+          "provider": "W3Schools",
+          "content": "## Official Resources\n- [SQL DML Commands](https://www.w3schools.com/sql/sql_insert.asp)\n\n---\n\n## Modifying Data\nSQL provides DML (Data Manipulation Language) commands to mutate data:\n- `INSERT INTO`: Adds new rows.\n- `UPDATE`: Modifies existing rows (always use a WHERE clause!).\n- `DELETE`: Removes rows."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "20:00",
+          "content": "## 🎯 Objective: SQLBolt Lesson 3 & 4 (Filtering/Sorting)",
+          "tasks": [
+            {
+              "name": "📝 Problem Challenge",
+              "content": "**Problem: Data Manipulation**\n\nCreate a table in your local database, insert details of 5 friends, update one friend's age, and delete one record.\n\n---\n\n### Setup Script\n```sql\nCREATE TABLE Friends (id SERIAL PRIMARY KEY, name VARCHAR(50), age INT);\n```"
+            }
+          ]
+        },
+        {
+          "id": "04",
+          "type": "quiz",
+          "title": "Knowledge Check Quiz",
+          "time": "10:00",
+          "questions": [
+            {
+              "q": "Which statement is used to update data in a database?",
+              "options": [
+                "SAVE",
+                "UPDATE",
+                "MODIFY",
+                "SAVE AS"
+              ],
+              "correctOption": 1,
+              "explanation": "The UPDATE statement is used alongside the SET keyword to modify existing records."
+            },
+            {
+              "q": "What happens if you run an UPDATE or DELETE command without a WHERE clause?",
+              "options": [
+                "It will throw a syntax error.",
+                "It will only update/delete the first row.",
+                "It will update/delete ALL rows in the table.",
+                "Nothing happens."
+              ],
+              "correctOption": 2,
+              "explanation": "Omitting the WHERE clause is a catastrophic mistake that will apply the operation to the entire table."
+            },
+            {
+              "q": "Which SQL statement is used to insert new data in a database?",
+              "options": [
+                "ADD NEW",
+                "INSERT INTO",
+                "ADD RECORD",
+                "INSERT NEW"
+              ],
+              "correctOption": 1,
+              "explanation": "The INSERT INTO statement is used to add new rows of data."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai_mission",
+      "title": "AI Foundations",
+      "subtitle": "System Prompts & Chain of Thought",
+      "icon": "ai",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "System Prompts & Prompt Engineering",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "Prompt Engineering: Chain of Thought & Few-Shot (IBM)",
+              "concept": "Giving examples to AI and forcing it to think step-by-step.",
+              "youtubeId": "2eWuYf-aZE4"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "20:00",
+          "provider": "OpenAI Docs",
+          "content": "## Official Resources\n- [OpenAI Prompt Engineering Strategies](https://platform.openai.com/docs/guides/prompt-engineering/strategy-give-models-time-to-think)\n\n---\n\n## Prompt Engineering: Give models time to think\nIf you ask an AI model to solve a complex problem immediately, it might make a mistake. If you give it time to work out the problem step by step, it is far more likely to arrive at the correct answer.\n\n### Chain of Thought\nInstruct the model to explain its reasoning process before giving the final answer."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "30:00",
+          "content": "## 🎯 Objective: Chain of Thought Refactoring",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "Rewrite the basic math prompt on ChatGPT in Chain of Thought style: *\"Solve this math problem. Before giving the final answer, write down your step-by-step calculation logic.\"*"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "project_mission",
+      "title": "Core Project",
+      "subtitle": "CLI Task Manager & Persona Bot",
+      "icon": "project",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "project",
+          "title": "CLI Task Manager & Persona Bot",
+          "time": "2 hr",
+          "projectName": "CLI Task Manager & Persona Bot",
+          "content": "## 🎒 Project: CLI Task Manager & Persona Bot\n\n### 📋 Requirements\n1. Create an empty dictionary in the code editor `task_manager = {}`.\n2. Run a `for` loop which takes 3 tasks from the user and their priority `input()`, and saves them in the dictionary.\n3. Open the API script for Day 2. Now add a 'System' message to the API request payload: *\"You are a strict productivity manager. Review these tasks and give advice.\"*\n4. Pass it to the user's tasks dictionary and check it on the output terminal."
+        }
+      ]
+    }
+  ]
+}

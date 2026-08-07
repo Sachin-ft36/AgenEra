@@ -1,0 +1,190 @@
+{
+  "id": "Day-022",
+  "title": "Day 022: PyTest, RPN, SQL Index & tmux",
+  "missions": [
+    {
+      "id": "python_mission",
+      "title": "Python Foundation",
+      "subtitle": "Testing - assert & PyTest",
+      "icon": "python",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Getting Started with PyTest",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "Python Tutorial: Unit Testing Your Code (Corey Schafer)",
+              "concept": "How to write test functions (test_*) using built-in assert statements and installing PyTest framework.",
+              "youtubeId": "6tNS--WetLI"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "30:00",
+          "provider": "PyTest Docs",
+          "content": "## Official Resources\n- [PyTest Getting Started Guide](https://docs.pytest.org/en/stable/getting-started.html)\n\n---\n\n## PyTest Basics\n\nThe `pytest` framework makes it easy to write small, readable tests, and can scale to support complex functional testing for applications and libraries.\n- Files should be named `test_*.py` or `*_test.py`.\n- Test functions must be named `test_*`.\n- Use the standard Python `assert` for verifying expectations."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "30:00",
+          "content": "## 🎯 Objective: PyTest Assertion Suite",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "**Problem: Test-Driven Development (TDD)**\n\nWrite mathematical functions (`add`, `subtract`, `divide`) in your IDE. Then create a `test_math.py` file and write multiple test cases using `assert` statements.\n\n---\n\n### Setup Script (`math_ops.py`)\n```python\ndef divide(a: float, b: float) -> float:\n    if b == 0:\n        raise ValueError(\"Cannot divide by zero\")\n    return a / b\n```\n\n### Setup Script (`test_math.py`)\n```python\nfrom math_ops import divide\n\ndef test_divide():\n    assert divide(10, 2) == 5\n    print(\"All tests passed!\")\n\nif __name__ == \"__main__\":\n    test_divide()\n```\n\n---\n\n> 💡 **Pro Tip:** In enterprise environments, writing tests before writing the actual function is known as TDD (Test-Driven Development)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dsa_mission",
+      "title": "DSA Mission",
+      "subtitle": "LC 150 - Evaluate RPN",
+      "icon": "dsa",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Evaluate Reverse Polish Notation",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "Evaluate Reverse Polish Notation - LeetCode 150 - Python (NeetCode)",
+              "concept": "Evaluating postfix expressions (RPN) using Stack data structure in O(N) time complexity.",
+              "youtubeId": "iuMwHW_l4lw"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "30:00",
+          "provider": "GeeksforGeeks",
+          "content": "## Official Resources\n- [Stack Data Structure operations (GeeksforGeeks)](https://www.geeksforgeeks.org/stack-data-structure/)\n\n---\n\n## Reverse Polish Notation (Postfix)\n\nIn RPN, operators follow their operands. E.g., `3 4 +` is the same as `3 + 4`.\nEvaluation algorithm using a Stack:\n1. If element is a number, push it to stack.\n2. If element is an operator (`+`, `-`, `*`, `/`), pop two numbers from stack, apply operator, and push result back to stack."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "45:00",
+          "content": "## 🎯 Objective: Evaluate Reverse Polish Notation",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "**Problem: Evaluate Reverse Polish Notation (LeetCode 150)**\n\nYou are given an array of strings `tokens` that represents an arithmetic expression in a Reverse Polish Notation.\n\nEvaluate the expression. Return an integer that represents the value of the expression.\n\nValid operators are `+`, `-`, `*`, and `/`.\nEach operand may be an integer or another expression.\nThe division between two integers always truncates toward zero.\n\n---\n\n### Setup Script\n```python\nclass Solution:\n    def evalRPN(self, tokens: list[str]) -> int:\n        # Write your code here\n        pass\n```\n\n---\n\n### Example 1\n> **Input:** `tokens = [\"2\",\"1\",\"+\",\"3\",\"*\"]`\n> \n> **Output:** `9`\n> \n> **Explanation:** `((2 + 1) * 3) = 9`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sql_mission",
+      "title": "SQL Mission",
+      "subtitle": "SQL Index Basics",
+      "icon": "database",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "SQL Indexes Explained",
+          "time": "45 min",
+          "videos": [
+            {
+              "title": "SQL Indexes Explained - How Database Indexes Work (Programming with Mosh)",
+              "concept": "Creating B-Tree Indexes to speed up database queries and optimize performance.",
+              "youtubeId": "7S_tz1z_5vk"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "20:00",
+          "provider": "PostgreSQL",
+          "content": "## Official Resources\n- [PostgreSQL Indexes Tutorial](https://www.postgresql.org/docs/current/indexes.html)\n\n---\n\n## Indexes\n\nIndexes are a common way to enhance database performance. An index allows the database server to find and retrieve specific rows much faster than it could do without an index.\nHowever, indexes also add overhead to the database system as a whole, so they should be used sensibly.\n`CREATE INDEX my_idx ON my_table (my_column);`"
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "20:00",
+          "content": "## 🎯 Objective: Index Creation & Performance Check",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "**Problem: SQL Indexes**\n\nAdd a heavily searched column (e.g. `email`) by running the `CREATE INDEX` command on your local PostgreSQL table. Then run the query and compare its execution speed.\n\n---\n\n### Setup Script\n```sql\nCREATE TABLE Users (id SERIAL PRIMARY KEY, email VARCHAR(255));\n\n-- Run this to create an index:\nCREATE INDEX idx_user_email ON Users(email);\n```"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git_ai_mission",
+      "title": "Linux, Git & AI",
+      "subtitle": "tmux, GitHub PRs & AI Self-Correction",
+      "icon": "ai",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Tmux Masterclass & AI Loops",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "Tmux Tutorial - Terminal Multiplexer Masterclass (NetworkChuck)",
+              "concept": "tmux for splitting a single terminal window into multiple panes in Linux, GitHub collaboration workflows, and LLM self-correction loops.",
+              "youtubeId": "DzNmUNvnB04"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "20:00",
+          "provider": "GitHub",
+          "content": "## Official Resources\n- [GitHub Collaboration & Pull Requests Guide](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests)\n\n---\n\n## Tmux & AI Auto-Correction\n- **Tmux**: Lets you switch easily between several programs in one terminal, detach them (they keep running in the background) and reattach them to a different terminal.\n- **AI Self-Correction**: When an LLM gives bad code, don't just ask for new code. Paste the stack trace back and say \"Review your previous answer based on this error trace and correct the bug.\""
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "30:00",
+          "content": "## 🎯 Objective: Tmux Session Split & AI Self-Correction",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "**Problem: Terminal Multiplexing & AI Debugging**\n\nManage multiple terminal sessions and debug with LLMs.\n\n---\n\n### Tasks\n1. Start a `tmux` session on the terminal and split the panes (edit code in one pane, run tests in the other).\n2. **AI Task:** Give an intentionally faulty code snippet to an LLM and prompt it to only return the fixed code with inline comments explaining the fix."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "project_mission",
+      "title": "Core Project",
+      "subtitle": "Test-Driven Calculator & RPN Engine",
+      "icon": "project",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "project",
+          "title": "Test-Driven Calculator & RPN Engine",
+          "time": "2 hr",
+          "projectName": "RPN Calculator Project",
+          "content": "## 🎒 Project: Test-Driven Calculator & RPN Engine\n\n### 📋 Requirements\n1. First write PyTest test cases (`test_calc.py`) using the **Test-Driven Development (TDD)** approach and then implement a robust Calculator CLI engine code that passes the tests.\n2. **Reverse Polish Notation (RPN)** Integrate the evaluation logic into your calculator through stack data structure.\n3. Optimize calculation history logs (dummy SQL scripts) for fast retrieval by using Database **indexing** (`CREATE INDEX`).\n4. Push your code to GitHub with collaborators workflow (`git add .`, `git commit -m \"Day 022: Test-Driven Calculator Project completed\"`)."
+        }
+      ]
+    }
+  ]
+}

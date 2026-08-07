@@ -1,0 +1,190 @@
+{
+  "id": "Day-023",
+  "title": "Day 023: PEP8, Backtracking & SQL Views",
+  "missions": [
+    {
+      "id": "python_mission",
+      "title": "Python Foundation",
+      "subtitle": "PEP8 Code Style & Linting",
+      "icon": "python",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Python PEP 8 Tutorial",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "Python PEP 8 Tutorial - Clean Code & Styling Guidelines (Corey Schafer)",
+              "concept": "Python Enhancement Proposal (PEP 8) standards, naming conventions, line length rules, and using linters like flake8 or ruff.",
+              "youtubeId": "ae6bWq9vvQC"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "30:00",
+          "provider": "Python.org",
+          "content": "## Official Resources\n- [PEP 8 – Style Guide for Python Code (Python.org)](https://peps.python.org/pep-008/)\n\n---\n\n## PEP 8 Guidelines\n\nCode is read much more often than it is written. PEP 8 provides coding conventions for the Python code comprising the standard library.\n- Indentation: Use 4 spaces per indentation level.\n- Line length: Limit all lines to a maximum of 79 characters.\n- Imports: Imports should usually be on separate lines.\n- Naming conventions: `lowercase_with_underscores` for variables/functions, `CamelCase` for Classes."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "30:00",
+          "content": "## 🎯 Objective: Linter Code Clean-up",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "**Problem: Code Linting & Formatting**\n\nFix all style violations (spacing, indentation, variable names) by running a linter (`ruff` or `flake8`) on any of your old messy code files and check if it passes the formatting rules.\n\n---\n\n### Tasks\n1. Install Ruff: `pip install ruff`\n2. Run Ruff: `ruff check .`\n3. Format code: `ruff format .`\n\n---\n\n> 💡 **Pro Tip:** Modern Python shops strictly enforce linting in CI/CD pipelines to ensure code quality."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dsa_mission",
+      "title": "DSA Mission",
+      "subtitle": "LC 22 - Generate Parentheses",
+      "icon": "dsa",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Generate Parentheses",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "Generate Parentheses - LeetCode 22 - Python (NeetCode)",
+              "concept": "To generate valid combinations of parentheses using Backtracking algorithm.",
+              "youtubeId": "s9fokUqJ76A"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "30:00",
+          "provider": "GeeksforGeeks",
+          "content": "## Official Resources\n- [Backtracking Algorithms (GeeksforGeeks)](https://www.geeksforgeeks.org/introduction-to-backtracking-data-structure-and-algorithm-tutorials/)\n\n---\n\n## Backtracking Basics\n\nBacktracking is an algorithmic-technique for solving problems recursively by trying to build a solution incrementally, one piece at a time, removing those solutions that fail to satisfy the constraints.\nFor Parentheses generation: You only add an open parenthesis `(` if you have remaining open brackets. You only add a closing parenthesis `)` if the count of close is less than open."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "45:00",
+          "content": "## 🎯 Objective: Generate Parentheses Problem",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "**Problem: Generate Parentheses (LeetCode 22)**\n\nGiven `n` pairs of parentheses, write a function to generate all combinations of well-formed parentheses.\n\n---\n\n### Setup Script\n```python\nclass Solution:\n    def generateParenthesis(self, n: int) -> list[str]:\n        # Write your code here\n        pass\n```\n\n---\n\n### Example 1\n> **Input:** `n = 3`\n> \n> **Output:** `[\"((()))\",\"(()())\",\"(())()\",\"()(())\",\"()()()\"]`\n\n### Constraints\n- `1 <= n <= 8`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sql_mission",
+      "title": "SQL Mission",
+      "subtitle": "SQL Views",
+      "icon": "database",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "SQL Views Tutorial",
+          "time": "45 min",
+          "videos": [
+            {
+              "title": "SQL Views Tutorial - Virtual Tables Explained (Programming with Mosh)",
+              "concept": "Creating virtual tables (CREATE VIEW) to encapsulate complex queries and for security/simplicity.",
+              "youtubeId": "7S_tz1z_5vk"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "20:00",
+          "provider": "W3Schools",
+          "content": "## Official Resources\n- [SQL CREATE VIEW Statement (W3Schools)](https://www.w3schools.com/sql/sql_view.asp)\n\n---\n\n## Virtual Tables (Views)\n\nIn SQL, a view is a virtual table based on the result-set of an SQL statement.\nA view contains rows and columns, just like a real table. You can use views to encapsulate complex queries (like multi-table JOINs) into a single, easy-to-query virtual table.\n\n```sql\nCREATE VIEW [Brazil Customers] AS\nSELECT CustomerName, ContactName\nFROM Customers\nWHERE Country = 'Brazil';\n```"
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "20:00",
+          "content": "## 🎯 Objective: View Creation Lab",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "**Problem: SQL Views**\n\nRun a complex query (containing `JOIN` and `GROUP BY`) on your local PostgreSQL database to create a `VIEW`, and then test querying the new virtual table.\n\n---\n\n### Setup Script\n```sql\n-- Assuming Movies and BoxOffice tables exist\nCREATE VIEW HighlyRatedMovies AS\nSELECT m.title, b.rating\nFROM Movies m\nJOIN BoxOffice b ON m.id = b.movie_id\nWHERE b.rating > 8.0;\n\n-- Query the view:\nSELECT * FROM HighlyRatedMovies;\n```"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git_ai_mission",
+      "title": "Linux, Git & AI",
+      "subtitle": "systemctl, Tags & AI Constraints",
+      "icon": "ai",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "systemctl & Git Tagging",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "Linux Systemd & systemctl Tutorial for Beginners (NetworkChuck)",
+              "concept": "Managing Linux system services (systemctl), managing Git tags and releases, and imposing strict output constraints on LLM's responses.",
+              "youtubeId": "o5gkb_cWkCU"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "20:00",
+          "provider": "Git-SCM",
+          "content": "## Official Resources\n- [Git Basics - Tagging (Git-SCM)](https://git-scm.com/book/en/v2/Git-Basics-Tagging)\n\n---\n\n## Output Constraints in Prompting\nWhen integrating LLMs into code logic, you must guarantee strict output structures. Use constraints like: *\"Return ONLY a valid JSON object. Do not include markdown formatting or explanations. If you violate this, the program will crash.\"*"
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "30:00",
+          "content": "## 🎯 Objective: Systemctl Service Check & Git Release Tag",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "**Problem: System Services & Git Tagging**\n\nManage system services and versioning.\n\n---\n\n### Tasks\n1. Check active services by running the `systemctl status` command on the terminal.\n2. Do a remote push by setting a release tag on the Git history (`git tag v2.0`, `git push --tags`)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "project_mission",
+      "title": "Core Project",
+      "subtitle": "Code Refactoring & PEP8 Engine",
+      "icon": "project",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "project",
+          "title": "Code Refactoring & PEP8 Compliance Engine",
+          "time": "2 hr",
+          "projectName": "Refactoring Engine",
+          "content": "## 🎒 Project: Code Refactoring & PEP8 Compliance Engine\n\n### 📋 Requirements\n1. Take any messy code file from your previous projects, analyze it, and completely refactor it according to **PEP8 formatting guidelines**.\n2. Add **Backtracking** algorithm (Generate Parentheses logic) to your code as a class module.\n3. Optimize your app's SQL reporting layer using Database **views**, and enforce **strict output constraints** in the LLM prompt block so that the return value is always exact JSON.\n4. Commit your completely refactored codebase to Git and push it with the new release tag (`git commit -m \"Day 023: Code Refactoring & PEP8 compliance completed\"`)."
+        }
+      ]
+    }
+  ]
+}

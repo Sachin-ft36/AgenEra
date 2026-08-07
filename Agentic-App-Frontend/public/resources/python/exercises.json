@@ -1,0 +1,25 @@
+{
+  "exercises": {
+    "python_prac_hello": {
+      "id": "python_prac_hello",
+      "title": "Hello World",
+      "starterCode": "# Write a program to print Hello World\n",
+      "expectedOutput": "Hello World\n",
+      "solution": "print('Hello World')"
+    },
+    "python_prac_vars": {
+      "id": "python_prac_vars",
+      "title": "Variables",
+      "starterCode": "# Create a variable name and assign it 'Sachin'\n",
+      "expectedOutput": "Sachin\n",
+      "solution": "name = 'Sachin'\nprint(name)"
+    },
+    "python_day001": {
+      "id": "python_day001",
+      "title": "Day 001 Starter Code",
+      "starterCode": "# Python Session\nprint(\"Hello from Python!\")",
+      "expectedOutput": "Hello from Python!\n",
+      "solution": ""
+    }
+  }
+}

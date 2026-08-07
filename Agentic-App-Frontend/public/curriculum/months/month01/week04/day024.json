@@ -1,0 +1,190 @@
+{
+  "id": "Day-024",
+  "title": "Day 024: Architecture, Binary Search & ACID",
+  "missions": [
+    {
+      "id": "python_mission",
+      "title": "Python Foundation",
+      "subtitle": "File & Project Architecture",
+      "icon": "python",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Python Project Structure",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "Python Project Structure & Best Practices (FreeCodeCamp)",
+              "concept": "Designing a standard folder layout (src/, tests/, README.md, requirements.txt) to organize production-grade python repositories.",
+              "youtubeId": "oVp0zWfnqTI"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "30:00",
+          "provider": "PyPA",
+          "content": "## Official Resources\n- [Python Packaging User Guide (PyPA)](https://packaging.python.org/en/latest/tutorials/packaging-projects/)\n\n---\n\n## Standard Repository Layout\n\nA good project layout ensures that your code is maintainable, testable, and easy for other developers to navigate.\n```text\nmy_project/\n├── src/\n│   └── my_package/\n│       ├── __init__.py\n│       └── module.py\n├── tests/\n│   ├── __init__.py\n│   └── test_module.py\n├── README.md\n├── requirements.txt\n└── setup.py\n```"
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "30:00",
+          "content": "## 🎯 Objective: Standard Template Layout",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "**Problem: Project Structure**\n\nCreate a professional project folder structure in your workspace. Include a `src/` folder (source code), `tests/` folder, `README.md`, and `requirements.txt`.\n\n---\n\n### Example Structure\n```text\nmy_project/\n│\n├── src/\n│   ├── __init__.py\n│   └── main.py\n├── tests/\n│   ├── __init__.py\n│   └── test_main.py\n├── .gitignore\n├── README.md\n└── requirements.txt\n```"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dsa_mission",
+      "title": "DSA Mission",
+      "subtitle": "LC 704 - Binary Search",
+      "icon": "dsa",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Binary Search Algorithm",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "Binary Search - LeetCode 704 - Python (NeetCode)",
+              "concept": "To achieve O(log N) time complexity by using the divide-and-conquer strategy to search elements in a sorted array.",
+              "youtubeId": "s4DPM8ct1pI"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "30:00",
+          "provider": "GeeksforGeeks",
+          "content": "## Official Resources\n- [Binary Search Algorithm (GeeksforGeeks)](https://www.geeksforgeeks.org/binary-search/)\n\n---\n\n## The Power of O(log N)\n\nBinary Search is a search algorithm that finds the position of a target value within a **sorted array**. It compares the target value to the middle element of the array. If they are not equal, the half in which the target cannot lie is eliminated and the search continues on the remaining half, again taking the middle element to compare to the target value, and repeating this until the target value is found."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "45:00",
+          "content": "## 🎯 Objective: Binary Search Problem",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "**Problem: Binary Search (LeetCode 704)**\n\nGiven an array of integers `nums` which is sorted in ascending order, and an integer `target`, write a function to search `target` in `nums`. If `target` exists, then return its index. Otherwise, return `-1`.\n\nYou must write an algorithm with `O(log n)` runtime complexity.\n\n---\n\n### Setup Script\n```python\nclass Solution:\n    def search(self, nums: list[int], target: int) -> int:\n        # Write your code here\n        pass\n```\n\n---\n\n### Example 1\n> **Input:** `nums = [-1,0,3,5,9,12], target = 9`\n> \n> **Output:** `4`\n> \n> **Explanation:** 9 exists in nums and its index is 4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sql_mission",
+      "title": "SQL Mission",
+      "subtitle": "Transactions (ACID)",
+      "icon": "database",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "SQL Transactions Tutorial",
+          "time": "45 min",
+          "videos": [
+            {
+              "title": "SQL Transactions - BEGIN, COMMIT, ROLLBACK (Programming with Mosh)",
+              "concept": "Using transactions (BEGIN, COMMIT, ROLLBACK) to execute multiple database operations in a single atomic unit.",
+              "youtubeId": "7S_tz1z_5vk"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "20:00",
+          "provider": "PostgreSQL",
+          "content": "## Official Resources\n- [PostgreSQL Transactions](https://www.postgresql.org/docs/current/tutorial-transactions.html)\n\n---\n\n## ACID Properties & Transactions\n\nA transaction is a single unit of work. If a transaction is successful, all of the data modifications made during the transaction are committed and become a permanent part of the database. If a transaction encounters errors and must be canceled or rolled back, then all of the data modifications are erased.\nCommands: `BEGIN`, `COMMIT`, `ROLLBACK`."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "20:00",
+          "content": "## 🎯 Objective: Transaction Rollback Lab",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "**Problem: ACID Transactions**\n\nStart (`BEGIN`) a transaction on your local PostgreSQL database. Delete a row, then run the `ROLLBACK` command to cancel the operation, simulating a failure recovery.\n\n---\n\n### Setup Script\n```sql\nBEGIN;\nDELETE FROM Users WHERE id = 1;\n-- Oh no, we made a mistake!\nROLLBACK;\n\n-- The user with id=1 should still be there.\n```"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git_ai_mission",
+      "title": "Linux, Git & AI",
+      "subtitle": "Open Source & Regex Generation",
+      "icon": "ai",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Open Source & Regular Expressions",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "Open Source Contribution Guide for Beginners (FreeCodeCamp)",
+              "concept": "Linux systemctl service management, open source contribution basics (forks, issues, PRs), and techniques for generating Regex (Regular Expressions) from AI.",
+              "youtubeId": "yzeVMecydCE"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "20:00",
+          "provider": "Python.org",
+          "content": "## Official Resources\n- [Python re Module (Python.org)](https://docs.python.org/3/library/re.html)\n\n---\n\n## Generating Regex with AI\n\nRegular expressions (Regex) are notoriously difficult to write from scratch. LLMs excel at generating them. Instead of struggling with syntax like `^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\\.[a-zA-Z0-9-.]+$`, simply prompt the AI: *\"Generate a Python regex pattern to validate secure email addresses, and provide a test script.\"*"
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "30:00",
+          "content": "## 🎯 Objective: Systemctl Service Check & AI Regex Prompt",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "**Problem: AI Prompting for Regex**\n\nUse LLMs to generate complex Regex patterns.\n\n---\n\n### Tasks\n1. Run the `systemctl status cron` or `systemctl status ssh` command on the terminal.\n2. **AI Task:** Prompt the LLM: *\"Generate a Python regex pattern to validate a highly complex corporate email address format, and provide 3 test cases.\"* Verify the output in Regex101."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "project_mission",
+      "title": "Core Project",
+      "subtitle": "Project Template Generator & CLI Tool",
+      "icon": "project",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "project",
+          "title": "Project Template Generator & CLI Tool",
+          "time": "2 hr",
+          "projectName": "Template CLI Generator",
+          "content": "## 🎒 Project: Project Template Generator & CLI Tool\n\n### 📋 Requirements\n1. Create an automated CLI tool using Python file handling that when run automatically creates/scaffolds the standard folder architecture (`src/`, `tests/`, `README.md`) for new projects.\n2. Integrate the **Binary Search algorithm** into the codebase of the CLI tool as a utility module (e.g. searching through the generated files list).\n3. Add **ACID compliance** logic (dummy BEGIN/COMMIT blocks) to track database transaction logs and validate user inputs (email/project names) using AI-generated **regex**.\n4. Commit your code to Git and do a remote push on GitHub (`git add .`, `git commit -m \"Day 024: Project Template Generator completed\"`)."
+        }
+      ]
+    }
+  ]
+}

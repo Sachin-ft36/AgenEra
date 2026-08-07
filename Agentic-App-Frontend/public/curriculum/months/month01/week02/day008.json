@@ -1,0 +1,231 @@
+{
+  "id": "Day-008",
+  "title": "Day 008: Scope, Hash Maps, GROUP BY & Curl",
+  "missions": [
+    {
+      "id": "python_mission",
+      "title": "Python Foundation",
+      "subtitle": "Scope, *args, **kwargs",
+      "icon": "python",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Variable Scope & Arguments",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "Python Tutorial: Variable Scope - Understanding LEGB (Corey Schafer)",
+              "concept": "Support for Local, Enclosing, Global, and Built-in (LEGB) scope rules, as well as passing variable-length arguments (*args and **kwargs) to functions.",
+              "youtubeId": "QVdf9kOmhCs"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "30:00",
+          "provider": "W3Schools",
+          "content": "## Official Resources\n- [Python Scope (W3Schools)](https://www.w3schools.com/python/python_scope.asp)\n- [Python Arbitrary Arguments (W3Schools)](https://www.w3schools.com/python/python_functions.asp)\n\n---\n\n## Python Scope\nA variable is only available from inside the region it is created. This is called scope.\n- **Local Scope:** A variable created inside a function.\n- **Global Scope:** A variable created in the main body of the Python code.\n\n## Arbitrary Arguments, `*args`\nIf you do not know how many arguments that will be passed into your function, add a `*` before the parameter name.\n\n## Arbitrary Keyword Arguments, `**kwargs`\nIf you do not know how many keyword arguments that will be passed into your function, add two asterisk: `**` before the parameter name."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "30:00",
+          "content": "## 🎯 Objective: Flexible Argument Function Builder",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "**Problem: Custom Classes (Bank Account)**\n\nCreate a `BankAccount` class with a `balance` attribute. Add `deposit(amount)` and `withdraw(amount)` methods.\n\n---\n\n### Setup Script\n```python\nclass BankAccount:\n    def __init__(self, owner, balance=0):\n        self.owner = owner\n        self.balance = balance\n        \n    def deposit(self, amount):\n        self.balance += amount\n        \n    def withdraw(self, amount):\n        if amount <= self.balance:\n            self.balance -= amount\n        else:\n            print(\"Insufficient funds\")\n\n# Test the function\nacc = BankAccount(\"Alice\", 100)\nacc.withdraw(50)\nprint(f\"Balance remaining: \\${acc.balance}\")\n```\n\n---\n\n### Constraints\n- Ensure the balance cannot drop below 0."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dsa_mission",
+      "title": "DSA Mission",
+      "subtitle": "Hash Map Introduction",
+      "icon": "dsa",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Hash Tables / Hash Maps Data Structure",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "Hash Tables / Hash Maps Data Structure Explained (FreeCodeCamp)",
+              "concept": "Hash functions perform data search, insert, and delete through key-value pairs in O(1) average time complexity.",
+              "youtubeId": "2Ti5y5ym2bk"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "30:00",
+          "provider": "W3Schools",
+          "content": "## Official Resources\n- [Python Dictionaries (Hash Map implementation in Python - W3Schools)](https://www.w3schools.com/python/python_dictionaries.asp)\n\n---\n\n## Hash Maps in Python\n\nIn Python, the built-in implementation of a Hash Map is the **Dictionary**.\nHash maps use a hash function to compute an index into an array of buckets or slots, from which the desired value can be found.\nThis provides constant time **O(1)** complexity for lookups, insertions, and deletions on average."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "30:00",
+          "content": "## 🎯 Objective: Manual Frequency Counter using Dictionaries",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "Take a list (e.g. `['apple', 'banana', 'apple', 'orange', 'banana', 'apple']`) and count the frequency of each element using a hash map (dictionary)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sql_mission",
+      "title": "SQL Mission",
+      "subtitle": "Window Functions (ML Data Pipelines)",
+      "icon": "database",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "SQL GROUP BY Statement",
+          "time": "45 min",
+          "videos": [
+            {
+              "title": "SQL Window Function | How to write SQL Query using RANK, DENSE RANK (techTFQ)",
+              "concept": "Run analytics on data without grouping it using OVER() and PARTITION BY. This is highly useful for creating features used in training AI models.",
+              "youtubeId": "Ww71knvhQ-s"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "20:00",
+          "provider": "W3Schools",
+          "content": "## Official Resources\n- [PostgreSQL Window Functions](https://www.postgresql.org/docs/current/tutorial-window.html)\n\n---\n\n## Window Functions\nA window function performs a calculation across a set of table rows that are somehow related to the current row. Unlike regular aggregate functions, use of a window function does not cause rows to become grouped into a single output row."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "20:00",
+          "content": "## 🎯 Objective: SQLBolt Lesson on GROUP BY",
+          "tasks": [
+            {
+              "name": "📝 Problem Challenge",
+              "content": "**Problem: Window Functions**\n\nUsing a 'Sales' table, utilize a Window function and `RANK()` to extract the top 3 highest spending customers for each city."
+            }
+          ]
+        },
+        {
+          "id": "04",
+          "type": "quiz",
+          "title": "Knowledge Check Quiz",
+          "time": "10:00",
+          "questions": [
+            {
+              "q": "What keyword defines the 'window' of rows that a Window Function operates on?",
+              "options": [
+                "GROUP BY",
+                "WINDOW",
+                "OVER()",
+                "PARTITION()"
+              ],
+              "correctOption": 2,
+              "explanation": "The OVER() clause dictates how the rows are partitioned and ordered for the window function."
+            },
+            {
+              "q": "How is a Window Function different from GROUP BY?",
+              "options": [
+                "Window functions collapse the rows into a single summary row.",
+                "Window functions maintain the original rows while adding the calculated column.",
+                "They are exactly the same.",
+                "Window functions can only be used with numbers."
+              ],
+              "correctOption": 1,
+              "explanation": "Unlike GROUP BY, window functions do not reduce the number of rows returned."
+            },
+            {
+              "q": "What does the RANK() window function do?",
+              "options": [
+                "Assigns a unique ID to every row.",
+                "Calculates the average of the partition.",
+                "Assigns a rank based on the ORDER BY clause within the partition.",
+                "Sorts the table randomly."
+              ],
+              "correctOption": 2,
+              "explanation": "RANK() is extremely useful for 'Top N per category' queries."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git_ai_mission",
+      "title": "Linux, Git & AI",
+      "subtitle": "Curl, Merge Conflicts & Prompt Injection",
+      "icon": "ai",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Linux Curl Command Tutorial",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "Linux Curl Command Tutorial (NetworkChuck)",
+              "concept": "Using curl to send HTTP requests from Terminal, manually resolving Git merge conflicts, and understanding the concepts of 'Prompt Injection' in LLM security.",
+              "youtubeId": "xWIKxqESld0"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "20:00",
+          "provider": "Git-SCM",
+          "content": "## Official Resources\n- [Git Basic Branching - Merge Conflicts (Git-SCM)](https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging#_basic_merge_conflicts)\n\n---\n\n## Basic Merge Conflicts\nOccasionally, a process doesn't go smoothly. If you changed the same part of the same file differently in two branches you're merging together, Git won't be able to merge them cleanly.\n\nGit pauses the merge process and leaves conflict markers in the files. You have to open those files, resolve the logic manually, and then run `git add` and `git commit` to finalize the merge."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "30:00",
+          "content": "## 🎯 Objective: Curl Request & Conflict Resolution",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "1. Fetch data from a public API with the `curl` command on Terminal.\n2. Create a deliberate merge conflict in your local Git branch and then resolve it manually in the text editor."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "project_mission",
+      "title": "Core Project",
+      "subtitle": "Mock API Fetcher & CLI Summarizer",
+      "icon": "project",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "project",
+          "title": "Mock API Fetcher & CLI Summarizer",
+          "time": "2 hr",
+          "projectName": "Mock API Fetcher Project",
+          "content": "## 🎒 Project: Mock API Fetcher & CLI Summarizer\n\n### 📋 Requirements\n1. Fetch data from a free public API using the `requests` module or `curl` command in Python.\n2. Create a custom wrapper function using `*args` / `**kwargs` that filters the response payload.\n3. Parse the data using Hash Map (Dictionary) and generate summary count.\n4. Commit your code by tracking it on Git (`git add .`, `git commit -m \"Day 008: Mock API Fetcher Project completed\"`)."
+        }
+      ]
+    }
+  ]
+}

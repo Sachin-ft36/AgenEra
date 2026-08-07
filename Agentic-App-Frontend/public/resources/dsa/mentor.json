@@ -1,0 +1,12 @@
+{
+  "mentors": {
+    "dsa_day001": {
+      "id": "dsa_day001",
+      "prompts": [
+        "What is Time Complexity?",
+        "Explain Big O notation.",
+        "Give me an array traversal challenge."
+      ]
+    }
+  }
+}

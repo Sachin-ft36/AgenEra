@@ -1,0 +1,326 @@
+{
+  "id": "Day-002",
+  "title": "Day 002: Collections, Pointers & First API Call",
+  "missions": [
+    {
+      "id": "python_mission",
+      "title": "Python Foundation",
+      "subtitle": "Lists, Tuples & Sets",
+      "icon": "python",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Watch Videos",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "Python Tutorial for Beginners 4: Lists, Tuples, and Sets (Corey Schafer)",
+              "concept": "Storing data at one place, understanding the difference between mutable (List) vs immutable (Tuple).",
+              "youtubeId": "W8KRzm-HUcc"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "30:00",
+          "provider": "W3Schools",
+          "content": "## Official Resources\n- [Python Lists (W3Schools)](https://www.w3schools.com/python/python_lists.asp)\n- [Python Tuples (W3Schools)](https://www.w3schools.com/python/python_tuples.asp)\n\n---\n\n## Python Lists\n\nLists are used to store multiple items in a single variable.\nLists are created using square brackets: `thislist = [\"apple\", \"banana\", \"cherry\"]`\n\n- **Mutable:** You can change, add, and remove items in a list after it has been created.\n- **Ordered:** The items have a defined order, and that order will not change.\n- **Allow Duplicates:** Lists can have items with the same value.\n\n### List Methods\n- `append(item)`: Adds an item to the end of the list.\n- `insert(index, item)`: Adds an item at a specific index.\n- `remove(item)`: Removes the first item with the specified value.\n- `pop(index)`: Removes the element at the specified position.\n\n---\n\n## Python Tuples\n\nTuples are used to store multiple items in a single variable.\nTuples are written with round brackets: `thistuple = (\"apple\", \"banana\", \"cherry\")`\n\n- **Immutable (Unchangeable):** You cannot change, add, or remove items after the tuple has been created.\n- **Ordered:** The items have a defined order.\n- **Allow Duplicates:** Tuples can have items with the same value.\n\nSince tuples are unchangeable, they are slightly faster than lists and protect data from accidental modification.\n\n---\n\n## Python Sets\n\nSets are used to store multiple items in a single variable.\nSets are written with curly brackets: `thisset = {\"apple\", \"banana\", \"cherry\"}`\n\n- **Unordered:** Set items can appear in a different order every time you use them, and cannot be referred to by index or key.\n- **Unchangeable:** Set items are unchangeable, but you can add new items or remove existing ones.\n- **No Duplicates Allowed:** Sets cannot have two items with the same value."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "30:00",
+          "content": "## 🎯 Objective: Basic List Operations\n\nIn this task, you will learn how to manipulate a Python list using various built-in methods. You will read commands and execute them step-by-step.",
+          "tasks": [
+            {
+              "name": "📝 The Challenge",
+              "content": "**Problem: Basic List Operations**\n\nConsider a list (`my_list = []`). You must perform operations based on user commands:\n\n*   **`insert i e`**: Insert integer `e` at position `i`.\n*   **`print`**: Print the current state of the list.\n*   **`remove e`**: Delete the *first occurrence* of integer `e`.\n*   **`append e`**: Insert integer `e` at the end of the list.\n*   **`sort`**: Sort the list in ascending order.\n*   **`pop`**: Pop the last element from the list.\n*   **`reverse`**: Reverse the order of the list.\n\n---\n\n### Setup Script\n```python\nif __name__ == '__main__':\n    N = int(input())\n    my_list = []\n    for _ in range(N):\n        command = input().split()\n        # Handle command[0] (the operation) and its arguments\n```\n\n---\n\n### Example 1\n> **Input:**\n> `4`\n> `append 1`\n> `append 2`\n> `insert 1 3`\n> `print`\n> \n> **Output:**\n> `[1, 3, 2]`"
+            }
+          ]
+        },
+        {
+          "id": "04",
+          "type": "quiz",
+          "title": "Quiz",
+          "time": "15:00",
+          "questions": [
+            {
+              "q": "What is the primary difference between a List and a Tuple in Python?",
+              "options": [
+                "Lists are faster than Tuples.",
+                "Lists use parentheses (), Tuples use square brackets [].",
+                "Lists are mutable (changeable), Tuples are immutable (unchangeable).",
+                "Lists can store multiple data types, Tuples can only store strings."
+              ],
+              "correctOption": 2,
+              "explanation": "Once a tuple is created, its elements cannot be changed, added, or removed, whereas lists allow dynamic modification."
+            },
+            {
+              "q": "Which Python collection does NOT allow duplicate members?",
+              "options": [
+                "List",
+                "Tuple",
+                "Dictionary",
+                "Set"
+              ],
+              "correctOption": 3,
+              "explanation": "Sets are collections of unique elements. If you try to add a duplicate item to a set, it simply ignores it."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dsa_mission",
+      "title": "DSA Mission",
+      "subtitle": "Two Pointers Concept - Lists",
+      "icon": "dsa",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Watch Videos",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "Two Pointers Pattern Introduction (NeetCode)",
+              "concept": "By moving pointers from different places in memory, you can solve the code in O(n) without nested loops.",
+              "youtubeId": "On03HWe2tZM"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "20:00",
+          "provider": "GeeksforGeeks",
+          "content": "## Official Resources\n- [Two Pointers Technique (GeeksforGeeks)](https://www.geeksforgeeks.org/two-pointers-technique/)\n\n---\n\n## Two Pointers Technique\n\n> **Note:** Ignore any code using `while` or `def` in the docs/videos for now. Just focus on the theory of a left pointer and a right pointer moving towards each other.\n\nThe **Two Pointers** technique is a simple and effective strategy for optimizing solutions to problems involving arrays or strings.\n\nAs the name suggests, it involves using two pointers (usually integer variables representing indices) that iterate through the data structure.\n\n### Why use Two Pointers?\nMany problems can be solved with nested loops (brute-force), taking **O(n²)** time. Two Pointers often reduce this to **O(n)** time by iterating through the structure only once or twice, while maintaining **O(1)** constant space complexity since you only store two integers.\n\n### Common Scenarios\n1. **Collision / Opposite Ends:** One pointer starts at the beginning (index `0`) and the other at the end (index `n-1`). They move towards each other until they meet. Ideal for reversing strings, checking palindromes, or finding pairs in sorted arrays.\n2. **Sliding / Same Direction:** Both pointers start at the beginning. One moves faster or jumps ahead based on certain conditions (often used for removing duplicates or finding subarrays). We will explore this more in the \"Sliding Window\" technique later."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "30:00",
+          "content": "## 🎯 Objective: List Element Swap (Manual)\n\nBefore we dive into loops, let's manually execute the core logic of the **Two Pointers** technique by swapping the outer boundaries of an array.",
+          "tasks": [
+            {
+              "name": "📝 The Challenge",
+              "content": "**Problem: Contains Duplicate (LeetCode 217)**\n\nGiven an integer array `nums`, return `true` if any value appears at least twice in the array, and return `false` if every element is distinct.\n\n---\n\n### Setup Script\n```python\nclass Solution:\n    def containsDuplicate(self, nums: list[int]) -> bool:\n        # Write your code here\n        pass\n```\n\n---\n\n### Example 1\n> **Input:** `nums = [1,2,3,1]`\n> \n> **Output:** `true`\n\n### Example 2\n> **Input:** `nums = [1,2,3,4]`\n> \n> **Output:** `false`\n\n### Constraints\n- `1 <= nums.length <= 10^5`\n- `-10^9 <= nums[i] <= 10^9`"
+            }
+          ]
+        },
+        {
+          "id": "04",
+          "type": "quiz",
+          "title": "Quiz",
+          "time": "15:00",
+          "questions": [
+            {
+              "q": "What is the typical Time Complexity of a standard Two Pointer algorithm iterating through a single array?",
+              "options": [
+                "O(1)",
+                "O(log n)",
+                "O(n)",
+                "O(n²)"
+              ],
+              "correctOption": 2,
+              "explanation": "Because the pointers typically scan the array at most once (linear time), the time complexity is **O(n)**."
+            },
+            {
+              "q": "What is the Space Complexity of the Two Pointer approach?",
+              "options": [
+                "O(n)",
+                "O(1)",
+                "O(n²)",
+                "O(log n)"
+              ],
+              "correctOption": 1,
+              "explanation": "Since it only uses two integer variables for tracking indices regardless of data size, it requires constant **O(1)** Space Complexity."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sql_mission",
+      "title": "SQL Mission",
+      "subtitle": "Fetching Data (SELECT Queries)",
+      "icon": "database",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Watch Videos",
+          "time": "45 min",
+          "videos": [
+            {
+              "title": "SELECT Queries (Socratica)",
+              "concept": "Learn how to fetch data from a table, select specific columns, and filter or sort data.",
+              "youtubeId": "fZQI7nBu32M"
+            },
+            {
+              "title": "More SELECT Queries (Socratica)",
+              "concept": "Advanced data retrieval techniques.",
+              "youtubeId": "YufocuHbYZo"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "20:00",
+          "provider": "W3Schools",
+          "content": "## Official Resources\n- [SQL SELECT Statement](https://www.w3schools.com/sql/sql_select.asp)\n\n---\n\n## The SELECT Statement\nThe `SELECT` statement is used to select data from a database. The data returned is stored in a result table, called the result-set. You can select specific columns or use `*` to select all columns."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "20:00",
+          "content": "## 🎯 Objective: SQLBolt Interactive Lesson 1 & 2\n\nGet hands-on with real databases directly in your browser!",
+          "tasks": [
+            {
+              "name": "📝 Problem Challenge",
+              "content": "**Problem: Basic Querying**\n\nNavigate to [SQLBolt](https://sqlbolt.com/) and complete Lessons 1 to 3 to practice basic SELECT queries.\n\n---\n\n> 💡 **Pro Tip:** Always specify exactly the columns you need (e.g. `SELECT name, email`) instead of `SELECT *` to reduce database load in production."
+            }
+          ]
+        },
+        {
+          "id": "04",
+          "type": "quiz",
+          "title": "Quiz",
+          "time": "10:00",
+          "questions": [
+            {
+              "q": "Which SQL statement is used to extract data from a database?",
+              "options": [
+                "GET",
+                "OPEN",
+                "SELECT",
+                "EXTRACT"
+              ],
+              "correctOption": 2,
+              "explanation": "The SELECT statement is the fundamental command for querying and retrieving data."
+            },
+            {
+              "q": "How do you select all columns from a table named 'Persons'?",
+              "options": [
+                "SELECT [all] FROM Persons",
+                "SELECT * FROM Persons",
+                "SELECT Persons",
+                "EXTRACT * FROM Persons"
+              ],
+              "correctOption": 1,
+              "explanation": "The asterisk (*) acts as a wildcard to select all available columns in the table."
+            },
+            {
+              "q": "If you only want unique values in a column, which keyword should you add?",
+              "options": [
+                "DISTINCT",
+                "UNIQUE",
+                "DIFFERENT",
+                "FILTER"
+              ],
+              "correctOption": 0,
+              "explanation": "SELECT DISTINCT removes duplicate rows from the result set."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai_mission",
+      "title": "AI Foundations",
+      "subtitle": "API Setup & Security",
+      "icon": "ai",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Watch Videos",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "Create a Python GPT Chatbot - In Under 4 Minutes (Tech With Tim)",
+              "concept": "Install OpenAI library, set API key, and get response by sending prompt to AI directly from Python.",
+              "youtubeId": "q5HiD5PNuck"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "30:00",
+          "provider": "OpenAI / PyPI",
+          "content": "## Official Resources\n- [OpenAI Developer Quickstart](https://platform.openai.com/docs/quickstart)\n- [python-dotenv library (PyPI)](https://pypi.org/project/python-dotenv/)\n\n---\n\n## API Keys & Security (.env)\n\nAn API (Application Programming Interface) allows your code to communicate with another software system. To access premium AI models like GPT-4 or Claude, you need an **API Key**.\n\nAn API Key is like a password. If someone gets your key, they can make requests on your behalf and run up your billing statement. **Therefore, you must never hardcode your API key in your main Python script.**\n\n### The `.env` File Solution\nA `.env` (environment) file is a simple text file used to store sensitive configuration variables.\n\n1. Create a file named exactly `.env` in your project folder.\n2. Add your key: `OPENAI_API_KEY=\"sk-your-secret-key-here\"`\n\n### Using `python-dotenv`\nThe `python-dotenv` library allows Python to read the `.env` file and load its contents securely into your script.\n\n```python\nimport os\nfrom dotenv import load_dotenv\n\n# Load variables from .env\nload_dotenv()\n\n# Securely retrieve the key\napi_key = os.getenv(\"OPENAI_API_KEY\")\nprint(\"API Key loaded securely!\")\n```\n\n### The `.gitignore` File\nIf you are using Git and GitHub, you must ensure your `.env` file is never uploaded to the internet.\nCreate a file named `.gitignore` and simply type `.env` inside it. Git will now pretend the `.env` file doesn't exist, keeping your secrets safe locally."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "30:00",
+          "content": "## 🔐 Objective: Secure Environment Setup\n\nSecurity is paramount in AI development. In this task, you will secure your API credentials locally to prevent them from leaking onto the public internet.",
+          "tasks": [
+            {
+              "name": "🛠️ Step-by-Step Action Plan",
+              "content": "1. **Get Credentials**: Create a free developer account on an AI platform (OpenAI, Groq, or Gemini free tier) and generate a new **API Key**.\n2. **The Vault**: Create a new file in your project folder named exactly `.env`.\n3. **Store the Key**: Inside the `.env` file, save your key using this exact format:\n   ```text\n   API_KEY=\"your-super-secret-key-goes-here\"\n   ```\n4. **The Guard**: Create another file named `.gitignore`. \n5. **Block the Leak**: Inside `.gitignore`, simply type `.env`. This tells Git/GitHub to pretend the `.env` file doesn't exist, guaranteeing your keys are never uploaded!\n\n> **Caution:** Never, ever commit your `.env` file to a public repository. Bots scan GitHub 24/7 to steal exposed API keys."
+            }
+          ]
+        },
+        {
+          "id": "04",
+          "type": "quiz",
+          "title": "Quiz",
+          "time": "15:00",
+          "questions": [
+            {
+              "q": "Why should you NEVER hardcode your API key directly in your Python file?",
+              "options": [
+                "It makes the script run slower.",
+                "The Python interpreter will throw an error.",
+                "If pushed to GitHub, bots can steal it and run up massive bills.",
+                "API providers don't allow string variables."
+              ],
+              "correctOption": 2,
+              "explanation": "Hardcoding API keys is a major security risk. Bots constantly scan public repos for exposed keys to exploit them for free resources."
+            },
+            {
+              "q": "What is the purpose of the `.gitignore` file when working with API keys?",
+              "options": [
+                "It hides files from the local operating system.",
+                "It encrypts the .env file.",
+                "To prevent files like .env from being uploaded to Git repositories.",
+                "It generates a secure API key."
+              ],
+              "correctOption": 2,
+              "explanation": "A `.gitignore` file prevents sensitive files like `.env` from being accidentally committed and pushed to a remote repository."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "project_mission",
+      "title": "Core Project",
+      "subtitle": "CLI AI Task Categorizer",
+      "icon": "project",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "project",
+          "title": "CLI AI Task Categorizer",
+          "time": "2 hr",
+          "projectName": "CLI AI Task Categorizer",
+          "content": "## 🤖 Project: CLI AI Task Categorizer\n\nMerge your new knowledge of Python Lists with external AI intelligence to build an automated categorization engine!\n\n### 📋 Requirements\n1. **Initialize Data**: Open your web IDE and create an empty Python list: `tasks = []`.\n2. **Gather Input**: Use the `input()` function in a loop or sequentially to ask the user for **3 different tasks**. Use the `.append()` method to add each task string into your `tasks` list.\n3. **Prepare AI Connection**: Using what you learned from Tech With Tim, initialize the OpenAI SDK (or Groq/Gemini free alternatives) and securely load your API key from `.env`.\n4. **The Prompt Engineering**: Send a request to the AI with a prompt similar to this:\n   *\"Here is my task list: {tasks}. Please categorize them into 'Urgent', 'Work', and 'Personal' based on the context.\"*\n   *(Hint: Use f-strings to inject your `tasks` list directly into the string!)*\n5. **Output**: Print the AI's intelligent response directly to your terminal.\n\n---\n\n> **Goal:** This project perfectly merges Data Structures (Lists) and external AI capabilities. Welcome to Agentic Programming!"
+        }
+      ]
+    }
+  ]
+}

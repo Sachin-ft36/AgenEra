@@ -1,0 +1,231 @@
+{
+  "id": "Day-009",
+  "title": "Day 009: LC Two Sum, Sets & Role Prompting",
+  "missions": [
+    {
+      "id": "python_mission",
+      "title": "Python Foundation",
+      "subtitle": "Dictionaries & Sets Deep Dive",
+      "icon": "python",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Dictionaries & Sets Deep Dive",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "Python Tutorial for Beginners 9: Slicing Lists and Tuples / Sets Deep Dive (Corey Schafer)",
+              "concept": "Understanding advanced operations of Dictionaries and Sets, mutable keys vs immutable keys, and mathematical set operations (union, intersection).",
+              "youtubeId": "3OHkZyj6COg"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "30:00",
+          "provider": "W3Schools",
+          "content": "## Official Resources\n- [Python Dictionaries Methods (W3Schools)](https://www.w3schools.com/python/python_dictionaries_methods.asp)\n- [Python Sets (W3Schools)](https://www.w3schools.com/python/python_sets.asp)\n\n---\n\n## Python Set Operations\n\nSets support mathematical operations like union, intersection, difference, and symmetric difference.\n\n```python\na = {1, 2, 3, 4}\nb = {3, 4, 5, 6}\n\nprint(a.intersection(b)) # {3, 4}\nprint(a.union(b))        # {1, 2, 3, 4, 5, 6}\nprint(a.difference(b))   # {1, 2}\n```"
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "30:00",
+          "content": "## 🎯 Objective: Set Operations Challenge",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "Create lists in your IDE that have duplicate elements. Convert them into Sets, extract unique elements and find their intersection (common elements)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dsa_mission",
+      "title": "DSA Mission",
+      "subtitle": "LC 1 - Two Sum",
+      "icon": "dsa",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Two Sum - LeetCode 1",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "Two Sum - LeetCode 1 - Python (NeetCode)",
+              "concept": "Solving Two Sum problem in O(N) time complexity with the help of Hash Map by moving from Brute force O(N^2) approach.",
+              "youtubeId": "KLlR-N4Nkng"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "30:00",
+          "provider": "Python.org",
+          "content": "## Official Resources\n- [Python Dictionary Lookups & Complexity (Python.org)](https://wiki.python.org/moin/TimeComplexity)\n\n---\n\n## Hash Map lookups (O(1))\n\nIn Python, a dictionary is a hash map. Retrieving an item, checking if a key exists (`key in dict`), or setting a value takes **O(1)** time on average. This makes dictionaries incredibly powerful for reducing time complexity from quadratic **O(N^2)** to linear **O(N)**."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "45:00",
+          "content": "## 🎯 Objective: Two Sum Problem",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "**Problem: Two Sum (LC 1)**\n\nGiven an array of integers `nums` and an integer `target`, return indices of the two numbers such that they add up to `target`.\n\nYou may assume that each input would have exactly one solution, and you may not use the same element twice.\n\n---\n\n### Setup Script\n```python\ndef two_sum(nums, target):\n    # Write an O(N) Hash Map solution here\n    pass\n\n# Test the function\nprint(two_sum([2, 7, 11, 15], 9))\n```\n\n---\n\n### Example 1\n> **Input:** `nums = [2,7,11,15], target = 9`\n> \n> **Output:** `[0,1]`\n\n### Constraints\n- **Time Complexity:** O(N)\n- **Space Complexity:** O(N)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sql_mission",
+      "title": "SQL Mission",
+      "subtitle": "JSONB Datatypes (Handling Agent Memory)",
+      "icon": "database",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "SQL HAVING Clause vs WHERE",
+          "time": "45 min",
+          "videos": [
+            {
+              "title": "How to store and query JSON data in Postgres (Supabase)",
+              "concept": "Learn how to store unstructured AI agent responses (like chat history or API triggers) in a relational database using the JSONB format for fast querying.",
+              "youtubeId": "nxeUiRz4G-M"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "20:00",
+          "provider": "W3Schools",
+          "content": "## Official Resources\n- [PostgreSQL JSON Types](https://www.postgresql.org/docs/current/datatype-json.html)\n\n---\n\n## JSONB in PostgreSQL\nPostgreSQL supports native JSON data types. `JSONB` stores data in a decomposed binary format, which makes it significantly faster to process and supports indexing. This is vital for storing unstructured AI agent memory."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "20:00",
+          "content": "## 🎯 Objective: SQLBolt Aggregate & Having Exercises",
+          "tasks": [
+            {
+              "name": "📝 Problem Challenge",
+              "content": "**Problem: JSONB Querying**\n\nCreate an `Agent_Logs` table containing a `payload` JSONB column. Use the `->>` operator to extract a specific key."
+            }
+          ]
+        },
+        {
+          "id": "04",
+          "type": "quiz",
+          "title": "Knowledge Check Quiz",
+          "time": "10:00",
+          "questions": [
+            {
+              "q": "What is the primary difference between the JSON and JSONB datatypes in PostgreSQL?",
+              "options": [
+                "JSONB stores data as text; JSON is binary.",
+                "JSONB validates the data structure and supports indexing; JSON just stores raw text.",
+                "There is no difference.",
+                "JSON is faster to query than JSONB."
+              ],
+              "correctOption": 1,
+              "explanation": "JSONB parses the data upon insertion, allowing for high-performance querying and GIN indexing."
+            },
+            {
+              "q": "Which operator is used to extract a JSON object field as text in PostgreSQL?",
+              "options": [
+                "->",
+                "->>",
+                "=>",
+                "::"
+              ],
+              "correctOption": 1,
+              "explanation": "The ->> operator extracts the value of a JSON key and casts it to a standard text string."
+            },
+            {
+              "q": "Why would you use JSONB instead of standard relational columns?",
+              "options": [
+                "To store highly dynamic or schema-less data (like API payloads).",
+                "To enforce strict data types.",
+                "To reduce database file size.",
+                "To replace Primary Keys."
+              ],
+              "correctOption": 0,
+              "explanation": "JSONB is perfect when the schema is unpredictable, like storing diverse metadata or LLM chat histories."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git_ai_mission",
+      "title": "Linux, Git & AI",
+      "subtitle": "Wget, Rebase & Role Prompting",
+      "icon": "ai",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Git Rebase & Role Prompting",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "Git Rebase vs Merge Explained (FreeCodeCamp)",
+              "concept": "Download files from the Linux wget command, use git rebase to keep Git history clean, and read 'Role Prompting' to assign specific personas to AI.",
+              "youtubeId": "ElRzTuW0W3c"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "20:00",
+          "provider": "Git-SCM",
+          "content": "## Official Resources\n- [Git Branching - Rebasing (Git-SCM)](https://git-scm.com/book/en/v2/Git-Branching-Rebasing)\n\n---\n\n## Rebasing\n\nIn Git, there are two main ways to integrate changes from one branch into another: the `merge` and the `rebase`.\nRebasing takes the commits from your branch and replays them on top of another branch, resulting in a cleaner, linear project history.\n\n## Role Prompting\n\nRole prompting involves giving the LLM a specific persona or character. By saying \"Act as a senior database administrator\", the LLM narrows down its vocabulary and structure to fit that specific archetype."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "30:00",
+          "content": "## 🎯 Objective: Wget Download & Role Prompt Setup",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "1. Download any sample file from `wget` on Terminal.\n2. Do system prompt to LLM: *\"You are an expert database administrator. Review my query...\"* and observe his responses."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "project_mission",
+      "title": "Core Project",
+      "subtitle": "CLI Contact Book & Search Engine",
+      "icon": "project",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "project",
+          "title": "CLI Contact Book & Search Engine",
+          "time": "2 hr",
+          "projectName": "Contact Book Project",
+          "content": "## 🎒 Project: CLI Contact Book & Search Engine\n\n### 📋 Requirements\n1. Create a dictionary-based contact management system in Python where contacts' details (name, phone, email) can be stored.\n2. Manage unique categories or tags using Sets (e.g., 'Family', 'Work').\n3. Integrate AI role prompting to automatically format or validate contact details based on user input.\n4. Commit your code to Git (`git add .`, `git commit -m \"Day 009: Contact Book Project completed\"`)."
+        }
+      ]
+    }
+  ]
+}

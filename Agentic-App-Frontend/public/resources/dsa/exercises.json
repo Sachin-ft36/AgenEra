@@ -1,0 +1,11 @@
+{
+  "exercises": {
+    "dsa_day001": {
+      "id": "dsa_day001",
+      "title": "Arrays Intro",
+      "starterCode": "# Leetcode 1929\nclass Solution:\n    def getConcatenation(self, nums: List[int]) -> List[int]:\n        pass",
+      "expectedOutput": "[1, 2, 1, 1, 2, 1]\n",
+      "solution": "class Solution:\n    def getConcatenation(self, nums: List[int]) -> List[int]:\n        return nums + nums"
+    }
+  }
+}

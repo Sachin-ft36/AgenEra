@@ -1,0 +1,306 @@
+{
+  "videos": {
+    "python_cs50p_intro_1": {
+      "id": "python_cs50p_intro_1",
+      "youtubeId": "nLRL_NcnK-4",
+      "title": "Lesson 1: Introduction",
+      "duration": "10:30",
+      "startTime": 22,
+      "endTime": 630
+    },
+    "python_cs50p_intro_2": {
+      "id": "python_cs50p_intro_2",
+      "youtubeId": "nLRL_NcnK-4",
+      "title": "Lesson 2: Variables",
+      "duration": "07:30",
+      "startTime": 630,
+      "endTime": 1080
+    },
+    "python_cs50p_intro_3": {
+      "id": "python_cs50p_intro_3",
+      "youtubeId": "nLRL_NcnK-4",
+      "title": "Lesson 3: Strings Basics",
+      "duration": "10:00",
+      "startTime": 1080,
+      "endTime": 1680
+    },
+    "python_cs50p_intro_4": {
+      "id": "python_cs50p_intro_4",
+      "youtubeId": "nLRL_NcnK-4",
+      "title": "Lesson 4: Functions Basics",
+      "duration": "22:00",
+      "startTime": 1680,
+      "endTime": 3000
+    },
+    "python_strings": {
+      "id": "python_strings",
+      "youtubeId": "k9TUPpGqYTo",
+      "title": "Strings - Working with Textual Data",
+      "duration": "21:12"
+    },
+    "python_integers_floats": {
+      "id": "python_integers_floats",
+      "youtubeId": "khKv-8q7YmY",
+      "title": "Integers and Floats",
+      "duration": "TBD"
+    },
+    "python_lists_tuples_sets": {
+      "id": "python_lists_tuples_sets",
+      "youtubeId": "W8KRzm-HUcc",
+      "title": "Lists, Tuples, and Sets",
+      "duration": "TBD"
+    },
+    "python_dictionaries": {
+      "id": "python_dictionaries",
+      "youtubeId": "daefaLgNkw0",
+      "title": "Dictionaries",
+      "duration": "TBD"
+    },
+    "python_conditionals": {
+      "id": "python_conditionals",
+      "youtubeId": "DZwmZ8Usvnk",
+      "title": "Conditionals and Booleans",
+      "duration": "TBD"
+    },
+    "python_loops": {
+      "id": "python_loops",
+      "youtubeId": "6iF8Xb7Z3wQ",
+      "title": "Loops and Iterations",
+      "duration": "TBD"
+    },
+    "python_functions": {
+      "id": "python_functions",
+      "youtubeId": "9Os0o3wzS_I",
+      "title": "Functions",
+      "duration": "TBD"
+    },
+    "python_import_modules": {
+      "id": "python_import_modules",
+      "youtubeId": "CqvZ3vGoGs0",
+      "title": "Import Modules and Standard Library",
+      "duration": "TBD"
+    },
+    "python_fstrings": {
+      "id": "python_fstrings",
+      "youtubeId": "xFciV6Ew5r4",
+      "title": "F-Strings and Formatting",
+      "duration": "TBD"
+    },
+    "python_variable_scope": {
+      "id": "python_variable_scope",
+      "youtubeId": "QVdf0LgmICw",
+      "title": "Variable Scope (LEGB)",
+      "duration": "TBD"
+    },
+    "python_slicing": {
+      "id": "python_slicing",
+      "youtubeId": "ajrtAuDg3yw",
+      "title": "Slicing Lists and Strings",
+      "duration": "TBD"
+    },
+    "python_comprehensions": {
+      "id": "python_comprehensions",
+      "youtubeId": "3dt4OGnU5sM",
+      "title": "Comprehensions",
+      "duration": "TBD"
+    },
+    "python_sorting": {
+      "id": "python_sorting",
+      "youtubeId": "D3JvDWO-BY4",
+      "title": "Sorting Lists, Tuples, Objects",
+      "duration": "TBD"
+    },
+    "python_string_formatting": {
+      "id": "python_string_formatting",
+      "youtubeId": "vTX3IwquFkc",
+      "title": "Advanced String Formatting",
+      "duration": "TBD"
+    },
+    "python_os_module": {
+      "id": "python_os_module",
+      "youtubeId": "tJxcKyFMTGo",
+      "title": "OS Module",
+      "duration": "TBD"
+    },
+    "python_datetime": {
+      "id": "python_datetime",
+      "youtubeId": "eirjjyP2qcQ",
+      "title": "Datetime Module",
+      "duration": "TBD"
+    },
+    "python_file_objects": {
+      "id": "python_file_objects",
+      "youtubeId": "Uh2ebFW8OYM",
+      "title": "File Objects - Read & Write",
+      "duration": "TBD"
+    },
+    "python_automate_parsing": {
+      "id": "python_automate_parsing",
+      "youtubeId": "ve2pmm5JqmI",
+      "title": "Automate Parsing and Renaming",
+      "duration": "TBD"
+    },
+    "python_random": {
+      "id": "python_random",
+      "youtubeId": "KzqSDvzOFNA",
+      "title": "Random Module",
+      "duration": "TBD"
+    },
+    "python_csv": {
+      "id": "python_csv",
+      "youtubeId": "q5uM4VKywbA",
+      "title": "CSV Module",
+      "duration": "TBD"
+    },
+    "python_csv_to_html": {
+      "id": "python_csv_to_html",
+      "youtubeId": "bkpLhQd6YQM",
+      "title": "CSV to HTML Example",
+      "duration": "TBD"
+    },
+    "python_regex": {
+      "id": "python_regex",
+      "youtubeId": "K8L6KVGG-7o",
+      "title": "Regular Expressions (Regex)",
+      "duration": "TBD"
+    },
+    "python_try_except": {
+      "id": "python_try_except",
+      "youtubeId": "NIWwJbo-9_8",
+      "title": "Try/Except Blocks",
+      "duration": "TBD"
+    },
+    "python_eafp": {
+      "id": "python_eafp",
+      "youtubeId": "x3v9zMX1s4s",
+      "title": "Duck Typing and EAFP",
+      "duration": "TBD"
+    },
+    "python_generators": {
+      "id": "python_generators",
+      "youtubeId": "bD05uGo_sVI",
+      "title": "Generators",
+      "duration": "TBD"
+    },
+    "python_decorators": {
+      "id": "python_decorators",
+      "youtubeId": "FsAPt_9Bf3U",
+      "title": "Decorators",
+      "duration": "TBD"
+    },
+    "python_decorators_args": {
+      "id": "python_decorators_args",
+      "youtubeId": "KlBPCzcQNU8",
+      "title": "Decorators With Arguments",
+      "duration": "TBD"
+    },
+    "python_namedtuple": {
+      "id": "python_namedtuple",
+      "youtubeId": "GfxJYp9_nJA",
+      "title": "Namedtuple",
+      "duration": "TBD"
+    },
+    "python_oop_classes": {
+      "id": "python_oop_classes",
+      "youtubeId": "ZDa-Z5JzLYM",
+      "title": "OOP: Classes and Instances",
+      "duration": "TBD"
+    },
+    "python_oop_class_vars": {
+      "id": "python_oop_class_vars",
+      "youtubeId": "BJ-VvGyQxho",
+      "title": "OOP: Class Variables",
+      "duration": "TBD"
+    },
+    "python_oop_class_methods": {
+      "id": "python_oop_class_methods",
+      "youtubeId": "rq8cL2XMM5M",
+      "title": "OOP: Classmethods and Staticmethods",
+      "duration": "TBD"
+    },
+    "python_oop_inheritance": {
+      "id": "python_oop_inheritance",
+      "youtubeId": "RSl87lqOXDE",
+      "title": "OOP: Inheritance",
+      "duration": "TBD"
+    },
+    "python_oop_magic_methods": {
+      "id": "python_oop_magic_methods",
+      "youtubeId": "3ohzBxoFHAY",
+      "title": "OOP: Magic/Dunder Methods",
+      "duration": "TBD"
+    },
+    "python_oop_property_decorators": {
+      "id": "python_oop_property_decorators",
+      "youtubeId": "jCzT9XFZ5bw",
+      "title": "OOP: Property Decorators",
+      "duration": "TBD"
+    },
+    "python_json": {
+      "id": "python_json",
+      "youtubeId": "9N6a-VLBa2I",
+      "title": "Working with JSON Data",
+      "duration": "TBD"
+    },
+    "python_context_managers": {
+      "id": "python_context_managers",
+      "youtubeId": "-aKFBoZpiqA",
+      "title": "Context Managers",
+      "duration": "TBD"
+    },
+    "python_sqlite": {
+      "id": "python_sqlite",
+      "youtubeId": "pd-0G0MigUA",
+      "title": "SQLite Database",
+      "duration": "TBD"
+    },
+    "python_logging_basics": {
+      "id": "python_logging_basics",
+      "youtubeId": "-ARI4Cz-awo",
+      "title": "Logging Basics",
+      "duration": "TBD"
+    },
+    "python_logging_advanced": {
+      "id": "python_logging_advanced",
+      "youtubeId": "jxmzY9soFXg",
+      "title": "Logging Advanced",
+      "duration": "TBD"
+    },
+    "python_env_vars_win": {
+      "id": "python_env_vars_win",
+      "youtubeId": "5iWhQWVXosU",
+      "title": "Environment Variables (Windows)",
+      "duration": "TBD"
+    },
+    "python_env_vars_mac": {
+      "id": "python_env_vars_mac",
+      "youtubeId": "IolxqkL7cD8",
+      "title": "Environment Variables (Mac/Linux)",
+      "duration": "TBD"
+    },
+    "python_if_name_main": {
+      "id": "python_if_name_main",
+      "youtubeId": "sugvnHA7ElY",
+      "title": "if __name__ == '__main__'",
+      "duration": "TBD"
+    },
+    "python_unit_testing": {
+      "id": "python_unit_testing",
+      "youtubeId": "6tNS--WetLI",
+      "title": "Unit Testing",
+      "duration": "TBD"
+    },
+    "python_interview": {
+      "id": "python_interview",
+      "youtubeId": "DEwgZNC-KyE",
+      "title": "Python Interview Questions",
+      "duration": "TBD"
+    },
+    "python_loop_else": {
+      "id": "python_loop_else",
+      "youtubeId": "Dh-0lAyc3Bc",
+      "title": "Else Clauses on Loops",
+      "duration": "TBD"
+    }
+  }
+}

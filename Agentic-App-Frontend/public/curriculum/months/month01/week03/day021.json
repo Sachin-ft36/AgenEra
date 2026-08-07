@@ -1,0 +1,190 @@
+{
+  "id": "Day-021",
+  "title": "Day 021: Weekly Assessment & Review",
+  "missions": [
+    {
+      "id": "revision_mission",
+      "title": "Python & DSA",
+      "subtitle": "OOP Principles & Stack Revision",
+      "icon": "revision",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "OOP & Stack Review",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "Python Object-Oriented Programming & Stack Data Structures Review (Corey Schafer)",
+              "concept": "Quick recall and revision of Week 3's Classes, Constructors (__init__), Inheritance, Polymorphism, and Stack (LIFO) operations.",
+              "youtubeId": "ZDa-Z5JzLYM"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "30:00",
+          "provider": "W3Schools",
+          "content": "## Official Resources\n- [Python Classes and Inheritance (W3Schools)](https://www.w3schools.com/python/python_inheritance.asp)\n\n---\n\n## Week 3 Python & DSA Review\n\nThis week you transitioned from procedural code to **Object-Oriented Programming**. You learned how to model real-world entities using Classes, manage setup via `__init__`, reuse code with Inheritance, and implement Polymorphism.\nOn the DSA side, you conquered the **Stack** (`LIFO`) to solve problems like Valid Parentheses and Min Stack."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "30:00",
+          "content": "## 🎯 Objective: OOP & Stack Mock Test",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "Review all the OOP classes and Stack implementations of your Week 3 and check whether the attributes and methods are properly encapsulated."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sql_mission",
+      "title": "SQL Mission",
+      "subtitle": "Subqueries & Constraints Revision",
+      "icon": "database",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "SQL Advanced Queries Review",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "SQL Advanced Queries Review - Subqueries, CASE & Constraints (Programming with Mosh)",
+              "concept": "Combined query practice of Subqueries, CASE conditional statements, Primary/Foreign Keys, and Table Constraints.",
+              "youtubeId": "7S_tz1z_5vk"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "20:00",
+          "provider": "W3Schools",
+          "content": "## Official Resources\n- [SQL Constraints & Subqueries Summary (W3Schools)](https://www.w3schools.com/sql/sql_subquery.asp)\n\n---\n\n## Advanced Relational Logic\n\n- **Subqueries:** Queries within queries for nested logic.\n- **CASE:** Conditional branching inside SQL output.\n- **Constraints:** `PRIMARY KEY`, `FOREIGN KEY`, `NOT NULL`, `UNIQUE` to maintain strict data integrity.\n- **Database Design:** Normalization and relational schema mapping (1:N, M:N)."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "40:00",
+          "content": "## 🎯 Objective: SQLBolt Relational Exercises Review",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "**Problem: SQLBolt Subqueries Practice**\n\nWrite queries that rely on subqueries (nested queries).\n\n---\n\n### Setup Script\n```sql\n-- 1. Find the names of all employees who work in departments that are located in 'New York'\n-- (Assume schema: Employees(name, dept_id), Departments(id, location))\n```"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git_mission",
+      "title": "Linux & Git",
+      "subtitle": "Diagnostics & PR Workflow",
+      "icon": "git",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Linux Processes & PR Masterclass",
+          "time": "45 min",
+          "videos": [
+            {
+              "title": "Linux Process Management & GitHub Collaboration Masterclass (NetworkChuck)",
+              "concept": "Complete review of Linux process monitoring (ps, top, htop, kill), GitHub Pull Requests, Code Reviews, and AI Code Explanations.",
+              "youtubeId": "q8g7uPI5xVA"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "20:00",
+          "provider": "GitHub",
+          "content": "## Official Resources\n- [About Pull Request Reviews (GitHub Docs)](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews)\n\n---\n\n## Collaborative Workflows\n\nThis week you moved beyond solo Git commits and learned team workflows. Raising a **Pull Request (PR)** allows peers to review your code before it hits the `main` branch. This is an industry-standard practice for maintaining code quality."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "20:00",
+          "content": "## 🎯 Objective: Linux Diagnostics & PR Simulation",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "Inspect active processes on your system (`ps`, `htop`). Then thoroughly review and merge the Pull Requests of your Week 3 projects on GitHub."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai_mission",
+      "title": "AI Foundations",
+      "subtitle": "Hallucination Detection & Context",
+      "icon": "ai",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Hallucination Detection",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "Advanced Prompt Engineering: Hallucination Detection & Context Windows (IBM Technology)",
+              "concept": "LLM detects hallucinations, manages context window limits, and implements token optimization strategies.",
+              "youtubeId": "2eWuYf-aZE4"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "20:00",
+          "provider": "OpenAI Docs",
+          "content": "## Official Resources\n- [OpenAI Prompt Engineering Best Practices](https://platform.openai.com/docs/guides/prompt-engineering)\n\n---\n\n## Taming the AI\n\n- **Hallucinations:** When the AI invents plausible but fake information.\n- **Token Optimization:** Removing useless boilerplate code to fit within context windows.\n- **Tree of Thoughts:** Forcing the AI to evaluate multiple reasoning paths before settling on an answer."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "30:00",
+          "content": "## 🎯 Objective: End-to-End Context & Guardrail Challenge",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "Do a complex project context LLM and set strict guardrails to verify that the output is completely hallucination-free and token-optimized."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "project_mission",
+      "title": "Core Project",
+      "subtitle": "Week 3 Project Refactoring & Polish",
+      "icon": "project",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "project",
+          "title": "Week 3 Codebase Clean-up & GitHub Release Tag",
+          "time": "2 hr",
+          "projectName": "Week 3 Clean-up Project",
+          "content": "## 🎒 Project: Week 3 Codebase Clean-up & GitHub Release Tag\n\n### 📋 Requirements\n1. All the mini projects you have created from Days 015 to Day 020 (Bank Account System, Student Manager, Employee Manager, Shape Calculator, Modular CLI, Error-Safe Banking CLI), organize them in a clean folder structure (`week_03_projects/`).\n2. Add robust OOP principles, custom exceptions, and proper docstrings to every script.\n3. Merge all your changes on the `main` branch.\n4. Create a release tag (`git tag v0.3.0`) and push it to GitHub (`git push origin main --tags`)."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,332 @@
+{
+  "id": "Day-001",
+  "title": "Day 001: The Engineering Initialization",
+  "missions": [
+    {
+      "id": "python_mission",
+      "title": "Python Foundation",
+      "subtitle": "Variables, Data Types & I/O",
+      "icon": "python",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Harvard CS50's Introduction to Programming with Python",
+          "time": "40:00",
+          "videos": [
+            {
+              "title": "Harvard CS50's Introduction to Programming with Python",
+              "concept": "Declaring variables, matching data types, and printing output by taking dynamic input from the terminal.",
+              "youtubeId": "nLRL_NcnK-4",
+              "startTime": 630
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "45:00",
+          "provider": "W3Schools",
+          "content": "## Official Resources\n- [Python Variables (W3Schools)](https://www.w3schools.com/python/python_variables.asp)\n- [Python String Formatting (W3Schools)](https://www.w3schools.com/python/python_string_formatting.asp)\n\n---\n\n## 🐍 Introduction to Python\n\n### What is Python?\nPython is one of the most popular programming languages in the world. Created by Guido van Rossum and released in 1991, it is used for:\n- Web Development (Server-side)\n- Software Development\n- Mathematics and Data Science\n- Artificial Intelligence & System Scripting\n\n### Why Python?\n- **Readability**: Python was designed for readability, and has some similarities to the English language with influence from mathematics.\n- **Productivity**: Python uses new lines to complete a command, as opposed to other programming languages which often use semicolons or parentheses.\n- **Interpreted**: Python runs on an interpreter system, meaning that code can be executed as soon as it is written. This means that prototyping can be very quick.\n\n---\n\n## 🎓 Functions & Variables\n\n### 1. Functions & Arguments\nA **function** is an action that the computer knows how to perform. For example, `print()` is a built-in function that displays text to the terminal.\nThe data you pass into a function is called an **argument**.\n\n```python\nprint(\"Hello, World!\") # \"Hello, World!\" is the argument\n```\n\n**Positional vs Named Arguments:**\nFunctions can take multiple arguments. `print()` has named arguments like `sep` (separator) and `end`.\n```python\nprint(\"Hello\", \"World\", sep=\"-\", end=\"!!!\\n\")\n# Output: Hello-World!!!\n```\n\n### 2. Variables & User Input\nA **variable** is a container that stores a value. We use the `=` operator to assign values from right to left.\nThe `input()` function prompts the user for text and returns it as a string (`str`).\n\n```python\nname = input(\"What is your name? \")\nprint(f\"Hello, {name}\") # Using an F-String for formatting\n```\n\n### 3. String Manipulation Methods\nPython strings have built-in methods (functions that belong to objects) to clean and format data:\n- `strip()`: Removes whitespace from the left and right.\n- `title()`: Capitalizes the first letter of each word.\n- `capitalize()`: Capitalizes only the very first letter.\n- `split()`: Splits a string into multiple parts.\n\n```python\nname = name.strip().title() # Chaining methods!\n```\n\n### 4. Integers & Floats\n- `int`: Whole numbers (e.g., `1`, `50`)\n- `float`: Decimal numbers (e.g., `1.2`, `3.14`)\n\nYou can perform arithmetic using `+`, `-`, `*`, `/`, and `%` (modulo - remainder of division).\nYou can cast (convert) data types using `int()` and `float()`. Since `input()` always returns a string, you must cast it to do math!"
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "30:00",
+          "content": "## 🎯 Objective: Arithmetic Operators\n\nTake two inputs in your IDE and print their sum, difference, and product.",
+          "tasks": [
+            {
+              "name": "Task: Arithmetic Operators",
+              "content": "**Problem: Arithmetic Operators**\n\nRead two integers from user input and print three lines:\n\n1. The sum of the two numbers.\n2. The difference of the two numbers (first - second).\n3. The product of the two numbers.\n\n---\n\n### Setup Script / Boilerplate\n```python\nif __name__ == '__main__':\n    a = int(input(\"Enter first number: \"))\n    b = int(input(\"Enter second number: \"))\n    \n    # Write your logic here\n    # print(a + b)\n```\n\n---\n\n### Example\n> **Input:**\n> `3`\n> `2`\n> \n> **Output:**\n> `5`\n> `1`\n> `6`"
+            }
+          ]
+        },
+        {
+          "id": "04",
+          "type": "quiz",
+          "title": "Quiz",
+          "time": "15:00",
+          "questions": [
+            {
+              "q": "What does the `.strip()` string method do in Python?",
+              "options": [
+                "Removes all spaces between words.",
+                "Removes whitespace from the beginning and end of a string.",
+                "Deletes the entire string from memory.",
+                "Converts all letters to lowercase."
+              ],
+              "correctOption": 1,
+              "explanation": ".strip() is specifically used to clean up accidental leading or trailing whitespace, which is very common with user input."
+            },
+            {
+              "q": "What data type does the `input()` function ALWAYS return by default?",
+              "options": [
+                "Integer (int)",
+                "Boolean (bool)",
+                "String (str)",
+                "Float (float)"
+              ],
+              "correctOption": 2,
+              "explanation": "No matter what the user types (even if it's numbers), input() captures it as a string. You must use int() or float() to cast it for math operations."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dsa_mission",
+      "title": "DSA Mission",
+      "subtitle": "Big O & Arrays Intro",
+      "icon": "dsa",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Big-O Notation - For Coding Interviews (NeetCode)",
+          "time": "20:00",
+          "videos": [
+            {
+              "title": "Big-O Notation - For Coding Interviews (NeetCode)",
+              "concept": "Time & Space complexity (O(1), O(n)) is calculated to measure the efficiency and scalability of the code.",
+              "youtubeId": "BgLTDT03QtU"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "20:00",
+          "provider": "GeeksforGeeks",
+          "content": "## Official Resources\n- [Time Complexity Explained (GeeksforGeeks)](https://www.geeksforgeeks.org/understanding-time-complexity-simple-examples/)\n\n---\n\n## Understanding Time Complexity\n\n**Time complexity** is a concept in computer science that deals with the quantification of the amount of time taken by a set of code or algorithm to process or run as a function of the amount of input.\n\n### Why do we need Time Complexity?\nImagine you have written a program to search for a specific name in a contact book. If the book contains 10 names, checking one by one takes minimal time. But what if the contact book contains a billion names? Your simple one-by-one check could take hours!\n\nThis is where Time Complexity and **Big-O Notation** come in.\n\n### Common Time Complexities\n- **O(1) - Constant Time**: The algorithm takes the same amount of time regardless of the input size. Example: Accessing an array element by index.\n- **O(n) - Linear Time**: The time taken increases linearly with the input size. Example: Searching through a list element by element.\n- **O(n²) - Quadratic Time**: The time taken is proportional to the square of the input size. Example: A nested loop traversing a 2D array.\n\n### Space Complexity\nSpace complexity relates to the amount of memory (RAM) an algorithm requires to run, which also scales relative to input size."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "30:00",
+          "content": "## 🎯 Objective: Code Snippet Complexity Analysis",
+          "tasks": [
+            {
+              "name": "The Challenge",
+              "content": "**Problem: Terminal Navigation & Basics**\n\nWrite a bash script or execute terminal commands to perform the following operations in sequence:\n\n1. Create a directory named `dsa_practice`.\n2. Navigate into it.\n3. Create an empty file named `big_o.txt`.\n4. List the contents of the directory to verify.\n\n---\n\n### Setup Script\n```bash\n# Write your commands below\nmkdir ...\ncd ...\ntouch ...\nls\n```\n\n---\n\n> 💡 **Pro Tip:** Remember that terminal muscle memory is key for fast development! Keep practicing without the mouse."
+            }
+          ]
+        },
+        {
+          "id": "04",
+          "type": "quiz",
+          "title": "Quiz",
+          "time": "15:00",
+          "questions": [
+            {
+              "q": "What is the average time complexity for accessing a value by its index position in an array?",
+              "options": [
+                "O(1)",
+                "O(log n)",
+                "O(n)",
+                "O(n²)"
+              ],
+              "correctOption": 0,
+              "explanation": "Arrays use contiguous memory, allowing direct index access in constant time, **O(1)**."
+            },
+            {
+              "q": "What is the time complexity of iterating over all elements in a standard array?",
+              "options": [
+                "O(1)",
+                "O(log n)",
+                "O(n)",
+                "O(n²)"
+              ],
+              "correctOption": 2,
+              "explanation": "Iterating through every element in an array requires **O(n)** time because the time taken grows linearly with the number of elements."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sql_mission",
+      "title": "SQL Mission",
+      "subtitle": "SQL Basics & Setup",
+      "icon": "database",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "PostgreSQL Tutorial for Beginners",
+          "time": "15:00",
+          "videos": [
+            {
+              "title": "SQL Tutorial (Overview) (Socratica)",
+              "concept": "Introduction to SQL, choosing a database engine, and installing PostgreSQL on your system.",
+              "youtubeId": "nWyyDHhTxYU"
+            },
+            {
+              "title": "Relational Databases (Socratica)",
+              "concept": "Understanding how relational databases work and table structures.",
+              "youtubeId": "OfM5lC-7R4Y"
+            },
+            {
+              "title": "PostgreSQL Installation (Socratica)",
+              "concept": "Step-by-step installation guide for PostgreSQL.",
+              "youtubeId": "WzfDLqt-WIg"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "30:00",
+          "provider": "PostgreSQL",
+          "content": "## Official Resources\n- [PostgreSQL Installation](https://www.postgresql.org/download/)\n\n---\n\n## Relational Database Management Systems (RDBMS)\nA relational database stores data in tables consisting of rows and columns. PostgreSQL is an advanced, enterprise-class, and open-source relational database system known for its reliability, feature robustness, and performance."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "20:00",
+          "content": "## 🎯 Objective: Local Database Initialization",
+          "tasks": [
+            {
+              "name": "📝 Problem Challenge",
+              "content": "**Problem: The Database Engine**\n\nLaunch pgAdmin, connect to your PostgreSQL server, and execute `SELECT version();` to verify your installation.\n\n---\n\n> 💡 **Pro Tip:** Being comfortable with the pgAdmin interface will dramatically speed up your development workflow."
+            }
+          ]
+        },
+        {
+          "id": "04",
+          "type": "quiz",
+          "title": "Quiz",
+          "time": "10:00",
+          "questions": [
+            {
+              "q": "What is the primary function of a Relational Database Management System (RDBMS)?",
+              "options": [
+                "To store data in a completely unstructured format.",
+                "To manage and query data stored in tables with rows and columns.",
+                "To compile frontend web applications.",
+                "To process video rendering."
+              ],
+              "correctOption": 1,
+              "explanation": "An RDBMS organizes data into structured tables and allows interaction via SQL."
+            },
+            {
+              "q": "Which of the following is NOT a relational database?",
+              "options": [
+                "PostgreSQL",
+                "MySQL",
+                "MongoDB",
+                "SQLite"
+              ],
+              "correctOption": 2,
+              "explanation": "MongoDB is a NoSQL database that stores data in document formats (like JSON), not in relational tables."
+            },
+            {
+              "q": "What does SQL stand for?",
+              "options": [
+                "Structured Query Language",
+                "Standard Query Logic",
+                "Sequential Query Language",
+                "Structured Question Language"
+              ],
+              "correctOption": 0,
+              "explanation": "SQL stands for Structured Query Language, the standard language for dealing with Relational Databases."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linux_mission",
+      "title": "Linux & Git",
+      "subtitle": "Terminal & Version Control",
+      "icon": "git",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Linux for Hackers // EP 1",
+          "time": "15:00",
+          "videos": [
+            {
+              "title": "Linux for Hackers // EP 1 (NetworkChuck)",
+              "concept": "To manage the file system using terminal commands (pwd, ls, cd, mkdir, touch) without mouse.",
+              "youtubeId": "VbEx7B_PTOE"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "25:00",
+          "provider": "Ubuntu",
+          "content": "## Official Resources\n- [Linux Command Line Cheat Sheet (Ubuntu)](https://ubuntu.com/tutorials/command-line-for-beginners)\n- [First-Time Git Setup (Git-SCM)](https://git-scm.com/book/en/v2/Getting-Started-First-Time-Git-Setup)\n\n---\n\n## Linux Command Line Basics\n\nThe command line is a text interface for your computer. It's a program that takes in commands, which it passes on to the computer's operating system to run.\n\n### Core Commands\n- **`pwd` (Print Working Directory):** Shows you exactly which folder you are currently inside.\n- **`ls` (List):** Lists all the files and folders inside your current directory.\n- **`cd` (Change Directory):** Allows you to navigate between folders (e.g., `cd Documents`).\n- **`mkdir` (Make Directory):** Creates a new folder (e.g., `mkdir day_001`).\n- **`touch`**: Creates a new empty file (e.g., `touch main.py`).\n\n---\n\n## First-Time Git Setup\n\nGit is a Version Control System that tracks changes to your code. Before you can commit code, Git needs to know who you are so it can attach your identity to your work.\n\nYou only need to do this once per computer! Run these commands in your terminal:\n\n```bash\ngit config --global user.name \"Your Name\"\ngit config --global user.email \"your.email@example.com\"\n```"
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "20:00",
+          "content": "## 🎯 Objective: Terminal Navigation & File Creation Lab\n\nLet's get comfortable navigating your system without a mouse, and configure Git for your engineering journey.",
+          "tasks": [
+            {
+              "name": "The Challenge",
+              "content": "Open your terminal (or WSL/Linux environment) and perform the following actions:\n1. Check your current location using `pwd`.\n2. Create a new directory named `day_001` using `mkdir`.\n3. Navigate inside it using `cd`.\n4. Create a new empty file named `main.py` using `touch`.\n5. Finally, set up your global Git configuration by running:\n   ```bash\n   git config --global user.name \"Your Name\"\n   git config --global user.email \"your.email@example.com\"\n   ```"
+            }
+          ]
+        },
+        {
+          "id": "04",
+          "type": "quiz",
+          "title": "Quiz",
+          "time": "10:00",
+          "questions": [
+            {
+              "q": "Which terminal command is used to create a brand new directory (folder)?",
+              "options": [
+                "cd",
+                "pwd",
+                "touch",
+                "mkdir"
+              ],
+              "correctOption": 3,
+              "explanation": "`mkdir` stands for 'make directory' and is used to create new folders."
+            },
+            {
+              "q": "Why do we run `git config --global user.name`?",
+              "options": [
+                "To log into GitHub.",
+                "To attach our identity to the code commits we make.",
+                "To encrypt our code.",
+                "To create a new repository."
+              ],
+              "correctOption": 1,
+              "explanation": "Git uses this information to label every commit with the author's name and email, creating a trackable history."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "project_mission",
+      "title": "Core Project",
+      "subtitle": "CLI Calculator MVP",
+      "icon": "project",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "project",
+          "title": "CLI Calculator MVP",
+          "time": "2 hr",
+          "projectName": "CLI Calculator MVP",
+          "content": "## 🧮 Project: CLI Calculator MVP\n\nBuild a functioning Command-Line Calculator. This project perfectly combines Python input/output, conditional logic, terminal navigation, and your first Git workflow!\n\n### 📋 Requirements\n1. **Setup**: Use the terminal to create a new folder, navigate inside it, and create a `calculator.py` file.\n2. **Gather Intel**: Use the `input()` function to ask the user for three things:\n   - The first number (cast it to `float`)\n   - The operator (`+`, `-`, `*`, or `/`)\n   - The second number (cast it to `float`)\n3. **The Brain**: Write a block of `if-elif-else` conditional logic that checks the operator variable and performs the correct mathematical operation.\n4. **The Output**: Print the final result in a beautifully formatted string using f-strings (e.g., `\"Result: 5.0 + 3.0 = 8.0\"`).\n5. **Version Control**: Track your masterpiece! Run these commands in your terminal to commit your code to Git:\n   ```bash\n   git init\n   git add.\n   git commit -m \"Day 001: CLI Calculator MVP\"\n   ```\n\n---\n\n> **Goal:** This project is the ultimate test of both your foundational Python concepts and modern developer workflows (Terminal & Git)!"
+        }
+      ]
+    }
+  ]
+}

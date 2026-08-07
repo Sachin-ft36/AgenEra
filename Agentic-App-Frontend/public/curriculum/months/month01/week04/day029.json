@@ -1,0 +1,190 @@
+{
+  "id": "Day-029",
+  "title": "Day 029: Generators & Sliding Window",
+  "missions": [
+    {
+      "id": "python_mission",
+      "title": "Python Foundation",
+      "subtitle": "Advanced Generators & Iterators",
+      "icon": "python",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Python Generators Tutorial",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "Python Generators Tutorial - How to Use Yield and Memory Efficiency (Corey Schafer)",
+              "concept": "Generating memory-efficient iterators and data streams using the yield keyword.",
+              "youtubeId": "bD05uGo_sVI"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "30:00",
+          "provider": "Python.org",
+          "content": "## Official Resources\n- [Python Generators (Python.org)](https://docs.python.org/3/tutorial/classes.html#generators)\n\n---\n\n## The Power of `yield`\n\nGenerators are a simple and powerful tool for creating iterators. They are written like regular functions but use the `yield` statement whenever they want to return data. Each time `next()` is called on it, the generator resumes where it left off (it remembers all the data values and which statement was last executed).\nUnlike lists, they don't store all values in memory."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "30:00",
+          "content": "## 🎯 Objective: Custom Stream Generator",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "**Problem: Generators and Yield**\n\nWrite a generator function in your IDE (`def my_generator():`) that uses the `yield` keyword to return an infinite sequence (e.g., Fibonacci numbers) or lazily process a large file to save memory.\n\n---\n\n### Setup Script\n```python\ndef fibonacci_generator():\n    a, b = 0, 1\n    while True:\n        yield a\n        a, b = b, a + b\n\n# Test the function\nfg = fibonacci_generator()\nfor _ in range(5):\n    print(next(fg))\n```\n\n---\n\n> 💡 **Pro Tip:** Generators are heavily used in big data processing because they yield one item at a time instead of loading everything into RAM."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dsa_mission",
+      "title": "DSA Mission",
+      "subtitle": "Sliding Window Pattern",
+      "icon": "dsa",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Sliding Window Introduction",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "Sliding Window Pattern - Core Framework & Intuition (NeetCode)",
+              "concept": "To solve sub-problems in O(N) time complexity by maintaining fixed or variable size window on arrays or strings.",
+              "youtubeId": "MK-NZ4hN7rs"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "30:00",
+          "provider": "GeeksforGeeks",
+          "content": "## Official Resources\n- [Sliding Window Technique (GeeksforGeeks)](https://www.geeksforgeeks.org/window-sliding-technique/)\n\n---\n\n## Sliding Window Basics\n\nThe Sliding Window technique shows how a nested `for` loop in some problems can be converted to a single `for` loop to reduce the time complexity from $O(N^2)$ to $O(N)$.\nIt works by establishing a 'window' over a portion of data, and then moving that window across the data structure."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "30:00",
+          "content": "## 🎯 Objective: Maximum Sum Subarray of Size K",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "**Problem: Max Sum Subarray of Size K (GeeksforGeeks)**\n\nGiven an array of integers `Arr` of size `N` and a number `K`. Return the maximum sum of a subarray of size `K`.\n\n---\n\n### Setup Script\n```python\nclass Solution:\n    def maximumSumSubarray(self, K: int, Arr: list[int], N: int) -> int:\n        # Write your sliding window logic here\n        pass\n```\n\n---\n\n### Example 1\n> **Input:** `N = 4, K = 2, Arr = [100, 200, 300, 400]`\n> \n> **Output:** `700`\n> \n> **Explanation:** `Arr[2] + Arr[3] = 300 + 400 = 700`\n\n### Constraints\n- `1 <= N <= 10^5`\n- `1 <= Arr[i] <= 10^5`\n- `1 <= K <= N`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sql_mission",
+      "title": "SQL Mission",
+      "subtitle": "Transactions & Concurrency",
+      "icon": "database",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "SQL Transactions & Concurrency",
+          "time": "45 min",
+          "videos": [
+            {
+              "title": "SQL Transactions & Concurrency Control (Programming with Mosh)",
+              "concept": "Safely handling database isolation levels, deadlocks, and concurrent transactions.",
+              "youtubeId": "7S_tz1z_5vk"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "20:00",
+          "provider": "PostgreSQL",
+          "content": "## Official Resources\n- [PostgreSQL Concurrency Control](https://www.postgresql.org/docs/current/mvcc.html)\n\n---\n\n## MVCC & Locks\n\nPostgreSQL provides rich features to manage concurrent access to data via Multiversion Concurrency Control (MVCC). This means that each transaction sees a snapshot of data. This prevents read operations from blocking write operations, and write operations from blocking read operations."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "20:00",
+          "content": "## 🎯 Objective: Transaction Lock Simulation",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "**Problem: Database Locking**\n\nOpen 2 separate terminal tabs connected to your local database. In both, start an `UPDATE` transaction on the exact same row and observe how the database imposes `Locks`.\n\n---\n\n> 💡 **Action Item:** This simulates a race condition where two users try to buy the last ticket at the exact same time. The database uses Row-Level Locking to handle this."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git_ai_mission",
+      "title": "Linux, Git & AI",
+      "subtitle": "Networking, ufw & Function Calling",
+      "icon": "ai",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Linux Firewall & AI Function Calling",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "Linux Firewall & Networking Security with UFW (NetworkChuck)",
+              "concept": "Configure Linux firewall rules (ufw), manage Git submodules, and understand the architecture of LLM Function Calling (Tool Use).",
+              "youtubeId": "h_yqXzX_o6o"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "20:00",
+          "provider": "OpenAI Docs",
+          "content": "## Official Resources\n- [OpenAI Function Calling Guide](https://platform.openai.com/docs/guides/function-calling)\n\n---\n\n## Function Calling (Tool Use)\n\nLatest AI models can reliably connect to external tools. You describe functions in JSON schema, and the model outputs a JSON object containing arguments to call those functions. This is how agents execute API requests or run database queries."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "30:00",
+          "content": "## 🎯 Objective: Firewall Rule Setup & Function Calling Schema",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "**Problem: Firewalls & AI Tool Calling**\n\nConfigure firewalls and design JSON schemas for AI function calling.\n\n---\n\n### Tasks\n1. Check and configure firewall rules with `sudo ufw status` on the terminal.\n2. **AI Task:** Define a strict JSON schema for a Python function (e.g., `get_weather(location)`) and prompt the LLM to output arguments that match that exact schema."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "project_mission",
+      "title": "Core Project",
+      "subtitle": "Stream Processor & CLI",
+      "icon": "project",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "project",
+          "title": "Advanced Stream Processor & AI Function Calling CLI",
+          "time": "2 hr",
+          "projectName": "Stream Processor CLI",
+          "content": "## 🎒 Project: Advanced Stream Processor & AI Function Calling CLI\n\n### 📋 Requirements\n1. Using Python **generators (`yield`)**, build a high-performance data stream processor that reads gigabytes of large files or logs in a memory-efficient way.\n2. Use the **Sliding window** algorithm to detect moving averages, peaks or anomalies in our stream data.\n3. Safely persist chunks processed with relational database transactions.\n4. **AI function calling** is a feature integrated to trigger natural language automated queries on the LLM database.\n5. Commit and push your code to GitHub (`git commit -m \"Day 029: Advanced Stream Processor Project completed\"`)."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,190 @@
+{
+  "id": "Day-017",
+  "title": "Day 017: Inheritance, LC Container Water & PRs",
+  "missions": [
+    {
+      "id": "python_mission",
+      "title": "Python Foundation",
+      "subtitle": "Inheritance & Method Overriding",
+      "icon": "python",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Inheritance: Creating Subclasses",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "Python OOP - Inheritance: Creating Subclasses (Corey Schafer)",
+              "concept": "Inheriting properties and methods from Base/Parent classes to Child classes, using super() function, and understanding method overriding.",
+              "youtubeId": "RSl87lqOXDE"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "30:00",
+          "provider": "W3Schools",
+          "content": "## Official Resources\n- [Python Inheritance (W3Schools)](https://www.w3schools.com/python/python_inheritance.asp)\n\n---\n\n## Python Inheritance\nInheritance allows us to define a class that inherits all the methods and properties from another class.\n- **Parent class** is the class being inherited from, also called base class.\n- **Child class** is the class that inherits from another class, also called derived class.\n\n### The `super()` Function\nPython also has a `super()` function that will make the child class inherit all the methods and properties from its parent:\n```python\nclass Student(Person):\n  def __init__(self, fname, lname, year):\n    super().__init__(fname, lname)\n    self.graduationyear = year\n```"
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "30:00",
+          "content": "## 🎯 Objective: Hierarchical Class Builder",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "**Problem: Inheritance & Super()**\n\nCreate a base class `Employee`. Then create `Developer` and `Manager` subclasses by inheriting from it. Use the `super()` function to inherit properties cleanly.\n\n---\n\n### Setup Script\n```python\nclass Employee:\n    def __init__(self, name: str, salary: int):\n        self.name = name\n        self.salary = salary\n\nclass Developer(Employee):\n    def __init__(self, name: str, salary: int, prog_language: str):\n        # Use super() here\n        pass\n\n# Test the function\ndev = Developer(\"Charlie\", 80000, \"Python\")\nprint(f\"{dev.name} writes {dev.prog_language}\")\n```\n\n---\n\n> 💡 **Pro Tip:** Inheritance prevents code duplication. The `Developer` class shouldn't need to manually re-assign `self.name`!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dsa_mission",
+      "title": "DSA Mission",
+      "subtitle": "LC 11 - Container With Most Water",
+      "icon": "dsa",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Container With Most Water",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "Container With Most Water - LeetCode 11 - Python (NeetCode)",
+              "concept": "Using Two Pointers pattern, the maximum area between the elements of the array can be calculated in O(N) time complexity.",
+              "youtubeId": "UuiTKBwPgAo"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "30:00",
+          "provider": "GeeksforGeeks",
+          "content": "## Official Resources\n- [Two Pointers Technique (GeeksforGeeks)](https://www.geeksforgeeks.org/two-pointers-technique/)\n\n---\n\n## The Container Logic\n\nFor the Container With Most Water problem, you are given an array of heights. The area is determined by the shorter line between two points, multiplied by the distance between them.\n- **Area = min(height[left], height[right]) * (right - left)**\n\nTo maximize the area, use Two Pointers at opposite ends. Calculate the area, update the max area, and always shift the pointer that has the smaller height inwards."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "45:00",
+          "content": "## 🎯 Objective: Container With Most Water Problem",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "**Problem: Container With Most Water**\n\nYou are given an integer array `height` of length `n`. There are `n` vertical lines drawn such that the two endpoints of the `ith` line are `(i, 0)` and `(i, height[i])`.\nFind two lines that together with the x-axis form a container, such that the container contains the most water. Return the maximum amount of water a container can store.\n\n**Example:**\nInput: `height = [1,8,6,2,5,4,8,3,7]`\nOutput: `49`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sql_mission",
+      "title": "SQL Mission",
+      "subtitle": "SQL Constraints",
+      "icon": "database",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "SQL Constraints Tutorial",
+          "time": "45 min",
+          "videos": [
+            {
+              "title": "SQL Constraints - PRIMARY KEY, FOREIGN KEY (Programming with Mosh)",
+              "concept": "Using constraints (NOT NULL, UNIQUE, PRIMARY KEY, FOREIGN KEY, CHECK) to enforce data integrity on database table columns.",
+              "youtubeId": "7S_tz1z_5vk"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "20:00",
+          "provider": "W3Schools",
+          "content": "## Official Resources\n- [SQL Constraints (W3Schools)](https://www.w3schools.com/sql/sql_constraints.asp)\n\n---\n\n## SQL Constraints\n\nConstraints are used to specify rules for the data in a table.\nThis ensures the accuracy and reliability of the data in the table. If there is any violation between the constraint and the data action, the action is aborted.\n\n- `NOT NULL` - Column cannot have a NULL value\n- `UNIQUE` - All values in a column are different\n- `PRIMARY KEY` - Uniquely identifies each row in a table\n- `FOREIGN KEY` - Prevents actions that would destroy links between tables"
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "20:00",
+          "content": "## 🎯 Objective: SQLBolt Table Constraints Lab",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "**Problem: Table Constraints**\n\nTest data validation by defining strict constraints during table creation.\n\n---\n\n### Setup Script\n```sql\nCREATE TABLE Users (\n  id SERIAL PRIMARY KEY,\n  username VARCHAR(50) UNIQUE NOT NULL,\n  age INTEGER CHECK (age >= 18)\n);\n\n-- Try inserting a user with age 16. It should throw an error!\n```"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git_ai_mission",
+      "title": "Linux, Git & AI",
+      "subtitle": "htop, Pull Requests & Hallucination Checks",
+      "icon": "ai",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "htop & Hallucination Detection",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "Linux System Monitoring with htop (NetworkChuck)",
+              "concept": "Htop for real-time system resource monitoring, raising Pull Requests (PR) for code review on GitHub, and strategies for detecting hallucinations in AI models.",
+              "youtubeId": "q8g7uPI5xVA"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "20:00",
+          "provider": "GitHub",
+          "content": "## Official Resources\n- [Creating a Pull Request (GitHub Docs)](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request)\n\n---\n\n## Pull Requests\nPull requests let you tell others about changes you've pushed to a branch in a repository on GitHub. Once a pull request is opened, you can discuss and review the potential changes with collaborators and add follow-up commits before your changes are merged into the base branch."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "30:00",
+          "content": "## 🎯 Objective: PR Creation & Hallucination Check",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "**Problem: System Monitors & Pull Requests**\n\nMonitor hardware and simulate a PR review process.\n\n---\n\n### Tasks\n1. Run `htop` (or equivalent task manager) on the terminal to see CPU/Memory usage in a color-coded view.\n2. Push a new branch to GitHub and open a Pull Request (PR).\n3. **AI Task:** Paste the git diff into an LLM and ask it to review the PR for security flaws."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "project_mission",
+      "title": "Core Project",
+      "subtitle": "Employee Manager CLI & PR Workflow",
+      "icon": "project",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "project",
+          "title": "Employee Manager CLI & PR Workflow",
+          "time": "2 hr",
+          "projectName": "Employee Manager CLI Project",
+          "content": "## 🎒 Project: Employee Manager CLI & PR Workflow\n\n### 📋 Requirements\n1. Create a multi-tier employee management system using Python OOP inheritance (`Employee` base class -> `FullTimeEmployee`, `PartTimeEmployee` subclasses).\n2. Using SQL constraints (`PRIMARY KEY`, `NOT NULL`) design a relational table schema that stores employee records safely.\n3. Build an anti-hallucination guardrail function with the AI ​​API that verifies the output data (response) so that no fake logic is inserted.\n4. Commit your code to a new branch, raise a Pull Request on GitHub, and use merge (`git checkout -b feature-employee`, `git push origin feature-employee`)."
+        }
+      ]
+    }
+  ]
+}

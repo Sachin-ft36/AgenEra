@@ -1,0 +1,58 @@
+{
+  "2026-08-01": {
+    "studyTime": 25,
+    "videosCompleted": 1,
+    "docsCompleted": 0,
+    "practiceCompleted": 0,
+    "projectsCompleted": 0,
+    "subjects": {
+      "python": ["Intro to Python"],
+      "dsa": [],
+      "sql": [],
+      "git": [],
+      "project": []
+    }
+  },
+  "2026-08-02": {
+    "studyTime": 120,
+    "videosCompleted": 2,
+    "docsCompleted": 1,
+    "practiceCompleted": 1,
+    "projectsCompleted": 0,
+    "subjects": {
+      "python": ["Strings", "Variables"],
+      "dsa": ["Arrays"],
+      "sql": [],
+      "git": [],
+      "project": []
+    }
+  },
+  "2026-08-03": {
+    "studyTime": 240,
+    "videosCompleted": 3,
+    "docsCompleted": 2,
+    "practiceCompleted": 3,
+    "projectsCompleted": 1,
+    "subjects": {
+      "python": ["Loops", "Functions"],
+      "dsa": ["Two Sum"],
+      "sql": ["SELECT Basics"],
+      "git": ["Initial Commit"],
+      "project": ["Notes App"]
+    }
+  },
+  "2026-08-04": {
+    "studyTime": 155,
+    "videosCompleted": 2,
+    "docsCompleted": 1,
+    "practiceCompleted": 1,
+    "projectsCompleted": 0,
+    "subjects": {
+      "python": ["Data Types", "Conditionals"],
+      "dsa": ["Strings Match"],
+      "sql": [],
+      "git": [],
+      "project": []
+    }
+  }
+}

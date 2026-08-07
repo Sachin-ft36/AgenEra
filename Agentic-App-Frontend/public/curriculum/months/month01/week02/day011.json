@@ -1,0 +1,231 @@
+{
+  "id": "Day-011",
+  "title": "Day 011: File Handling, LC Top K Frequent & LEFT JOIN",
+  "missions": [
+    {
+      "id": "python_mission",
+      "title": "Python Foundation",
+      "subtitle": "File Handling & Context Managers",
+      "icon": "python",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "File Objects - Reading and Writing",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "Python Tutorial: File Objects (Corey Schafer)",
+              "concept": "Open files (open()), read/write modes (r, w, a), and close file streams safely using context manager.",
+              "youtubeId": "daefaLgNkw0"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "30:00",
+          "provider": "W3Schools",
+          "content": "## Official Resources\n- [Python File Open & Methods (W3Schools)](https://www.w3schools.com/python/python_file_handling.asp)\n\n---\n\n## Python File Handling\n\nThe key function for working with files in Python is the `open()` function.\n\nThe `open()` function takes two parameters; filename, and mode.\nThere are four different methods (modes) for opening a file:\n- `\"r\"` - Read - Default value.\n- `\"a\"` - Append - Opens a file for appending, creates the file if it does not exist.\n- `\"w\"` - Write - Opens a file for writing, creates the file if it does not exist.\n\n### The `with` context manager\nIt is good practice to use the `with` keyword when dealing with file objects. This has the advantage that the file is properly closed after its suite finishes.\n\n```python\nwith open('workfile.txt', 'w') as f:\n    f.write('This is a test\\n')\n```"
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "30:00",
+          "content": "## 🎯 Objective: File Read/Write Operations",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "**Problem: File I/O Operations**\n\nWrite a Python script that reads a text file line-by-line and prints the content to the terminal.\n\n---\n\n### Setup Script\n```python\ndef read_and_print_file(filepath: str) -> None:\n    # Write your file handling logic here using 'with open(...)'\n    pass\n\n# Test the function\nread_and_print_file(\"sample.txt\")\n```\n\n---\n\n> 💡 **Pro Tip:** Always use the `with` statement when opening files in Python to ensure they are properly closed automatically!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dsa_mission",
+      "title": "DSA Mission",
+      "subtitle": "LC 347 - Top K Frequent Elements",
+      "icon": "dsa",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Top K Frequent Elements",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "Top K Frequent Elements - LeetCode 347 - Python (NeetCode)",
+              "concept": "Find top K frequent elements in O(N) or O(N log K) time by building frequency map and using Bucket Sort or Heaps.",
+              "youtubeId": "YPTqKIgVk-k"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "30:00",
+          "provider": "Python.org",
+          "content": "## Official Resources\n- [Python heapq Module (Python.org)](https://docs.python.org/3/library/heapq.html)\n\n---\n\n## The Heap Queue algorithm\n\nThis module provides an implementation of the heap queue algorithm, also known as the priority queue algorithm.\n\nHeaps are binary trees for which every parent node has a value less than or equal to any of its children (min-heap). They are extremely useful for solving problems that require finding the 'top K' elements, achieving **O(N log K)** time complexity instead of O(N log N) with standard sorting."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "45:00",
+          "content": "## 🎯 Objective: Top K Frequent Elements",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "**Problem: Top K Frequent Elements**\n\nGiven an integer array `nums` and an integer `k`, return the `k` most frequent elements. You may return the answer in any order.\n\n**Example 1:**\nInput: `nums = [1,1,1,2,2,3], k = 2`\nOutput: `[1,2]`\n\n**Example 2:**\nInput: `nums = [1], k = 1`\nOutput: `[1]`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sql_mission",
+      "title": "SQL Mission",
+      "subtitle": "Text-to-SQL & Agentic Function Calling",
+      "icon": "database",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "SQL LEFT JOIN Tutorial",
+          "time": "45 min",
+          "videos": [
+            {
+              "title": "LangGraph - SQL Agent - Let an LLM interact with your SQL Database",
+              "concept": "Train an AI Agent to convert standard English questions into SQL (Text-to-SQL), fetch data from the database, and return a formulated answer to the user.",
+              "youtubeId": "yRicPGSGuZE"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "20:00",
+          "provider": "W3Schools",
+          "content": "## Official Resources\n- [LangChain SQL Database Agent](https://python.langchain.com/docs/use_cases/sql/)\n\n---\n\n## Agentic SQL (Text-to-SQL)\nModern AI applications often connect LLMs directly to databases. Tools like LangChain allow the LLM to inspect the database schema, translate a user's natural language question into a valid SQL query, execute it safely, and summarize the result."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "20:00",
+          "content": "## 🎯 Objective: SQLBolt Lesson on LEFT JOIN",
+          "tasks": [
+            {
+              "name": "📝 Problem Challenge",
+              "content": "**Problem: AI Agents & Databases**\n\nUsing Python and LangChain, set up a small SQL Agent and instruct it to query your PostgreSQL database using natural language."
+            }
+          ]
+        },
+        {
+          "id": "04",
+          "type": "quiz",
+          "title": "Knowledge Check Quiz",
+          "time": "10:00",
+          "questions": [
+            {
+              "q": "What is Text-to-SQL in the context of AI?",
+              "options": [
+                "Converting SQL code into a text file.",
+                "Using an LLM to generate SQL queries from natural language questions.",
+                "A new data type in PostgreSQL.",
+                "Translating databases to different languages."
+              ],
+              "correctOption": 1,
+              "explanation": "Text-to-SQL allows non-technical users to ask questions like 'How many sales did we make yesterday?' and the AI writes and executes the SQL."
+            },
+            {
+              "q": "Why must you be extremely careful when giving an LLM access to your database?",
+              "options": [
+                "The LLM might delete itself.",
+                "The LLM could potentially generate destructive queries (like DROP TABLE) or access unauthorized PII data.",
+                "The LLM will consume too much storage.",
+                "The database will run out of connections."
+              ],
+              "correctOption": 1,
+              "explanation": "Security is paramount. SQL Agents should be given restricted, read-only permissions to prevent catastrophic data loss or leaks."
+            },
+            {
+              "q": "What is the typical workflow of a SQL Agent?",
+              "options": [
+                "Read Schema -> Write Query -> Execute Query -> Formulate Answer",
+                "Execute Query -> Read Schema -> Formulate Answer -> Write Query",
+                "Formulate Answer -> Write Query -> Read Schema -> Execute Query",
+                "Read Schema -> Formulate Answer -> Execute Query -> Write Query"
+              ],
+              "correctOption": 0,
+              "explanation": "The Agent first understands the schema, generates the SQL, executes it against the DB, and finally interprets the result for the user."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git_ai_mission",
+      "title": "Linux, Git & AI",
+      "subtitle": "Chown, Cherry-Pick & AI Summarization",
+      "icon": "ai",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "File Ownership & Git Cherry-Pick",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "Linux File Ownership & Permissions - chown (NetworkChuck)",
+              "concept": "Changing Linux file ownership (chown), git cherry-picking a specific git commit to another branch, and techniques for summarizing large text from LLM.",
+              "youtubeId": "Hbd6_JV5pkE"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "20:00",
+          "provider": "Git-SCM",
+          "content": "## Official Resources\n- [Git Cherry-Pick (Git-SCM)](https://git-scm.com/docs/git-cherry-pick)\n\n---\n\n## Git Cherry-Pick\n\n`git cherry-pick` is a powerful command that enables arbitrary Git commits to be picked by reference and appended to the current working HEAD. \nThis means you can pull a specific bug fix or feature from one branch and apply it to another without merging the whole branch.\n\n```bash\ngit cherry-pick <commit-hash>\n```"
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "30:00",
+          "content": "## 🎯 Objective: Chown Practice & Git Cherry-Pick",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "**Problem: Git & Linux Advanced Basics**\n\nPerform file ownership changes and specific commit picking.\n\n---\n\n### Tasks\n1. Use the `chown` command in the terminal to change the owner of a file (Note: requires `sudo` privileges).\n2. Apply a specific commit from another branch to your current branch using `git cherry-pick <commit-hash>`.\n\n---\n\n> 💡 **Pro Tip:** Cherry-picking is extremely useful when you need to hotfix a bug in production using a commit that was already made in a development branch."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "project_mission",
+      "title": "Core Project",
+      "subtitle": "Log Reader & AI Summarizer CLI",
+      "icon": "project",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "project",
+          "title": "Log Reader & AI Summarizer CLI",
+          "time": "2 hr",
+          "projectName": "Log Reader Project",
+          "content": "## 🎒 Project: Log Reader & AI Summarizer CLI\n\n### 📋 Requirements\n1. Read a large log file (e.g. `system.log`) using Python file handling (`open()`, `read()`).\n2. Extracting frequent errors or log patterns using hash maps and string operations (by applying Top K frequency style).\n3. Send a chunk of log data to the AI API and prompt: *\"Summarize these server error logs and highlight critical security warnings.\"*\n4. Commit your code by tracking it on Git (`git add .`, `git commit -m \"Day 011: Log Reader Project completed\"`)."
+        }
+      ]
+    }
+  ]
+}

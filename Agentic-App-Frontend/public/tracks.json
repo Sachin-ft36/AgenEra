@@ -1,0 +1,44 @@
+{
+  "python": {
+    "id": "python",
+    "title": "Python",
+    "color": "#eab308",
+    "iconName": "Terminal"
+  },
+  "dsa": {
+    "id": "dsa",
+    "title": "DSA",
+    "color": "#f97316",
+    "iconName": "Braces"
+  },
+  "sql": {
+    "id": "sql",
+    "title": "SQL",
+    "color": "#3b82f6",
+    "iconName": "Database"
+  },
+  "git": {
+    "id": "git",
+    "title": "Git",
+    "color": "#ef4444",
+    "iconName": "GitBranch"
+  },
+  "project": {
+    "id": "project",
+    "title": "Project",
+    "color": "#22c55e",
+    "iconName": "Code2"
+  },
+  "revision": {
+    "id": "revision",
+    "title": "Revision",
+    "color": "#a855f7",
+    "iconName": "ClipboardList"
+  },
+  "ai": {
+    "id": "ai",
+    "title": "AI & LLM",
+    "color": "#ec4899",
+    "iconName": "BrainCircuit"
+  }
+}

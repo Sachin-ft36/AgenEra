@@ -1,0 +1,190 @@
+{
+  "id": "Day-013",
+  "title": "Day 013: Exceptions, Valid Palindrome & AI Debugging",
+  "missions": [
+    {
+      "id": "python_mission",
+      "title": "Python Foundation",
+      "subtitle": "Exception Handling",
+      "icon": "python",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Try/Except Blocks - Error Handling",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "Python Tutorial: Try/Except Blocks - Error Handling (Corey Schafer)",
+              "concept": "Handle runtime errors (try, except, else, finally), and seek clean application crash prevention.",
+              "youtubeId": "NIWwJbo-9_8"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "30:00",
+          "provider": "Python.org",
+          "content": "## Official Resources\n- [Python Errors and Exceptions (Python.org)](https://docs.python.org/3/tutorial/errors.html)\n\n---\n\n## Exceptions\n\nEven if a statement or expression is syntactically correct, it may cause an error when an attempt is made to execute it. Errors detected during execution are called *exceptions*.\n\n### Handling Exceptions\nIt is possible to write programs that handle selected exceptions.\n\n```python\nwhile True:\n    try:\n        x = int(input(\"Please enter a number: \"))\n        break\n    except ValueError:\n        print(\"Oops!  That was no valid number.  Try again...\")\n```"
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "30:00",
+          "content": "## 🎯 Objective: Safe Division Calculator",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "**Problem: Exception Handling**\n\nWrite a division script that takes two inputs from the user. Use `try/except` blocks to gracefully catch `ZeroDivisionError` and `ValueError`.\n\n---\n\n### Setup Script\n```python\ndef safe_divide():\n    # Add your try/except logic here\n    a = int(input(\"Enter numerator: \"))\n    b = int(input(\"Enter denominator: \"))\n    print(f\"Result: {a / b}\")\n\nsafe_divide()\n```\n\n---\n\n### Expected Behavior\n- If the user enters a letter instead of a number, print: `\"Invalid input! Please enter numbers.\"`\n- If the user tries to divide by zero, print: `\"Cannot divide by zero!\"`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dsa_mission",
+      "title": "DSA Mission",
+      "subtitle": "LC 125 - Valid Palindrome",
+      "icon": "dsa",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Valid Palindrome - LeetCode 125",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "Valid Palindrome - LeetCode 125 - Python (NeetCode)",
+              "concept": "To compare the alphanumeric characters of the string using two-pointer technique and achieve O(1) space complexity.",
+              "youtubeId": "jJXJ16kKDSm"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "30:00",
+          "provider": "W3Schools",
+          "content": "## Official Resources\n- [Python String Methods (W3Schools)](https://www.w3schools.com/python/python_ref_string.asp)\n\n---\n\n## Helpful String Methods\n\nWhen dealing with string parsing problems like Valid Palindrome, these methods are crucial:\n- `isalnum()`: Returns True if all characters in the string are alphanumeric (either alphabets or numbers).\n- `lower()`: Converts a string into lower case."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "45:00",
+          "content": "## 🎯 Objective: Valid Palindrome",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "**Problem: Linked List Cycle (LeetCode 141)**\n\nGiven `head`, the head of a linked list, determine if the linked list has a cycle in it.\n\nThere is a cycle in a linked list if there is some node in the list that can be reached again by continuously following the `next` pointer. Internally, `pos` is used to denote the index of the node that tail's `next` pointer is connected to. Note that `pos` is not passed as a parameter.\n\nReturn `true` if there is a cycle in the linked list. Otherwise, return `false`.\n\n---\n\n### Setup Script\n```python\n# Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, x):\n#         self.val = x\n#         self.next = None\nclass Solution:\n    def hasCycle(self, head: Optional[ListNode]) -> bool:\n        # Write your code here\n        pass\n```\n\n---\n\n### Example 1\n> **Input:** `head = [3,2,0,-4], pos = 1`\n> \n> **Output:** `true`\n> \n> **Explanation:** There is a cycle in the linked list, where the tail connects to the 1st node (0-indexed).\n\n### Constraints\n- The number of the nodes in the list is in the range `[0, 10^4]`."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sql_mission",
+      "title": "SQL Mission",
+      "subtitle": "SQL Practice Queries",
+      "icon": "database",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "SQL Practice Exercises",
+          "time": "45 min",
+          "videos": [
+            {
+              "title": "SQL Practice Exercises & Complex Queries (Programming with Mosh)",
+              "concept": "Running mixed practice queries on the concepts you have studied till now (SELECT, WHERE, GROUP BY, JOINs).",
+              "youtubeId": "7S_tz1z_5vk"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "20:00",
+          "provider": "W3Schools",
+          "content": "## Official Resources\n- [SQL Tutorial Summary (W3Schools)](https://www.w3schools.com/sql/sql_intro.asp)\n\n---\n\n## The Big Picture\n\nCombining clauses makes SQL incredibly powerful. The general execution order is:\n1. `FROM` & `JOIN`\n2. `WHERE`\n3. `GROUP BY`\n4. `HAVING`\n5. `SELECT`\n6. `ORDER BY`\n7. `LIMIT`"
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "20:00",
+          "content": "## 🎯 Objective: SQLBolt Lessons Review",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "**Problem: Interactive SQL Refresher**\n\nPractice your complex query writing muscles by clearing random interactive tests.\n\n---\n\n> 💡 **Action Item:** Complete any 3 random lessons on SQLBolt and ensure you use aggregate functions like `COUNT` or `SUM`."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git_ai_mission",
+      "title": "Linux, Git & AI",
+      "subtitle": "Env Variables, GitIgnore & AI Debugging",
+      "icon": "ai",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Env Variables & AI Debugging",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "Linux Environment Variables Tutorial (NetworkChuck)",
+              "concept": "In Linux, setting environment variables (export, printenv), preventing sensitive/unwanted files from being tracked with .gitignore files, and debugging buggy code with AI.",
+              "youtubeId": "5i-kTg0Ah9s"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "20:00",
+          "provider": "Git-SCM",
+          "content": "## Official Resources\n- [Git Ignoring Files (Git-SCM)](https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository#_ignoring)\n\n---\n\n## Ignoring Files\n\nOften, you'll have a class of files that you don't want Git to automatically add or even show you as being untracked.\nThese are typically automatically generated files like log files, compiled code, or sensitive configuration files like `.env` containing API keys.\n\nYou can create a file named `.gitignore` listing the patterns to match them."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "30:00",
+          "content": "## 🎯 Objective: GitIgnore Setup & AI Bug Fixing",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "**Problem: Ignored Files & Broken Code Prompting**\n\nExclude environment variables from version control and debug code via LLM.\n\n---\n\n### Tasks\n1. Create a `.gitignore` file in your project.\n2. Add `.env` and `build/` to it.\n3. **AI Task:** Feed an intentionally broken Python snippet to an LLM and prompt it to only respond with the fixed code, no explanations."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "project_mission",
+      "title": "Core Project",
+      "subtitle": "Safe File Parser & AI Debugger CLI",
+      "icon": "project",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "project",
+          "title": "Safe File Parser & AI Debugger CLI",
+          "time": "2 hr",
+          "projectName": "Safe File Parser Project",
+          "content": "## 🎒 Project: Safe File Parser & AI Debugger CLI\n\n### 📋 Requirements\n1. Combine Python file handling and exception handling (`try-except`) to create a robust file parser that gracefully handles missing files (`FileNotFoundError`) or corrupt JSON formats.\n2. Search for palindromes or specific text sequences in the parsed text data using the two-pointer algorithm.\n3. If any error occurs, apply custom logic and send the error traceback to the LLM/AI API and generate automated debugging suggestion on the console.\n4. Commit your code to Git (`git add .`, `git commit -m \"Day 013: Safe File Parser Project completed\"`)."
+        }
+      ]
+    }
+  ]
+}

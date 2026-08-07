@@ -1,0 +1,231 @@
+{
+  "id": "Day-006",
+  "title": "Day 006: Functions, LC Valid Anagram & Prompt Refinement",
+  "missions": [
+    {
+      "id": "python_mission",
+      "title": "Python Foundation",
+      "subtitle": "Functions & Scope",
+      "icon": "python",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Functions - Writing Your First Function",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "Python Tutorial for Beginners 10: Functions (Corey Schafer)",
+              "concept": "Writing reusable blocks of code, passing parameters and arguments, and handling return statements.",
+              "youtubeId": "9Os0o3wzS_I"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "30:00",
+          "provider": "W3Schools",
+          "content": "## Official Resources\n- [Python Functions (W3Schools)](https://www.w3schools.com/python/python_functions.asp)\n\n---\n\n## Python Functions\n\nA function is a block of code which only runs when it is called.\nYou can pass data, known as parameters, into a function.\nA function can return data as a result.\n\n### Creating and Calling a Function\nIn Python a function is defined using the `def` keyword:\n\n```python\ndef my_function():\n  print(\"Hello from a function\")\n\nmy_function()\n```\n\n### Arguments\nInformation can be passed into functions as arguments.\n\n```python\ndef my_function(fname):\n  print(fname + \" Refsnes\")\n\nmy_function(\"Emil\")\n```"
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "30:00",
+          "content": "## 🎯 Objective: Write a Function",
+          "tasks": [
+            {
+              "name": "📝 The Challenge",
+              "content": "**Problem: Valid Anagram (LC 242)**\n\nGiven two strings `s` and `t`, return `true` if `t` is an anagram of `s`, and `false` otherwise.\n\n---\n\n### Setup Script\n```python\ndef is_anagram(s: str, t: str) -> bool:\n    if len(s) != len(t): return False\n    \n    # Use a dictionary or array to count character frequencies\n    count = {}\n    for char in s:\n        count[char] = count.get(char, 0) + 1\n    for char in t:\n        if char not in count or count[char] == 0:\n            return False\n        count[char] -= 1\n    return True\n\n# Test the function\nprint(is_anagram(\"anagram\", \"nagaram\"))\n```\n\n---\n\n### Example 1\n> **Input:** `s = \"anagram\", t = \"nagaram\"`\n> \n> **Output:** `true`\n\n### Example 2\n> **Input:** `s = \"rat\", t = \"car\"`\n> \n> **Output:** `false`\n\n### Constraints\n- Solve it in **O(N) Time** and **O(1) Space** (if character set is fixed size 26)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dsa_mission",
+      "title": "DSA Mission",
+      "subtitle": "LC 242 - Valid Anagram",
+      "icon": "dsa",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Valid Anagram - LeetCode 242",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "Valid Anagram - LeetCode 242 - Python (NeetCode)",
+              "concept": "Use frequency counting and Hash Maps/Arrays to verify whether two strings are anagrams of each other.",
+              "youtubeId": "9UtInBqnCgA"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "20:00",
+          "provider": "W3Schools",
+          "content": "## Official Resources\n- [Python Dictionary get() Method (W3Schools)](https://www.w3schools.com/python/ref_dictionary_get.asp)\n\n---\n\n## Hash Maps & Counting Frequencies\n\nWhen counting frequencies of characters, dictionaries (hash maps) are incredibly powerful.\n\nThe `get()` method returns the value of the item with the specified key. If the key does not exist, it returns the default value.\n\n```python\nchar_count = {}\n# Safely increment count. If 'a' doesn't exist, default to 0 and add 1.\nchar_count['a'] = char_count.get('a', 0) + 1\n```\nThis one-liner prevents `KeyError` exceptions and makes frequency maps very elegant."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "40:00",
+          "content": "## 🎯 Objective: Valid Anagram",
+          "tasks": [
+            {
+              "name": "🚀 Action Plan",
+              "content": "**Problem: Two Sum (LeetCode 1)**\n\nGiven an array of integers `nums` and an integer `target`, return indices of the two numbers such that they add up to `target`.\n\nYou may assume that each input would have exactly one solution, and you may not use the same element twice.\n\nYou can return the answer in any order.\n\n---\n\n### Setup Script\n```python\nclass Solution:\n    def twoSum(self, nums: list[int], target: int) -> list[int]:\n        # Write your code here\n        pass\n```\n\n---\n\n### Example 1\n> **Input:** `nums = [2,7,11,15], target = 9`\n> \n> **Output:** `[0,1]`\n> \n> **Explanation:** Because nums[0] + nums[1] == 9, we return [0, 1].\n\n### Constraints\n- `2 <= nums.length <= 10^4`\n- `-10^9 <= nums[i] <= 10^9`\n- `-10^9 <= target <= 10^9`\n- Only one valid answer exists."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sql_mission",
+      "title": "SQL Mission",
+      "subtitle": "Wrap-up & SQL Database Design",
+      "icon": "database",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "SQL Aggregate Functions",
+          "time": "45 min",
+          "videos": [
+            {
+              "title": "Wrapping Up SQL (Socratica)",
+              "concept": "Final conclusion and best practices for SQL database management.",
+              "youtubeId": "fsG1XaZEa78"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "20:00",
+          "provider": "W3Schools",
+          "content": "## Official Resources\n- [Database Normalization Concepts](https://www.postgresql.org/docs/current/tutorial-start.html)\n\n---\n\n## Database Design\nDatabase normalization is the process of organizing data to minimize redundancy. This usually involves dividing large tables into smaller, less redundant tables and defining relationships between them."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "20:00",
+          "content": "## 🎯 Objective: SQL Aggregate Practice",
+          "tasks": [
+            {
+              "name": "📝 Problem Challenge",
+              "content": "**Problem: E-Commerce Schema Design**\n\nDesign a small e-commerce database schema containing `Users`, `Products`, and `Orders` tables. Ensure you establish proper Foreign Key relationships."
+            }
+          ]
+        },
+        {
+          "id": "04",
+          "type": "quiz",
+          "title": "Knowledge Check Quiz",
+          "time": "10:00",
+          "questions": [
+            {
+              "q": "What is the primary goal of Database Normalization?",
+              "options": [
+                "To maximize data redundancy.",
+                "To minimize data redundancy and dependency.",
+                "To encrypt the database.",
+                "To increase the size of the database."
+              ],
+              "correctOption": 1,
+              "explanation": "Normalization reduces data duplication and ensures data integrity."
+            },
+            {
+              "q": "In an e-commerce schema, why should 'User Address' not be stored repeatedly on every single 'Order' row?",
+              "options": [
+                "Because it violates 1st Normal Form.",
+                "Because it creates data anomalies if the user moves and we only update one order.",
+                "Because SQL doesn't support text fields.",
+                "It actually SHOULD be stored on every order."
+              ],
+              "correctOption": 1,
+              "explanation": "If a user changes their address, you'd have to update every historical order. Storing a reference to a User table prevents this."
+            },
+            {
+              "q": "Which SQL command is used to completely destroy an existing table?",
+              "options": [
+                "DELETE TABLE",
+                "REMOVE TABLE",
+                "DROP TABLE",
+                "TRUNCATE TABLE"
+              ],
+              "correctOption": 2,
+              "explanation": "DROP TABLE completely deletes the table structure and its data. TRUNCATE only removes the data."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git_ai_mission",
+      "title": "Linux, Git & AI",
+      "subtitle": "Linux Grep Command & Pipes",
+      "icon": "ai",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "Linux Grep Command & Pipes",
+          "time": "1.5 hr",
+          "videos": [
+            {
+              "title": "Linux Essentials For Hackers - #6 - grep & piping (HackerSploit)",
+              "concept": "Understand how the Pipe `|` operator is used to send the output of one command as the input to another command. Also, learn how to use `grep` to filter specific words or lines from massive text outputs.",
+              "youtubeId": "U9SI-wYRD1M"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "Official Doc",
+          "time": "20:00",
+          "provider": "Git-SCM",
+          "content": "## Official Resources\n- [Grep Command in Linux (GeeksforGeeks)](https://www.geeksforgeeks.org/grep-command-in-unixlinux/)\n- [Pipes in Linux (GeeksforGeeks)](https://www.geeksforgeeks.org/piping-in-unix-or-linux/)\n\n---\n\n## Piping & Filtering\nThe Pipe `|` operator passes the output of one command as input to another. `grep` is a powerful command-line utility for searching plain-text data sets for lines that match a regular expression."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "Practice Question",
+          "time": "30:00",
+          "content": "## 🎯 Objective: Grep Pipeline & Prompt Iteration",
+          "tasks": [
+            {
+              "name": "📝 Problem Challenge",
+              "content": "**Problem: Filtering Text Lab**\n\nOpen your terminal (WSL/Linux). Type `ls -la /etc | grep 'network'` and press Enter.\n\n---\n\n> 💡 **Observation:** Notice how `ls -la /etc` generates a massive list of files, and the pipe `|` sends that output to `grep`, which then beautifully filters the list to show only the lines containing the word 'network'."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "project_mission",
+      "title": "Core Project",
+      "subtitle": "Data Aggregator & Analytics CLI",
+      "icon": "project",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "project",
+          "title": "Data Aggregator & Analytics CLI",
+          "time": "2 hr",
+          "projectName": "Data Aggregator Project",
+          "content": "## 🎒 Project: Data Aggregator & Analytics CLI\n\n### 📋 Requirements\n1. Write a script using Python functions that takes a list of numbers or CSV-style raw data input.\n2. Calculate `total count`, `sum`, `average`, `minimum`, and `maximum` through functions (like SQL aggregate functions).\n3. Save the resulting structured summary into a text file.\n4. Merge your code on Git (`git checkout main`, `git merge feature-logic`, `git add .`, `git commit -m \"Day 006: Data Aggregator Project completed\"`)."
+        }
+      ]
+    }
+  ]
+}
