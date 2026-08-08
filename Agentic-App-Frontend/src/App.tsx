@@ -11,7 +11,7 @@ import { useRoadmapStore } from './store/useRoadmapStore';
 import './index.css';
 
 function App() {
-  const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const { startDate, setStartDate } = useRoadmapStore();
 
   useEffect(() => {
@@ -26,8 +26,8 @@ function App() {
       <div className="app-container" style={{ display: 'flex', flexDirection: 'column' }}>
         <Header isSidebarOpen={isSidebarOpen} setIsSidebarOpen={setIsSidebarOpen} />
         <div style={{ display: 'flex', flex: 1, position: 'relative', overflow: 'hidden' }}>
-          <Sidebar isSidebarOpen={isSidebarOpen} />
-          <div className="main-area custom-scrollbar" style={{ flex: 1, position: 'relative', overflowY: 'auto', paddingTop: '20px' }}>
+          <Sidebar isSidebarOpen={isSidebarOpen} setIsSidebarOpen={setIsSidebarOpen} />
+          <div className="main-area" style={{ flex: 1, position: 'relative', overflow: 'hidden', height: '100%' }}>
             <Routes>
               <Route path="/" element={<DashboardPage />} />
               <Route path="/learning" element={<LearningApp />} />

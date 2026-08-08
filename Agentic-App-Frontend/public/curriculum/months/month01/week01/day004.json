@@ -626,7 +626,28 @@
           "title": "1️⃣ Project Brief",
           "time": "2 hr",
           "content": "## 🎒 Project: Logic Text Adventure Game\n\n### 📋 Requirements\n1. Create a text-based adventure game on Terminal (`game.py`).\n2. Give choices to the user using `if-elif-else` conditions (e.g., *\"Go Left or Right?\"*).\n3. Forward the story and maintain the game state according to the user's input.\n4. Commit this logic to your `feature-logic` Git branch and merge it with master.",
-          "projectName": "Logic Text Adventure Game"
+          "projectName": "Logic Text Adventure Game",
+          "projectDetails": {
+            "title": "Logic Text Adventure Game",
+            "difficulty": "Beginner+",
+            "description": "Build an interactive command-line RPG adventure game using nested if-else logic, branching story paths, inventory tracking, and player health mechanics.",
+            "time": "2 hr",
+            "xp": "+300 XP",
+            "concepts": ["Variables", "If-Else", "Nested Conditionals", "Booleans", "Input", "Game Loops"],
+            "requirements": [
+              "Character Setup: Input player name & choose character class (Warrior / Mage / Rogue)",
+              "Branching Story: Present interactive choices at key story locations (Forest, Cave, Castle)",
+              "Inventory & HP Tracking: Maintain player health points (HP) and collected item inventory list",
+              "Combat Logic: Calculate battle outcomes based on choices, luck, and player stats",
+              "Game Over & Victory Conditions: Handle player death (HP <= 0) and final boss victory"
+            ],
+            "bonus": [
+              "Randomized Critical Strikes",
+              "Potion Healing System",
+              "Multiple Secret Endings"
+            ],
+            "expectedOutput": "=== LOGIC TEXT ADVENTURE GAME ===\nEnter Character Name: Alex\nChoose Class (1. Warrior | 2. Mage | 3. Rogue): 1\n\nYou arrive at a dark fork in the road. Do you go LEFT towards the Whispering Cave or RIGHT towards the Sunken Ruin?"
+          }
         },
         {
           "id": "02",

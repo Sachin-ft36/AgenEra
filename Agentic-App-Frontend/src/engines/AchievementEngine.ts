@@ -10,8 +10,6 @@ export interface Achievement {
 }
 
 class AchievementEngineImpl {
-  private unlockedAchievements: Set<string> = new Set();
-
   constructor() {
     // Listen for progress and xp events to trigger unlocks
     EventBus.on(AppEvents.PROGRESS_UPDATED, this.checkAchievements.bind(this));
@@ -27,12 +25,6 @@ class AchievementEngineImpl {
     // if (!this.unlockedAchievements.has('consistency_100')) {
     //   this.unlock('consistency_100');
     // }
-  }
-
-  private unlock(achievementId: string) {
-    this.unlockedAchievements.add(achievementId);
-    EventBus.emit(AppEvents.ACHIEVEMENT_UNLOCKED, { id: achievementId });
-    console.log(`🏆 Achievement Unlocked: ${achievementId}`);
   }
 }
 

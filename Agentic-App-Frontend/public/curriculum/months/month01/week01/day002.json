@@ -533,22 +533,58 @@
     {
       "id": "project_mission",
       "title": "Core Project",
-      "subtitle": "CLI AI Task Categorizer",
+      "subtitle": "Smart Student Grade Calculator (CLI)",
       "icon": "project",
       "tasks": [
         {
           "id": "01",
           "type": "doc",
           "title": "1️⃣ Project Brief",
-          "time": "2 hr",
-          "content": "## 🤖 Project: CLI AI Task Categorizer\n\nMerge your new knowledge of Python Lists with external AI intelligence to build an automated categorization engine!\n\n### 📋 Requirements\n1. **Initialize Data**: Open your web IDE and create an empty Python list: `tasks = []`.\n2. **Gather Input**: Use the `input()` function in a loop or sequentially to ask the user for **3 different tasks**. Use the `.append()` method to add each task string into your `tasks` list.\n3. **Prepare AI Connection**: Using what you learned from Tech With Tim, initialize the OpenAI SDK (or Groq/Gemini free alternatives) and securely load your API key from `.env`.\n4. **The Prompt Engineering**: Send a request to the AI with a prompt similar to this:\n   *\"Here is my task list: {tasks}. Please categorize them into 'Urgent', 'Work', and 'Personal' based on the context.\"*\n   *(Hint: Use f-strings to inject your `tasks` list directly into the string!)*\n5. **Output**: Print the AI's intelligent response directly to your terminal.\n\n---\n\n> **Goal:** This project perfectly merges Data Structures (Lists) and external AI capabilities. Welcome to Agentic Programming!",
-          "projectName": "CLI AI Task Categorizer"
+          "time": "45 min",
+          "projectName": "Smart Student Grade Calculator (CLI)",
+          "projectDetails": {
+            "title": "Smart Student Grade Calculator (CLI)",
+            "difficulty": "Beginner",
+            "description": "Build a professional Command Line Student Grade Calculator using Python basics. The application should take student details and 5 subject marks, calculate total, percentage, average, assign grades, and display a formatted report card.",
+            "time": "45 min",
+            "xp": "+300 XP",
+            "concepts": ["Variables", "Data Types", "User Input", "Type Casting", "Arithmetic Operators", "Comparison Operators", "If / Elif / Else", "Formatting"],
+            "requirements": [
+              "Input Student Name and Roll Number",
+              "Input 5 Subject Marks (Python, DSA, SQL, Linux, AI)",
+              "Calculate Total Marks out of 500",
+              "Calculate Percentage & Average (2 decimal places)",
+              "Assign Grade (A+, A, B, C, D, F) based on percentage",
+              "Display PASS / FAIL & Performance Message",
+              "Print Professional Formatted Report Card"
+            ],
+            "bonus": [
+              "⭐ Validate marks (0–100)",
+              "⭐ Show Highest & Lowest Subject Marks",
+              "⭐ Distinction Badge (90%+)",
+              "⭐ Scholarship Eligibility (85%+)",
+              "⭐ Percentage rounded to 2 decimal places"
+            ],
+            "expectedOutput": "========================================\n        STUDENT REPORT CARD\n========================================\nStudent Name : Sachin Singh\nRoll Number  : 101\n\nPython        : 95\nDSA           : 88\nSQL           : 91\nLinux         : 84\nAI            : 93\n----------------------------------------\nTotal Marks   : 451 / 500\nPercentage    : 90.20 %\nAverage       : 90.20\nGrade         : A+\nResult        : PASS\nPerformance   : Excellent 🌟\n========================================"
+          },
+          "content": "# 🚀 1. Project Brief\n\n## 🎓 Smart Student Grade Calculator (CLI)\n\n**Difficulty:** 🟢 Beginner  \n**Estimated Time:** 45 Minutes  \n**XP Reward:** ⭐ +300 XP\n\n---\n\n# 🎯 Project Objective\n\nBuild a professional **Command Line Student Grade Calculator** using Python basics.\n\nThe application should take student details and marks as input, calculate results, assign grades, and display a clean report card.\n\nThis project reinforces all Day 2 concepts through a real-world application.\n\n---\n\n# 📚 Concepts Used\n- ✅ Variables & Data Types\n- ✅ User Input (`input()`)\n- ✅ Type Casting (`int()`, `float()`)\n- ✅ Arithmetic Operators (`+`, `/`, `*`)\n- ✅ Comparison Operators (`>=`, `<`)\n- ✅ Conditional Logic (`if / elif / else`)\n- ✅ Formatted Output\n\n---\n\n# 📊 Grade Calculation Rules\n\n| Percentage | Grade |\n| --- | --- |\n| 90–100% | A+ |\n| 80–89% | A |\n| 70–79% | B |\n| 60–69% | C |\n| 50–59% | D |\n| Below 50% | F (FAIL) |\n\n---\n\n# 📋 Expected Output\n\n```text\n========================================\n        STUDENT REPORT CARD\n========================================\n\nStudent Name : Sachin Singh\nRoll Number  : 101\n\nPython        : 95\nDSA           : 88\nSQL           : 91\nLinux         : 84\nAI            : 93\n\n----------------------------------------\nTotal Marks   : 451 / 500\nPercentage    : 90.20 %\nAverage       : 90.20\nGrade         : A+\nResult        : PASS\nPerformance   : Excellent 🌟\n========================================\n```\n\n---\n\n# 🌍 Real-World Usage\nThis project introduces the same logical flow used in **School Management Systems, College Result Portals, and Examination Software**."
         },
         {
           "id": "02",
           "type": "workspace",
           "title": "2️⃣ Workspace",
-          "time": "2 hr"
+          "time": "45 min",
+          "projectName": "Smart Student Grade Calculator (CLI)",
+          "starterCode": "",
+          "tests": [
+            { "name": "Test 1: Student Name & Roll Input", "input": "Sachin Singh\n101\n95\n88\n91\n84\n93\n", "expected": "Sachin Singh", "status": "Pending", "color": "#eab308" },
+            { "name": "Test 2: Total Marks Calculation", "input": "Sachin Singh\n101\n95\n88\n91\n84\n93\n", "expected": "451", "status": "Pending", "color": "#eab308" },
+            { "name": "Test 3: Percentage Calculation", "input": "Sachin Singh\n101\n95\n88\n91\n84\n93\n", "expected": "90.20", "status": "Pending", "color": "#eab308" },
+            { "name": "Test 4: Grade A+ Assignment", "input": "Sachin Singh\n101\n95\n88\n91\n84\n93\n", "expected": "A+", "status": "Pending", "color": "#eab308" },
+            { "name": "Test 5: Result PASS Output", "input": "Sachin Singh\n101\n95\n88\n91\n84\n93\n", "expected": "PASS", "status": "Pending", "color": "#eab308" },
+            { "name": "Test 6: Formatted Report Card", "input": "Sachin Singh\n101\n95\n88\n91\n84\n93\n", "expected": "STUDENT REPORT CARD", "status": "Pending", "color": "#eab308" }
+          ],
+          "content": "# 💻 2. Workspace\n\n## 📂 Project Structure\n```text\nworkspace/\n│\n├── main.py\n├── grade.py\n├── report.py\n├── utils.py\n└── README.md\n```\n\n### 📄 Steps to Implement\n1. Take Student Name & Roll Number\n2. Take 5 Subject Marks (`float(input())`)\n3. Calculate Total Marks (`out of 500`)\n4. Calculate Percentage & Average (`.2f`)\n5. Assign Grade (`A+, A, B, C, D, F`)\n6. Output PASS / FAIL & Performance Message\n7. Format and print report card"
         }
       ]
     }

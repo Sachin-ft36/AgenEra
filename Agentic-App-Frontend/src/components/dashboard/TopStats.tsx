@@ -82,8 +82,12 @@ export const TopStats: React.FC = () => {
           <span style={{ color: '#fff', fontSize: '0.85rem', fontWeight: '800', letterSpacing: '0.3px' }}>Current Level</span>
         </div>
         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', marginTop: '12px', zIndex: 2 }}>
-          <div style={{ fontSize: '1.25rem', color: '#fff', fontWeight: '900', marginBottom: '2px', textShadow: '0 2px 10px rgba(6, 182, 212, 0.6)' }}>Novice</div>
-          <div style={{ color: '#a5f3fc', fontSize: '0.65rem', textAlign: 'center', fontWeight: '600' }}>Keep learning to level up!</div>
+          <div style={{ fontSize: '1.25rem', color: '#fff', fontWeight: '900', marginBottom: '2px', textShadow: '0 2px 10px rgba(6, 182, 212, 0.6)' }}>
+            {stats.xpEarned >= 5000 ? 'Architect 💎' : stats.xpEarned >= 2500 ? 'Code Master 🟡' : stats.xpEarned >= 1000 ? 'Developer 🟣' : stats.xpEarned >= 300 ? 'Apprentice 🔵' : 'Novice 🟢'}
+          </div>
+          <div style={{ color: '#a5f3fc', fontSize: '0.65rem', textAlign: 'center', fontWeight: '600' }}>
+            {stats.xpEarned >= 5000 ? 'Top rank achieved!' : `Next rank at ${stats.xpEarned >= 2500 ? 5000 : stats.xpEarned >= 1000 ? 2500 : stats.xpEarned >= 300 ? 1000 : 300} XP`}
+          </div>
         </div>
         <div style={{ position: 'absolute', right: '-10px', bottom: '-10px', width: '80px', height: '80px', background: 'radial-gradient(circle, rgba(6,182,212,0.3) 0%, transparent 70%)', zIndex: 1, borderRadius: '50%' }}></div>
         <Trophy size={35} color="rgba(255, 255, 255, 0.15)" style={{ position: 'absolute', right: '-5px', bottom: '-5px', zIndex: 1, transform: 'rotate(-15deg)' }} />

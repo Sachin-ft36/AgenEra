@@ -10,9 +10,21 @@ interface LearningState {
   setActiveTab: (val: 'learn' | 'official' | 'ai') => void;
   isHeaderVisible: boolean;
   setIsHeaderVisible: (val: boolean) => void;
+  isSidebarOpen: boolean;
+  setIsSidebarOpen: (val: boolean) => void;
+  isMainSidebarOpen: boolean;
+  setIsMainSidebarOpen: (val: boolean) => void;
   isNotesOpen: boolean;
   setIsNotesOpen: (val: boolean) => void;
   
+  // User Gamification & Progress State
+  xp: number;
+  addXp: (amount: number) => void;
+  streak: number;
+  setStreak: (val: number) => void;
+  completedTasks: Record<string, boolean>;
+  toggleTaskCompleted: (taskId: string, xpReward?: number) => void;
+
   // Data State
   dayData: any | null;
   setDayData: (data: any) => void;
@@ -42,9 +54,11 @@ interface LearningState {
   setActiveFileIndex: (index: number) => void;
   loadingFiles: boolean;
   fetchWorkspace: (subjectId: string) => Promise<void>;
+  projectTests: any[];
+  setProjectTests: (tests: any[] | ((prev: any[]) => any[])) => void;
 }
 
-export const useLearningStore = create<LearningState>((set) => ({
+export const useLearningStore = create<LearningState>((set, get) => ({
   // UI State
   isPlaylistOpen: true,
   setIsPlaylistOpen: (val) => set({ isPlaylistOpen: val }),
@@ -54,8 +68,37 @@ export const useLearningStore = create<LearningState>((set) => ({
   setActiveTab: (val) => set({ activeTab: val }),
   isHeaderVisible: true,
   setIsHeaderVisible: (val) => set({ isHeaderVisible: val }),
+  isSidebarOpen: false,
+  setIsSidebarOpen: (val) => set({ isSidebarOpen: val }),
+  isMainSidebarOpen: false,
+  setIsMainSidebarOpen: (val) => set({ isMainSidebarOpen: val }),
   isNotesOpen: false,
   setIsNotesOpen: (val) => set({ isNotesOpen: val }),
+
+  // User Gamification & Progress State
+  xp: parseInt(localStorage.getItem('user_xp') || '120', 10),
+  addXp: (amount) => {
+    const newXp = get().xp + amount;
+    localStorage.setItem('user_xp', newXp.toString());
+    set({ xp: newXp });
+  },
+  streak: parseInt(localStorage.getItem('user_streak') || '7', 10),
+  setStreak: (val) => {
+    localStorage.setItem('user_streak', val.toString());
+    set({ streak: val });
+  },
+  completedTasks: JSON.parse(localStorage.getItem('completed_tasks') || '{"day001_01": true, "day001_02": true}'),
+  toggleTaskCompleted: (taskId, xpReward = 50) => {
+    const current = get().completedTasks;
+    const isAlreadyCompleted = !!current[taskId];
+    const updated = { ...current, [taskId]: !isAlreadyCompleted };
+    localStorage.setItem('completed_tasks', JSON.stringify(updated));
+
+    if (!isAlreadyCompleted) {
+      get().addXp(xpReward);
+    }
+    set({ completedTasks: updated });
+  },
 
   // Data State
   dayData: null,
@@ -103,5 +146,9 @@ export const useLearningStore = create<LearningState>((set) => ({
     } finally {
       set({ loadingFiles: false });
     }
-  }
+  },
+  projectTests: [],
+  setProjectTests: (tests) => set((state) => ({
+    projectTests: typeof tests === 'function' ? tests(state.projectTests) : tests
+  }))
 }));

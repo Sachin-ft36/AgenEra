@@ -6,7 +6,7 @@ export const StreakWidget: React.FC = () => {
   const { stats } = useDashboardStore();
 
   return (
-    <div style={{ background: 'linear-gradient(145deg, rgba(239, 68, 68, 0.05) 0%, rgba(11, 15, 25, 0.95) 100%)', border: '1px solid rgba(239, 68, 68, 0.2)', borderRadius: '16px', padding: '16px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', boxShadow: '0 8px 30px rgba(0,0,0,0.2)', height: '100%', position: 'relative', overflow: 'hidden' }}>
+    <div style={{ background: 'linear-gradient(145deg, rgba(239, 68, 68, 0.05) 0%, rgba(11, 15, 25, 0.95) 100%)', border: '1px solid rgba(239, 68, 68, 0.2)', borderRadius: '16px', padding: '16px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', boxShadow: '0 8px 30px rgba(0,0,0,0.2)', height: '100%', boxSizing: 'border-box', position: 'relative', overflow: 'hidden' }}>
       
       {/* Background glow */}
       <div style={{ position: 'absolute', top: '-20px', right: '-20px', width: '100px', height: '100px', background: 'radial-gradient(circle, rgba(239, 68, 68, 0.2) 0%, transparent 70%)', borderRadius: '50%' }}></div>

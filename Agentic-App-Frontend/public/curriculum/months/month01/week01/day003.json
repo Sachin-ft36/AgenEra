@@ -505,7 +505,7 @@
     {
       "id": "project_mission",
       "title": "Core Project",
-      "subtitle": "CLI Task Manager & Persona Bot",
+      "subtitle": "AI Smart Task Manager (CLI)",
       "icon": "project",
       "tasks": [
         {
@@ -513,14 +513,48 @@
           "type": "doc",
           "title": "1️⃣ Project Brief",
           "time": "2 hr",
-          "content": "## 🎒 Project: CLI Task Manager & Persona Bot\n\n### 📋 Requirements\n1. Create an empty dictionary in the code editor `task_manager = {}`.\n2. Run a `for` loop which takes 3 tasks from the user and their priority `input()`, and saves them in the dictionary.\n3. Open the API script for Day 2. Now add a 'System' message to the API request payload: *\"You are a strict productivity manager. Review these tasks and give advice.\"*\n4. Pass it to the user's tasks dictionary and check it on the output terminal.",
-          "projectName": "CLI Task Manager & Persona Bot"
+          "projectName": "AI Smart Task Manager (CLI)",
+          "projectDetails": {
+            "title": "AI Smart Task Manager (CLI)",
+            "difficulty": "Easy",
+            "description": "Build a professional Command Line Task Manager that combines Dictionaries, Lists, Loops, Functions, SQL thinking, and AI Prompt Engineering.",
+            "time": "2 hr",
+            "xp": "+350 XP",
+            "concepts": ["Dictionaries", "Lists", "Loops", "Functions", "SQL Thinking", "AI Prompt Engineering"],
+            "requirements": [
+              "Add Task: Store task with title, category, priority, and completed status",
+              "View Tasks: Format and print all tasks in memory",
+              "Search Task: Search by title (return task or 'Task Not Found')",
+              "Delete Task: Remove task from list using title",
+              "Mark Completed: Update completed status from False to True",
+              "Summary Dashboard: Compute and print total, completed, pending, and completion %"
+            ],
+            "bonus": [
+              "⭐ Sort by Priority",
+              "⭐ Search by Category",
+              "⭐ Filter Completed",
+              "⭐ Color Output & Emojis"
+            ],
+            "expectedOutput": "AI SMART TASK MANAGER\n1 Add Task | 2 View Tasks | 3 Search Task | 4 Delete Task | 5 Mark Completed | 6 Exit"
+          },
+          "content": "# 🚀 1. Project Brief\n\n## 🤖 AI Smart Task Manager (CLI)\n\n**Difficulty:** 🟢 Easy  \n**Estimated Time:** 2 Hours  \n**XP Reward:** +350 XP\n\n---\n\n# 🎯 Objective\n\nBuild a professional Command Line Task Manager that combines everything learned in Day 003.\n\nThe application should allow users to:\n- Store tasks\n- Categorize tasks\n- Search tasks\n- Display all tasks\n- Delete tasks\n- Save tasks in memory\n- Use AI-friendly data structures\n\nThis is the first step toward building an AI Productivity Assistant.\n\n---\n\n# 🧠 Skills Covered\n- ✅ Dictionaries\n- ✅ Lists\n- ✅ Loops\n- ✅ Functions\n- ✅ SQL Thinking\n- ✅ AI Prompt Engineering\n\n---\n\n# 🌍 Real World Inspiration\n\nApplications like **Notion, Todoist, Microsoft To Do, Google Tasks** store every task inside structured objects.\n\nToday you'll build a simplified version.\n\n---\n\n# 📂 Data Structure\n\nEach task should look like:\n```python\n{\n    \"title\": \"Learn Python\",\n    \"category\": \"Study\",\n    \"priority\": \"High\",\n    \"completed\": False\n}\n```\n\nAll tasks should be stored inside a List:\n```python\ntasks = []\n```\n\n---\n\n# 📌 Features & Menu Options\n\n```text\n==============================\nAI SMART TASK MANAGER\n==============================\n1 Add Task\n2 View Tasks\n3 Search Task\n4 Delete Task\n5 Mark Completed\n6 Exit\n==============================\n```\n\n---\n\n# 📊 Summary Dashboard\n\nBefore Exit, display:\n```text\nTotal Tasks: N\nCompleted: C\nPending: P\nCompletion %: X%\n```\n\n---\n\n# 🚫 Constraints\n- ❌ Do NOT use database files, JSON files, or external libraries.\n- ✅ Only use core Python basics."
         },
         {
           "id": "02",
           "type": "workspace",
           "title": "2️⃣ Workspace",
-          "time": "2 hr"
+          "time": "2 hr",
+          "projectName": "AI Smart Task Manager (CLI)",
+          "starterCode": "",
+          "tests": [
+            { "name": "Test 1: Add Task & Store in Memory", "input": "1\nLearn Python\nStudy\nHigh\n6\n", "expected": "Stored Successfully", "status": "Pending", "color": "#eab308" },
+            { "name": "Test 2: Search Existing Task", "input": "1\nLearn Python\nStudy\nHigh\n3\nLearn Python\n6\n", "expected": "Task Found", "status": "Pending", "color": "#eab308" },
+            { "name": "Test 3: Search Invalid Task", "input": "3\nNonExistent\n6\n", "expected": "Task Not Found", "status": "Pending", "color": "#eab308" },
+            { "name": "Test 4: Delete Task", "input": "1\nTemp Task\nMisc\nLow\n4\nTemp Task\n6\n", "expected": "Deleted Successfully", "status": "Pending", "color": "#eab308" },
+            { "name": "Test 5: Mark Completed", "input": "1\nDo Homework\nStudy\nHigh\n5\nDo Homework\n6\n", "expected": "Completed Successfully", "status": "Pending", "color": "#eab308" },
+            { "name": "Test 6: Summary Dashboard Calculation", "input": "6\n", "expected": "Completion %", "status": "Pending", "color": "#eab308" }
+          ],
+          "content": "# 💻 2. Workspace\n\n## 📂 Project Structure\n```text\nworkspace/\n│\n├── main.py\n└── README.md\n```\n\n### 📄 main.py Functions to Implement\n- `show_menu()`\n- `add_task(title, category, priority)`\n- `view_tasks()`\n- `search_task(title)`\n- `delete_task(title)`\n- `complete_task(title)`\n\n---\n\n## 🧪 Built-in Test Cases\n- **Test 1:** Add Task ➔ `Stored Successfully`\n- **Test 2:** Search Existing Task ➔ `Task Found`\n- **Test 3:** Search Invalid Task ➔ `Task Not Found`\n- **Test 4:** Delete Task ➔ `Deleted Successfully`\n- **Test 5:** Complete Task ➔ `Completed Successfully`\n- **Test 6:** Summary Dashboard ➔ `Total, Completed, Pending, Completion %`"
         }
       ]
     }

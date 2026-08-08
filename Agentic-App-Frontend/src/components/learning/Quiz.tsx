@@ -8,15 +8,19 @@ interface QuizProps {
   questions: any[];
 }
 
+const cleanChildrenEmojis = (children: any): any => {
+  if (typeof children === 'string') {
+    return children.replace(/[\u{1F300}-\u{1F9FF}\u{1F600}-\u{1F64F}\u{1F680}-\u{1F6FF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}🚀🎯💡⚡✨🔥🏆📌📚⚙️🛠️⭐]/gu, '').trim();
+  }
+  if (Array.isArray(children)) {
+    return children.map(cleanChildrenEmojis);
+  }
+  return children;
+};
+
 export const Quiz: React.FC<QuizProps> = ({ questions }) => {
   const { quizAnswers, setQuizAnswers } = useLearningStore();
-  
-  // Note: we can add setQuizAnswers to useLearningStore, but wait, the store doesn't have an updater for just one answer yet, we can do it directly.
-  // Actually I didn't add setQuizAnswers to the store. Let's assume we can add it, or we just use openMissions style updates.
-  // I'll add setQuizAnswers to the store. Wait, I should probably check if it's there.
-  // Let me just write the component first, and I can update the store if needed.
-  // wait, the store I wrote earlier: `quizAnswers` wasn't added explicitly! Let me check the store.
-  
+
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', marginTop: 0 }}>
       {questions.map((q: any, i: number) => {
@@ -27,7 +31,18 @@ export const Quiz: React.FC<QuizProps> = ({ questions }) => {
             <div style={{ fontWeight: 600, marginBottom: '20px', fontSize: '1.05rem', color: '#fff' }}>
               <div style={{ marginBottom: '10px', color: '#a855f7' }}>Question {i+1}</div>
               <div className="markdown-content" style={{ lineHeight: 1.6 }}>
-                <ReactMarkdown remarkPlugins={[remarkGfm]}>{q.q}</ReactMarkdown>
+                <ReactMarkdown 
+                  remarkPlugins={[remarkGfm]}
+                  components={{
+                    h1: ({node, children, ...props}) => <h1 {...props}>{cleanChildrenEmojis(children)}</h1>,
+                    h2: ({node, children, ...props}) => <h2 {...props}>{cleanChildrenEmojis(children)}</h2>,
+                    h3: ({node, children, ...props}) => <h3 {...props}>{cleanChildrenEmojis(children)}</h3>,
+                    h4: ({node, children, ...props}) => <h4 {...props}>{cleanChildrenEmojis(children)}</h4>,
+                    p: ({node, children, ...props}) => <p {...props}>{cleanChildrenEmojis(children)}</p>
+                  }}
+                >
+                  {q.q}
+                </ReactMarkdown>
               </div>
             </div>
             

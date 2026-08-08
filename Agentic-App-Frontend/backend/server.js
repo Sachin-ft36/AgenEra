@@ -118,6 +118,93 @@ app.post('/api/delete-file', (req, res) => {
   res.send({ success: true });
 });
 
+app.post('/api/run-code', (req, res) => {
+  const { subjectId, filename, code } = req.body;
+  if (!filename) return res.status(400).send('Filename required');
+  
+  const subjectDir = path.join(baseWorkspaceDir, subjectId || 'python');
+  if (!fs.existsSync(subjectDir)) {
+    fs.mkdirSync(subjectDir, { recursive: true });
+  }
+
+  const filePath = path.join(subjectDir, filename);
+  if (code !== undefined) {
+    fs.writeFileSync(filePath, code);
+  }
+
+  let command = subjectId === 'javascript' || filename.endsWith('.js') ? 'node' : 'python';
+  let args = [filePath];
+
+  let output = '';
+  let errorOutput = '';
+
+  const child = spawn(command, args, { cwd: subjectDir });
+
+  const timeout = setTimeout(() => {
+    child.kill();
+    res.json({ output: output.trim(), error: 'Execution Timeout (exceeded 5 seconds)' });
+  }, 5000);
+
+  child.stdout.on('data', (data) => { output += data.toString(); });
+  child.stderr.on('data', (data) => { errorOutput += data.toString(); });
+
+  child.on('close', (exitCode) => {
+    clearTimeout(timeout);
+    res.json({
+      output: output.trim(),
+      error: errorOutput.trim() || (exitCode !== 0 && !output ? `Process exited with code ${exitCode}` : null)
+    });
+  });
+});
+
+const { spawn } = require('child_process');
+
+app.post('/api/run-tests', (req, res) => {
+  const { subjectId, filename, tests } = req.body;
+  if (!filename || !tests || !Array.isArray(tests)) return res.status(400).send('Invalid request');
+  
+  const subjectDir = path.join(baseWorkspaceDir, subjectId || 'python');
+  const filePath = path.join(subjectDir, filename);
+  
+  if (!fs.existsSync(filePath)) return res.status(404).send('File not found');
+  
+  const results = [];
+  
+  const runTest = (index) => {
+    if (index >= tests.length) {
+      return res.json({ results });
+    }
+    const test = tests[index];
+    let output = '';
+    
+    const child = spawn(subjectId === 'python' ? 'python' : 'node', [filePath], { cwd: subjectDir });
+    
+    const timeout = setTimeout(() => {
+      child.kill();
+      results.push({ name: test.name, passed: false, error: 'Timeout - missing input?' });
+      runTest(index + 1);
+    }, 2000);
+    
+    child.stdout.on('data', (data) => { output += data.toString(); });
+    child.stderr.on('data', (data) => { output += data.toString(); });
+    
+    child.on('close', (code) => {
+      clearTimeout(timeout);
+      // Remove whitespace to make checking easier if needed, but includes is fine.
+      const passed = test.expected ? output.includes(test.expected) : code === 0;
+      results.push({ name: test.name, passed, output: output.trim() });
+      runTest(index + 1);
+    });
+    
+    if (test.input) {
+      child.stdin.write(test.input);
+      child.stdin.end();
+    }
+  };
+  
+  runTest(0);
+});
+
 const shell = os.platform() === 'win32' ? 'powershell.exe' : 'bash';
 
 io.on('connection', (socket) => {

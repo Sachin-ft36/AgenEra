@@ -11,7 +11,12 @@ type TreeNode = {
   fileIndex?: number;
 };
 
-export const FileExplorer: React.FC = () => {
+interface FileExplorerProps {
+  isExplorerOpen?: boolean;
+  setIsExplorerOpen?: (val: boolean) => void;
+}
+
+export const FileExplorer: React.FC<FileExplorerProps> = ({ isExplorerOpen = true }) => {
   const { files, setFiles, activeFileIndex, setActiveFileIndex } = useLearningStore();
   const [expandedFolders, setExpandedFolders] = useState<Record<string, boolean>>({ root: true });
   const [isHovering, setIsHovering] = useState<string | null>(null);
@@ -351,32 +356,44 @@ export const FileExplorer: React.FC = () => {
   };
 
   return (
-    <div style={{ width: '150px', background: '#0a0a0f', borderRight: '1px solid rgba(255,255,255,0.05)', display: 'flex', flexDirection: 'column' }}>
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '15px 20px', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
-        <span style={{ color: '#fff', fontSize: '0.8rem', fontWeight: 600, letterSpacing: '1px', textTransform: 'uppercase' }}>Explorer</span>
-        <div style={{ display: 'flex', gap: '10px' }}>
-          <FilePlus 
-            size={14} 
-            color="#a1a1aa" 
-            cursor="pointer" 
-            onClick={() => setCreatingItem({ type: 'file', path: '' })} 
-            onMouseEnter={(e) => e.currentTarget.style.color = '#fff'}
-            onMouseLeave={(e) => e.currentTarget.style.color = '#a1a1aa'}
-            title="New File"
-          />
-          <FolderPlus 
-            size={14} 
-            color="#a1a1aa" 
-            cursor="pointer"
-            title="New Folder"
-            onClick={() => setCreatingItem({ type: 'folder', path: '' })}
-            onMouseEnter={(e) => e.currentTarget.style.color = '#fff'}
-            onMouseLeave={(e) => e.currentTarget.style.color = '#a1a1aa'}
-          />
+    <div style={{ 
+      width: isExplorerOpen ? '160px' : '0px', 
+      background: '#0a0a0f', 
+      borderRight: isExplorerOpen ? '1px solid rgba(255,255,255,0.05)' : 'none', 
+      display: 'flex', 
+      flexDirection: 'column',
+      overflow: 'hidden',
+      transition: 'width 0.25s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease',
+      opacity: isExplorerOpen ? 1 : 0,
+      flexShrink: 0
+    }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '15px 16px', borderBottom: '1px solid rgba(255,255,255,0.05)', width: '160px' }}>
+        <span style={{ color: '#fff', fontSize: '0.78rem', fontWeight: 700, letterSpacing: '0.5px', textTransform: 'uppercase' }}>Explorer</span>
+        <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+          <span title="New File" style={{ display: 'inline-flex' }}>
+            <FilePlus 
+              size={14} 
+              color="#a1a1aa" 
+              cursor="pointer" 
+              onClick={() => setCreatingItem({ type: 'file', path: '' })} 
+              onMouseEnter={(e) => e.currentTarget.style.color = '#fff'}
+              onMouseLeave={(e) => e.currentTarget.style.color = '#a1a1aa'}
+            />
+          </span>
+          <span title="New Folder" style={{ display: 'inline-flex' }}>
+            <FolderPlus 
+              size={14} 
+              color="#a1a1aa" 
+              cursor="pointer"
+              onClick={() => setCreatingItem({ type: 'folder', path: '' })}
+              onMouseEnter={(e) => e.currentTarget.style.color = '#fff'}
+              onMouseLeave={(e) => e.currentTarget.style.color = '#a1a1aa'}
+            />
+          </span>
         </div>
       </div>
       <div 
-        style={{ flex: 1, overflowY: 'auto', paddingTop: '10px', display: 'flex', flexDirection: 'column' }}
+        style={{ flex: 1, overflowY: 'auto', paddingTop: '10px', display: 'flex', flexDirection: 'column', width: '160px' }}
       >
         {renderTree(tree)}
       </div>

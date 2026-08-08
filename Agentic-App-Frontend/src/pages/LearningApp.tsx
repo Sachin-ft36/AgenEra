@@ -9,6 +9,9 @@ import { Header } from '../components/learning/Header';
 import { Sidebar } from '../components/learning/Sidebar';
 import { ContentArea } from '../components/learning/ContentArea';
 import { IDE } from '../components/learning/IDE';
+import { ProjectSidebar } from '../components/learning/ProjectSidebar';
+import { ProjectBriefView } from '../components/learning/ProjectBriefView';
+import { WorkspaceSwitcher } from '../components/learning/workspaces/WorkspaceSwitcher';
 import '../index.css';
 
 const LearningApp = () => {
@@ -22,10 +25,12 @@ const LearningApp = () => {
     loading, setLoading,
     dayData, setDayData,
     errorMsg, setErrorMsg,
-    setActiveMissionId, setActiveTaskId, setOpenMissions,
+    activeMissionId, setActiveMissionId, activeTaskId, setActiveTaskId, setOpenMissions,
     setFiles, setActiveFileIndex,
     isHeaderVisible, setIsHeaderVisible
   } = useLearningStore();
+
+  const aiPanelOpen = true;
 
   useEffect(() => {
     const fetchData = async () => {
@@ -80,8 +85,8 @@ const LearningApp = () => {
   }
 
   return (
-    <div style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, display: 'flex', flexDirection: 'column', background: '#0b0f19', color: '#e4e4e7', zIndex: 10, fontFamily: 'Inter, sans-serif' }}>
-      
+    <div style={{ height: '100%', display: 'flex', flexDirection: 'column', background: '#0b0f19', color: '#e4e4e7', fontFamily: 'Inter, sans-serif', overflow: 'hidden', position: 'relative' }}>
+
       {/* Top Header */}
       {isHeaderVisible ? (
         <Header />
@@ -94,19 +99,61 @@ const LearningApp = () => {
         </div>
       )}
 
-      {/* Main 3-Column Content */}
-      <div style={{ display: 'flex', flex: 1, overflow: 'hidden', padding: '15px', gap: '15px', background: '#0b0f19' }}>
-         
-         {/* LEFT COLUMN: MISSIONS */}
-         <Sidebar />
+        {/* Main Content Area */}
+        <div style={{ display: 'flex', flex: 1, overflow: 'hidden', padding: '10px', gap: '10px', background: '#0b0f19' }}>
 
-         {/* MIDDLE COLUMN: CONTENT AREA */}
-         <ContentArea />
+          {/* LEFT COLUMN: MISSIONS SIDEBAR */}
+          <Sidebar />
 
-         {/* RIGHT COLUMN: CODE EDITOR */}
-         <IDE />
+          {activeMissionId === 'project_mission' ? (
+            activeTaskId === '01' ? (
+              <ProjectBriefView />
+            ) : (
+              <>
+                {/* MIDDLE COLUMN: PROJECT DETAILS */}
+                <ProjectSidebar />
 
-      </div>
+                {/* RIGHT COLUMN: CODE EDITOR */}
+                <IDE />
+              </>
+            )
+          ) : (
+            <>
+              {/* MIDDLE COLUMN: CONTENT AREA — full width when AI closed, shrinks when open */}
+              <div style={{
+                flex: aiPanelOpen ? '1 1 55%' : '1 1 100%',
+                display: 'flex',
+                flexDirection: 'column',
+                minWidth: 0,
+                height: '100%',
+                maxHeight: '100%',
+                minHeight: 0,
+                overflow: 'hidden',
+                transition: 'flex 0.3s ease',
+              }}>
+                <ContentArea />
+              </div>
+
+              {/* RIGHT COLUMN: AI Workspace — only when open */}
+              {aiPanelOpen && (
+                <div style={{
+                  flex: '0 0 45%',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  minWidth: 0,
+                  height: '100%',
+                  maxHeight: '100%',
+                  minHeight: 0,
+                  overflow: 'hidden',
+                }}>
+                  <WorkspaceSwitcher />
+                </div>
+              )}
+            </>
+          )}
+
+        </div>
+
     </div>
   );
 };

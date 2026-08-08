@@ -130,23 +130,23 @@
         },
         {
           "id": "day006",
-          "title": "Functions, Valid Anagram & Prompts",
+          "title": "Functions, LC Valid Anagram & Database Indexes",
           "status": "in-progress",
           "subjects": {
             "python": [
-              "Functions & Scope"
+              "Functions (def, return)"
             ],
             "dsa": [
               "LC 242 - Valid Anagram"
             ],
             "sql": [
-              "Aggregate Functions"
+              "Database Indexes"
             ],
             "ai": [
-              "Pipes, Grep, Merge & Prompt Refinement"
+              "grep & Pipes (|)"
             ],
             "project": [
-              "Data Aggregator & Analytics CLI"
+              "Smart Employee Management System"
             ],
             "git": [],
             "revision": []
@@ -154,26 +154,30 @@
         },
         {
           "id": "day007",
-          "title": "Weekly Assessment & Refactoring",
+          "title": "Day 007 — Weekly Mastery Day (Review • Practice • Build • Assess)",
           "status": "in-progress",
           "subjects": {
-            "revision": [
-              "Python & DSA Mock"
+            "python": [
+              "Variables, Data Types, Collections & Functions Revision"
+            ],
+            "dsa": [
+              "Top 10 Beginner DSA Review & Algorithmic Patterns"
             ],
             "sql": [
-              "Database Practice - 20 Queries"
+              "Relational Queries, Aggregations, JOINs & Indexing Revision"
             ],
             "git": [
-              "Terminal Challenge & Workflow"
+              "Linux Commands, Grep, Pipes & Git Workflow Review"
             ],
             "ai": [
-              "Prompt Challenge & Refinement"
+              "Prompt Engineering Frameworks, CoT & Structured Prompts"
             ],
             "project": [
-              "Week 1 Codebase Clean-up"
+              "Weekly Core Project: Smart Student Management System"
             ],
-            "python": [],
-            "dsa": []
+            "revision": [
+              "Full Week 1 Concept Reinforcement & Assessment"
+            ]
           }
         }
       ]

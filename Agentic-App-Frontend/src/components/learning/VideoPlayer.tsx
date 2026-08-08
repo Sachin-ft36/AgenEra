@@ -1,6 +1,6 @@
 import React from 'react';
 import YouTube from 'react-youtube';
-import { ChevronLeft, ChevronRight, CheckCircle } from 'lucide-react';
+import { CheckCircle2, Play, Film, Clock } from 'lucide-react';
 import { useLearningStore } from '../../store/useLearningStore';
 
 interface VideoPlayerProps {
@@ -8,71 +8,153 @@ interface VideoPlayerProps {
 }
 
 export const VideoPlayer: React.FC<VideoPlayerProps> = ({ activeTask }) => {
-  const { completedVideos } = useLearningStore();
+  const { activeTaskId, completedVideos } = useLearningStore();
   const [activeVideoIndex, setActiveVideoIndex] = React.useState(0);
 
-  // We are keeping VideoPlayer minimal and self-contained. 
-  // Future enhancements can move this to global store if other components need to control the active video.
-
-  const handleNextTopic = () => {
-    // Logic to navigate to next topic would go here.
-    // For now, it just resets index since we don't have the full handleNextTopic logic in the component.
+  // Reset video index when active task changes
+  React.useEffect(() => {
     setActiveVideoIndex(0);
-  }
+  }, [activeTaskId]);
 
-  const handlePrevTopic = () => {
-    setActiveVideoIndex(0);
-  }
+  const currentVideo = activeTask.videos?.[activeVideoIndex];
 
   return (
-    <>
-      <div style={{ width: '100%', aspectRatio: '16/9', background: '#000', position: 'relative' }}>
-         {activeTask.videos?.[activeVideoIndex]?.youtubeId ? (
+    <div style={{ flex: 1, display: 'flex', flexDirection: 'column', background: '#0a0d16', overflow: 'hidden' }}>
+      
+      {/* Video Viewport Container (Stretches vertically right above bottom footer bar) */}
+      <div style={{ 
+        width: '100%', 
+        flex: 1,
+        minHeight: '620px', 
+        background: '#000000', 
+        position: 'relative',
+        boxShadow: '0 10px 30px rgba(0,0,0,0.6)',
+        borderBottom: '1px solid rgba(255,255,255,0.06)',
+        overflow: 'hidden'
+      }}>
+         {currentVideo?.youtubeId ? (
             <YouTube
-               key={activeTask.videos[activeVideoIndex].youtubeId}
-               videoId={activeTask.videos[activeVideoIndex].youtubeId}
+               key={currentVideo.youtubeId}
+               videoId={currentVideo.youtubeId}
                opts={{ 
-                 width: '100%', height: '100%', 
+                 width: '100%', 
+                 height: '100%', 
                  playerVars: { 
-                   autoplay: 1, vq: 'hd1080', rel: 0, modestbranding: 1,
-                   start: activeTask.videos[activeVideoIndex].startTime || 0,
-                   end: activeTask.videos[activeVideoIndex].endTime || undefined
+                   autoplay: 1, 
+                   vq: 'hd1080', 
+                   rel: 0, 
+                   modestbranding: 1,
+                   start: currentVideo.startTime || 0,
+                   end: currentVideo.endTime || undefined
                  } 
                }}
                style={{ width: '100%', height: '100%' }}
+               iframeClassName="w-full h-full"
             />
          ) : (
-            <div style={{ display: 'flex', height: '100%', alignItems: 'center', justifyContent: 'center', color: '#71717a' }}>Video Unavailable</div>
+            <div style={{ display: 'flex', height: '100%', alignItems: 'center', justifyContent: 'center', color: '#64748b', fontSize: '0.9rem', gap: '8px' }}>
+              <Film size={20} color="#64748b" />
+              <span>Video lesson stream unavailable</span>
+            </div>
          )}
       </div>
-      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden', padding: '20px' }}>
-         <span style={{ fontSize: '0.85rem', color: '#a1a1aa', marginBottom: '15px' }}>Playlist ({activeTask.videos?.length || 0} Videos)</span>
-         <div style={{ flex: 1, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-            {activeTask.videos?.map((vid: any, idx: number) => (
-               <div key={idx} onClick={() => setActiveVideoIndex(idx)} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 15px', borderRadius: '8px', cursor: 'pointer', background: activeVideoIndex === idx ? 'rgba(168, 85, 247, 0.15)' : 'transparent', border: activeVideoIndex === idx ? '1px solid rgba(168, 85, 247, 0.3)' : '1px solid transparent' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
-                     <span style={{ color: activeVideoIndex === idx ? '#d8b4fe' : '#a1a1aa', fontSize: '0.85rem', fontWeight: 600 }}>{idx + 1}.</span>
-                     <span style={{ color: activeVideoIndex === idx ? '#fff' : '#e4e4e7', fontSize: '0.85rem', fontWeight: activeVideoIndex === idx ? 600 : 500 }}>{vid.title}</span>
-                  </div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
-                     <span style={{ color: '#a1a1aa', fontSize: '0.8rem' }}>{vid.duration || 'TBD'}</span>
-                     {completedVideos[vid.youtubeId] ? <CheckCircle size={14} color="#a855f7" /> : <div style={{ width: '14px', height: '14px', borderRadius: '50%', border: '1.5px solid #3f3f46' }}></div>}
-                  </div>
-               </div>
-            ))}
-          </div>
-          
-          {/* Video Bottom Navigation */}
-          <div style={{ marginTop: '20px', paddingTop: '20px', borderTop: '1px solid rgba(255,255,255,0.05)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <button onClick={() => { if (activeVideoIndex > 0) setActiveVideoIndex(activeVideoIndex - 1); else handlePrevTopic(); }} style={{ background: 'transparent', border: '1px solid rgba(255,255,255,0.1)', color: '#e4e4e7', display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', fontSize: '0.9rem', fontWeight: 600, padding: '10px 20px', borderRadius: '8px', transition: 'all 0.2s' }} onMouseEnter={(e) => { e.currentTarget.style.background = 'rgba(255,255,255,0.05)' }} onMouseLeave={(e) => { e.currentTarget.style.background = 'transparent' }}>
-              <ChevronLeft size={16} /> {activeVideoIndex > 0 ? 'Previous Video' : 'Previous Topic'}
-            </button>
-            
-            <button onClick={() => { if (activeTask.videos && activeVideoIndex < activeTask.videos.length - 1) setActiveVideoIndex(activeVideoIndex + 1); else { handleNextTopic(); setActiveVideoIndex(0); } }} style={{ background: 'rgba(168, 85, 247, 0.1)', border: '1px solid rgba(168, 85, 247, 0.2)', color: '#d8b4fe', display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', fontSize: '0.9rem', fontWeight: 600, padding: '10px 20px', borderRadius: '8px', transition: 'all 0.2s' }} onMouseEnter={(e) => { e.currentTarget.style.background = 'rgba(168, 85, 247, 0.2)' }} onMouseLeave={(e) => { e.currentTarget.style.background = 'rgba(168, 85, 247, 0.1)' }}>
-              {activeTask.videos && activeVideoIndex < activeTask.videos.length - 1 ? 'Next Video' : 'Next Topic'} <ChevronRight size={16} />
-            </button>
+
+      {/* Playlist & Interactive Navigation Pane */}
+      <div style={{ flex: '0 0 auto', display: 'flex', flexDirection: 'column', overflow: 'hidden', padding: '12px 20px' }}>
+         
+         {/* Playlist Header */}
+         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
+           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+             <Film size={15} color="#c084fc" />
+             <span style={{ fontSize: '0.82rem', fontWeight: 800, color: '#f8fafc', letterSpacing: '0.3px', textTransform: 'uppercase' }}>
+               Course Video Playlist ({activeTask.videos?.length || 0})
+             </span>
+           </div>
+
+           <span style={{ fontSize: '0.72rem', color: '#94a3b8', background: 'rgba(255,255,255,0.05)', padding: '2px 8px', borderRadius: '10px', fontWeight: 700 }}>
+             Lesson {activeVideoIndex + 1} of {activeTask.videos?.length || 1}
+           </span>
+         </div>
+
+         {/* Playlist Items List */}
+         <div style={{ flex: 1, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '6px', paddingRight: '4px' }}>
+            {activeTask.videos?.map((vid: any, idx: number) => {
+              const isActive = activeVideoIndex === idx;
+              const isCompleted = completedVideos[vid.youtubeId];
+              
+              return (
+                 <div 
+                  key={idx} 
+                  onClick={() => setActiveVideoIndex(idx)} 
+                  style={{ 
+                    display: 'flex', 
+                    justifyContent: 'space-between', 
+                    alignItems: 'center', 
+                    padding: '10px 14px', 
+                    borderRadius: '10px', 
+                    cursor: 'pointer', 
+                    background: isActive ? 'linear-gradient(135deg, rgba(168, 85, 247, 0.16) 0%, rgba(59, 130, 246, 0.16) 100%)' : 'rgba(255,255,255,0.02)', 
+                    border: isActive ? '1px solid rgba(168, 85, 247, 0.4)' : '1px solid rgba(255,255,255,0.04)',
+                    transition: 'all 0.2s ease'
+                  }}
+                  onMouseEnter={(e) => {
+                    if (!isActive) {
+                      e.currentTarget.style.background = 'rgba(255,255,255,0.05)';
+                      e.currentTarget.style.borderColor = 'rgba(255,255,255,0.1)';
+                    }
+                  }}
+                  onMouseLeave={(e) => {
+                    if (!isActive) {
+                      e.currentTarget.style.background = 'rgba(255,255,255,0.02)';
+                      e.currentTarget.style.borderColor = 'rgba(255,255,255,0.04)';
+                    }
+                  }}
+                 >
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 }}>
+                       <div style={{ 
+                         width: '24px', 
+                         height: '24px', 
+                         borderRadius: '6px', 
+                         background: isActive ? '#a855f7' : 'rgba(255,255,255,0.06)', 
+                         display: 'flex', 
+                         alignItems: 'center', 
+                         justifyContent: 'center',
+                         flexShrink: 0
+                       }}>
+                         {isActive ? (
+                           <Play size={12} fill="#ffffff" color="#ffffff" />
+                         ) : (
+                           <span style={{ fontSize: '0.7rem', color: '#94a3b8', fontWeight: 700 }}>{idx + 1}</span>
+                         )}
+                       </div>
+                       
+                       <span style={{ 
+                         color: isActive ? '#ffffff' : '#e2e8f0', 
+                         fontSize: '0.82rem', 
+                         fontWeight: isActive ? 800 : 500,
+                         whiteSpace: 'nowrap',
+                         overflow: 'hidden',
+                         textOverflow: 'ellipsis'
+                       }}>
+                         {vid.title ? vid.title.replace(/^[0-9️⃣🔟1️⃣2️⃣3️⃣4️⃣5️⃣6️⃣7️⃣8️⃣9️⃣\s\.\-—:_⭐]+/gu, '').trim() : `Video Lesson ${idx + 1}`}
+                       </span>
+                    </div>
+
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexShrink: 0 }}>
+                       <span style={{ color: '#94a3b8', fontSize: '0.72rem', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '4px' }}>
+                         <Clock size={11} /> {vid.duration || 'Full Course'}
+                       </span>
+                       {isCompleted ? (
+                         <CheckCircle2 size={15} color="#34d399" />
+                       ) : (
+                         <div style={{ width: '14px', height: '14px', borderRadius: '50%', border: '1.5px solid rgba(255,255,255,0.2)' }}></div>
+                       )}
+                    </div>
+                 </div>
+              );
+            })}
           </div>
        </div>
-    </>
+    </div>
   );
 };

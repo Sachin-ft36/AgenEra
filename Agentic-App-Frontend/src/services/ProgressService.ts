@@ -15,7 +15,7 @@ class ProgressServiceImpl {
   }
 
   // Gets completion percentage for a subject or module
-  getModuleProgress(subjectId: string): number {
+  getModuleProgress(_subjectId: string): number {
     return 0; // Mock 0% initially
   }
 }

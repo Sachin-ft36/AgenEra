@@ -48,9 +48,9 @@ html, body {
 /* Base Layout */
 .app-container {
   display: flex;
-  height: 133.33vh; /* 100 / 0.75 */
-  width: 133.33vw;
-  transform: scale(0.75);
+  height: 185.19vh; /* 100 / 0.54 */
+  width: 185.19vw;
+  transform: scale(0.54);
   transform-origin: top left;
   overflow: hidden;
 }

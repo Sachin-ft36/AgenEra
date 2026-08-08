@@ -1,18 +1,18 @@
 {
   "id": "Day-005",
-  "title": "Day 005: Loops, LC Contains Duplicate & Structured JSON Output",
+  "title": "Day 005: Loops, LC Contains Duplicate, SQL JOINs & Git Checkout",
   "missions": [
     {
       "id": "python_mission",
       "title": "Python Foundation",
-      "subtitle": "Loops - For & While",
+      "subtitle": "Loops (for & while)",
       "icon": "python",
       "tasks": [
         {
           "id": "01",
           "type": "video",
-          "title": "1️⃣ Watch Video",
-          "time": "1.5 hr",
+          "title": "Watch Video",
+          "time": "40:00",
           "videos": [
             {
               "title": "Python Tutorial for Beginners 7: Loops and Iterations (Corey Schafer)",
@@ -24,116 +24,175 @@
         {
           "id": "02",
           "type": "doc",
-          "title": "2️⃣ Official Documentation",
+          "title": "Official Documentation",
           "time": "30:00",
-          "provider": "W3Schools",
-          "content": "## Official Resources\n- [Python For Loops (W3Schools)](https://www.w3schools.com/python/python_for_loops.asp)\n- [Python While Loops (W3Schools)](https://www.w3schools.com/python/python_while_loops.asp)\n\n---\n\n## Python Loops\n\nPython has two primitive loop commands:\n- `while` loops\n- `for` loops\n\n### The while Loop\nWith the `while` loop we can execute a set of statements as long as a condition is true.\n\n```python\ni = 1\nwhile i < 6:\n  print(i)\n  i += 1\n```\n\n### The for Loop\nA `for` loop is used for iterating over a sequence (that is either a list, a tuple, a dictionary, a set, or a string).\n\n```python\nfruits = [\"apple\", \"banana\", \"cherry\"]\nfor x in fruits:\n  print(x)\n```"
+          "provider": "Official Docs",
+          "content": "# 🐍 Python Foundation — Day 005\n\n## Topic: Loops (for & while)\n\n> 🔗 **Official Reference:** [Python 3 Official Documentation — Control Flow Tools (for & while) ↗](https://docs.python.org/3/tutorial/controlflow.html#for-statements)\n\n---\n\n## 📖 Reading 1 — What are Loops?\n\n**Estimated Time:** 5 mins\n\nLoops allow a program to execute the same block of code multiple times without rewriting it.\n\nInstead of writing the same statement repeatedly, a loop automates repetition.\n\n### Example\n\n**Without Loop**\n```python\nprint(\"Hello\")\nprint(\"Hello\")\nprint(\"Hello\")\n```\n\n**With Loop**\n```python\nfor i in range(3):\n    print(\"Hello\")\n```\n\n**Output**\n```text\nHello\nHello\nHello\n```\n\n---\n\n## 📖 Reading 2 — The for Loop\n\n**Estimated Time:** 6 mins\n\nThe `for` loop is used when the number of iterations is known.\n\n### Syntax\n```python\nfor variable in iterable:\n    # code\n```\n\n### Example\n```python\nfor i in range(1,6):\n    print(i)\n```\n\n**Output**\n```text\n1\n2\n3\n4\n5\n```\n\n### Common Uses\n* Iterate through numbers\n* Iterate through lists\n* Iterate through strings\n\n---\n\n## 📖 Reading 3 — The while Loop\n\n**Estimated Time:** 6 mins\n\nThe `while` loop runs until a condition becomes False.\n\n### Syntax\n```python\nwhile condition:\n    # code\n```\n\n### Example\n```python\ncount = 1\n\nwhile count <= 5:\n    print(count)\n    count += 1\n```\n\n**Output**\n```text\n1\n2\n3\n4\n5\n```\n\nUse `while` when you don't know beforehand how many times the loop should execute.\n\n---\n\n## 📖 Reading 4 — Loop Control Statements\n\nPython provides three important loop controls.\n\n### break\nStops the loop immediately.\n\n```python\nfor i in range(10):\n    if i == 5:\n        break\n    print(i)\n```\n\n---\n\n### continue\nSkips the current iteration.\n\n```python\nfor i in range(5):\n    if i == 2:\n        continue\n    print(i)\n```\n\n---\n\n### pass\nActs as a placeholder.\n\n```python\nfor i in range(5):\n    pass\n```\n\n---\n\n## 📖 Reading 5 — Nested Loops\n\nLoops can exist inside another loop.\n\n### Example\n```python\nfor i in range(3):\n    for j in range(3):\n        print(i, j)\n```\n\n**Output**\n```text\n0 0\n0 1\n0 2\n1 0\n1 1\n1 2\n2 0\n2 1\n2 2\n```",
+          "link": "https://docs.python.org/3/tutorial/controlflow.html#for-statements",
+          "readTime": "15 min",
+          "difficulty": "Beginner"
         },
         {
           "id": "03",
           "type": "questions",
-          "title": "3️⃣ Practice Questions",
+          "title": "Practice Questions",
           "time": "30:00",
-          "content": "## 🎯 Objective: Loops Practice",
+          "content": "## 🎯 Objective: Build core mastery using `for` and `while` loops.\nSolve these 6 detailed practical problems by writing Python loop constructs.",
           "tasks": [
             {
-              "name": "📝 The Challenge",
-              "content": "**Problem: Python Loops Challenge**\n\nTake an integer `N` as input. Use a `for` loop to print the square of each number from 0 to N-1.\n\n---\n\n### Setup Script\n```python\nif __name__ == '__main__':\n    n = int(input(\"Enter a number: \"))\n    for i in range(n):\n        print(i * i)\n```\n\n---\n\n### Example\n> **Input:** `n = 3`\n> \n> **Output:**\n> `0`\n> `1`\n> `4`"
+              "name": "Problem 1 — Basic For Loop Range",
+              "content": "**Scenario:** Automate repetitive counting using a fixed-range `for` loop.\n\n**Task:** Write a `for` loop using `range()` to print numbers from `1 to 10` inclusive.\n\n**Expected Output:**\n```text\n1\n2\n3\n...\n10\n```\n\n**Solution Code:**\n```python\nfor i in range(1, 11):\n    print(i)\n```\n\n*Pro-Tip:* `range(start, stop)` excludes `stop`, so `range(1, 11)` generates numbers 1 through 10."
+            },
+            {
+              "name": "Problem 2 — Reverse While Loop Countdown",
+              "content": "**Scenario:** Implement a condition-driven countdown timer.\n\n**Task:** Write a `while` loop starting at 10 and printing numbers down to 1 in reverse order.\n\n**Expected Output:**\n```text\n10\n9\n8\n...\n1\n```\n\n**Solution Code:**\n```python\ncount = 10\nwhile count >= 1:\n    print(count)\n    count -= 1\n```\n\n*Pro-Tip:* Always update loop condition variable (`count -= 1`) inside the loop to avoid infinite execution."
+            },
+            {
+              "name": "Problem 3 — Even Number Filter Loop",
+              "content": "**Scenario:** Process data sequences with conditional filters.\n\n**Task:** Print only even numbers between `1 and 20` inclusive using a loop and modulo operator `%`.\n\n**Expected Output:**\n```text\n2, 4, 6, 8, 10, 12, 14, 16, 18, 20\n```\n\n**Solution Code:**\n```python\nfor i in range(1, 21):\n    if i % 2 == 0:\n        print(i)\n```\n\n*Alternative:* `for i in range(2, 21, 2): print(i)` steps by 2 directly."
+            },
+            {
+              "name": "Problem 4 — Accumulator Pattern Sum",
+              "content": "**Scenario:** Calculate cumulative financial or numerical totals.\n\n**Task:** Calculate the total sum of numbers from `1 to 100` using the accumulator pattern.\n\n**Expected Output:**\n```text\nTotal Sum: 5050\n```\n\n**Solution Code:**\n```python\ntotal = 0\nfor i in range(1, 101):\n    total += i\nprint(\"Total Sum:\", total)\n```"
+            },
+            {
+              "name": "Problem 5 — String Sequence Iteration",
+              "content": "**Scenario:** Process individual characters in string sequences.\n\n**Task:** Print every character of the string `\"Python\"` on a separate line.\n\n**Expected Output:**\n```text\nP\ny\nt\nh\no\nn\n```\n\n**Solution Code:**\n```python\nfor char in \"Python\":\n    print(char)\n```"
+            },
+            {
+              "name": "Problem 6 — Multiplication Table Generator",
+              "content": "**Scenario:** Generate dynamic mathematical tables.\n\n**Task:** Generate a multiplication table for $N = 5$ from 1 to 10 using formatted strings.\n\n**Expected Output:**\n```text\n5 x 1 = 5\n5 x 2 = 10\n...\n5 x 10 = 50\n```\n\n**Solution Code:**\n```python\nn = 5\nfor i in range(1, 11):\n    print(f\"{n} x {i} = {n * i}\")\n```"
             }
           ]
         },
         {
           "id": "04",
           "type": "questions",
-          "title": "4️⃣ Mini Challenge",
+          "title": "Mini Challenge",
           "time": "20:00",
-          "content": "## 🚀 Scenario: Python Foundation\n\nYou are a Software Engineer tasked with solving a real-world problem using Python Foundation.\n\nReview the options below and make your engineering decision.",
+          "content": "## 🎯 Number Pattern Generator\n\nPrint the following pattern:\n\n```text\n*\n**\n***\n****\n*****\n```\n\nThen print:\n\n```text\n*****\n****\n***\n**\n*\n```\n\n**Estimated Time:** 20 mins  \n**Reward:** +30 XP",
           "tasks": [
             {
-              "name": "Option A",
-              "content": "Approach A details..."
-            },
-            {
-              "name": "Option B",
-              "content": "Approach B details..."
-            },
-            {
-              "name": "📝 Final Decision",
-              "content": "Which approach is better and why?"
+              "name": "Pattern Logic",
+              "content": "Use nested loops to print ascending and descending star triangles."
             }
           ]
         },
         {
           "id": "05",
           "type": "project",
-          "title": "5️⃣ Code Assignment: Python Foundation Implementation ⭐",
+          "title": "Code Assignment: Student Attendance Tracker ⭐",
           "time": "45:00",
-          "content": "## Objective\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\nBuild a small program demonstrating Python Foundation.\n\n---\n\n### Requirements\n- ✅ Functionality works\n- ✅ Edge cases handled\n- ✅ Clean code structure\n\n---\n\n## 🎯 Submission Checklist\n- [ ] Program Runs\n- [ ] No Errors\n- [ ] Correct Output\n- [ ] Code Formatted"
+          "content": "## 🚀 Student Attendance Tracker\n\nCreate `attendance_tracker.py`\n\n### Features\n1. Add Total Students\n2. Mark Present Students\n3. Mark Absent Students\n4. Display Attendance Report\n5. Attendance Percentage\n6. Exit\n\n### Requirements\n- ✅ Use `for` loops\n- ✅ Use `while` loop for menu\n- ✅ Validate user input\n- ✅ Display formatted report\n\n### Bonus\n- ⭐ Highest Attendance\n- ⭐ Lowest Attendance\n- ⭐ Search Student\n- ⭐ Export Attendance Report\n\n**Estimated Time:** 45 mins | **Reward:** +120 XP"
         },
         {
           "id": "06",
           "type": "ai_review",
-          "title": "6️⃣ AI Review & Hints",
+          "title": "AI Review & Hints",
           "time": "10:00",
-          "content": "## 🤖 AI Review (Optional)\nInstead of giving the answer directly, ask your AI mentor for help.\n\nClick on one of the prompts below to get started in the IDE:\n\n> 💡 **Hint**\n> 🤖 **Explain My Mistake**\n> 🔍 **Review My Code**\n> ⚡ **Optimize My Code**\n\n*Note: The AI will only give hints to help you figure it out yourself.*"
+          "content": "## 🤖 AI Hints & Prompts\n\nAsk ChatGPT or your AI Mentor:\n- `Explain for loop using a classroom attendance example.`\n- `Difference between for loop and while loop with real-world examples.`\n- `Generate five beginner loop practice problems.`\n- `Create one interview-level looping problem without giving the solution.`\n\n**Estimated Time:** 10 mins | **Reward:** +20 XP"
         },
         {
           "id": "07",
           "type": "quiz",
-          "title": "7️⃣ Knowledge Check Quiz",
+          "title": "Knowledge Check Quiz",
           "time": "15:00",
           "questions": [
             {
-              "q": "What is the primary purpose of Python Foundation?",
+              "q": "Which loop is commonly used when the number of iterations is known?",
               "options": [
-                "Option A",
-                "Option B",
-                "Option C",
-                "Option D"
+                "while",
+                "for",
+                "if",
+                "switch"
               ],
-              "correctOption": 0,
-              "explanation": "Option A is the correct core concept."
+              "correctOption": 1,
+              "explanation": "A for loop is ideal when iterating over a fixed range or sequence."
+            },
+            {
+              "q": "Which loop runs until a condition becomes False?",
+              "options": [
+                "for",
+                "while",
+                "if",
+                "else"
+              ],
+              "correctOption": 1,
+              "explanation": "A while loop continues executing as long as its condition remains True."
+            },
+            {
+              "q": "Which statement immediately exits a loop?",
+              "options": [
+                "continue",
+                "pass",
+                "break",
+                "return"
+              ],
+              "correctOption": 2,
+              "explanation": "The break statement terminates the loop execution immediately."
+            },
+            {
+              "q": "Which statement skips the current iteration?",
+              "options": [
+                "break",
+                "continue",
+                "pass",
+                "stop"
+              ],
+              "correctOption": 1,
+              "explanation": "The continue statement skips the rest of the current iteration and moves to the next."
+            },
+            {
+              "q": "Which function generates a sequence of numbers?",
+              "options": [
+                "print()",
+                "input()",
+                "range()",
+                "type()"
+              ],
+              "correctOption": 2,
+              "explanation": "The range() function produces an immutable sequence of integers."
             }
           ]
         },
         {
           "id": "08",
           "type": "flashcard",
-          "title": "8️⃣ Spaced Repetition (Flashcards)",
+          "title": "Spaced Repetition (Flashcards)",
           "time": "05:00",
-          "content": "## 🧠 Concept Review\n\n> **Front:** Explain the core concept of Python Foundation.\n> \n> **Back:** It is the mechanism used to solve this specific class of problems.\n\n---\n\n> **Front:** What is the most common pitfall?\n> \n> **Back:** Forgetting to handle edge cases."
+          "content": "## 🧠 Flashcards\n\n> **Front:** What is a loop?\n> \n> **Back:** A structure that repeats a block of code until a condition is met or for a fixed number of iterations.\n\n---\n\n> **Front:** When should you use a for loop?\n> \n> **Back:** When the number of iterations is known.\n\n---\n\n> **Front:** When should you use a while loop?\n> \n> **Back:** When repetition depends on a condition.\n\n---\n\n> **Front:** What does break do?\n> \n> **Back:** Immediately exits the loop.\n\n---\n\n> **Front:** Difference between break and continue?\n> \n> **Back:** break ends the loop completely. continue skips current iteration and proceeds to next."
         },
         {
           "id": "09",
           "type": "ai_summary",
-          "title": "9️⃣ AI Session Summary",
+          "title": "AI Session Summary",
           "time": "02:00",
-          "content": "## 🤖 Your Daily Wrap-up\n\n### Today you learned:\n- ✅ Core concepts of Python Foundation\n- ✅ Implementation strategies\n- ✅ Best practices\n\n### Recommendation:\nReview the official documentation before tomorrow's lesson."
+          "content": "## 📄 Today's Session Summary\n\n- ✅ Learned for loops\n- ✅ Learned while loops\n- ✅ Used range()\n- ✅ Practiced nested loops\n- ✅ Built Student Attendance Tracker\n\n### ⚠ Weak Areas\n- Nested loops\n- Loop control statements\n\n### ⏩ Tomorrow\n- Functions, Return Values & Valid Anagram"
         },
         {
           "id": "10",
           "type": "reward",
-          "title": "🔟 Mission Complete 🏆",
+          "title": "Mission Complete 🏆",
           "time": "01:00",
-          "content": "## 🎉 Congratulations!\n\nYou have successfully finished the Python Foundation Mission.\n\n### Rewards Earned:\n- **+40 XP**\n- 🔥 **Streak +1**\n- 📊 **Progress Updated**\n\n### Mission Complete ✔\nHead back to the dashboard to claim your XP!"
+          "content": "## 🏆 Python Loops Foundations Completed\n\n- **+300 XP Earned**\n- 🔥 **Streak +1**\n- 🔓 **Unlocked Day 006 – Functions & Return Values**"
         }
       ]
     },
     {
       "id": "dsa_mission",
       "title": "DSA Mission",
-      "subtitle": "Arrays & Hashing - Contains Duplicate",
+      "subtitle": "Arrays – Contains Duplicate (LeetCode 217)",
       "icon": "dsa",
       "tasks": [
         {
           "id": "01",
           "type": "video",
-          "title": "1️⃣ Watch Video",
-          "time": "1.5 hr",
+          "title": "Watch Video",
+          "time": "20:00",
           "videos": [
             {
-              "title": "Contains Duplicate - Leetcode 217 - Python (NeetCode)",
-              "concept": "In this video, NeetCode explains how to use a Hash Set to find duplicate numbers in an array with an O(n) time complexity, instead of relying on inefficient O(n^2) nested loops.",
+              "title": "Contains Duplicate - LeetCode 217 - Python (NeetCode)",
+              "concept": "Using Hash Sets to check duplicates in O(n) time complexity.",
               "youtubeId": "3OamzN90kPg"
             }
           ]
@@ -141,261 +200,339 @@
         {
           "id": "02",
           "type": "doc",
-          "title": "2️⃣ Official Documentation",
-          "time": "20:00",
-          "provider": "W3Schools",
-          "content": "## Official Resources\n- [Hashing Data Structure (GeeksforGeeks)](https://www.geeksforgeeks.org/hashing-data-structure/)\n\n---\n\n## Hashing\nHashing is a technique or process of mapping keys, values into the hash table by using a hash function. It is done for faster access to elements."
+          "title": "Official Documentation",
+          "time": "25:00",
+          "provider": "LeetCode Docs",
+          "content": "# 🧠 DSA Mission — Day 005\n\n## Topic: Arrays – Contains Duplicate (LeetCode 217)\n\n> 🔗 **Official Reference:** [LeetCode 217 — Contains Duplicate Problem & Official Editorial ↗](https://leetcode.com/problems/contains-duplicate/)\n\n---\n\n## 📖 Reading 1 — Problem Statement\n\n**Estimated Time:** 5 mins\n\nGiven an integer array `nums`:\n\nReturn `True` if any value appears more than once.\nOtherwise return `False`.\n\n### Example\n```text\nInput: [1,2,3,1]\nOutput: True\n```\n\n---\n\n## 📖 Reading 2 — Brute Force Approach\n\n**Estimated Time:** 6 mins\n\nCompare every element with every other element.\n\n```python\nnums = [1,2,3,1]\n\nfor i in range(len(nums)):\n    for j in range(i+1, len(nums)):\n        if nums[i] == nums[j]:\n            return True\nreturn False\n```\n\n- **Time Complexity:** O(n²)\n- **Space Complexity:** O(1)\n\n*Although simple, this solution is too slow for large arrays.*\n\n---\n\n## 📖 Reading 3 — Optimal Hash Set Approach\n\n**Estimated Time:** 8 mins\n\nA **Hash Set** stores only unique values.\nWhile traversing the array:\nIf current element already exists inside set ➔ Duplicate Found.\nOtherwise ➔ Insert into set.\n\n```python\nseen = set()\n\nfor num in nums:\n    if num in seen:\n        return True\n    seen.add(num)\n\nreturn False\n```\n\n- **Time Complexity:** O(n)\n- **Space Complexity:** O(n)\n\n*This is the optimal interview solution.*\n\n---\n\n## 📖 Reading 4 — Dry Run\n\n**Input:** `[5,8,2,5]`\n\n```text\nSeen = {}\n5 ➔ {5}\n8 ➔ {5,8}\n2 ➔ {5,8,2}\n5 ➔ Already Exists ➔ Duplicate Found ➔ Return True\n```\n\n---\n\n## 📖 Reading 5 — Interview Tips\n\nWhenever you hear keywords:\n- ✅ Duplicate\n- ✅ Unique\n- ✅ Frequency\n- ✅ Already Seen\n\nThink about:\n**Hash Set / Hash Map** (Usually solved in **O(n)** time).",
+          "link": "https://leetcode.com/problems/contains-duplicate/",
+          "readTime": "12 min",
+          "difficulty": "Easy"
         },
         {
           "id": "03",
           "type": "questions",
-          "title": "3️⃣ Practice Questions",
-          "time": "40:00",
-          "content": "## 🎯 Objective: Contains Duplicate",
+          "title": "Practice Questions",
+          "time": "30:00",
+          "content": "## 🎯 Objective: Master duplicate detection using arrays and Hash Sets.\nAnalyze array structures, time/space complexities, and Hash Set operations to solve these 6 problems.",
           "tasks": [
             {
-              "name": "📝 Problem Challenge",
-              "content": "**Problem: Contains Duplicate (LeetCode 217)**\n\nNavigate directly to LeetCode and apply the `set()` logic in Python to submit an optimal O(n) solution for this problem.",
-              "link": "https://leetcode.com/problems/contains-duplicate/"
+              "name": "Problem 1 — Unique Array Trace",
+              "content": "**Scenario:** Given an array with distinct elements: `nums = [1, 2, 3, 4]`.\n\n**Task:** Trace the Hash Set algorithm and state the final boolean return value.\n\n**Dry Run:**\n`1 -> {1}`, `2 -> {1,2}`, `3 -> {1,2,3}`, `4 -> {1,2,3,4}`\n\n**Expected Return:** `False`"
+            },
+            {
+              "name": "Problem 2 — Duplicate Array Trace",
+              "content": "**Scenario:** Given an array containing duplicates: `nums = [5, 7, 8, 5]`.\n\n**Task:** Trace the Hash Set state at each index and identify where early termination occurs.\n\n**Dry Run:**\n`5 -> {5}`, `7 -> {5,7}`, `8 -> {5,7,8}`, `5 -> in seen set!`\n\n**Expected Return:** `True` (Terminates on index 3)"
+            },
+            {
+              "name": "Problem 3 — All Identical Elements",
+              "content": "**Scenario:** Given an array where every element is identical: `nums = [9, 9, 9]`.\n\n**Task:** Predict how many loop iterations execute before `contains_duplicate` returns.\n\n**Analysis:**\n1st `9` is added to `seen`. 2nd `9` triggers `if 9 in seen: return True` immediately on index 1.\n\n**Expected Output:** Exits after 2 iterations, returning `True`."
+            },
+            {
+              "name": "Problem 4 — Complexity Analysis Breakdown",
+              "content": "**Scenario:** Analyzing the time and space complexity trade-offs of duplicate detection.\n\n**Question:** What are the Time Complexity and Auxiliary Space Complexity of the optimal Hash Set solution?\n\n**Expected Answer:**\n- **Time Complexity:** $O(N)$ (Single traversal with $O(1)$ average set lookup)\n- **Space Complexity:** $O(N)$ (Storing up to $N$ unique elements in set)"
+            },
+            {
+              "name": "Problem 5 — Data Structure Selection",
+              "content": "**Scenario:** Choosing the optimal data structure during a technical coding interview.\n\n**Question:** Why is a Hash Set (`set()` in Python) preferred over a List (`list()`) for recording encountered values?\n\n**Expected Answer:**\nSet lookups (`if num in seen`) take $O(1)$ constant average time due to hashing, whereas List lookups take $O(N)$ linear search time."
+            },
+            {
+              "name": "Problem 6 — Hash Set vs Brute Force Comparison",
+              "content": "**Scenario:** Explaining algorithm optimizations to an interviewer.\n\n**Question:** Contrast the Brute Force nested loop approach with the Hash Set approach.\n\n**Comparison Table:**\n| Approach | Time Complexity | Space Complexity | Recommendation |\n|---|---|---|---|\n| Brute Force (Nested Loop) | $O(N^2)$ | $O(1)$ | Too slow for $N > 10,000$ |\n| Hash Set (Single Pass) | $O(N)$ | $O(N)$ | Optimal Industry Standard |"
             }
           ]
         },
         {
           "id": "04",
           "type": "questions",
-          "title": "4️⃣ Mini Challenge",
+          "title": "Mini Challenge",
           "time": "20:00",
-          "content": "## 🚀 Scenario: DSA Mission\n\nYou are a Software Engineer tasked with solving a real-world problem using DSA Mission.\n\nReview the options below and make your engineering decision.",
-          "tasks": [
-            {
-              "name": "Option A",
-              "content": "Approach A details..."
-            },
-            {
-              "name": "Option B",
-              "content": "Approach B details..."
-            },
-            {
-              "name": "📝 Final Decision",
-              "content": "Which approach is better and why?"
-            }
-          ]
+          "content": "## 🎯 Duplicate Detector\n\nGiven `[12,7,9,18,5,7,10]`:\n\nWithout using Python's `set()`, write your own logic to determine whether duplicates exist.\n\nIf found display: `Duplicate Found`  \nElse display: `All Elements Unique`\n\n**Estimated Time:** 20 mins | **Reward:** +30 XP"
         },
         {
           "id": "05",
           "type": "project",
-          "title": "5️⃣ Code Assignment: DSA Mission Implementation ⭐",
+          "title": "Code Assignment: Student Roll Number Validator ⭐",
           "time": "45:00",
-          "content": "## Objective\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\nBuild a small program demonstrating DSA Mission.\n\n---\n\n### Requirements\n- ✅ Functionality works\n- ✅ Edge cases handled\n- ✅ Clean code structure\n\n---\n\n## 🎯 Submission Checklist\n- [ ] Program Runs\n- [ ] No Errors\n- [ ] Correct Output\n- [ ] Code Formatted"
+          "content": "## 🚀 Student Roll Number Validator\n\nCreate `roll_validator.py`\n\n### Features\n1. Add Roll Numbers\n2. Detect Duplicate Roll Numbers\n3. Display Duplicate Values\n4. Display Unique Roll Numbers\n5. Count Total Duplicates\n6. Exit\n\n### Requirements\n- ✅ Use loops\n- ✅ Use Hash Set\n- ✅ Handle invalid input\n- ✅ Display clean report\n\n### Bonus\n- ⭐ Remove Duplicates\n- ⭐ Sort Roll Numbers\n- ⭐ Count Frequency\n- ⭐ Show First Duplicate\n\n**Estimated Time:** 45 mins | **Reward:** +120 XP"
         },
         {
           "id": "06",
           "type": "ai_review",
-          "title": "6️⃣ AI Review & Hints",
+          "title": "AI Review & Hints",
           "time": "10:00",
-          "content": "## 🤖 AI Review (Optional)\nInstead of giving the answer directly, ask your AI mentor for help.\n\nClick on one of the prompts below to get started in the IDE:\n\n> 💡 **Hint**\n> 🤖 **Explain My Mistake**\n> 🔍 **Review My Code**\n> ⚡ **Optimize My Code**\n\n*Note: The AI will only give hints to help you figure it out yourself.*"
+          "content": "## 🤖 AI Prompts & Hints\n\nAsk ChatGPT:\n- `Explain Hash Set using a classroom attendance analogy.`\n- `Why is Contains Duplicate solved using a Hash Set instead of nested loops?`\n- `Generate five beginner Hash Set interview questions.`\n- `Create a duplicate detection problem without giving the solution.`\n\n**Estimated Time:** 10 mins | **Reward:** +20 XP"
         },
         {
           "id": "07",
           "type": "quiz",
-          "title": "7️⃣ Knowledge Check Quiz",
+          "title": "Knowledge Check Quiz",
           "time": "15:00",
           "questions": [
             {
-              "q": "What is the primary purpose of DSA Mission?",
+              "q": "Which LeetCode problem is 'Contains Duplicate'?",
               "options": [
-                "Option A",
-                "Option B",
-                "Option C",
-                "Option D"
+                "1",
+                "20",
+                "217",
+                "121"
               ],
-              "correctOption": 0,
-              "explanation": "Option A is the correct core concept."
+              "correctOption": 2,
+              "explanation": "LeetCode 217 is Contains Duplicate."
+            },
+            {
+              "q": "Which data structure provides the optimal solution?",
+              "options": [
+                "Stack",
+                "Queue",
+                "Hash Set",
+                "Linked List"
+              ],
+              "correctOption": 2,
+              "explanation": "Hash Set provides O(1) average lookup and insertion."
+            },
+            {
+              "q": "Optimal Time Complexity is:",
+              "options": [
+                "O(n²)",
+                "O(log n)",
+                "O(n)",
+                "O(1)"
+              ],
+              "correctOption": 2,
+              "explanation": "Traversing the array once with set lookups takes O(n) time."
+            },
+            {
+              "q": "Hash Set stores:",
+              "options": [
+                "Duplicate Values",
+                "Only Unique Values",
+                "Sorted Values",
+                "Indexes"
+              ],
+              "correctOption": 1,
+              "explanation": "A set collection cannot contain duplicate elements."
+            },
+            {
+              "q": "What should you think of when an interview problem mentions 'Duplicate'?",
+              "options": [
+                "Binary Search",
+                "Hash Set / Hash Map",
+                "Graph",
+                "Tree"
+              ],
+              "correctOption": 1,
+              "explanation": "Hash Sets/Maps are the standard data structures for tracking element occurrences."
             }
           ]
         },
         {
           "id": "08",
           "type": "flashcard",
-          "title": "8️⃣ Spaced Repetition (Flashcards)",
+          "title": "Spaced Repetition (Flashcards)",
           "time": "05:00",
-          "content": "## 🧠 Concept Review\n\n> **Front:** Explain the core concept of DSA Mission.\n> \n> **Back:** It is the mechanism used to solve this specific class of problems.\n\n---\n\n> **Front:** What is the most common pitfall?\n> \n> **Back:** Forgetting to handle edge cases."
+          "content": "## 🧠 Flashcards\n\n> **Front:** What is the goal of Contains Duplicate?\n> \n> **Back:** Determine whether an array contains any repeated value.\n\n---\n\n> **Front:** Best data structure for Contains Duplicate?\n> \n> **Back:** Hash Set\n\n---\n\n> **Front:** Optimal Time Complexity?\n> \n> **Back:** O(n)\n\n---\n\n> **Front:** Optimal Space Complexity?\n> \n> **Back:** O(n)\n\n---\n\n> **Front:** Interview hint for Duplicate problems?\n> \n> **Back:** Think Hash Set or Hash Map first."
         },
         {
           "id": "09",
           "type": "ai_summary",
-          "title": "9️⃣ AI Session Summary",
+          "title": "AI Session Summary",
           "time": "02:00",
-          "content": "## 🤖 Your Daily Wrap-up\n\n### Today you learned:\n- ✅ Core concepts of DSA Mission\n- ✅ Implementation strategies\n- ✅ Best practices\n\n### Recommendation:\nReview the official documentation before tomorrow's lesson."
+          "content": "## 📄 Today's Session Summary\n\n- ✅ Solved LeetCode 217\n- ✅ Learned Hash Set\n- ✅ Compared Brute Force vs Optimal\n- ✅ Built Roll Number Validator\n\n### ⏩ Tomorrow\n- Valid Anagram & Hash Maps"
         },
         {
           "id": "10",
           "type": "reward",
-          "title": "🔟 Mission Complete 🏆",
+          "title": "Mission Complete 🏆",
           "time": "01:00",
-          "content": "## 🎉 Congratulations!\n\nYou have successfully finished the DSA Mission Mission.\n\n### Rewards Earned:\n- **+40 XP**\n- 🔥 **Streak +1**\n- 📊 **Progress Updated**\n\n### Mission Complete ✔\nHead back to the dashboard to claim your XP!"
+          "content": "## 🏆 LeetCode 217: Contains Duplicate Completed\n\n- **+300 XP Earned**\n- 🔥 **Streak +1**\n- 🔓 **Unlocked Day 006 – Valid Anagram (Hash Maps)**"
         }
       ]
     },
     {
       "id": "sql_mission",
       "title": "SQL Mission",
-      "subtitle": "Advanced Basics (Views & Indexes)",
+      "subtitle": "SQL JOIN Examples (INNER JOIN Practice)",
       "icon": "database",
       "tasks": [
         {
           "id": "01",
           "type": "video",
-          "title": "1️⃣ Watch Video",
-          "time": "45 min",
+          "title": "Watch Video",
+          "time": "15:00",
           "videos": [
             {
-              "title": "SQL Views (Socratica)",
-              "concept": "Learn how to save long, complex queries as 'Views' so you don't have to rewrite them.",
-              "youtubeId": "Jh_pvk48jHA"
-            },
-            {
-              "title": "SQL Indexes (Socratica)",
-              "concept": "Learn how to apply 'Indexes' to tables to drastically improve search speed.",
-              "youtubeId": "8jU8SrAPn9c"
+              "title": "SQL Joins Explained (Socratica)",
+              "concept": "Combining tables using INNER JOIN and retrieving relational data.",
+              "youtubeId": "2HVMiPPuPIM"
             }
           ]
         },
         {
           "id": "02",
           "type": "doc",
-          "title": "2️⃣ Official Documentation",
-          "time": "20:00",
-          "provider": "W3Schools",
-          "content": "## Official Resources\n- [PostgreSQL Views & Indexes](https://www.postgresql.org/docs/current/tutorial-views.html)\n\n---\n\n## Views & Indexes\n- **VIEW**: A virtual table based on the result-set of an SQL statement. It simplifies complex queries.\n- **INDEX**: A special lookup table that the database search engine can use to speed up data retrieval."
+          "title": "Official Documentation",
+          "time": "25:00",
+          "provider": "PostgreSQL Docs",
+          "content": "# 🗄 SQL Mission — Day 005\n\n## Topic: SQL JOIN Examples (INNER JOIN Practice)\n\n> 🔗 **Official Reference:** [PostgreSQL Official Documentation — Table Expressions & INNER JOINs ↗](https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-FROM)\n\n---\n\n## 📖 Reading 1 — Revisiting INNER JOIN\n\n**Estimated Time:** 5 mins\n\nAn **INNER JOIN** combines records from two tables where the matching column exists in both tables.\n\n### Syntax\n```sql\nSELECT columns\nFROM table1\nINNER JOIN table2\nON table1.id = table2.id;\n```\n\n### Example\n**Students Table**\n```text\nStudentID | Name   | CourseID\n1         | Sachin | 101\n2         | Aman   | 102\n3         | Rahul  | 103\n```\n\n**Courses Table**\n```text\nCourseID | Course\n101      | Python\n102      | SQL\n103      | AI\n```\n\n---\n\n## 📖 Reading 2 — Joining Multiple Columns\n\n**Estimated Time:** 5 mins\n\nYou can retrieve data from both tables simultaneously.\n\n```sql\nSELECT students.name, courses.course\nFROM students\nINNER JOIN courses\nON students.course_id = courses.course_id;\n```\n\n---\n\n## 📖 Reading 3 — Filtering JOIN Results\n\n**Estimated Time:** 5 mins\n\nYou can filter joined data using `WHERE`.\n\n```sql\nSELECT students.name, courses.course\nFROM students\nINNER JOIN courses\nON students.course_id = courses.course_id\nWHERE courses.course = 'Python';\n```\n\n---\n\n## 📖 Reading 4 — Ordering JOIN Results\n\nUse `ORDER BY` after JOIN.\n\n```sql\nSELECT students.name, courses.course\nFROM students\nINNER JOIN courses\nON students.course_id = courses.course_id\nORDER BY students.name;\n```\n\n---\n\n## 📖 Reading 5 — Real World JOIN Examples\n\n- **Amazon:** Orders ↔ Customers\n- **Instagram:** Users ↔ Posts\n- **Netflix:** Movies ↔ Actors\n- **College:** Students ↔ Courses",
+          "link": "https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-FROM",
+          "readTime": "15 min",
+          "difficulty": "Intermediate"
         },
         {
           "id": "03",
           "type": "questions",
-          "title": "3️⃣ Practice Questions",
-          "time": "20:00",
-          "content": "## 🎯 Objective: SQL LIMIT Practice",
+          "title": "Practice Questions",
+          "time": "30:00",
+          "content": "## 🎯 Objective: Master `INNER JOIN` queries.\nApply relational table joining, filtering, sorting, and aggregate grouping to solve these 6 problems.",
           "tasks": [
             {
-              "name": "📝 Problem Challenge",
-              "content": "**Problem: Creating Virtual Tables**\n\nWrite a complex `JOIN` query on your local database and save it as a VIEW (`CREATE VIEW my_report AS ...`). Then `SELECT` from it."
+              "name": "Problem 1 — Student Course Join",
+              "content": "**Task:** Display every student's name alongside their enrolled course name using `INNER JOIN`.\n\n**Expected Query:**\n```sql\nSELECT students.name, courses.course\nFROM students\nINNER JOIN courses\nON students.course_id = courses.course_id;\n```"
+            },
+            {
+              "name": "Problem 2 — Python Students Filter",
+              "content": "**Task:** Display only the students who are enrolled in the **Python** course.\n\n**Expected Query:**\n```sql\nSELECT students.name, courses.course\nFROM students\nINNER JOIN courses\nON students.course_id = courses.course_id\nWHERE courses.course = 'Python';\n```"
+            },
+            {
+              "name": "Problem 3 — SQL Students Filter",
+              "content": "**Task:** Display only the students who are enrolled in the **SQL** course.\n\n**Expected Query:**\n```sql\nSELECT students.name, courses.course\nFROM students\nINNER JOIN courses\nON students.course_id = courses.course_id\nWHERE courses.course = 'SQL';\n```"
+            },
+            {
+              "name": "Problem 4 — Sort Results Alphabetically",
+              "content": "**Task:** Display all student names and courses, sorted alphabetically by student name using `ORDER BY`.\n\n**Expected Query:**\n```sql\nSELECT students.name, courses.course\nFROM students\nINNER JOIN courses\nON students.course_id = courses.course_id\nORDER BY students.name ASC;\n```"
+            },
+            {
+              "name": "Problem 5 — Group Count",
+              "content": "**Task:** Count how many students belong to each course using `COUNT()` and `GROUP BY`.\n\n**Expected Query:**\n```sql\nSELECT courses.course, COUNT(students.student_id) AS student_count\nFROM students\nINNER JOIN courses\nON students.course_id = courses.course_id\nGROUP BY courses.course;\n```"
+            },
+            {
+              "name": "Problem 6 — JOIN Dry Run",
+              "content": "**Task:** Given the following tables, predict the exact output of the query:\n\n**students**\n| student_id | name  | course_id |\n|-----------:|-------|----------:|\n| 1 | Aman | 101 |\n| 2 | Riya | 102 |\n| 3 | Rahul | 101 |\n| 4 | Neha | 103 |\n\n**courses**\n| course_id | course |\n|----------:|--------|\n| 101 | Python |\n| 102 | SQL |\n| 103 | DSA |\n\n```sql\nSELECT students.name, courses.course\nFROM students\nINNER JOIN courses\nON students.course_id = courses.course_id;\n```\n\n**Expected Result Table:**\n| name | course |\n|------|--------|\n| Aman | Python |\n| Riya | SQL |\n| Rahul | Python |\n| Neha | DSA |"
             }
           ]
         },
         {
           "id": "04",
           "type": "questions",
-          "title": "4️⃣ Mini Challenge",
+          "title": "Mini Challenge",
           "time": "20:00",
-          "content": "## 🚀 Scenario: SQL Mission\n\nYou are a Software Engineer tasked with solving a real-world problem using SQL Mission.\n\nReview the options below and make your engineering decision.",
-          "tasks": [
-            {
-              "name": "Option A",
-              "content": "Approach A details..."
-            },
-            {
-              "name": "Option B",
-              "content": "Approach B details..."
-            },
-            {
-              "name": "📝 Final Decision",
-              "content": "Which approach is better and why?"
-            }
-          ]
+          "content": "## 🎯 College Course Report\n\nWrite SQL queries to display:\n- ✅ Student Name\n- ✅ Course Name\n- ✅ Sort Alphabetically\n- ✅ Count Students Per Course\n\n**Estimated Time:** 20 mins | **Reward:** +30 XP"
         },
         {
           "id": "05",
           "type": "project",
-          "title": "5️⃣ Code Assignment: SQL Mission Implementation ⭐",
+          "title": "Code Assignment: Student Course Dashboard ⭐",
           "time": "45:00",
-          "content": "## Objective\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\nBuild a small program demonstrating SQL Mission.\n\n---\n\n### Requirements\n- ✅ Functionality works\n- ✅ Edge cases handled\n- ✅ Clean code structure\n\n---\n\n## 🎯 Submission Checklist\n- [ ] Program Runs\n- [ ] No Errors\n- [ ] Correct Output\n- [ ] Code Formatted"
+          "content": "## 🚀 Student Course Dashboard\n\nCreate `joins_dashboard.sql`\n\n### Queries\n1. Show Student Name + Course\n2. Display Python Students\n3. Display SQL Students\n4. Display AI Students\n5. Count Students Per Course\n6. Sort Students Alphabetically\n7. Search Student by Name\n8. Display Complete Student Report\n\n### Bonus\n- ⭐ Use GROUP BY\n- ⭐ Find Most Popular Course\n- ⭐ Count Total Students\n- ⭐ Search Using LIKE\n\n**Estimated Time:** 45 mins | **Reward:** +120 XP"
         },
         {
           "id": "06",
           "type": "ai_review",
-          "title": "6️⃣ AI Review & Hints",
+          "title": "AI Review & Hints",
           "time": "10:00",
-          "content": "## 🤖 AI Review (Optional)\nInstead of giving the answer directly, ask your AI mentor for help.\n\nClick on one of the prompts below to get started in the IDE:\n\n> 💡 **Hint**\n> 🤖 **Explain My Mistake**\n> 🔍 **Review My Code**\n> ⚡ **Optimize My Code**\n\n*Note: The AI will only give hints to help you figure it out yourself.*"
+          "content": "## 🤖 AI Prompts & Hints\n\nAsk ChatGPT:\n- `Explain SQL JOIN using a classroom example.`\n- `Difference between INNER JOIN and LEFT JOIN with examples.`\n- `Generate five beginner SQL JOIN interview questions.`\n- `Create one SQL JOIN problem without giving the solution.`\n\n**Estimated Time:** 10 mins | **Reward:** +20 XP"
         },
         {
           "id": "07",
           "type": "quiz",
-          "title": "7️⃣ Knowledge Check Quiz",
-          "time": "10:00",
+          "title": "Knowledge Check Quiz",
+          "time": "15:00",
           "questions": [
             {
-              "q": "What is the primary purpose of an SQL Index?",
+              "q": "Which JOIN returns only matching records?",
               "options": [
-                "To automatically back up the database.",
-                "To speed up data retrieval operations.",
-                "To enforce foreign key constraints.",
-                "To create virtual tables."
-              ],
-              "correctOption": 1,
-              "explanation": "Indexes work like an index in a book, allowing the DB to find data without scanning every single row."
-            },
-            {
-              "q": "What is an SQL View?",
-              "options": [
-                "A physical copy of a table.",
-                "A GUI application for the database.",
-                "A virtual table based on the result-set of an SQL statement.",
-                "An automated trigger."
+                "LEFT JOIN",
+                "RIGHT JOIN",
+                "INNER JOIN",
+                "FULL JOIN"
               ],
               "correctOption": 2,
-              "explanation": "Views store the query logic, not the data itself. They act exactly like tables when queried."
+              "explanation": "INNER JOIN selects records that have matching values in both tables."
             },
             {
-              "q": "Can creating too many indexes be a bad thing?",
+              "q": "Which keyword specifies how two tables are related?",
               "options": [
-                "No, more indexes always mean faster performance.",
-                "Yes, because indexes take up disk space and slow down INSERT/UPDATE operations.",
-                "No, they only take up RAM temporarily.",
-                "Yes, because they corrupt the data."
+                "WHERE",
+                "JOIN",
+                "ON",
+                "GROUP BY"
+              ],
+              "correctOption": 2,
+              "explanation": "The ON clause specifies the join condition matching foreign/primary keys."
+            },
+            {
+              "q": "Which clause sorts JOIN results?",
+              "options": [
+                "GROUP BY",
+                "ORDER BY",
+                "HAVING",
+                "LIMIT"
               ],
               "correctOption": 1,
-              "explanation": "Every time a row is inserted or updated, all associated indexes must also be updated, which adds write latency."
+              "explanation": "ORDER BY sorts the returned rows."
+            },
+            {
+              "q": "Which function counts records?",
+              "options": [
+                "SUM()",
+                "COUNT()",
+                "AVG()",
+                "MAX()"
+              ],
+              "correctOption": 1,
+              "explanation": "COUNT() returns the number of rows that match a specified criterion."
+            },
+            {
+              "q": "Why are JOINs used?",
+              "options": [
+                "Delete Data",
+                "Combine Related Tables",
+                "Create Tables",
+                "Rename Columns"
+              ],
+              "correctOption": 1,
+              "explanation": "JOINs allow querying across multiple related tables."
             }
           ]
         },
         {
           "id": "08",
           "type": "flashcard",
-          "title": "8️⃣ Spaced Repetition (Flashcards)",
+          "title": "Spaced Repetition (Flashcards)",
           "time": "05:00",
-          "content": "## 🧠 Concept Review\n\n> **Front:** Explain the core concept of SQL Mission.\n> \n> **Back:** It is the mechanism used to solve this specific class of problems.\n\n---\n\n> **Front:** What is the most common pitfall?\n> \n> **Back:** Forgetting to handle edge cases."
+          "content": "## 🧠 Flashcards\n\n> **Front:** What does INNER JOIN do?\n> \n> **Back:** Combines matching rows from two related tables.\n\n---\n\n> **Front:** Which keyword connects two tables?\n> \n> **Back:** ON\n\n---\n\n> **Front:** How do you sort JOIN results?\n> \n> **Back:** ORDER BY\n\n---\n\n> **Front:** Which function counts records?\n> \n> **Back:** COUNT()\n\n---\n\n> **Front:** Real-world use of SQL JOIN?\n> \n> **Back:** Orders ↔ Customers, Students ↔ Courses, Users ↔ Posts"
         },
         {
           "id": "09",
           "type": "ai_summary",
-          "title": "9️⃣ AI Session Summary",
+          "title": "AI Session Summary",
           "time": "02:00",
-          "content": "## 🤖 Your Daily Wrap-up\n\n### Today you learned:\n- ✅ Core concepts of SQL Mission\n- ✅ Implementation strategies\n- ✅ Best practices\n\n### Recommendation:\nReview the official documentation before tomorrow's lesson."
+          "content": "## 📄 Today's Session Summary\n\n- ✅ Practiced INNER JOIN\n- ✅ Retrieved data from multiple tables\n- ✅ Filtered & Sorted JOIN results\n- ✅ Built Student Course Dashboard\n\n### ⏩ Tomorrow\n- LEFT JOIN, RIGHT JOIN & FULL OUTER JOIN"
         },
         {
           "id": "10",
           "type": "reward",
-          "title": "🔟 Mission Complete 🏆",
+          "title": "Mission Complete 🏆",
           "time": "01:00",
-          "content": "## 🎉 Congratulations!\n\nYou have successfully finished the SQL Mission Mission.\n\n### Rewards Earned:\n- **+40 XP**\n- 🔥 **Streak +1**\n- 📊 **Progress Updated**\n\n### Mission Complete ✔\nHead back to the dashboard to claim your XP!"
+          "content": "## 🏆 SQL JOIN Practice Completed\n\n- **+300 XP Earned**\n- 🔥 **Streak +1**\n- 🔓 **Unlocked Day 006 – LEFT JOIN, RIGHT JOIN & FULL OUTER JOIN**"
         }
       ]
     },
     {
       "id": "git_ai_mission",
       "title": "Linux, Git & AI",
-      "subtitle": "Structured JSON Output & Commands",
-      "icon": "ai",
+      "subtitle": "Git Checkout & Branch Switching",
+      "icon": "git",
       "tasks": [
         {
           "id": "01",
           "type": "video",
-          "title": "1️⃣ Watch Video",
-          "time": "1.5 hr",
+          "title": "Watch Video",
+          "time": "15:00",
           "videos": [
             {
               "title": "Git Checkout & Switch Explained (freeCodeCamp)",
-              "concept": "Linux commands (find, history) and how to switch between Git branches (git checkout / git switch).",
+              "concept": "How to create, list, and switch between Git branches (git checkout / git switch).",
               "youtubeId": "Uszj_k0DGsg"
             }
           ]
@@ -403,119 +540,205 @@
         {
           "id": "02",
           "type": "doc",
-          "title": "2️⃣ Official Documentation",
-          "time": "20:00",
-          "provider": "OpenAI Docs",
-          "content": "## Official Resources\n- [OpenAI Guide - JSON Mode / Structured Outputs](https://platform.openai.com/docs/guides/structured-outputs)\n\n---\n\n## Structured JSON Outputs\n\nWhen building AI applications, you often want the AI model to output data in a structured format like JSON so your code can easily parse it.\n\nYou can use \"JSON mode\" or explicit system instructions to guarantee the LLM responds only in valid JSON, allowing seamless integration with traditional software systems."
+          "title": "Official Documentation",
+          "time": "25:00",
+          "provider": "Git Docs",
+          "content": "# 🐧 Linux, Git & AI — Day 005\n\n## Topic: Git Checkout & Branch Switching\n\n> 🔗 **Official Reference:** [Git SCM Official Book — Basic Branching and Merging (git checkout & switch) ↗](https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging)\n\n---\n\n## 📖 Reading 1 — What is Git Checkout?\n\n**Estimated Time:** 5 mins\n\nGit allows developers to work on different versions of a project using **branches**.\n\nThe `git checkout` command is used to:\n- Switch between branches\n- Restore files\n- Move to previous commits\n\n```bash\ngit checkout feature-login\n```\n\n---\n\n## 📖 Reading 2 — Understanding Branches\n\n**Estimated Time:** 6 mins\n\nA branch is an independent line of development.\n\nWhy branches?\n- Work without affecting main project\n- Build new features safely\n- Fix bugs independently\n\n---\n\n## 📖 Reading 3 — Common Checkout Commands\n\n**Estimated Time:** 6 mins\n\n- **Switch to existing:** `git checkout main`\n- **Create & switch:** `git checkout -b feature-auth`\n- **Verify current branch:** `git branch` (The `*` indicates active branch)\n\n---\n\n## 📖 Reading 4 — Modern Alternative (git switch)\n\nNewer Git versions recommend:\n```bash\ngit switch main\ngit switch -c feature-payment\n```\n\n---\n\n## 📖 Reading 5 — Real World Workflow\n\n```bash\ngit checkout main\ngit pull\ngit checkout -b feature-profile\ngit add .\ngit commit -m \"Add profile page\"\ngit checkout main\ngit merge feature-profile\n```",
+          "link": "https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging",
+          "readTime": "10 min",
+          "difficulty": "Beginner"
         },
         {
           "id": "03",
           "type": "questions",
-          "title": "3️⃣ Practice Questions",
-          "time": "30:00",
-          "content": "## 🎯 Objective: Structured Output Prompting & Git Switch",
+          "title": "Practice Questions",
+          "time": "20:00",
+          "content": "## 🎯 Objective: Master Git branch creation, switching, and branch status inspection.\nApply your knowledge of `git branch`, `git checkout`, and `git switch` to solve these practical problems.",
           "tasks": [
             {
-              "name": "🚀 Action Plan",
-              "content": "1. Try `git switch` command in Terminal.\n2. Prompt LLM (ChatGPT/Claude) to return the response in pure valid JSON schema format and test it."
+              "name": "Problem 1 — Create a Branch",
+              "content": "**Task:** Create a new branch named `feature-login` (without switching to it).\n\n**Expected Command:**\n```bash\ngit branch feature-login\n```"
+            },
+            {
+              "name": "Problem 2 — Switch Branch",
+              "content": "**Task:** You are currently on `feature-login`. Switch back to `main`.\n\n**Expected Command:**\n```bash\ngit checkout main\n```\n*Modern alternative:*\n```bash\ngit switch main\n```"
+            },
+            {
+              "name": "Problem 3 — List Branches",
+              "content": "**Task:** Display all branches available in the current repository.\n\n**Expected Command:**\n```bash\ngit branch\n```\n**Question:** Which character in the output indicates the currently active branch?"
+            },
+            {
+              "name": "Problem 4 — Create + Switch in One Command",
+              "content": "**Task:** Create a branch named `feature-dashboard` and immediately switch to it using a single command.\n\n**Expected Command:**\n```bash\ngit checkout -b feature-dashboard\n```\n*Modern alternative:*\n```bash\ngit switch -c feature-dashboard\n```"
+            },
+            {
+              "name": "Problem 5 — Modern Command Alternative",
+              "content": "**Task:** What is the dedicated modern Git alternative for branch switching introduced in Git 2.23?\n\n**Expected Answer:**\n```bash\ngit switch\n```"
+            },
+            {
+              "name": "Problem 6 — Predict the Output",
+              "content": "**Task:** You are currently on `feature-login`. The repository contains `main`, `feature-login`, and `feature-dashboard`. Predict the output of `git branch`.\n\n**Expected Output:**\n```text\n* feature-login\n```\n*(An asterisk `*` appears next to the active `feature-login` branch)*"
             }
           ]
         },
         {
           "id": "04",
           "type": "questions",
-          "title": "4️⃣ Mini Challenge",
+          "title": "Mini Challenge",
           "time": "20:00",
-          "content": "## 🚀 Scenario: Linux, Git & AI\n\nYou are a Software Engineer tasked with solving a real-world problem using Linux, Git & AI.\n\nReview the options below and make your engineering decision.",
-          "tasks": [
-            {
-              "name": "Option A",
-              "content": "Approach A details..."
-            },
-            {
-              "name": "Option B",
-              "content": "Approach B details..."
-            },
-            {
-              "name": "📝 Final Decision",
-              "content": "Which approach is better and why?"
-            }
-          ]
+          "content": "## 🎯 Branch Management Challenge\n\nPerform these operations:\n1. Create `feature-profile` branch\n2. Switch to `feature-profile`\n3. Create `README.md`\n4. Commit changes\n5. Return to `main` branch\n6. Verify both branches exist\n\n**Estimated Time:** 20 mins | **Reward:** +30 XP"
         },
         {
           "id": "05",
           "type": "project",
-          "title": "5️⃣ Code Assignment: Linux, Git & AI Implementation ⭐",
+          "title": "Code Assignment: Git Branch Workflow Simulation ⭐",
           "time": "45:00",
-          "content": "## Objective\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\nBuild a small program demonstrating Linux, Git & AI.\n\n---\n\n### Requirements\n- ✅ Functionality works\n- ✅ Edge cases handled\n- ✅ Clean code structure\n\n---\n\n## 🎯 Submission Checklist\n- [ ] Program Runs\n- [ ] No Errors\n- [ ] Correct Output\n- [ ] Code Formatted"
+          "content": "## 🚀 Git Branch Workflow Simulation\n\nCreate a Git repository called `student-management`\n\n### Workflow Steps\n1. Initialize Git Repository (`git init`)\n2. Create `main` branch\n3. Create `feature-login` branch\n4. Add `login.py`\n5. Commit changes\n6. Create `feature-dashboard` branch\n7. Add `dashboard.py`\n8. Commit changes\n9. Switch back to `main`\n10. Display branch list\n\n### Bonus\n- ⭐ Rename a branch\n- ⭐ Delete an unused branch\n- ⭐ Use `git switch` instead of `checkout`\n- ⭐ View commit history with `git log`\n\n**Estimated Time:** 45 mins | **Reward:** +120 XP"
         },
         {
           "id": "06",
           "type": "ai_review",
-          "title": "6️⃣ AI Review & Hints",
+          "title": "AI Review & Hints",
           "time": "10:00",
-          "content": "## 🤖 AI Review (Optional)\nInstead of giving the answer directly, ask your AI mentor for help.\n\nClick on one of the prompts below to get started in the IDE:\n\n> 💡 **Hint**\n> 🤖 **Explain My Mistake**\n> 🔍 **Review My Code**\n> ⚡ **Optimize My Code**\n\n*Note: The AI will only give hints to help you figure it out yourself.*"
+          "content": "## 🤖 AI Prompts & Hints\n\nAsk ChatGPT:\n- `Explain Git branches using a game save-file analogy.`\n- `Difference between git checkout and git switch with examples.`\n- `Generate five beginner Git branch interview questions.`\n- `Create one Git branch workflow challenge without giving the solution.`\n\n**Estimated Time:** 10 mins | **Reward:** +20 XP"
         },
         {
           "id": "07",
           "type": "quiz",
-          "title": "7️⃣ Knowledge Check Quiz",
-          "time": "15:00",
+          "title": "Knowledge Check Quiz",
+          "time": "10:00",
           "questions": [
             {
-              "q": "What is the primary purpose of Linux, Git & AI?",
+              "q": "Which command switches branches?",
               "options": [
-                "Option A",
-                "Option B",
-                "Option C",
-                "Option D"
+                "git init",
+                "git branch",
+                "git checkout",
+                "git clone"
               ],
-              "correctOption": 0,
-              "explanation": "Option A is the correct core concept."
+              "correctOption": 2,
+              "explanation": "git checkout (or git switch) is used to switch branches."
+            },
+            {
+              "q": "Which command creates and switches to a new branch?",
+              "options": [
+                "git branch feature",
+                "git checkout -b feature",
+                "git add",
+                "git clone"
+              ],
+              "correctOption": 1,
+              "explanation": "git checkout -b creates and immediately checks out the new branch."
+            },
+            {
+              "q": "Which command lists all branches?",
+              "options": [
+                "git status",
+                "git branch",
+                "git log",
+                "git merge"
+              ],
+              "correctOption": 1,
+              "explanation": "git branch lists all local branches."
+            },
+            {
+              "q": "Modern replacement for `git checkout`?",
+              "options": [
+                "git clone",
+                "git switch",
+                "git merge",
+                "git pull"
+              ],
+              "correctOption": 1,
+              "explanation": "git switch was introduced in Git 2.23 specifically for switching branches."
+            },
+            {
+              "q": "Why are branches used?",
+              "options": [
+                "Delete files",
+                "Develop features independently",
+                "Install Git",
+                "Push code automatically"
+              ],
+              "correctOption": 1,
+              "explanation": "Branches isolate feature development from the main codebase."
             }
           ]
         },
         {
           "id": "08",
           "type": "flashcard",
-          "title": "8️⃣ Spaced Repetition (Flashcards)",
+          "title": "Spaced Repetition (Flashcards)",
           "time": "05:00",
-          "content": "## 🧠 Concept Review\n\n> **Front:** Explain the core concept of Linux, Git & AI.\n> \n> **Back:** It is the mechanism used to solve this specific class of problems.\n\n---\n\n> **Front:** What is the most common pitfall?\n> \n> **Back:** Forgetting to handle edge cases."
+          "content": "## 🧠 Flashcards\n\n> **Front:** What does git checkout do?\n> \n> **Back:** Switches between branches or restores files.\n\n---\n\n> **Front:** Create and switch to a new branch?\n> \n> **Back:** `git checkout -b branch-name`\n\n---\n\n> **Front:** List all branches?\n> \n> **Back:** `git branch`\n\n---\n\n> **Front:** Modern alternative to git checkout?\n> \n> **Back:** `git switch`\n\n---\n\n> **Front:** Why use Git branches?\n> \n> **Back:** To develop new features or fix bugs safely without affecting the main project."
         },
         {
           "id": "09",
           "type": "ai_summary",
-          "title": "9️⃣ AI Session Summary",
+          "title": "AI Session Summary",
           "time": "02:00",
-          "content": "## 🤖 Your Daily Wrap-up\n\n### Today you learned:\n- ✅ Core concepts of Linux, Git & AI\n- ✅ Implementation strategies\n- ✅ Best practices\n\n### Recommendation:\nReview the official documentation before tomorrow's lesson."
+          "content": "## 📄 Today's Session Summary\n\n- ✅ Learned Git branches\n- ✅ Switched between branches\n- ✅ Created new branches (`checkout -b` / `switch -c`)\n- ✅ Built Branch Workflow Simulation\n\n### ⏩ Tomorrow\n- Git Merge & Conflict Resolution"
         },
         {
           "id": "10",
           "type": "reward",
-          "title": "🔟 Mission Complete 🏆",
+          "title": "Mission Complete 🏆",
           "time": "01:00",
-          "content": "## 🎉 Congratulations!\n\nYou have successfully finished the Linux, Git & AI Mission.\n\n### Rewards Earned:\n- **+40 XP**\n- 🔥 **Streak +1**\n- 📊 **Progress Updated**\n\n### Mission Complete ✔\nHead back to the dashboard to claim your XP!"
+          "content": "## 🏆 Git Checkout & Branch Switching Completed\n\n- **+300 XP Earned**\n- 🔥 **Streak +1**\n- 🔓 **Unlocked Day 006 – Git Merge & Conflict Resolution**"
         }
       ]
     },
     {
       "id": "project_mission",
       "title": "Core Project",
-      "subtitle": "Number Guess Game",
+      "subtitle": "CLI Number Analyzer",
       "icon": "project",
       "tasks": [
         {
           "id": "01",
           "type": "doc",
-          "title": "1️⃣ Project Brief",
+          "title": "Project Brief",
           "time": "2 hr",
-          "content": "## 🎒 Project: Number Guess Game\n\n### 📋 Requirements\n1. Generate a random number between 1 to 100 by importing the `random` module in Python.\n2. Take the guesses from the user using `while` loop and check whether the guess is high or low using `if-else`.\n3. By tracking the user's total attempts and saving the score record when the game is won.\n4. Commit your code to Git (`git add .`, `git commit -m \"Day 005: Number Guess Game completed\"`).",
-          "projectName": "Number Guess Game"
+          "content": "# 🚀 Core Project — Day 005\n\n# CLI Number Analyzer\n\n**Difficulty:** 🟢 Beginner+  \n**Estimated Time:** 2 Hours  \n**XP Reward:** +300 XP\n\n---\n\n## 🎯 1. Project Brief\n\n### 📌 Objective\nBuild a command-line application that analyzes numbers entered by the user.\n\nThe program should use:\n- Variables\n- Lists\n- Dictionaries\n- Conditionals\n- Loops\n- User Input\n\n*The goal is to practice real programming logic instead of solving isolated questions.*\n\n---\n\n## 🧠 Real World Scenario\nSuppose you're building a small analytics tool for a teacher.\nThe teacher enters a list of student marks.\nYour program should instantly answer questions like:\n- Highest mark\n- Lowest mark\n- Average\n- Even / Odd numbers\n- Duplicate values\n- Search a number\n\n---\n\n## 📂 Project Structure\n```text\nnumber-analyzer/\n│\n├── main.py\n└── README.md\n```\n*Only 2 files are required.*\n\n---\n\n## 📌 Menu Requirements\n```text\n========= Number Analyzer =========\n1. Enter Numbers\n2. Display All Numbers\n3. Find Maximum\n4. Find Minimum\n5. Calculate Average\n6. Show Even Numbers\n7. Show Odd Numbers\n8. Search Number\n9. Check Duplicate Numbers\n10. Exit\n```\n\n### Features\n- **Feature 1:** Accept numbers from user (`10 25 18 25 42 7`) & store in list.\n- **Feature 2:** Display all entered numbers.\n- **Feature 3:** Find Largest Number (`Maximum: 42`).\n- **Feature 4:** Find Smallest Number (`Minimum: 7`).\n- **Feature 5:** Calculate Average (`Average: 21.16`).\n- **Feature 6:** Display Even Numbers (`10, 18, 42`).\n- **Feature 7:** Display Odd Numbers (`25, 25, 7`).\n- **Feature 8:** Search Number (Return positions `2, 4` or `Not Found`).\n- **Feature 9:** Detect Duplicate Numbers (`25`).\n- **Feature 10:** Exit Program with Thank You message.\n\n---\n\n## 💡 Bonus Features (Optional)\n- ⭐ Count Total Even / Odd Numbers\n- ⭐ Remove Duplicates\n- ⭐ Sort Ascending / Descending\n- ⭐ Sum of All Numbers & Median\n\n---\n\n## 🤖 AI Help Prompts\n- `How can I detect duplicate numbers in a Python list without using collections.Counter?`\n- `How do I search every occurrence of a number inside a list?`\n- `How can I calculate the average of a list without using statistics.mean()?`",
+          "projectName": "CLI Number Analyzer",
+          "projectDetails": {
+            "title": "CLI Number Analyzer",
+            "difficulty": "Beginner+",
+            "description": "Build an interactive command-line application in Python that analyzes numbers entered by the user using loops, lists, conditionals, and dictionaries.",
+            "time": "2 hr",
+            "xp": "+300 XP",
+            "concepts": [
+              "Variables",
+              "Lists",
+              "Dictionaries",
+              "if-else",
+              "for Loop",
+              "while Loop",
+              "Input"
+            ],
+            "requirements": [
+              "Menu System: Display 10 interactive menu options (1-10)",
+              "Input Parsing: Accept space-separated numbers (e.g. 10 25 18 25 42 7)",
+              "Display Numbers: Print formatted list of all entered numbers",
+              "Max & Min: Find largest (42) and smallest (7) values",
+              "Calculate Average: Compute sum / length formatted to 2 decimals",
+              "Filter Even & Odd: Separate even (10, 18, 42) and odd (25, 25, 7) numbers",
+              "Search Feature: Return matching positions (e.g. 2, 4) or 'Not Found'",
+              "Check Duplicates: Detect repeated numbers (e.g. 25) or 'No Duplicates'",
+              "Graceful Exit: Exit loop with a clean thank-you message"
+            ],
+            "bonus": [
+              "Count total Even & Odd numbers",
+              "Remove duplicates & sort ascending/descending",
+              "Sum of all numbers, Median & Frequency Counter"
+            ],
+            "expectedOutput": "========= Number Analyzer =========\n1. Enter Numbers\n2. Display All Numbers\n3. Find Maximum\n4. Find Minimum\n5. Calculate Average\n6. Show Even Numbers\n7. Show Odd Numbers\n8. Search Number\n9. Check Duplicate Numbers\n10. Exit"
+          }
         },
         {
           "id": "02",
           "type": "workspace",
-          "title": "2️⃣ Workspace",
+          "title": "Workspace",
           "time": "2 hr"
         }
       ]

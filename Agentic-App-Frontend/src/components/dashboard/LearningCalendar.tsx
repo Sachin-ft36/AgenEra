@@ -60,7 +60,7 @@ export const LearningCalendar: React.FC = () => {
 
   return (
     <>
-      <div style={{ background: 'linear-gradient(145deg, rgba(11, 15, 25, 0.95) 0%, rgba(45, 27, 105, 0.15) 100%)', border: '1px solid rgba(157, 78, 221, 0.2)', borderRadius: '16px', padding: '12px 10px', display: 'flex', flexDirection: 'column', boxShadow: '0 8px 30px rgba(0,0,0,0.3)', transition: 'all 0.3s' }} onMouseEnter={(e) => { e.currentTarget.style.boxShadow = '0 12px 40px rgba(157, 78, 221, 0.15)'; }} onMouseLeave={(e) => { e.currentTarget.style.boxShadow = '0 8px 30px rgba(0,0,0,0.3)'; }}>
+      <div style={{ background: 'linear-gradient(145deg, rgba(11, 15, 25, 0.95) 0%, rgba(45, 27, 105, 0.15) 100%)', border: '1px solid rgba(157, 78, 221, 0.2)', borderRadius: '16px', padding: '16px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', boxShadow: '0 8px 30px rgba(0,0,0,0.3)', transition: 'all 0.3s', height: '100%', boxSizing: 'border-box' }} onMouseEnter={(e) => { e.currentTarget.style.boxShadow = '0 12px 40px rgba(157, 78, 221, 0.15)'; }} onMouseLeave={(e) => { e.currentTarget.style.boxShadow = '0 8px 30px rgba(0,0,0,0.3)'; }}>
         
         {/* Header Row */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', borderBottom: '1px solid rgba(157, 78, 221, 0.1)', paddingBottom: '10px', marginBottom: '10px' }}>
@@ -239,28 +239,31 @@ export const LearningCalendar: React.FC = () => {
               {new Date(selectedDay.dateStr).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
             </div>
 
-            {selectedDay.data ? (
-              <>
-                {/* Stats Summary */}
-                <div style={{ background: '#191924', borderRadius: '12px', padding: '16px', marginBottom: '20px', display: 'flex', justifyContent: 'space-between' }}>
-                  <div>
+            {selectedDay.data && ActivityEngine.calculateScore(selectedDay.data) > 0 ? (
+              <div>
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', marginBottom: '20px' }}>
+                  <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.05)', borderRadius: '10px', padding: '12px' }}>
                     <div style={{ color: '#a1a1aa', fontSize: '0.75rem', marginBottom: '4px' }}>Study Time</div>
-                    <div style={{ color: '#fff', fontSize: '1.1rem', fontWeight: 'bold' }}>
-                      {Math.floor(selectedDay.data.studyTime / 60)}h {selectedDay.data.studyTime % 60}m
-                    </div>
+                    <div style={{ color: '#fff', fontSize: '1.2rem', fontWeight: 'bold' }}>{selectedDay.data.studyTime} mins</div>
                   </div>
-                  <div>
+                  <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.05)', borderRadius: '10px', padding: '12px' }}>
+                    <div style={{ color: '#a1a1aa', fontSize: '0.75rem', marginBottom: '4px' }}>Completed Tasks</div>
+                    <div style={{ color: '#fff', fontSize: '1.2rem', fontWeight: 'bold' }}>{(selectedDay.data as any).completedTasks?.length || 0}</div>
+                  </div>
+                  <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.05)', borderRadius: '10px', padding: '12px' }}>
+                    <div style={{ color: '#a1a1aa', fontSize: '0.75rem', marginBottom: '4px' }}>Activity Score</div>
+                    <div style={{ color: '#9d4edd', fontSize: '1.2rem', fontWeight: 'bold' }}>{ActivityEngine.calculateScore(selectedDay.data)} pts</div>
+                  </div>
+                  <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.05)', borderRadius: '10px', padding: '12px' }}>
                     <div style={{ color: '#a1a1aa', fontSize: '0.75rem', marginBottom: '4px' }}>XP Earned</div>
                     <div style={{ color: '#FBBF24', fontSize: '1.1rem', fontWeight: 'bold' }}>+{selectedDay.data.studyTime > 0 ? 150 : 0} XP</div>
                   </div>
                 </div>
 
-                <div style={{ height: '1px', background: 'rgba(255,255,255,0.1)', margin: '20px 0' }}></div>
-
                 {/* Topics Detail */}
                 <h3 style={{ color: '#fff', fontSize: '0.9rem', marginBottom: '12px' }}>Completed Topics</h3>
-                {Object.entries(selectedDay.data.subjects).map(([subject, topics]) => {
-                  if (topics.length === 0) return null;
+                {Object.entries(selectedDay.data.subjects || {}).map(([subject, topics]) => {
+                  if (!Array.isArray(topics) || topics.length === 0) return null;
                   return (
                     <div key={subject} style={{ marginBottom: '16px' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
@@ -287,7 +290,7 @@ export const LearningCalendar: React.FC = () => {
                   <span style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', padding: '4px 10px', borderRadius: '15px', color: '#a1a1aa', fontSize: '0.75rem' }}>Corey Schafer (YouTube)</span>
                   <span style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', padding: '4px 10px', borderRadius: '15px', color: '#a1a1aa', fontSize: '0.75rem' }}>Leetcode</span>
                 </div>
-              </>
+              </div>
             ) : (
               <div style={{ color: '#a1a1aa', fontSize: '0.9rem', textAlign: 'center', marginTop: '50px' }}>
                 <Activity size={32} color="#3b1f5c" style={{ margin: '0 auto 10px auto' }} />
