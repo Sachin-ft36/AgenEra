@@ -1,0 +1,72 @@
+Created At: 2026-08-15T05:09:00Z
+Completed At: 2026-08-15T05:09:00Z
+File Path: `file:///c:/Users/hp/Desktop/ai/Agentic-App-Frontend/src/components/learning/ContentArea.tsx`
+Total Lines: 464
+Total Bytes: 20251
+Showing lines 1 to 464
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+1: import React from 'react';
+2: import { useNavigate, useLocation } from 'react-router-dom';
+3: import { ChevronLeft, ChevronRight, Maximize, Minimize, ChevronDown } from 'lucide-react';
+4: import { useLearningStore } from '../../store/useLearningStore';
+5: import { EvidenceEngine } from '../../utils/EvidenceEngine';
+6: import { VideoPlayer } from './VideoPlayer';
+7: import { Documentation } from './Documentation';
+8: import { Quiz } from './Quiz';
+9: import { FlashcardWorkspace } from './workspaces/FlashcardWorkspace';
+10: import { DayCompleteScreen } from './completion/DayCompleteScreen';
+11: import { WeekCompleteScreen } from './completion/WeekCompleteScreen';
+12: import { ValueTypeOperationResult } from './diagrams/ValueTypeOperationResult';
+13: import { BaselinePredictionLab } from './diagrams/BaselinePredictionLab';
+14: import { WhatIsAnExpressionFull } from './diagrams/WhatIsAnExpression';
+15: import { CheckoutMiniProjectLab } from './CheckoutMiniProjectLab';
+16: import { CheckoutTestMatrixLab } from './CheckoutTestMatrixLab';
+17: import { CheckoutDataTraceLab } from './CheckoutDataTraceLab';
+18: import { CheckoutDefinitionOfDoneLab } from './CheckoutDefinitionOfDoneLab';
+19: import { Day2InterviewLab } from './Day2InterviewLab';
+20: import { Day2MasteryLab } from './Day2MasteryLab';
+21: import { Day2DebuggingLab } from './Day2DebuggingLab';
+22: import { Day2AIEngineerBridge } from './Day2AIEngineerBridge';
+23: import { Day2CompletionGate } from './Day2CompletionGate';
+24: import { EngineeringPracticeLab } from './Eng
+<truncated 18924 bytes>
+55,255,255,0.05)',
+427:               border: isRequirementsMet ? 'none' : '1px solid rgba(255,255,255,0.1)',
+428:               color: isRequirementsMet ? '#ffffff' : '#64748b',
+429:               display: 'flex',
+430:               alignItems: 'center',
+431:               gap: '6px',
+432:               cursor: isRequirementsMet ? 'pointer' : 'default',
+433:               fontSize: '0.75rem',
+434:               fontWeight: 800,
+435:               padding: '6px 14px',
+436:               borderRadius: '8px',
+437:               boxShadow: isRequirementsMet ? '0 1px 3px rgba(0,0,0,0.1)' : 'none',
+438:               transition: 'all 0.2s ease',
+439:               opacity: isRequirementsMet ? 1 : 0.7
+440:             }}
+441:             onMouseEnter={(e) => {
+442:               if (isRequirementsMet) e.currentTarget.style.transform = 'scale(1.02)';
+443:             }}
+444:             onMouseLeave={(e) => {
+445:               if (isRequirementsMet) e.currentTarget.style.transform = 'scale(1)';
+446:             }}
+447:           >
+448:             {activeTask && activeTask.requirements && activeTask.requirements.length > 0 && !isRequirementsMet ? (
+449:               <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '2px' }}>
+450:                 <span style={{ fontSize: '0.65rem', letterSpacing: '0.5px', color: '#94a3b8' }}>
+451:                   {activeTask.requirements.length - validationResult.missing.length} / {activeTask.requirements.length} REQUIRED
+452:                 </span>
+453:                 <span>{validationResult.missing[0]} <ChevronRight size={14} style={{ display: 'inline', verticalAlign: 'middle' }} /></span>
+454:               </div>
+455:             ) : (
+456:               <>Complete & Continue <ChevronRight size={14} /></>
+457:             )}
+458:           </button>
+459:         </div>
+460:       </div>
+461:     </div>
+462:   );
+463: };
+464: 
+The above content shows the entire, complete file contents of the requested file.

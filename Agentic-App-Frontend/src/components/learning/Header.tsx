@@ -16,7 +16,7 @@ export const Header: React.FC = () => {
     <div style={{ height: '60px', borderBottom: '1px solid rgba(255,255,255,0.05)', display: 'flex', alignItems: 'center', padding: '0 20px', justifyContent: 'space-between', background: '#12121a' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
         <div onClick={() => navigate('/')} style={{ cursor: 'pointer', width: '32px', height: '32px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(255,255,255,0.05)', borderRadius: '8px', transition: 'background 0.2s', border: '1px solid rgba(255,255,255,0.05)' }} title="Back to Dashboard">
-          <span style={{ fontSize: '1.2rem', color: '#a1a1aa' }}>&larr;</span>
+          <span style={{ fontSize: '1.1rem', color: '#a1a1aa' }}>&larr;</span>
         </div>
 
         {/* Sidebar Toggle Button */}

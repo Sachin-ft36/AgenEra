@@ -25,37 +25,37 @@ export const Quiz: React.FC<QuizProps> = ({ questions }) => {
     <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', marginTop: 0 }}>
       {questions.map((q: any, i: number) => {
         const isAnswered = quizAnswers?.[i] !== undefined;
-        
+
         return (
           <div key={i} style={{ padding: '25px', background: 'rgba(255,255,255,0.02)', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.05)' }}>
             <div style={{ fontWeight: 600, marginBottom: '20px', fontSize: '1.05rem', color: '#fff' }}>
-              <div style={{ marginBottom: '10px', color: '#a855f7' }}>Question {i+1}</div>
+              <div style={{ marginBottom: '10px', color: '#a855f7' }}>Question {i + 1}</div>
               <div className="markdown-content" style={{ lineHeight: 1.6 }}>
-                <ReactMarkdown 
+                <ReactMarkdown
                   remarkPlugins={[remarkGfm]}
                   components={{
-                    h1: ({node, children, ...props}) => <h1 {...props}>{cleanChildrenEmojis(children)}</h1>,
-                    h2: ({node, children, ...props}) => <h2 {...props}>{cleanChildrenEmojis(children)}</h2>,
-                    h3: ({node, children, ...props}) => <h3 {...props}>{cleanChildrenEmojis(children)}</h3>,
-                    h4: ({node, children, ...props}) => <h4 {...props}>{cleanChildrenEmojis(children)}</h4>,
-                    p: ({node, children, ...props}) => <p {...props}>{cleanChildrenEmojis(children)}</p>
+                    h1: ({ node, children, ...props }) => <h1 {...props}>{cleanChildrenEmojis(children)}</h1>,
+                    h2: ({ node, children, ...props }) => <h2 {...props}>{cleanChildrenEmojis(children)}</h2>,
+                    h3: ({ node, children, ...props }) => <h3 {...props}>{cleanChildrenEmojis(children)}</h3>,
+                    h4: ({ node, children, ...props }) => <h4 {...props}>{cleanChildrenEmojis(children)}</h4>,
+                    p: ({ node, children, ...props }) => <p {...props}>{cleanChildrenEmojis(children)}</p>
                   }}
                 >
                   {q.q}
                 </ReactMarkdown>
               </div>
             </div>
-            
+
             {q.options ? (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                 {q.options.map((opt: string, optIdx: number) => {
                   const isSelected = quizAnswers?.[i] === optIdx;
                   const isOptionCorrect = q.correctOption === optIdx;
-                  
+
                   let bgColor = 'rgba(255,255,255,0.03)';
                   let borderColor = 'rgba(255,255,255,0.1)';
                   let textColor = '#e4e4e7';
-                  
+
                   if (isAnswered) {
                     if (isOptionCorrect) {
                       bgColor = 'rgba(16, 185, 129, 0.1)';
@@ -67,9 +67,9 @@ export const Quiz: React.FC<QuizProps> = ({ questions }) => {
                       textColor = '#ef4444';
                     }
                   }
-  
+
                   return (
-                    <button 
+                    <button
                       key={optIdx}
                       onClick={() => {
                         if (!isAnswered) {

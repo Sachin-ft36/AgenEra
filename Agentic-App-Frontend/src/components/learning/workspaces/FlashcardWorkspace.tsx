@@ -10130,13 +10130,13 @@ export const FlashcardWorkspace: React.FC = () => {
               e.currentTarget.style.borderColor = '#a855f7';
               e.currentTarget.style.color = '#ffffff';
               e.currentTarget.style.transform = 'scale(1.1)';
-              e.currentTarget.style.boxShadow = '0 0 25px rgba(168, 85, 247, 0.45)';
+              e.currentTarget.style.boxShadow = '0 2px 5px rgba(0,0,0,0.2)';
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.18)';
               e.currentTarget.style.color = '#f8fafc';
               e.currentTarget.style.transform = 'scale(1)';
-              e.currentTarget.style.boxShadow = '0 8px 25px rgba(0, 0, 0, 0.6)';
+              e.currentTarget.style.boxShadow = '0 2px 5px rgba(0,0,0,0.2)';
             }}
           >
             <ChevronLeft size={24} />
@@ -10225,7 +10225,7 @@ export const FlashcardWorkspace: React.FC = () => {
                     alignItems: 'center',
                     justifyContent: 'center',
                     marginBottom: '2px',
-                    boxShadow: '0 0 25px rgba(168, 85, 247, 0.3)'
+                    boxShadow: '0 1px 3px rgba(0,0,0,0.1)'
                   }}>
                     <Lightbulb size={28} color="#d8b4fe" />
                   </div>
@@ -10249,7 +10249,7 @@ export const FlashcardWorkspace: React.FC = () => {
                     color: '#ffffff',
                     fontWeight: 700,
                     fontSize: '0.85rem',
-                    boxShadow: '0 6px 20px rgba(168, 85, 247, 0.4)'
+                    boxShadow: '0 1px 3px rgba(0,0,0,0.1)'
                   }}>
                     <Sparkles size={15} /> Click to reveal answer
                   </div>
@@ -10369,13 +10369,13 @@ export const FlashcardWorkspace: React.FC = () => {
               e.currentTarget.style.borderColor = '#a855f7';
               e.currentTarget.style.color = '#ffffff';
               e.currentTarget.style.transform = 'scale(1.1)';
-              e.currentTarget.style.boxShadow = '0 0 25px rgba(168, 85, 247, 0.45)';
+              e.currentTarget.style.boxShadow = '0 2px 5px rgba(0,0,0,0.2)';
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.18)';
               e.currentTarget.style.color = '#f8fafc';
               e.currentTarget.style.transform = 'scale(1)';
-              e.currentTarget.style.boxShadow = '0 8px 25px rgba(0, 0, 0, 0.6)';
+              e.currentTarget.style.boxShadow = '0 2px 5px rgba(0,0,0,0.2)';
             }}
           >
             <ChevronRight size={24} />

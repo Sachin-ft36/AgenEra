@@ -1,6 +1,6 @@
 import React from 'react';
 import YouTube from 'react-youtube';
-import { CheckCircle2, Play, Film, Clock } from 'lucide-react';
+import { CheckCircle2, Play, Film, Clock, ChevronDown, ChevronRight } from 'lucide-react';
 import { useLearningStore } from '../../store/useLearningStore';
 
 interface VideoPlayerProps {
@@ -10,13 +10,82 @@ interface VideoPlayerProps {
 export const VideoPlayer: React.FC<VideoPlayerProps> = ({ activeTask }) => {
   const { activeTaskId, completedVideos } = useLearningStore();
   const [activeVideoIndex, setActiveVideoIndex] = React.useState(0);
+  const [expandedTitles, setExpandedTitles] = React.useState<Record<string, boolean>>({});
 
   // Reset video index when active task changes
   React.useEffect(() => {
     setActiveVideoIndex(0);
   }, [activeTaskId]);
 
-  const currentVideo = activeTask.videos?.[activeVideoIndex];
+  const normalizedVideos = React.useMemo(() => {
+    if (activeTask.videos && activeTask.videos.length > 0) {
+      return activeTask.videos;
+    }
+    if (activeTask.video) {
+      let youtubeId = '';
+      if (activeTask.video.embed_url) {
+         youtubeId = activeTask.video.embed_url.split('embed/')[1].split('?')[0];
+      } else if (activeTask.video.url && activeTask.video.url.includes('watch?v=')) {
+         youtubeId = activeTask.video.url.split('watch?v=')[1].split('&')[0];
+      }
+      return [{
+        youtubeId,
+        title: activeTask.video.title || activeTask.title || 'Video Lesson',
+        duration: activeTask.video.duration || activeTask.time || 'Full Video',
+      }];
+    }
+    if (activeTask.videoUrl) {
+      let youtubeId = '';
+      if (activeTask.videoUrl.includes('embed/')) {
+        youtubeId = activeTask.videoUrl.split('embed/')[1].split('?')[0];
+      } else if (activeTask.videoUrl.includes('watch?v=')) {
+        youtubeId = activeTask.videoUrl.split('watch?v=')[1].split('&')[0];
+      }
+      return [{
+        youtubeId,
+        title: activeTask.videoTitle || activeTask.title || 'Video Lesson',
+        duration: activeTask.time || 'Full Video',
+      }];
+    }
+    return [];
+  }, [activeTask]);
+
+  const currentVideo = normalizedVideos[activeVideoIndex];
+
+  const intervalRef = React.useRef<any>(null);
+
+  const handleStateChange = (event: any) => {
+    if (event.data === 1) { // PLAYING
+      if (!intervalRef.current && activeTaskId) {
+        intervalRef.current = setInterval(() => {
+          const currentTime = Math.floor(event.target.getCurrentTime());
+          const duration = Math.floor(event.target.getDuration());
+          
+          if (duration > 0 && currentTime >= 0) {
+            const currentEvidence = useLearningStore.getState().evidence[activeTaskId] || {};
+            const segments = currentEvidence['video_segments_watched'] || [];
+            if (!segments.includes(currentTime)) {
+              useLearningStore.getState().recordEvidence(activeTaskId, 'video_segments_watched', [...segments, currentTime]);
+            }
+            if (!currentEvidence['video_duration']) {
+              useLearningStore.getState().recordEvidence(activeTaskId, 'video_duration', duration);
+            }
+          }
+        }, 1000);
+      }
+    } else {
+      if (intervalRef.current) {
+        clearInterval(intervalRef.current);
+        intervalRef.current = null;
+      }
+    }
+  };
+
+  React.useEffect(() => {
+    return () => {
+      if (intervalRef.current) clearInterval(intervalRef.current);
+    };
+  }, []);
 
   return (
     <div style={{ flex: 1, display: 'flex', flexDirection: 'column', background: '#0a0d16', overflow: 'hidden' }}>
@@ -36,6 +105,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({ activeTask }) => {
             <YouTube
                key={currentVideo.youtubeId}
                videoId={currentVideo.youtubeId}
+               onStateChange={handleStateChange}
                opts={{ 
                  width: '100%', 
                  height: '100%', 
@@ -67,18 +137,18 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({ activeTask }) => {
            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
              <Film size={15} color="#c084fc" />
              <span style={{ fontSize: '0.82rem', fontWeight: 800, color: '#f8fafc', letterSpacing: '0.3px', textTransform: 'uppercase' }}>
-               Course Video Playlist ({activeTask.videos?.length || 0})
+               Course Video Playlist ({normalizedVideos.length})
              </span>
            </div>
 
            <span style={{ fontSize: '0.72rem', color: '#94a3b8', background: 'rgba(255,255,255,0.05)', padding: '2px 8px', borderRadius: '10px', fontWeight: 700 }}>
-             Lesson {activeVideoIndex + 1} of {activeTask.videos?.length || 1}
+             Lesson {activeVideoIndex + 1} of {normalizedVideos.length || 1}
            </span>
          </div>
 
          {/* Playlist Items List */}
          <div style={{ flex: 1, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '6px', paddingRight: '4px' }}>
-            {activeTask.videos?.map((vid: any, idx: number) => {
+            {normalizedVideos.map((vid: any, idx: number) => {
               const isActive = activeVideoIndex === idx;
               const isCompleted = completedVideos[vid.youtubeId];
               
@@ -128,16 +198,43 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({ activeTask }) => {
                          )}
                        </div>
                        
-                       <span style={{ 
-                         color: isActive ? '#ffffff' : '#e2e8f0', 
-                         fontSize: '0.82rem', 
-                         fontWeight: isActive ? 800 : 500,
-                         whiteSpace: 'nowrap',
-                         overflow: 'hidden',
-                         textOverflow: 'ellipsis'
-                       }}>
-                         {vid.title ? vid.title.replace(/^[0-9️⃣🔟1️⃣2️⃣3️⃣4️⃣5️⃣6️⃣7️⃣8️⃣9️⃣\s\.\-—:_⭐]+/gu, '').trim() : `Video Lesson ${idx + 1}`}
-                       </span>
+                       <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+                         <span style={{ 
+                           color: isActive ? '#ffffff' : '#e2e8f0', 
+                           fontSize: '0.82rem', 
+                           fontWeight: isActive ? 800 : 500,
+                           whiteSpace: expandedTitles[idx] ? 'normal' : 'nowrap',
+                           overflow: expandedTitles[idx] ? 'visible' : 'hidden',
+                           textOverflow: expandedTitles[idx] ? 'clip' : 'ellipsis',
+                           transition: 'all 0.2s ease'
+                         }}>
+                           {vid.title ? vid.title.replace(/^[0-9️⃣🔟1️⃣2️⃣3️⃣4️⃣5️⃣6️⃣7️⃣8️⃣9️⃣\s\.\-—:_⭐]+/gu, '').trim() : `Video Lesson ${idx + 1}`}
+                         </span>
+                         
+                         {/* Toggle Arrow */}
+                         <div 
+                           onClick={(e) => {
+                             e.stopPropagation(); // prevent playing video when expanding
+                             setExpandedTitles(prev => ({ ...prev, [idx]: !prev[idx] }));
+                           }}
+                           style={{ 
+                             cursor: 'pointer', 
+                             padding: '2px', 
+                             borderRadius: '4px',
+                             background: 'rgba(255,255,255,0.05)',
+                             display: 'flex',
+                             alignItems: 'center',
+                             justifyContent: 'center',
+                             flexShrink: 0
+                           }}
+                         >
+                           {expandedTitles[idx] ? (
+                             <ChevronDown size={14} color="#a1a1aa" />
+                           ) : (
+                             <ChevronRight size={14} color="#a1a1aa" />
+                           )}
+                         </div>
+                       </div>
                     </div>
 
                     <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexShrink: 0 }}>

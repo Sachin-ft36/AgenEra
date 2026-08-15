@@ -46,7 +46,7 @@ export const TodayPlan: React.FC = () => {
         {/* Task 2: Active (from curriculum) */}
         <div style={{ display: 'flex', gap: '10px' }}>
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-            <div style={{ width: '16px', height: '16px', borderRadius: '50%', border: '2px solid var(--accent-color)', background: 'var(--bg-main)', boxShadow: '0 0 10px rgba(124, 58, 237, 0.5)' }}></div>
+            <div style={{ width: '16px', height: '16px', borderRadius: '50%', border: '2px solid var(--accent-color)', background: 'var(--bg-main)', boxShadow: '0 1px 3px rgba(0,0,0,0.1)' }}></div>
             <div style={{ width: '2px', flex: 1, background: 'rgba(255,255,255,0.1)', margin: '4px 0' }}></div>
           </div>
           <div style={{ paddingBottom: '12px', flex: 1, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -57,7 +57,7 @@ export const TodayPlan: React.FC = () => {
               </div>
               <span style={{ background: 'rgba(124, 58, 237, 0.15)', color: '#c4b5fd', fontSize: '0.6rem', padding: '3px 8px', borderRadius: '6px', fontWeight: '600' }}>Video Lesson</span>
             </div>
-            <button onClick={() => navigate('/learning')} style={{ background: 'var(--accent-color)', color: '#fff', border: 'none', padding: '6px 12px', borderRadius: '8px', fontSize: '0.7rem', cursor: 'pointer', fontWeight: 'bold', boxShadow: '0 4px 12px rgba(124, 58, 237, 0.3)', transition: 'transform 0.2s' }} onMouseEnter={(e) => e.currentTarget.style.transform='scale(1.05)'} onMouseLeave={(e) => e.currentTarget.style.transform='scale(1)'}>Start</button>
+            <button onClick={() => navigate('/learning')} style={{ background: 'var(--accent-color)', color: '#fff', border: 'none', padding: '6px 12px', borderRadius: '8px', fontSize: '0.7rem', cursor: 'pointer', fontWeight: 'bold', boxShadow: '0 1px 3px rgba(0,0,0,0.1)', transition: 'transform 0.2s' }} onMouseEnter={(e) => e.currentTarget.style.transform='scale(1.05)'} onMouseLeave={(e) => e.currentTarget.style.transform='scale(1)'}>Start</button>
           </div>
         </div>
 

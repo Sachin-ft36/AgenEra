@@ -1,23 +1,23 @@
 {
   "id": "Day-012",
-  "title": "Day 012: JSON, Two Pointers, RIGHT JOIN & SSH",
+  "title": "Day 012: Data Formats & Optimization Techniques",
   "missions": [
     {
       "id": "python_mission",
       "title": "Python Foundation",
-      "subtitle": "JSON Parsing & Serialization",
+      "subtitle": "JSON Serialization",
       "icon": "python",
       "tasks": [
         {
           "id": "01",
           "type": "video",
           "title": "1️⃣ Watch Video",
-          "time": "1.5 hr",
+          "time": "18:00",
           "videos": [
             {
-              "title": "Python Tutorial: Working with JSON Data using the json Module (Corey Schafer)",
-              "concept": "Converting Python dictionaries/lists to JSON strings (json.dumps()) and parsing JSON data to create Python objects (json.loads()).",
-              "youtubeId": "9N6lsgycuWk"
+              "title": "Python JSON Tutorial",
+              "concept": "Understanding JSON formats, reading, and writing using the json module.",
+              "youtubeId": "9N6a-VLBa2I"
             }
           ]
         },
@@ -25,20 +25,40 @@
           "id": "02",
           "type": "doc",
           "title": "2️⃣ Official Documentation",
-          "time": "30:00",
-          "provider": "Python.org",
-          "content": "## Official Resources\n- [Python JSON Module (Python.org)](https://docs.python.org/3/library/json.html)\n\n---\n\n## Python JSON Module\n\nJSON (JavaScript Object Notation) is a popular data format used for representing structured data. It's common for transmitting data in web applications.\n\nPython has a built-in package called `json`, which can be used to work with JSON data.\n- `json.loads(json_string)`: Parse JSON to a Python dictionary.\n- `json.dumps(dict)`: Convert a Python dictionary to a JSON string.\n- `json.load(file)`: Read JSON directly from a file.\n- `json.dump(dict, file)`: Write JSON directly to a file."
+          "time": "45:00",
+          "provider": "Official Docs",
+          "content": "## 📖 Reading 1 — What is JSON?\n**Estimated Time:** 5 mins\n\n**JSON (JavaScript Object Notation)** is a lightweight data format used to store and exchange information between applications.\n\nExample:\n```json\n{\n    \"name\": \"Sachin\",\n    \"age\": 22,\n    \"city\": \"Rewa\"\n}\n```\nWhy JSON?\n- Human-readable\n- Lightweight\n- Supported by almost every programming language\n\n---\n\n## 📖 Reading 2 — JSON vs Python Dictionary\n**Estimated Time:** 7 mins\n\n| Python Dictionary | JSON |\n|-------------------|------|\n| Uses single or double quotes | Uses only double quotes |\n| Python object | Text format |\n| Supports tuples | Doesn't support tuples |\n| Stored in memory | Stored in files / APIs |\n\n---\n\n## 📖 Reading 3 — Reading JSON Files\n**Estimated Time:** 8 mins\n\n```python\nimport json\n\nwith open(\"student.json\", \"r\") as file:\n    data = json.load(file)\n\nprint(data)\n```\n`json.load()` reads JSON from a file and converts it into a Python Dictionary.\n\n---\n\n## 📖 Reading 4 — Writing JSON Files\n**Estimated Time:** 8 mins\n\n```python\nimport json\n\nstudent = {\n    \"name\": \"Sachin\",\n    \"age\": 22\n}\n\nwith open(\"student.json\", \"w\") as file:\n    json.dump(student, file)\n```\nThis creates a JSON file automatically.\n\n---\n\n## 📖 Reading 5 — Pretty Printing JSON\n**Estimated Time:** 6 mins\n\nPretty Print:\n```python\njson.dump(student, file, indent=4)\n```\nBenefits:\n- Easier to read\n- Cleaner debugging\n\n---\n\n## 📖 Reading 6 — `loads()` vs `load()`\n**Estimated Time:** 8 mins\n\n`json.load()` reads JSON from a **file**.\n`json.loads()` reads JSON from a **string**.\n\n```python\nimport json\ntext = '{\"name\":\"Sachin\"}'\ndata = json.loads(text)\n```\n\n---\n\n## 📖 Reading 7 — `dump()` vs `dumps()`\n**Estimated Time:** 8 mins\n\n`json.dump()` writes JSON directly into a **file**.\n`json.dumps()` converts a Python object into a **JSON string**.\n\n---\n\n## 📖 Reading 8 — Nested JSON\n**Estimated Time:** 8 mins\n\nJSON can contain nested objects and arrays.\n\n```json\n{\n    \"student\": {\n        \"name\": \"Sachin\",\n        \"age\": 22\n    },\n    \"skills\": [\"Python\", \"SQL\"]\n}\n```\nAccess Data:\n```python\nprint(data[\"student\"][\"name\"])\nprint(data[\"skills\"][0])\n```"
         },
         {
           "id": "03",
           "type": "questions",
           "title": "3️⃣ Practice Questions",
           "time": "30:00",
-          "content": "## 🎯 Objective: JSON File Encoder/Decoder",
+          "content": "## 🎯 Objective: Learn to read, write, and manipulate JSON data.",
           "tasks": [
             {
-              "name": "🚀 Action Plan",
-              "content": "**Problem: Working with JSON Data**\n\nCreate a nested Python dictionary, write it to a `.json` file using `json.dump`, and then read it back using `json.load`.\n\n---\n\n### Setup Script\n```python\nimport json\n\ndef write_and_read_json():\n    data = {\n        \"user\": \"Alice\",\n        \"skills\": [\"Python\", \"SQL\"]\n    }\n    \n    # Dump to data.json, then read it back and print\n    pass\n\nwrite_and_read_json()\n```\n\n---\n\n### Constraints\n- Ensure the generated JSON file uses indentation for readability (`indent=4`)."
+              "name": "Problem 1",
+              "content": "Create a JSON file containing your personal details."
+            },
+            {
+              "name": "Problem 2",
+              "content": "Read a JSON file and display its contents."
+            },
+            {
+              "name": "Problem 3",
+              "content": "Add a new key `\"college\"` to an existing JSON object."
+            },
+            {
+              "name": "Problem 4",
+              "content": "Pretty-print a JSON object with indentation."
+            },
+            {
+              "name": "Problem 5",
+              "content": "Convert a JSON string into a Python dictionary."
+            },
+            {
+              "name": "Problem 6",
+              "content": "Convert a Python dictionary into a JSON string."
             }
           ]
         },
@@ -47,35 +67,22 @@
           "type": "questions",
           "title": "4️⃣ Mini Challenge",
           "time": "20:00",
-          "content": "## 🚀 Scenario: Python Foundation\n\nYou are a Software Engineer tasked with solving a real-world problem using Python Foundation.\n\nReview the options below and make your engineering decision.",
-          "tasks": [
-            {
-              "name": "Option A",
-              "content": "Approach A details..."
-            },
-            {
-              "name": "Option B",
-              "content": "Approach B details..."
-            },
-            {
-              "name": "📝 Final Decision",
-              "content": "Which approach is better and why?"
-            }
-          ]
+          "content": "## Student Profile Manager\n\nFeatures:\n* Add Student\n* View Student\n* Update Student\n* Delete Student\n* Save Automatically in JSON\n* Search by Name\n\nReward: **+30 XP**",
+          "tasks": []
         },
         {
           "id": "05",
           "type": "project",
-          "title": "5️⃣ Code Assignment: Python Foundation Implementation ⭐",
+          "title": "5️⃣ Code Assignment: Library Management System (JSON Database)",
           "time": "45:00",
-          "content": "## Objective\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\nBuild a small program demonstrating Python Foundation.\n\n---\n\n### Requirements\n- ✅ Functionality works\n- ✅ Edge cases handled\n- ✅ Clean code structure\n\n---\n\n## 🎯 Submission Checklist\n- [ ] Program Runs\n- [ ] No Errors\n- [ ] Correct Output\n- [ ] Code Formatted"
+          "content": "## Library Management System\n\nProject Structure:\n```text\nlibrary-manager/\n├── main.py\n├── books.json\n├── library.py\n├── utils.py\n└── README.md\n```\n\nFeatures:\n- Add Book\n- Remove Book\n- Search Book\n- Borrow Book\n- Return Book\n- Save Data in JSON\n\nRequirements:\n✅ Use `json.load()` and `json.dump()`\n✅ Use Functions & Modular Code\n✅ File Handling & Exception Handling\n\nReward: **+120 XP**"
         },
         {
           "id": "06",
           "type": "ai_review",
           "title": "6️⃣ AI Review & Hints",
           "time": "10:00",
-          "content": "## 🤖 AI Review (Optional)\nInstead of giving the answer directly, ask your AI mentor for help.\n\nClick on one of the prompts below to get started in the IDE:\n\n> 💡 **Hint**\n> 🤖 **Explain My Mistake**\n> 🔍 **Review My Code**\n> ⚡ **Optimize My Code**\n\n*Note: The AI will only give hints to help you figure it out yourself.*"
+          "content": "Ask ChatGPT:\n`Explain JSON using a library management analogy.`\n\nPrompt 2:\n`Explain json.load(), json.loads(), json.dump(), and json.dumps() with real-world examples.`"
         },
         {
           "id": "07",
@@ -84,15 +91,34 @@
           "time": "15:00",
           "questions": [
             {
-              "q": "What is the primary purpose of Python Foundation?",
-              "options": [
-                "Option A",
-                "Option B",
-                "Option C",
-                "Option D"
-              ],
-              "correctOption": 0,
-              "explanation": "Option A is the correct core concept."
+              "q": "Which module is used to work with JSON?",
+              "options": ["csv", "json", "pickle", "os"],
+              "correctOption": 1,
+              "explanation": "Python has a built-in json module."
+            },
+            {
+              "q": "Which function reads JSON from a file?",
+              "options": ["json.loads()", "json.load()", "json.dump()", "json.dumps()"],
+              "correctOption": 1,
+              "explanation": "json.load() reads a file object."
+            },
+            {
+              "q": "Which function writes JSON to a file?",
+              "options": ["json.load()", "json.loads()", "json.dump()", "json.dumps()"],
+              "correctOption": 2,
+              "explanation": "json.dump() writes to a file object."
+            },
+            {
+              "q": "Which function converts a Python object into a JSON string?",
+              "options": ["json.dump()", "json.load()", "json.dumps()", "json.loads()"],
+              "correctOption": 2,
+              "explanation": "json.dumps() returns a string (the 's' stands for string)."
+            },
+            {
+              "q": "Which function converts a JSON string into a Python object?",
+              "options": ["json.dump()", "json.load()", "json.loads()", "json.dumps()"],
+              "correctOption": 2,
+              "explanation": "json.loads() parses a JSON string."
             }
           ]
         },
@@ -101,40 +127,40 @@
           "type": "flashcard",
           "title": "8️⃣ Spaced Repetition (Flashcards)",
           "time": "05:00",
-          "content": "## 🧠 Concept Review\n\n> **Front:** Explain the core concept of Python Foundation.\n> \n> **Back:** It is the mechanism used to solve this specific class of problems.\n\n---\n\n> **Front:** What is the most common pitfall?\n> \n> **Back:** Forgetting to handle edge cases."
+          "content": "### Card 1\n**Front**: Which module handles JSON in Python?\n**Back**: `json`\n\n### Card 2\n**Front**: Function to read JSON from a file?\n**Back**: `json.load()`\n\n### Card 3\n**Front**: Function to write JSON to a file?\n**Back**: `json.dump()`\n\n### Card 4\n**Front**: Difference between load() and loads()?\n**Back**: load() reads from a file. loads() reads from a JSON string.\n\n### Card 5\n**Front**: Difference between dump() and dumps()?\n**Back**: dump() writes to a file. dumps() returns a JSON string."
         },
         {
           "id": "09",
           "type": "ai_summary",
           "title": "9️⃣ AI Session Summary",
           "time": "02:00",
-          "content": "## 🤖 Your Daily Wrap-up\n\n### Today you learned:\n- ✅ Core concepts of Python Foundation\n- ✅ Implementation strategies\n- ✅ Best practices\n\n### Recommendation:\nReview the official documentation before tomorrow's lesson."
+          "content": "Today's Summary\n✓ Learned JSON fundamentals\n✓ Compared JSON with Python dictionaries\n✓ Read and wrote JSON files\n✓ Used load(), loads(), dump(), and dumps()\n✓ Built a JSON-based Library Management System\n\nTomorrow\nWorking with CSV Files, APIs, and Advanced Data Serialization"
         },
         {
           "id": "10",
           "type": "reward",
           "title": "🔟 Mission Complete 🏆",
           "time": "01:00",
-          "content": "## 🎉 Congratulations!\n\nYou have successfully finished the Python Foundation Mission.\n\n### Rewards Earned:\n- **+40 XP**\n- 🔥 **Streak +1**\n- 📊 **Progress Updated**\n\n### Mission Complete ✔\nHead back to the dashboard to claim your XP!"
+          "content": "## 🎉 Mission Complete\n\n**+300 XP**\n🏅 **JSON Data Master Badge**\n🔓 **Unlock Day 013 – CSV Files, APIs & Advanced Data Processing**"
         }
       ]
     },
     {
       "id": "dsa_mission",
       "title": "DSA Mission",
-      "subtitle": "Two Pointers Pattern Introduction",
+      "subtitle": "Two Pointers Technique",
       "icon": "dsa",
       "tasks": [
         {
           "id": "01",
           "type": "video",
           "title": "1️⃣ Watch Video",
-          "time": "1.5 hr",
+          "time": "08:00",
           "videos": [
             {
-              "title": "Two Pointers Pattern - Core Framework & Intuition (NeetCode)",
-              "concept": "Solving problems in O(N) time complexity by moving two pointers (left and right) on sorted arrays or strings from opposite ends.",
-              "youtubeId": "On03HWe2tZM"
+              "title": "Visual Introduction to the Two Pointers Algorithm",
+              "concept": "Understanding how opposite and same-direction pointers optimize array traversals.",
+              "youtubeId": "QzZ7nmouLTI"
             }
           ]
         },
@@ -142,20 +168,36 @@
           "id": "02",
           "type": "doc",
           "title": "2️⃣ Official Documentation",
-          "time": "30:00",
-          "provider": "GeeksforGeeks",
-          "content": "## Official Resources\n- [Two Pointers Technique (GeeksforGeeks)](https://www.geeksforgeeks.org/two-pointers-technique/)\n\n---\n\n## The Two Pointers Technique\n\nTwo pointers is really an easy and effective technique which is typically used for searching pairs in a sorted array.\nGiven a sorted array, you place one pointer at the start (index 0) and another at the end (index N-1).\nDepending on whether the sum is less than or greater than the target, you shift the left pointer to the right or the right pointer to the left."
+          "time": "45:00",
+          "provider": "AlgoDocs",
+          "content": "## 📖 Reading 1 — What is the Two Pointer Technique?\n**Estimated Time:** 5 mins\n\nThe **Two Pointer Technique** is an algorithmic pattern where two indices move through a data structure to solve problems more efficiently than nested loops.\n\nInstead of checking every pair of elements using **O(n²)** time, two pointers often reduce the complexity to **O(n)**.\n\nExample:\n`arr = [1,2,3,4,5]`\n`L → 1`\n`← R 5`\n\n---\n\n## 📖 Reading 2 — Why Two Pointers?\n**Estimated Time:** 8 mins\n\nWithout Two Pointers: Nested Loops → O(n²)\nUsing Two Pointers: Single Traversal → O(n)\n\nAdvantages:\n- Faster execution\n- Less memory usage\n- Cleaner solutions\n\n---\n\n## 📖 Reading 3 — Opposite Direction Pointers\n**Estimated Time:** 8 mins\n\nOne pointer starts from the beginning, the other from the end.\n\nExample:\n`L → [1,2,3,4,5] ← R`\n\nApplications:\n- Two Sum (Sorted)\n- Container With Most Water\n- Valid Palindrome\n- Reverse Array\n\n---\n\n## 📖 Reading 4 — Same Direction (Fast & Slow)\n**Estimated Time:** 8 mins\n\nBoth pointers move forward.\n`Slow ↓`\n`Fast ↓`\n\nApplications:\n- Remove Duplicates\n- Move Zeroes\n- Linked List Cycle Detection\n\n---\n\n## 📖 Reading 5 — When Should You Use It?\n**Estimated Time:** 7 mins\n\nUse Two Pointers when:\n- Data is sorted\n- Looking for pairs\n- Reversing arrays\n- Palindrome checking\n- Sliding through data\n- Removing duplicates\n\n---\n\n## 📖 Reading 6 — Complexity\n**Estimated Time:** 5 mins\n\nMost Two Pointer problems:\nTime: O(n)\nSpace: O(1)\n\nHuge improvement over nested loops."
         },
         {
           "id": "03",
           "type": "questions",
           "title": "3️⃣ Practice Questions",
-          "time": "45:00",
-          "content": "## 🎯 Objective: Manual Pointer Traversal",
+          "time": "30:00",
+          "content": "## 🎯 Objective: Optimize array algorithms using two pointers.",
           "tasks": [
             {
-              "name": "🚀 Action Plan",
-              "content": "**Problem: Reverse Linked List (LeetCode 206)**\n\nGiven the `head` of a singly linked list, reverse the list, and return the reversed list.\n\n---\n\n### Setup Script\n```python\n# Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\nclass Solution:\n    def reverseList(self, head: Optional[ListNode]) -> Optional[ListNode]:\n        # Write your code here\n        pass\n```\n\n---\n\n### Example 1\n> **Input:** `head = [1,2,3,4,5]`\n> \n> **Output:** `[5,4,3,2,1]`\n\n### Constraints\n- The number of nodes in the list is the range `[0, 5000]`.\n- `-5000 <= Node.val <= 5000`"
+              "name": "Problem 1",
+              "content": "Find two numbers whose sum equals the target in a sorted array."
+            },
+            {
+              "name": "Problem 2",
+              "content": "Reverse an array using two pointers."
+            },
+            {
+              "name": "Problem 3",
+              "content": "Check whether a string is a palindrome."
+            },
+            {
+              "name": "Problem 4",
+              "content": "Move all zeroes to the end of an array."
+            },
+            {
+              "name": "Problem 5",
+              "content": "Remove duplicates from a sorted array."
             }
           ]
         },
@@ -164,35 +206,22 @@
           "type": "questions",
           "title": "4️⃣ Mini Challenge",
           "time": "20:00",
-          "content": "## 🚀 Scenario: DSA Mission\n\nYou are a Software Engineer tasked with solving a real-world problem using DSA Mission.\n\nReview the options below and make your engineering decision.",
-          "tasks": [
-            {
-              "name": "Option A",
-              "content": "Approach A details..."
-            },
-            {
-              "name": "Option B",
-              "content": "Approach B details..."
-            },
-            {
-              "name": "📝 Final Decision",
-              "content": "Which approach is better and why?"
-            }
-          ]
+          "content": "## Pair Finder\n\nGiven:\n`nums = [1,2,3,4,5,6]`\n`target = 7`\n\nOutput:\n```text\n1 + 6\n2 + 5\n3 + 4\n```\n\nRequirements:\nUse only the Two Pointer technique. No nested loops.\n\nReward: **+30 XP**",
+          "tasks": []
         },
         {
           "id": "05",
           "type": "project",
-          "title": "5️⃣ Code Assignment: DSA Mission Implementation ⭐",
+          "title": "5️⃣ Code Assignment: Two Pointer Algorithm Toolkit",
           "time": "45:00",
-          "content": "## Objective\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\nBuild a small program demonstrating DSA Mission.\n\n---\n\n### Requirements\n- ✅ Functionality works\n- ✅ Edge cases handled\n- ✅ Clean code structure\n\n---\n\n## 🎯 Submission Checklist\n- [ ] Program Runs\n- [ ] No Errors\n- [ ] Correct Output\n- [ ] Code Formatted"
+          "content": "## Two Pointer Algorithm Toolkit\n\nProject Structure:\n```text\ntwo-pointer-toolkit/\n├── main.py\n├── algorithms.py\n├── utils.py\n└── README.md\n```\n\nFeatures:\n- Pair Sum\n- Reverse Array\n- Palindrome Checker\n- Remove Duplicates\n- Move Zeroes\n\nRequirements:\n✅ Modular code\n✅ Functions\n✅ Complexity comments\n\nReward: **+120 XP**"
         },
         {
           "id": "06",
           "type": "ai_review",
           "title": "6️⃣ AI Review & Hints",
           "time": "10:00",
-          "content": "## 🤖 AI Review (Optional)\nInstead of giving the answer directly, ask your AI mentor for help.\n\nClick on one of the prompts below to get started in the IDE:\n\n> 💡 **Hint**\n> 🤖 **Explain My Mistake**\n> 🔍 **Review My Code**\n> ⚡ **Optimize My Code**\n\n*Note: The AI will only give hints to help you figure it out yourself.*"
+          "content": "Ask ChatGPT:\n`Explain the Two Pointer Technique using two people walking toward each other in a hallway.`\n\nPrompt 2:\n`Compare Two Pointers and Sliding Window with practical examples.`"
         },
         {
           "id": "07",
@@ -201,15 +230,34 @@
           "time": "15:00",
           "questions": [
             {
-              "q": "What is the primary purpose of DSA Mission?",
-              "options": [
-                "Option A",
-                "Option B",
-                "Option C",
-                "Option D"
-              ],
+              "q": "What is the biggest advantage of the Two Pointer technique?",
+              "options": ["Uses more memory", "Reduces time complexity", "Requires recursion", "Uses trees"],
+              "correctOption": 1,
+              "explanation": "It often reduces O(n²) time complexity to O(n)."
+            },
+            {
+              "q": "Which complexity is common for Two Pointer solutions?",
+              "options": ["O(n²)", "O(n)", "O(log n)", "O(n³)"],
+              "correctOption": 1,
+              "explanation": "We iterate through the array once or twice, making it O(n)."
+            },
+            {
+              "q": "When is the Two Pointer technique most useful?",
+              "options": ["Sorted arrays", "Random graphs", "Binary trees only", "Hash tables only"],
               "correctOption": 0,
-              "explanation": "Option A is the correct core concept."
+              "explanation": "Two pointers traversing in opposite directions rely heavily on array sorting."
+            },
+            {
+              "q": "Which problem commonly uses opposite-direction pointers?",
+              "options": ["Palindrome Check", "DFS", "BFS", "Heap Sort"],
+              "correctOption": 0,
+              "explanation": "Checking palindrome involves comparing front and back characters while moving inward."
+            },
+            {
+              "q": "Fast & Slow pointers are mainly used for?",
+              "options": ["Linked List Cycle Detection", "Binary Search", "Heap Construction", "Graph Coloring"],
+              "correctOption": 0,
+              "explanation": "Moving one pointer by 1 and another by 2 helps detect cycles."
             }
           ]
         },
@@ -218,21 +266,21 @@
           "type": "flashcard",
           "title": "8️⃣ Spaced Repetition (Flashcards)",
           "time": "05:00",
-          "content": "## 🧠 Concept Review\n\n> **Front:** Explain the core concept of DSA Mission.\n> \n> **Back:** It is the mechanism used to solve this specific class of problems.\n\n---\n\n> **Front:** What is the most common pitfall?\n> \n> **Back:** Forgetting to handle edge cases."
+          "content": "### Card 1\n**Front**: What is the Two Pointer Technique?\n**Back**: An algorithm where two indices traverse a data structure to reduce time complexity.\n\n### Card 2\n**Front**: Typical time complexity of Two Pointers?\n**Back**: O(n)\n\n### Card 3\n**Front**: When should Two Pointers be used?\n**Back**: Sorted arrays, palindrome checks, pair problems, duplicate removal.\n\n### Card 4\n**Front**: Opposite-direction pointers are useful for?\n**Back**: Pair Sum, Palindrome, Container With Most Water.\n\n### Card 5\n**Front**: Fast & Slow pointers are used for?\n**Back**: Cycle Detection, Middle Node, Remove Duplicates."
         },
         {
           "id": "09",
           "type": "ai_summary",
           "title": "9️⃣ AI Session Summary",
           "time": "02:00",
-          "content": "## 🤖 Your Daily Wrap-up\n\n### Today you learned:\n- ✅ Core concepts of DSA Mission\n- ✅ Implementation strategies\n- ✅ Best practices\n\n### Recommendation:\nReview the official documentation before tomorrow's lesson."
+          "content": "Today's Summary\n✓ Learned the Two Pointer Technique\n✓ Understood Left & Right Pointer Traversal\n✓ Learned Fast & Slow Pointer Pattern\n✓ Solved Pair Sum & Palindrome Problems\n✓ Built a Two Pointer Toolkit\n\nTomorrow\nSliding Window Technique & Variable Size Windows"
         },
         {
           "id": "10",
           "type": "reward",
           "title": "🔟 Mission Complete 🏆",
           "time": "01:00",
-          "content": "## 🎉 Congratulations!\n\nYou have successfully finished the DSA Mission Mission.\n\n### Rewards Earned:\n- **+40 XP**\n- 🔥 **Streak +1**\n- 📊 **Progress Updated**\n\n### Mission Complete ✔\nHead back to the dashboard to claim your XP!"
+          "content": "## 🎉 Mission Complete\n\n**+300 XP**\n🏅 **Two Pointer Master Badge**\n🔓 **Unlock Day 013 – Sliding Window Algorithms**"
         }
       ]
     },
@@ -246,12 +294,12 @@
           "id": "01",
           "type": "video",
           "title": "1️⃣ Watch Video",
-          "time": "45 min",
+          "time": "08:00",
           "videos": [
             {
-              "title": "SQL RIGHT JOIN Tutorial (Programming with Mosh)",
-              "concept": "Use RIGHT JOIN clause to fetch all the records of right table and matching records of left table.",
-              "youtubeId": "7S_tz1z_5vk"
+              "title": "SQL RIGHT JOIN Tutorial",
+              "concept": "Understanding how RIGHT JOIN keeps all records from the right table.",
+              "youtubeId": "7S_tz1z_5bA"
             }
           ]
         },
@@ -259,137 +307,32 @@
           "id": "02",
           "type": "doc",
           "title": "2️⃣ Official Documentation",
-          "time": "20:00",
-          "provider": "W3Schools",
-          "content": "## Official Resources\n- [SQL RIGHT JOIN (W3Schools)](https://www.w3schools.com/sql/sql_join_right.asp)\n\n---\n\n## The SQL RIGHT JOIN Keyword\n\nThe `RIGHT JOIN` keyword returns all records from the right table (table2), and the matched records from the left table (table1). The result is 0 records from the left side, if there is no match.\n\n```sql\nSELECT column_name(s)\nFROM table1\nRIGHT JOIN table2\nON table1.column_name = table2.column_name;\n```"
-        },
-        {
-          "id": "03",
-          "type": "questions",
-          "title": "3️⃣ Practice Questions",
-          "time": "20:00",
-          "content": "## 🎯 Objective: SQLBolt Lesson on JOIN Variations",
-          "tasks": [
-            {
-              "name": "🚀 Action Plan",
-              "content": "**Problem: RIGHT JOIN Operations**\n\nExtract data by running a `RIGHT JOIN` query to see how NULL values are populated for missing left-table data.\n\n---\n\n### Setup Script\n```sql\n-- Run this against your local Departments schema\nSELECT e.name, d.name AS department\nFROM Employees e\nRIGHT JOIN Departments d ON e.dept_id = d.id;\n```"
-            }
-          ]
-        },
-        {
-          "id": "04",
-          "type": "questions",
-          "title": "4️⃣ Mini Challenge",
-          "time": "20:00",
-          "content": "## 🚀 Scenario: SQL Mission\n\nYou are a Software Engineer tasked with solving a real-world problem using SQL Mission.\n\nReview the options below and make your engineering decision.",
-          "tasks": [
-            {
-              "name": "Option A",
-              "content": "Approach A details..."
-            },
-            {
-              "name": "Option B",
-              "content": "Approach B details..."
-            },
-            {
-              "name": "📝 Final Decision",
-              "content": "Which approach is better and why?"
-            }
-          ]
-        },
-        {
-          "id": "05",
-          "type": "project",
-          "title": "5️⃣ Code Assignment: SQL Mission Implementation ⭐",
           "time": "45:00",
-          "content": "## Objective\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\nBuild a small program demonstrating SQL Mission.\n\n---\n\n### Requirements\n- ✅ Functionality works\n- ✅ Edge cases handled\n- ✅ Clean code structure\n\n---\n\n## 🎯 Submission Checklist\n- [ ] Program Runs\n- [ ] No Errors\n- [ ] Correct Output\n- [ ] Code Formatted"
-        },
-        {
-          "id": "06",
-          "type": "ai_review",
-          "title": "6️⃣ AI Review & Hints",
-          "time": "10:00",
-          "content": "## 🤖 AI Review (Optional)\nInstead of giving the answer directly, ask your AI mentor for help.\n\nClick on one of the prompts below to get started in the IDE:\n\n> 💡 **Hint**\n> 🤖 **Explain My Mistake**\n> 🔍 **Review My Code**\n> ⚡ **Optimize My Code**\n\n*Note: The AI will only give hints to help you figure it out yourself.*"
-        },
-        {
-          "id": "07",
-          "type": "quiz",
-          "title": "7️⃣ Knowledge Check Quiz",
-          "time": "15:00",
-          "questions": [
-            {
-              "q": "What is the primary purpose of SQL Mission?",
-              "options": [
-                "Option A",
-                "Option B",
-                "Option C",
-                "Option D"
-              ],
-              "correctOption": 0,
-              "explanation": "Option A is the correct core concept."
-            }
-          ]
-        },
-        {
-          "id": "08",
-          "type": "flashcard",
-          "title": "8️⃣ Spaced Repetition (Flashcards)",
-          "time": "05:00",
-          "content": "## 🧠 Concept Review\n\n> **Front:** Explain the core concept of SQL Mission.\n> \n> **Back:** It is the mechanism used to solve this specific class of problems.\n\n---\n\n> **Front:** What is the most common pitfall?\n> \n> **Back:** Forgetting to handle edge cases."
-        },
-        {
-          "id": "09",
-          "type": "ai_summary",
-          "title": "9️⃣ AI Session Summary",
-          "time": "02:00",
-          "content": "## 🤖 Your Daily Wrap-up\n\n### Today you learned:\n- ✅ Core concepts of SQL Mission\n- ✅ Implementation strategies\n- ✅ Best practices\n\n### Recommendation:\nReview the official documentation before tomorrow's lesson."
-        },
-        {
-          "id": "10",
-          "type": "reward",
-          "title": "🔟 Mission Complete 🏆",
-          "time": "01:00",
-          "content": "## 🎉 Congratulations!\n\nYou have successfully finished the SQL Mission Mission.\n\n### Rewards Earned:\n- **+40 XP**\n- 🔥 **Streak +1**\n- 📊 **Progress Updated**\n\n### Mission Complete ✔\nHead back to the dashboard to claim your XP!"
-        }
-      ]
-    },
-    {
-      "id": "git_ai_mission",
-      "title": "Linux, Git & AI",
-      "subtitle": "SSH Basics, Git Tags & AI Code Gen",
-      "icon": "ai",
-      "tasks": [
-        {
-          "id": "01",
-          "type": "video",
-          "title": "1️⃣ Watch Video",
-          "time": "1.5 hr",
-          "videos": [
-            {
-              "title": "SSH Key Generation & Remote Connection Tutorial (NetworkChuck)",
-              "concept": "Connecting remote servers with Secure Shell (ssh) basics, using git tag for release tagging in Git, and generating clean code with AI.",
-              "youtubeId": "gLDZu5Q9LGs"
-            }
-          ]
-        },
-        {
-          "id": "02",
-          "type": "doc",
-          "title": "2️⃣ Official Documentation",
-          "time": "20:00",
-          "provider": "Git-SCM",
-          "content": "## Official Resources\n- [Git Basics - Tagging (Git-SCM)](https://git-scm.com/book/en/v2/Git-Basics-Tagging)\n\n---\n\n## Tagging in Git\n\nLike most VCSs, Git has the ability to tag specific points in a repository's history as being important. Typically, people use this functionality to mark release points (v1.0, v2.0 and so on).\n\n```bash\n# Creating an annotated tag\ngit tag -a v1.4 -m \"my version 1.4\"\n```"
+          "provider": "PostgreSQL",
+          "content": "## 📖 Reading 1 — What is RIGHT JOIN?\n**Estimated Time:** 5 mins\n\nA **RIGHT JOIN** returns **all rows from the right table** and the matching rows from the left table.\nIf no matching row exists in the left table, SQL returns **NULL** for the left table's columns.\n\nExample:\n```sql\nSELECT *\nFROM customers\nRIGHT JOIN orders\nON customers.customer_id = orders.customer_id;\n```\n\n---\n\n## 📖 Reading 2 — LEFT vs RIGHT JOIN\n**Estimated Time:** 8 mins\n\nLEFT JOIN: Keep every row from LEFT table\nRIGHT JOIN: Keep every row from RIGHT table\n\n---\n\n## 📖 Reading 3 — Understanding NULL Values\n**Estimated Time:** 8 mins\n\nWhenever SQL cannot find a matching row, it inserts **NULL**. NULL indicates **missing data**, not zero or an empty string.\n\n---\n\n## 📖 Reading 4 — Syntax\n**Estimated Time:** 7 mins\n\n```sql\nSELECT columns\nFROM table1\nRIGHT JOIN table2\nON table1.id = table2.id;\n```\nAlways remember:\n* `ON` defines the matching condition.\n* RIGHT table rows are always preserved.\n\n---\n\n## 📖 Reading 5 — Real-World Example\n**Estimated Time:** 8 mins\n\n```sql\nSELECT *\nFROM employees\nRIGHT JOIN departments\nON employees.id = departments.employee_id;\n```\nThis helps identify departments linked to missing or deleted employees.\n\n---\n\n## 📖 Reading 6 — RIGHT JOIN vs INNER JOIN\n**Estimated Time:** 7 mins\n\nINNER JOIN: Only Matching Records\nRIGHT JOIN: All Right Table Records + Matching Left Records"
         },
         {
           "id": "03",
           "type": "questions",
           "title": "3️⃣ Practice Questions",
           "time": "30:00",
-          "content": "## 🎯 Objective: SSH Key Gen & Git Tagging",
+          "content": "## 🎯 Objective: Understand how to join tables while preserving right table data.",
           "tasks": [
             {
-              "name": "🚀 Action Plan",
-              "content": "**Problem: SSH Keys & Git Tagging**\n\nSet up secure SSH authentication and semantic version tags.\n\n---\n\n### Tasks\n1. Run `ssh-keygen -t ed25519 -C \"your_email@example.com\"` to generate a new SSH key pair.\n2. Create a semantic version tag in your Git repo by running `git tag v1.0.0`.\n3. Push the tag to your remote repo using `git push origin v1.0.0`."
+              "name": "Problem 1",
+              "content": "Write a RIGHT JOIN between Customers and Orders."
+            },
+            {
+              "name": "Problem 2",
+              "content": "Explain the difference between LEFT JOIN and RIGHT JOIN."
+            },
+            {
+              "name": "Problem 3",
+              "content": "What happens when no matching row exists?"
+            },
+            {
+              "name": "Problem 4",
+              "content": "Write a query that lists all departments even if they have no matching employee."
             }
           ]
         },
@@ -398,35 +341,22 @@
           "type": "questions",
           "title": "4️⃣ Mini Challenge",
           "time": "20:00",
-          "content": "## 🚀 Scenario: Linux, Git & AI\n\nYou are a Software Engineer tasked with solving a real-world problem using Linux, Git & AI.\n\nReview the options below and make your engineering decision.",
-          "tasks": [
-            {
-              "name": "Option A",
-              "content": "Approach A details..."
-            },
-            {
-              "name": "Option B",
-              "content": "Approach B details..."
-            },
-            {
-              "name": "📝 Final Decision",
-              "content": "Which approach is better and why?"
-            }
-          ]
+          "content": "## University Database\n\nTables: Students, Courses\n\nWrite a RIGHT JOIN that displays **every course**, including those with **no enrolled students**.\n\nReward: **+30 XP**",
+          "tasks": []
         },
         {
           "id": "05",
           "type": "project",
-          "title": "5️⃣ Code Assignment: Linux, Git & AI Implementation ⭐",
+          "title": "5️⃣ Code Assignment: Company Reporting Database",
           "time": "45:00",
-          "content": "## Objective\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\nBuild a small program demonstrating Linux, Git & AI.\n\n---\n\n### Requirements\n- ✅ Functionality works\n- ✅ Edge cases handled\n- ✅ Clean code structure\n\n---\n\n## 🎯 Submission Checklist\n- [ ] Program Runs\n- [ ] No Errors\n- [ ] Correct Output\n- [ ] Code Formatted"
+          "content": "## Company Reporting Database\n\nProject Structure:\n```text\ncompany-right-join/\n├── schema.sql\n├── queries.sql\n└── sample_data.sql\n```\n\nTasks:\n- RIGHT JOIN Employees & Departments\n- RIGHT JOIN Projects & Employees\n- Find unmatched records\n\nRequirements:\n✅ Use RIGHT JOIN\n✅ Include aliases\n✅ Handle NULL values\n\nReward: **+120 XP**"
         },
         {
           "id": "06",
           "type": "ai_review",
           "title": "6️⃣ AI Review & Hints",
           "time": "10:00",
-          "content": "## 🤖 AI Review (Optional)\nInstead of giving the answer directly, ask your AI mentor for help.\n\nClick on one of the prompts below to get started in the IDE:\n\n> 💡 **Hint**\n> 🤖 **Explain My Mistake**\n> 🔍 **Review My Code**\n> ⚡ **Optimize My Code**\n\n*Note: The AI will only give hints to help you figure it out yourself.*"
+          "content": "Ask ChatGPT:\n`Explain RIGHT JOIN using a classroom attendance analogy.`\n\nPrompt 2:\n`Compare INNER JOIN, LEFT JOIN and RIGHT JOIN using diagrams.`"
         },
         {
           "id": "07",
@@ -435,15 +365,34 @@
           "time": "15:00",
           "questions": [
             {
-              "q": "What is the primary purpose of Linux, Git & AI?",
-              "options": [
-                "Option A",
-                "Option B",
-                "Option C",
-                "Option D"
-              ],
+              "q": "RIGHT JOIN returns all rows from which table?",
+              "options": ["Left Table", "Right Table", "Both Tables", "Neither Table"],
+              "correctOption": 1,
+              "explanation": "It guarantees that all records from the second (right) table will be returned."
+            },
+            {
+              "q": "If there is no matching row in the left table, SQL returns?",
+              "options": ["0", "Empty String", "NULL", "False"],
+              "correctOption": 2,
+              "explanation": "Unmatched data is filled with NULL."
+            },
+            {
+              "q": "Which clause defines the matching condition?",
+              "options": ["GROUP BY", "WHERE", "ON", "ORDER BY"],
+              "correctOption": 2,
+              "explanation": "The ON clause is used to declare how the tables are related."
+            },
+            {
+              "q": "Which JOIN returns only matching rows?",
+              "options": ["RIGHT JOIN", "LEFT JOIN", "INNER JOIN", "FULL JOIN"],
+              "correctOption": 2,
+              "explanation": "INNER JOIN filters out rows that don't match."
+            },
+            {
+              "q": "RIGHT JOIN is commonly used when?",
+              "options": ["Every row from the right table must appear", "Sorting data", "Creating indexes", "Deleting duplicates"],
               "correctOption": 0,
-              "explanation": "Option A is the correct core concept."
+              "explanation": "Use RIGHT JOIN when the right table is your primary reference."
             }
           ]
         },
@@ -452,43 +401,175 @@
           "type": "flashcard",
           "title": "8️⃣ Spaced Repetition (Flashcards)",
           "time": "05:00",
-          "content": "## 🧠 Concept Review\n\n> **Front:** Explain the core concept of Linux, Git & AI.\n> \n> **Back:** It is the mechanism used to solve this specific class of problems.\n\n---\n\n> **Front:** What is the most common pitfall?\n> \n> **Back:** Forgetting to handle edge cases."
+          "content": "### Card 1\n**Front**: What does RIGHT JOIN return?\n**Back**: All rows from the right table and matching rows from the left table.\n\n### Card 2\n**Front**: What value is returned when no match exists?\n**Back**: NULL\n\n### Card 3\n**Front**: Which clause specifies the join condition?\n**Back**: ON\n\n### Card 4\n**Front**: Difference between LEFT JOIN and RIGHT JOIN?\n**Back**: LEFT JOIN keeps all rows from the left table. RIGHT JOIN keeps all rows from the right table.\n\n### Card 5\n**Front**: When should RIGHT JOIN be used?\n**Back**: When every record from the right table must appear, even without a matching left-table record."
         },
         {
           "id": "09",
           "type": "ai_summary",
           "title": "9️⃣ AI Session Summary",
           "time": "02:00",
-          "content": "## 🤖 Your Daily Wrap-up\n\n### Today you learned:\n- ✅ Core concepts of Linux, Git & AI\n- ✅ Implementation strategies\n- ✅ Best practices\n\n### Recommendation:\nReview the official documentation before tomorrow's lesson."
+          "content": "Today's Summary\n✓ Learned RIGHT JOIN\n✓ Compared LEFT, RIGHT and INNER JOIN\n✓ Understood NULL handling\n✓ Wrote RIGHT JOIN queries\n✓ Built reporting queries using multiple tables\n\nTomorrow\nFULL OUTER JOIN, SELF JOIN & Advanced SQL Reporting"
         },
         {
           "id": "10",
           "type": "reward",
           "title": "🔟 Mission Complete 🏆",
           "time": "01:00",
-          "content": "## 🎉 Congratulations!\n\nYou have successfully finished the Linux, Git & AI Mission.\n\n### Rewards Earned:\n- **+40 XP**\n- 🔥 **Streak +1**\n- 📊 **Progress Updated**\n\n### Mission Complete ✔\nHead back to the dashboard to claim your XP!"
+          "content": "## 🎉 Mission Complete\n\n**+300 XP**\n🏅 **SQL JOIN Explorer Badge**\n🔓 **Unlock Day 013 – FULL OUTER JOIN, SELF JOIN & Advanced SQL Queries**"
         }
       ]
     },
     {
-      "id": "project_mission",
+      "id": "linux_mission",
+      "title": "Linux, Git & AI",
+      "subtitle": "SSH & Remote Access",
+      "icon": "git",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "1️⃣ Watch Video",
+          "time": "20:00",
+          "videos": [
+            {
+              "title": "SSH Key Generation & Remote Connection",
+              "concept": "How to generate SSH keys, setup passwordless authentication, and secure your remote connections.",
+              "youtubeId": "2QXkrLVsRmk"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "2️⃣ Official Documentation",
+          "time": "30:00",
+          "provider": "OpenSSH Manual",
+          "content": "## 📖 Reading 1 — What is SSH?\n**SSH (Secure Shell)** is a secure network protocol used to remotely access and manage another computer over an encrypted connection.\n\nExample:\n`ssh user@192.168.1.10`\n\n---\n\n## 📖 Reading 2 — Public Key & Private Key\nSSH uses **public-key cryptography**.\n- **Private Key (`id_rsa` / `id_ed25519`)** → Never share it.\n- **Public Key (`id_rsa.pub`)** → Upload to servers or GitHub.\n\n---\n\n## 📖 Reading 3 — Generating SSH Keys\nGenerate a new SSH key pair:\n```bash\nssh-keygen -t ed25519 -C \"your_email@example.com\"\n```\nKeys are usually stored in `~/.ssh/`.\n\n---\n\n## 📖 Reading 4 — Passwordless Login\nCopy your public key to the server:\n```bash\nssh-copy-id username@server-ip\n```\nNow you can log in without entering a password.\n\n---\n\n## 📖 Reading 5 — SSH Config File\nInstead of typing long commands every time, create `~/.ssh/config`.\n\nExample:\n```text\nHost myserver\n    HostName 192.168.1.50\n    User ubuntu\n    IdentityFile ~/.ssh/id_ed25519\n```\nConnect using: `ssh myserver`\n\n---\n\n## 📖 Reading 6 — Security Best Practices\nAlways:\n- Never share your private key.\n- Use Ed25519 keys when possible.\n- Set a passphrase for extra security.\n- Disable password login on production servers.\n- Restrict root login."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "3️⃣ Practice Questions",
+          "time": "30:00",
+          "content": "## 🎯 Objective: Securely access and manage remote Linux servers using SSH.",
+          "tasks": [
+            {
+              "name": "Problem 1",
+              "content": "Generate a new Ed25519 SSH key."
+            },
+            {
+              "name": "Problem 2",
+              "content": "Connect to a Linux server using SSH."
+            },
+            {
+              "name": "Problem 3",
+              "content": "Explain the difference between a public key and a private key."
+            },
+            {
+              "name": "Problem 4",
+              "content": "Create an SSH config file for a server named `production`."
+            },
+            {
+              "name": "Problem 5",
+              "content": "Set up passwordless authentication."
+            }
+          ]
+        },
+        {
+          "id": "04",
+          "type": "questions",
+          "title": "4️⃣ Mini Challenge",
+          "time": "20:00",
+          "content": "## Remote Server Connection Setup\n\nRequirements:\n- Generate SSH keys.\n- Add the public key to a remote server.\n- Configure `~/.ssh/config`.\n- Connect using a short alias.\n\nReward: **+30 XP**",
+          "tasks": []
+        },
+        {
+          "id": "05",
+          "type": "project",
+          "title": "5️⃣ Code Assignment: SSH Server Manager",
+          "time": "45:00",
+          "content": "## SSH Server Manager\n\nProject Structure:\n```text\nssh-manager/\n├── servers.json\n├── main.py\n├── ssh_utils.py\n└── README.md\n```\n\nFeatures:\n- Add Server\n- List Servers\n- Generate SSH Config\n- Store Connection Details\n\nReward: **+120 XP**"
+        },
+        {
+          "id": "06",
+          "type": "ai_review",
+          "title": "6️⃣ AI Review & Hints",
+          "time": "10:00",
+          "content": "Ask ChatGPT:\n`Explain SSH using the analogy of a secure house key and lock.`\n\nPrompt 2:\n`Explain how SSH public-key authentication works step by step.`"
+        },
+        {
+          "id": "07",
+          "type": "quiz",
+          "title": "7️⃣ Knowledge Check Quiz",
+          "time": "15:00",
+          "questions": [
+            {
+              "q": "Which command generates a modern SSH key?",
+              "options": ["ssh", "ssh-keygen -t ed25519", "scp", "git init"],
+              "correctOption": 1,
+              "explanation": "ed25519 is the modern and highly secure curve used for SSH."
+            },
+            {
+              "q": "Which key should never be shared?",
+              "options": ["Public Key", "Private Key", "Host Key", "Config File"],
+              "correctOption": 1,
+              "explanation": "Your private key proves your identity. Keep it secret."
+            },
+            {
+              "q": "Where is the public key stored by default?",
+              "options": ["id_ed25519.pub", "authorized_keys", "config", "known_hosts"],
+              "correctOption": 0,
+              "explanation": "The .pub extension denotes the public key."
+            },
+            {
+              "q": "Which file stores host aliases?",
+              "options": [".bashrc", ".gitconfig", "~/.ssh/config", "hosts"],
+              "correctOption": 2,
+              "explanation": "The SSH config file allows creating aliases like 'ssh myserver'."
+            },
+            {
+              "q": "What is the purpose of ssh-copy-id?",
+              "options": ["Create a key", "Delete a key", "Copy the public key to a remote server", "Restart SSH"],
+              "correctOption": 2,
+              "explanation": "It securely appends your public key to the remote server's authorized_keys file."
+            }
+          ]
+        },
+        {
+          "id": "08",
+          "type": "flashcard",
+          "title": "8️⃣ Spaced Repetition (Flashcards)",
+          "time": "05:00",
+          "content": "### Card 1\n**Front**: What does SSH stand for?\n**Back**: Secure Shell\n\n### Card 2\n**Front**: Which command generates an Ed25519 SSH key?\n**Back**: `ssh-keygen -t ed25519`\n\n### Card 3\n**Front**: Which key should remain secret?\n**Back**: Private Key\n\n### Card 4\n**Front**: Where are SSH keys usually stored?\n**Back**: `~/.ssh/`\n\n### Card 5\n**Front**: Which command copies the public key to a remote server?\n**Back**: `ssh-copy-id username@server-ip`"
+        },
+        {
+          "id": "09",
+          "type": "ai_summary",
+          "title": "9️⃣ AI Session Summary",
+          "time": "02:00",
+          "content": "Today's Summary\n✓ Learned SSH fundamentals\n✓ Generated SSH key pairs\n✓ Connected to remote Linux servers\n✓ Configured passwordless login\n✓ Built an SSH Server Manager\n\nTomorrow\nGitHub SSH Authentication, SCP & Secure File Transfer"
+        },
+        {
+          "id": "10",
+          "type": "reward",
+          "title": "🔟 Mission Complete 🏆",
+          "time": "01:00",
+          "content": "## 🎉 Mission Complete\n\n**+300 XP**\n🏅 **SSH & Remote Access Badge**\n🔓 **Unlock Day 013 – GitHub SSH Authentication & Secure File Transfer**"
+        }
+      ]
+    },
+    {
+      "id": "core_project_mission",
       "title": "Core Project",
-      "subtitle": "JSON Config Manager & AI Code Generator",
+      "subtitle": "JSON Knowledge Vault",
       "icon": "project",
       "tasks": [
         {
           "id": "01",
-          "type": "doc",
-          "title": "1️⃣ Project Brief",
-          "time": "2 hr",
-          "content": "## 🎒 Project: JSON Config Manager & AI Code Generator CLI\n\n### 📋 Requirements\n1. Create a configuration management tool using Python file handling and `json` module that reads/writes app settings into `config.json`.\n2. Efficiently process/validate configuration keys or settings list (array/list with any sorted constraints) using **Two-pointer algorithm**.\n3. Prompt do to AI API: *\"Generate a robust Python function that validates JSON configuration schemas.\"*\n4. Integrate the code generated by AI into your project and commit it with Git tag (`git add .`, `git commit -m \"Day 012: JSON Config Manager completed\"`, `git tag v0.1.2`).",
-          "projectName": "Config Manager CLI Project"
-        },
-        {
-          "id": "02",
-          "type": "workspace",
-          "title": "2️⃣ Workspace",
-          "time": "2 hr"
+          "type": "project",
+          "title": "🚀 Core Project — Personal Knowledge Vault (JSON)",
+          "time": "120:00",
+          "content": "## 🎯 Objective\nBuild a **Personal Knowledge Vault** where users can store, organize, search, edit, and manage notes using **JSON** as the database.\n\nThis project reinforces:\n- Python JSON Module (`json.load()`, `json.dump()`)\n- File Handling\n- Modular Programming & Architecture\n- Building a robust CLI Interface\n\n---\n\n## 🛠 Features\n1. **Add Note**: Automatically save note object in JSON array.\n2. **View All Notes**\n3. **Search Notes** (by keyword or category)\n4. **Edit Notes**\n5. **Delete Notes**\n6. **Category Filter**\n7. **Export Notes** (TXT/JSON)\n8. **Statistics Dashboard**\n\n---\n\n## 📁 Workspace Structure\n```text\nknowledge-vault/\n├── main.py\n├── vault.py\n├── storage.py\n├── search.py\n├── export.py\n├── utils.py\n├── notes.json\n└── backup/\n```\n\n---\n\n### 🏆 Completion Reward\n* **+500 XP**\n* 🏅 **JSON Data Architect Badge**\n* 🔓 **Unlock Day 013 Core Project – Advanced CSV & Data Automation Toolkit**"
         }
       ]
     }

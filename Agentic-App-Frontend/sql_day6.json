@@ -1,0 +1,171 @@
+{
+  "id": "sql_mission",
+  "title": "SQL Mission",
+  "subtitle": "Database Indexes",
+  "icon": "database",
+  "tasks": [
+    {
+      "id": "01",
+      "type": "video",
+      "title": "1\ufe0f\u20e3 Watch Video",
+      "time": "45 min",
+      "videos": [
+        {
+          "title": "SQL Indexes (Socratica)",
+          "concept": "Learn how database indexes dramatically improve SELECT query performance using B-Tree data structures.",
+          "youtubeId": "fsG1XaZEa78"
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "type": "doc",
+      "title": "2\ufe0f\u20e3 Official Documentation",
+      "time": "27:00",
+      "provider": "PostgreSQL Docs",
+      "content": "## Official Resources\n- [PostgreSQL Indexes Documentation](https://www.postgresql.org/docs/current/indexes.html)\n- [W3Schools SQL CREATE INDEX](https://www.w3schools.com/sql/sql_create_index.asp)\n\n---\n\n# \ud83d\udcd6 Reading 1 \u2014 What is an Index?\n\n**Estimated Time:** 5 mins\n\nA **Database Index** is a special data structure that helps the database find rows much faster without scanning the entire table.\nThink of an index like the index page at the end of a book. Instead of reading every page, you jump directly to the required topic.\n\n### Without Index:\n`Search StudentID = 9500` \u2192 Scan Row 1 \u2192 Scan Row 2 \u2192 ... \u2192 Scan Row 9500\n\n### With Index:\n`Search StudentID = 9500` \u2192 Index Lookup \u2192 Directly Reach Row 9500\n\n---\n\n# \ud83d\udcd6 Reading 2 \u2014 Why Use Indexes?\n\n**Estimated Time:** 5 mins\n\nIndexes are useful when queries frequently search, filter, or sort data.\nCommon operations that benefit from indexes:\n- `WHERE`\n- `ORDER BY`\n- `JOIN`\n- `PRIMARY KEY` lookups\n- `UNIQUE` columns\n\n---\n\n# \ud83d\udcd6 Reading 3 \u2014 Creating & Dropping Indexes\n\n**Estimated Time:** 5 mins\n\n```sql\n-- Create Index on single column\nCREATE INDEX idx_student_name ON students(name);\n\n-- Create Composite Index on multiple columns\nCREATE INDEX idx_course_name ON students(course_id, name);\n\n-- Remove an Index\nDROP INDEX idx_student_name;\n```\n\n---\n\n# \ud83d\udcd6 Reading 4 \u2014 Advantages & Disadvantages\n\n### Advantages:\n- \u2705 Faster searching & filtering (`WHERE`)\n- \u2705 Faster `JOIN` operations\n- \u2705 Better sorting performance (`ORDER BY`)\n\n### Disadvantages:\n- \u274c Extra storage required\n- \u274c `INSERT`, `UPDATE`, `DELETE` operations become slightly slower\n\nIndexes speed up reading but slightly slow down writing.\n\n---\n\n# \ud83d\udcd6 Reading 5 \u2014 Real World Examples\n\n- **Instagram:** Search Username \u2192 Indexed `Username`\n- **Amazon:** Search Product ID \u2192 Indexed `ProductID`\n- **Hospital:** Search Patient ID \u2192 Indexed `PatientID`\n- **Bank:** Search Account Number \u2192 Indexed `AccountNumber`"
+    },
+    {
+      "id": "03",
+      "type": "questions",
+      "title": "3\ufe0f\u20e3 Practice Questions",
+      "time": "20:00",
+      "content": "## \ud83d\udcbb Practice Questions \u2014 Database Index Optimization",
+      "tasks": [
+        {
+          "name": "Problem 1: Query Benefit Analysis",
+          "content": "Which query benefits the most from an index?\n```sql\nSELECT * FROM students WHERE student_id = 105;\n```"
+        },
+        {
+          "name": "Problem 2: Create Email Index",
+          "content": "Write SQL to create an index on the `email` column of `users` table.\n```sql\nCREATE INDEX idx_user_email ON users(email);\n```"
+        },
+        {
+          "name": "Problem 3: Drop Index Syntax",
+          "content": "Write SQL to remove the index named `idx_email`.\n```sql\nDROP INDEX idx_email;\n```"
+        },
+        {
+          "name": "Problem 4: Accelerated Operations",
+          "content": "Name three SQL clauses that become faster using indexes.\n**Answer:** `WHERE`, `JOIN`, `ORDER BY`."
+        },
+        {
+          "name": "Problem 5: Index Drawback",
+          "content": "Why shouldn't every column have an index?\n**Answer:** Indexes consume extra disk space and slow down write operations (`INSERT`, `UPDATE`, `DELETE`)."
+        },
+        {
+          "name": "Problem 6: Query Performance Predictor",
+          "content": "Predict which query is faster:\n`SELECT * FROM students WHERE student_id = 500;`\nTable A (No Index) vs Table B (Indexed `student_id`).\n**Answer:** Table B with index is significantly faster (`O(log N)` B-Tree search vs `O(N)` full table scan)."
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "type": "questions",
+      "title": "4\ufe0f\u20e3 Mini Challenge",
+      "time": "20:00",
+      "content": "## \ud83c\udfaf Database Performance Optimizer\n\nA `users` table contains **1,000,000 records**. Decide which columns should be indexed:\n- `user_id` (PRIMARY KEY - Auto-indexed)\n- `email` \u2705 (Frequent login lookup)\n- `username` \u2705 (Frequent search lookup)\n- `password` \u274c (Never searched directly)\n- `created_at` \u274c/\u2705 (Only if sorting by date)\n- `phone_number` \u2705 (Unique lookup)",
+      "tasks": [
+        {
+          "name": "Optimization Report",
+          "content": "```sql\n-- Indexing high selectivity & frequently searched columns\nCREATE UNIQUE INDEX idx_users_email ON users(email);\nCREATE UNIQUE INDEX idx_users_username ON users(username);\nCREATE INDEX idx_users_phone ON users(phone_number);\n```"
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "type": "project",
+      "title": "5\ufe0f\u20e3 Code Assignment: Student Database Optimization \u2b50",
+      "time": "45:00",
+      "content": "## \ud83d\ude80 Student Database Optimization (`database_indexes.sql`)\n\n### Tasks Required:\n1. Create `students` table\n2. Insert sample records\n3. Create Index on `student_id`\n4. Create Index on `email`\n5. Search student using `WHERE`\n6. Compare indexed vs non-indexed query\n7. Remove an index using `DROP INDEX`\n8. Display optimized schema\n\n### Requirements:\n- \u2705 Use `CREATE INDEX`\n- \u2705 Use `DROP INDEX`\n- \u2705 Use `WHERE` queries\n- \u2705 Comment each optimization"
+    },
+    {
+      "id": "06",
+      "type": "ai_review",
+      "title": "6\ufe0f\u20e3 AI Review & Hints",
+      "time": "10:00",
+      "content": "## \ud83e\udd16 AI Review & Hints\n\nClick on one of the prompts below to get started in the IDE:\n\n> \ud83d\udca1 **Prompt 1:** \"Explain SQL indexes using a book index analogy.\"\n> \ud83e\udd16 **Prompt 2:** \"Difference between Primary Key and Index with examples.\"\n> \ud83d\udd0d **Prompt 3:** \"Generate five beginner SQL Index interview questions.\"\n> \u26a1 **Challenge Prompt:** \"Create one SQL performance optimization problem without giving the solution.\""
+    },
+    {
+      "id": "07",
+      "type": "quiz",
+      "title": "7\ufe0f\u20e3 Knowledge Check Quiz",
+      "time": "15:00",
+      "questions": [
+        {
+          "q": "What is the main purpose of an index?",
+          "options": [
+            "Store Data",
+            "Speed Up Searches",
+            "Delete Records",
+            "Create Tables"
+          ],
+          "correctOption": 1,
+          "explanation": "Indexes speed up data retrieval by avoiding full table scans."
+        },
+        {
+          "q": "Which SQL command creates an index?",
+          "options": [
+            "CREATE TABLE",
+            "CREATE INDEX",
+            "ALTER TABLE",
+            "INSERT"
+          ],
+          "correctOption": 1,
+          "explanation": "`CREATE INDEX` is the standard SQL DDL command."
+        },
+        {
+          "q": "Which operation becomes slightly slower because of indexes?",
+          "options": [
+            "SELECT",
+            "INSERT",
+            "WHERE",
+            "JOIN"
+          ],
+          "correctOption": 1,
+          "explanation": "Every `INSERT` requires updating both the main table and the B-Tree index."
+        },
+        {
+          "q": "Which SQL clause benefits greatly from indexes?",
+          "options": [
+            "WHERE",
+            "VALUES",
+            "INTO",
+            "AS"
+          ],
+          "correctOption": 0,
+          "explanation": "`WHERE` clauses use indexes to instantly filter matching rows."
+        },
+        {
+          "q": "Should every database column have an index?",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "correctOption": 1,
+          "explanation": "No, indexing every column wastes storage and severely degrades write performance."
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "type": "flashcard",
+      "title": "8\ufe0f\u20e3 Spaced Repetition (Flashcards)",
+      "time": "05:00",
+      "content": "## \ud83e\udde0 Spaced Repetition Flashcards\n\n> **Front:** What is a database index?\n> **Back:** A data structure that helps the database locate rows much faster.\n\n---\n\n> **Front:** Which command creates an index?\n> **Back:** `CREATE INDEX`\n\n---\n\n> **Front:** Which command removes an index?\n> **Back:** `DROP INDEX`\n\n---\n\n> **Front:** Main benefit of indexes?\n> **Back:** Faster `SELECT`, `WHERE`, `JOIN` and `ORDER BY` queries.\n\n---\n\n> **Front:** Main drawback of indexes?\n> **Back:** They consume extra storage and make `INSERT`, `UPDATE` and `DELETE` operations slightly slower."
+    },
+    {
+      "id": "09",
+      "type": "ai_summary",
+      "title": "9\ufe0f\u20e3 AI Session Summary",
+      "time": "02:00",
+      "content": "## \ud83e\udd16 Today's Summary\n\n- \u2705 Learned Database Indexes\n- \u2705 Created & Dropped Indexes\n- \u2705 Understood query optimization\n- \u2705 Built Student Database Optimization project\n\n### Weak Areas to Watch:\n- Composite Indexes\n- Query Execution Plans (`EXPLAIN`)\n\n### Tomorrow:\nWeekly SQL Revision & Assessment"
+    },
+    {
+      "id": "10",
+      "type": "reward",
+      "title": "\ud83d\udd1f Mission Complete \ud83c\udfc6",
+      "time": "01:00",
+      "content": "## \ud83c\udf89 Mission Complete!\n\n### Mission Stats:\n- \u2713 Watch Video\n- \u2713 Official Documentation\n- \u2713 Practice Questions\n- \u2713 Mini Challenge\n- \u2713 Code Assignment\n- \u2713 AI Review\n- \u2713 Quiz\n- \u2713 Flashcards\n- \u2713 AI Summary\n\n### \ud83c\udf81 Rewards:\n- **+300 XP**\n- **Database Indexes Mastered**\n- \ud83d\udd13 **Unlock Day 007 \u2013 Weekly SQL Revision & Assessment**"
+    }
+  ]
+}

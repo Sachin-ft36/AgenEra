@@ -1,515 +1,724 @@
 {
   "id": "Day-008",
-  "title": "Day 008: Scope, Hash Maps, GROUP BY & Curl",
+  "title": "Day 008: Intermediate Fundamentals",
   "missions": [
     {
       "id": "python_mission",
       "title": "Python Foundation",
-      "subtitle": "Scope, *args, **kwargs",
+      "subtitle": "Variable Scope (LEGB Rule)",
       "icon": "python",
       "tasks": [
         {
           "id": "01",
           "type": "video",
-          "title": "1️⃣ Watch Video",
-          "time": "1.5 hr",
+          "title": "1\ufe0f\u20e3 Watch Video",
+          "time": "30:00",
           "videos": [
             {
-              "title": "Python Tutorial: Variable Scope - Understanding LEGB (Corey Schafer)",
-              "concept": "Support for Local, Enclosing, Global, and Built-in (LEGB) scope rules, as well as passing variable-length arguments (*args and **kwargs) to functions.",
-              "youtubeId": "QVdf9kOmhCs"
+              "title": "Python Tutorial: Variable Scope - Understanding the LEGB rule",
+              "concept": "Understanding Local, Enclosing, Global, and Built-in scope in Python.",
+              "youtubeId": "QVdf0LgmICw"
             }
           ]
         },
         {
           "id": "02",
           "type": "doc",
-          "title": "2️⃣ Official Documentation",
-          "time": "30:00",
-          "provider": "W3Schools",
-          "content": "## Official Resources\n- [Python Scope (W3Schools)](https://www.w3schools.com/python/python_scope.asp)\n- [Python Arbitrary Arguments (W3Schools)](https://www.w3schools.com/python/python_functions.asp)\n\n---\n\n## Python Scope\nA variable is only available from inside the region it is created. This is called scope.\n- **Local Scope:** A variable created inside a function.\n- **Global Scope:** A variable created in the main body of the Python code.\n\n## Arbitrary Arguments, `*args`\nIf you do not know how many arguments that will be passed into your function, add a `*` before the parameter name.\n\n## Arbitrary Keyword Arguments, `**kwargs`\nIf you do not know how many keyword arguments that will be passed into your function, add two asterisk: `**` before the parameter name."
+          "title": "2\ufe0f\u20e3 Official Documentation",
+          "time": "45:00",
+          "provider": "Official Docs",
+          "content": "## \ud83d\udcd6 Reading 1 \u2014 What is Variable Scope?\n**Estimated Time:** 5 mins\n\nA **Variable Scope** defines **where a variable can be accessed inside a program**.\n\nEvery variable has a specific lifetime and visibility.\n\nExample\n```python\nname = \"Sachin\"\n\ndef greet():\n    print(name)\n\ngreet()\n```\nOutput\n```text\nSachin\n```\nThe variable `name` is accessible because it belongs to the **Global Scope**.\n\n---\n\n## \ud83d\udcd6 Reading 2 \u2014 Local vs Global Variables\n**Estimated Time:** 7 mins\n\n### Global Variable\nA variable declared outside every function.\n\nExample\n```python\nlanguage = \"Python\"\n\ndef show():\n    print(language)\n\nshow()\n```\nOutput\n```text\nPython\n```\n\n### Local Variable\nA variable created inside a function.\n\nExample\n```python\ndef greet():\n    message = \"Hello\"\n    print(message)\n\ngreet()\n```\nOutput\n```text\nHello\n```\nTrying to access it outside the function causes an error.\n```python\nprint(message)\n```\nOutput\n```text\nNameError\n```\nLocal variables exist only while the function is running.\n\n---\n\n## \ud83d\udcd6 Reading 3 \u2014 The LEGB Rule\n**Estimated Time:** 10 mins\n\nPython searches variables in this order.\n\n```text\nL \u2192 Local\n\u2193\nE \u2192 Enclosing\n\u2193\nG \u2192 Global\n\u2193\nB \u2192 Built-in\n```\n\n### Local\nVariables created inside the current function.\n\n### Enclosing\nVariables from an outer function.\n\n### Global\nVariables created outside all functions.\n\n### Built-in\nIf Python cannot find the variable anywhere else, it checks built-in names like `len()`.\n\n---\n\n## \ud83d\udcd6 Reading 4 \u2014 Global Keyword\n**Estimated Time:** 5 mins\n\nNormally a function cannot modify a global variable directly.\n\nCorrect way to modify:\n```python\ncount = 0\n\ndef increase():\n    global count\n    count += 1\n\nincrease()\nprint(count)\n```\nOutput\n```text\n1\n```\nUse the `global` keyword only when absolutely necessary.\n\n---\n\n## \ud83d\udcd6 Reading 5 \u2014 Common Beginner Mistakes\n**Estimated Time:** 8 mins\n\n### Mistake 1\nCreating a new local variable instead of modifying the global one.\n\n### Mistake 2\nTrying to access a local variable after the function finishes (NameError).\n\n### Mistake 3\nOverwriting Python's built-in names (e.g., naming variables `list`, `str`, `sum`, `len`, `dict`).\n\n---\n\n## \ud83d\udcd6 Reading 6 \u2014 Real World Example\nImagine a company.\n\n```text\nCEO (Built-in)\n\u2193\nCompany Rules (Global)\n\u2193\nDepartment Rules (Enclosing)\n\u2193\nEmployee Desk (Local)\n```\n\nWhen someone asks for a document, the employee first checks their own desk, then department, then company, then handbook. This is exactly how Python searches variables using the LEGB Rule."
         },
         {
           "id": "03",
           "type": "questions",
-          "title": "3️⃣ Practice Questions",
+          "title": "3\ufe0f\u20e3 Practice Questions",
           "time": "30:00",
-          "content": "## 🎯 Objective: Flexible Argument Function Builder",
+          "content": "## \ud83c\udfaf Objective: Understand how Python resolves variables in different scopes.",
           "tasks": [
             {
-              "name": "🚀 Action Plan",
-              "content": "**Problem: Custom Classes (Bank Account)**\n\nCreate a `BankAccount` class with a `balance` attribute. Add `deposit(amount)` and `withdraw(amount)` methods.\n\n---\n\n### Setup Script\n```python\nclass BankAccount:\n    def __init__(self, owner, balance=0):\n        self.owner = owner\n        self.balance = balance\n        \n    def deposit(self, amount):\n        self.balance += amount\n        \n    def withdraw(self, amount):\n        if amount <= self.balance:\n            self.balance -= amount\n        else:\n            print(\"Insufficient funds\")\n\n# Test the function\nacc = BankAccount(\"Alice\", 100)\nacc.withdraw(50)\nprint(f\"Balance remaining: \\${acc.balance}\")\n```\n\n---\n\n### Constraints\n- Ensure the balance cannot drop below 0."
+              "name": "01 \u2014 Scope Detective \ud83d\udd75\ufe0f",
+              "content": "Output predict karo:\n\n```python\nname = \"Global\"\n\ndef show():\n    name = \"Local\"\n    print(name)\n\nshow()\nprint(name)\n```\n\n**Question:** Dono `print()` me different values kyun aa rahi hain?"
+            },
+            {
+              "name": "02 \u2014 Fix the Bug \ud83d\udc1b",
+              "content": "Code me error hai:\n\n```python\nscore = 0\n\ndef add_score():\n    score += 10\n\nadd_score()\nprint(score)\n```\n\n**Task:** Code ko modify karo taaki output ho:\n\n```text\n10\n```\n\n**Restriction:** `score` ko function ke argument me mat bhejna."
+            },
+            {
+              "name": "03 \u2014 LEGB Challenge \ud83e\udde0",
+              "content": "```python\nx = \"Global\"\n\ndef outer():\n    x = \"Enclosing\"\n\n    def inner():\n        x = \"Local\"\n        print(x)\n\n    inner()\n\nouter()\n```\n\n**Tasks:**\n1. Output predict karo.\n2. `x` ke liye Python ko kaunsa scope pehle mila?\n3. `Local` wali line remove karne par output kya hoga?"
+            },
+            {
+              "name": "04 \u2014 Nested Function \ud83d\udd0d",
+              "content": "```python\ndef university():\n    course = \"Python\"\n\n    def student():\n        print(course)\n\n    student()\n\nuniversity()\n```\n\n**Task:** Explain karo ki `student()` ko `course` kaise mila.\n\n**Concept:** Enclosing Scope."
+            },
+            {
+              "name": "05 \u2014 Global Counter \u2699\ufe0f",
+              "content": "Ek program banao jisme:\n\n```text\nInitial Login Count = 0\n\nUser login\nUser login\nUser login\n\nTotal Logins: 3\n```\n\n`login()` function ke andar counter update hona chahiye.\n\n**Concepts:** Global variable + function + `global`."
+            },
+            {
+              "name": "06 \u2014 Scope Debug Mission \ud83d\udd25",
+              "content": "Given:\n\n```python\nx = 100\n\ndef outer():\n    x = 200\n\n    def inner():\n        print(x)\n\n    x = 300\n    inner()\n\nouter()\n```\n\n**Tasks:**\n* Exact output predict karo.\n* Explain karo `inner()` ko kaunsa `x` mila.\n* Is question ko **LEGB dry-run** ke form me solve karo."
             }
           ]
         },
         {
           "id": "04",
           "type": "questions",
-          "title": "4️⃣ Mini Challenge",
+          "title": "4\ufe0f\u20e3 Mini Challenge",
           "time": "20:00",
-          "content": "## 🚀 Scenario: Python Foundation\n\nYou are a Software Engineer tasked with solving a real-world problem using Python Foundation.\n\nReview the options below and make your engineering decision.",
-          "tasks": [
-            {
-              "name": "Option A",
-              "content": "Approach A details..."
-            },
-            {
-              "name": "Option B",
-              "content": "Approach B details..."
-            },
-            {
-              "name": "📝 Final Decision",
-              "content": "Which approach is better and why?"
-            }
-          ]
+          "content": "## \ud83d\udd22 Global Visit Counter\n\n### \ud83c\udfaf Mission\nEk simple visitor counter banao jo **global variable + function + `global` keyword** practice karaye.\n\nStarter:\n```python\nvisitor_count = 0\n\ndef visit():\n    # update visitor_count\n    # print current count\n    pass\n\nvisit()\nvisit()\nvisit()\n\nprint(\"Total Visitors:\", visitor_count)\n```\n\n### Expected Output\n```text\nVisitor 1\nVisitor 2\nVisitor 3\n\nTotal Visitors: 3\n```\n\n### Requirements\n* `visitor_count` global hona chahiye.\n* `visit()` function use karo.\n* `global` keyword correctly use karo.\n* Har function call par count `+1` hona chahiye.\n\n### \u2b50 Bonus\nExplain karo:\n```text\nvisitor_count \u2192 Global Scope\ncount/message \u2192 Local Scope\n```\n\n**Reward: +30 XP**\n",
+          "tasks": []
         },
         {
           "id": "05",
           "type": "project",
-          "title": "5️⃣ Code Assignment: Python Foundation Implementation ⭐",
-          "time": "45:00",
-          "content": "## Objective\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\nBuild a small program demonstrating Python Foundation.\n\n---\n\n### Requirements\n- ✅ Functionality works\n- ✅ Edge cases handled\n- ✅ Clean code structure\n\n---\n\n## 🎯 Submission Checklist\n- [ ] Program Runs\n- [ ] No Errors\n- [ ] Correct Output\n- [ ] Code Formatted"
+          "title": "Code Assignment",
+          "content": "## \ud83d\udc0d Code Assignment: Session & Configuration Manager\n\nCreate `python_app/main.py`.\n\nStarter:\n```python\napp_name = \"DevToolkit\"\ntotal_sessions = 0\n\ndef start_session(username):\n    # TODO:\n    # 1. Access app_name\n    # 2. Increase total_sessions\n    # 3. Create a local session message\n    # 4. Display the session information\n    pass\n\nstart_session(\"Sachin\")\nstart_session(\"Aman\")\n\nprint(\"Total Sessions:\", total_sessions)\n```\n\n**Requirements:**\n1. Maintain `total_sessions` globally.\n2. Increase it every time `start_session()` runs using `global`.\n3. Access the global `app_name`.\n4. Create at least one local variable.\n5. Print the final session count.\n\n**\ud83e\udde0 Mastery Test:** Add a nested function `show_app()` that accesses `app_name`. Explain where Python found it (Local \u2192 Enclosing \u2192 Global \u2192 Built-in).\n"
         },
         {
           "id": "06",
           "type": "ai_review",
-          "title": "6️⃣ AI Review & Hints",
+          "title": "6\ufe0f\u20e3 AI Review & Hints",
           "time": "10:00",
-          "content": "## 🤖 AI Review (Optional)\nInstead of giving the answer directly, ask your AI mentor for help.\n\nClick on one of the prompts below to get started in the IDE:\n\n> 💡 **Hint**\n> 🤖 **Explain My Mistake**\n> 🔍 **Review My Code**\n> ⚡ **Optimize My Code**\n\n*Note: The AI will only give hints to help you figure it out yourself.*"
+          "content": "Ask ChatGPT:\n\n`Explain the LEGB Rule using an office building analogy.`\n\nPrompt 2:\n`Why does Python throw UnboundLocalError?`\n\nPrompt 3:\n`Generate five Python scope interview questions.`\n\nChallenge Prompt:\n`Create one tricky variable scope problem without giving the solution.`"
         },
         {
           "id": "07",
           "type": "quiz",
-          "title": "7️⃣ Knowledge Check Quiz",
+          "title": "7\ufe0f\u20e3 Knowledge Check Quiz",
           "time": "15:00",
           "questions": [
             {
-              "q": "What is the primary purpose of Python Foundation?",
+              "q": "Which scope is searched first?",
               "options": [
-                "Option A",
-                "Option B",
-                "Option C",
-                "Option D"
+                "Built-in",
+                "Global",
+                "Local",
+                "Enclosing"
+              ],
+              "correctOption": 2,
+              "explanation": "Python always checks the Local scope first before moving outwards."
+            },
+            {
+              "q": "LEGB stands for?",
+              "options": [
+                "Local Enclosing Global Built-in",
+                "Local External Global Base",
+                "Loop Execute Global Block",
+                "None"
               ],
               "correctOption": 0,
-              "explanation": "Option A is the correct core concept."
+              "explanation": "LEGB is Local, Enclosing, Global, Built-in."
+            },
+            {
+              "q": "Which keyword modifies a global variable?",
+              "options": [
+                "local",
+                "public",
+                "global",
+                "static"
+              ],
+              "correctOption": 2,
+              "explanation": "The 'global' keyword is used to modify a global variable inside a function."
+            },
+            {
+              "q": "Which error occurs when accessing a local variable outside its function?",
+              "options": [
+                "ValueError",
+                "NameError",
+                "SyntaxError",
+                "IndexError"
+              ],
+              "correctOption": 1,
+              "explanation": "NameError is thrown because the variable is not defined in the global scope."
+            },
+            {
+              "q": "Which scope contains Python functions like len() and print()?",
+              "options": [
+                "Local",
+                "Global",
+                "Built-in",
+                "Enclosing"
+              ],
+              "correctOption": 2,
+              "explanation": "These are Built-in functions provided by Python."
             }
           ]
         },
         {
           "id": "08",
           "type": "flashcard",
-          "title": "8️⃣ Spaced Repetition (Flashcards)",
+          "title": "8\ufe0f\u20e3 Spaced Repetition (Flashcards)",
           "time": "05:00",
-          "content": "## 🧠 Concept Review\n\n> **Front:** Explain the core concept of Python Foundation.\n> \n> **Back:** It is the mechanism used to solve this specific class of problems.\n\n---\n\n> **Front:** What is the most common pitfall?\n> \n> **Back:** Forgetting to handle edge cases."
+          "content": "### Card 01\n**Q:** Variable Scope kya hota hai?\n\n**A:** Variable scope define karta hai ki program ke **kis part me variable ko access** kiya ja sakta hai.\n\n```python\nname = \"Sachin\"\n\ndef greet():\n    print(name)\n\ngreet()\n```\n\n`name` global scope me hai, isliye function ke andar accessible hai.\n\n### Card 02\n**Q:** Global variable kya hota hai?\n\n**A:** Jo variable kisi function ke bahar declare hota hai.\n\n```python\nlanguage = \"Python\"\n\ndef show():\n    print(language)\n\nshow()\n```\n\nOutput:\n\n```text\nPython\n```\n\n### Card 03\n**Q:** Local variable kya hota hai?\n\n**A:** Jo variable function ke andar create hota hai.\n\n```python\ndef greet():\n    message = \"Hello\"\n    print(message)\n\ngreet()\n```\n\n`message` sirf function ke scope me available hai.\n\n### Card 04\n**Q:** Local variable ko function ke bahar access karne par kya hoga?\n\n**A:** `NameError` aayega.\n\n```python\ndef test():\n    age = 22\n\nprint(age)\n```\n\n```text\nNameError\n```\n\n### Card 05\n**Q:** LEGB Rule kya hai?\n\n**A:** Python variable ko is order me search karta hai:\n\n```text\nL \u2192 Local\nE \u2192 Enclosing\nG \u2192 Global\nB \u2192 Built-in\n```\n\n### Card 06\n**Q:** LEGB me sabse pehle kaunsa scope search hota hai?\n\n**A:** **Local scope**.\n\n```python\ndef demo():\n    x = 5\n    print(x)\n```\n\nPython pehle current function ke andar `x` search karega.\n\n### Card 07\n**Q:** Enclosing Scope kya hota hai?\n\n**A:** Nested function ke case me outer function ka scope **Enclosing Scope** hota hai.\n\n```python\ndef outer():\n    x = 20\n\n    def inner():\n        print(x)\n\n    inner()\n\nouter()\n```\n\nOutput:\n\n```text\n20\n```\n\n### Card 08\n**Q:** Global Scope ka example likho.\n\n**A:**\n\n```python\nx = 50\n\ndef show():\n    print(x)\n\nshow()\n```\n\nOutput:\n\n```text\n50\n```\n\n### Card 09\n**Q:** Built-in Scope kya hota hai?\n\n**A:** Python ke predefined names/functions ka scope.\n\n```python\nnumbers = [5, 3, 1]\n\nprint(len(numbers))\n```\n\nYahan `len()` built-in function hai.\n\n### Card 10\n**Q:** Python variable `x` ko kis order me search karega?\n\n**A:**\n\n```text\nLocal\n\u2193\nEnclosing\n\u2193\nGlobal\n\u2193\nBuilt-in\n```\n\n### Card 11\n**Q:** Function ke andar global variable ko directly modify kar sakte hain?\n\n**A:** Normally nahi.\n\n```python\ncount = 0\n\ndef increase():\n    count += 1\n```\n\nIsse:\n\n```text\nUnboundLocalError\n```\n\naa sakta hai.\n\n### Card 12\n**Q:** Global variable modify karne ke liye kaunsa keyword use hota hai?\n\n**A:** `global`\n\n```python\ncount = 0\n\ndef increase():\n    global count\n    count += 1\n\nincrease()\n\nprint(count)\n```\n\nOutput:\n\n```text\n1\n```\n\n### Card 13\n**Q:** `global` keyword ka basic syntax kya hai?\n\n**A:**\n\n```python\nglobal variable_name\n```\n\nExample:\n\n```python\ncount = 0\n\ndef increase():\n    global count\n    count += 1\n```\n\n### Card 14\n**Q:** Same variable name local aur global dono jagah ho to kya hota hai?\n\n**A:** Function ke andar local variable use hota hai.\n\n```python\nx = 10\n\ndef demo():\n    x = 20\n    print(x)\n\ndemo()\nprint(x)\n```\n\nOutput:\n\n```text\n20\n10\n```\n\n### Card 15\n**Q:** Function ke andar `x = 20` likhne se kya global `x` change hota hai?\n\n**A:** Nahi.\n\n```python\nx = 10\n\ndef demo():\n    x = 20\n\ndemo()\n\nprint(x)\n```\n\nOutput:\n\n```text\n10\n```\n\n### Card 16\n**Q:** Nested function outer variable ko kaise access karta hai?\n\n**A:**\n\n```python\ndef outer():\n    x = 20\n\n    def inner():\n        print(x)\n\n    inner()\n\nouter()\n```\n\n`inner()` ko `x` enclosing scope me milta hai.\n\n### Card 17\n**Q:** Local variable function ke baad accessible kyun nahi hota?\n\n**A:** Kyunki local variable function ke scope/lifetime se associated hota hai.\n\n```python\ndef test():\n    age = 22\n\ntest()\nprint(age)\n```\n\nResult:\n\n```text\nNameError\n```\n\n### Card 18\n**Q:** `list` ko variable name banana kyun avoid karna chahiye?\n\n**A:** Kyunki `list` Python ka built-in name hai.\n\n```python\nlist = [1, 2, 3]\n```\n\nIsse built-in `list()` ko override kar diya jata hai.\n\n### Card 19\n**Q:** Kin built-in names ko variable name nahi banana chahiye?\n\n**A:**\n\n```text\nlist\nstr\nsum\nlen\ndict\n```\n\n### Card 20\n**Q:** `len()` LEGB me kis scope se milta hai?\n\n**A:** **Built-in scope**.\n\n```python\nnumbers = [1, 2, 3]\n\nprint(len(numbers))\n```\n\n### Card 21\n**Q:** Agar local variable nahi mila to Python kya karega?\n\n**A:** Enclosing scope search karega.\n\n```text\nLocal\n\u2193\nEnclosing\n```\n\n### Card 22\n**Q:** Agar Local aur Enclosing dono me variable nahi mila to?\n\n**A:** Python Global scope search karega.\n\n```text\nLocal \u2192 Enclosing \u2192 Global\n```\n\n### Card 23\n**Q:** Agar Global me bhi variable nahi mila to?\n\n**A:** Python Built-in scope check karega.\n\n```text\nLocal\n\u2192 Enclosing\n\u2192 Global\n\u2192 Built-in\n```\n\nAgar kahin nahi mila to generally `NameError`.\n\n### Card 24 \u2b50\n**Q:** Is code ka output kya hoga?\n\n```python\nx = 10\n\ndef outer():\n    x = 20\n\n    def inner():\n        print(x)\n\n    inner()\n\nouter()\n```\n\n**A:**\n\n```text\n20\n```\n\n**Why?**\n\n`inner()` me `x` local nahi hai, isliye Python Enclosing Scope me `x = 20` find karta hai. Ye directly **LEGB** ka practical example hai.\n"
         },
         {
           "id": "09",
           "type": "ai_summary",
-          "title": "9️⃣ AI Session Summary",
+          "title": "9\ufe0f\u20e3 AI Session Summary",
           "time": "02:00",
-          "content": "## 🤖 Your Daily Wrap-up\n\n### Today you learned:\n- ✅ Core concepts of Python Foundation\n- ✅ Implementation strategies\n- ✅ Best practices\n\n### Recommendation:\nReview the official documentation before tomorrow's lesson."
+          "content": "Today's Summary\n\u2713 Learned Variable Scope\n\u2713 Understood Local & Global Variables\n\u2713 Mastered the LEGB Rule\n\u2713 Used the global Keyword\n\u2713 Solved Scope-related Errors\n\u2713 Built a Library Counter Application\n\nWeak Areas\n\u2022 Enclosing Scope\n\u2022 global Keyword Best Practices\n\nTomorrow\nObject References & Mutable vs Immutable Variables"
         },
         {
           "id": "10",
           "type": "reward",
-          "title": "🔟 Mission Complete 🏆",
+          "title": "\ud83d\udd1f Mission Complete \ud83c\udfc6",
           "time": "01:00",
-          "content": "## 🎉 Congratulations!\n\nYou have successfully finished the Python Foundation Mission.\n\n### Rewards Earned:\n- **+40 XP**\n- 🔥 **Streak +1**\n- 📊 **Progress Updated**\n\n### Mission Complete ✔\nHead back to the dashboard to claim your XP!"
+          "content": "## \ud83c\udf89 Mission Complete\n\n**+300 XP**\n\ud83c\udfc5 **Variable Scope Master Badge**\n\ud83d\udd13 **Unlock Day 009 \u2013 Object References & Memory Fundamentals**"
         }
       ]
     },
     {
       "id": "dsa_mission",
       "title": "DSA Mission",
-      "subtitle": "Hash Map Introduction",
+      "subtitle": "Hash Tables (Hash Maps)",
       "icon": "dsa",
       "tasks": [
         {
           "id": "01",
           "type": "video",
-          "title": "1️⃣ Watch Video",
-          "time": "1.5 hr",
+          "title": "1\ufe0f\u20e3 Watch Video",
+          "time": "30:00",
           "videos": [
             {
-              "title": "Hash Tables / Hash Maps Data Structure Explained (FreeCodeCamp)",
-              "concept": "Hash functions perform data search, insert, and delete through key-value pairs in O(1) average time complexity.",
-              "youtubeId": "2Ti5y5ym2bk"
+              "title": "Data Structures: Hash Tables",
+              "concept": "Understanding Hash Tables and Dictionaries.",
+              "youtubeId": "shs0KM3wKv8"
+            },
+            {
+              "title": "Hash Tables - Optional Detailed Video",
+              "concept": "Deep dive into collisions and internals.",
+              "youtubeId": "mFY0J5W8Udk"
             }
           ]
         },
         {
           "id": "02",
           "type": "doc",
-          "title": "2️⃣ Official Documentation",
-          "time": "30:00",
-          "provider": "W3Schools",
-          "content": "## Official Resources\n- [Python Dictionaries (Hash Map implementation in Python - W3Schools)](https://www.w3schools.com/python/python_dictionaries.asp)\n\n---\n\n## Hash Maps in Python\n\nIn Python, the built-in implementation of a Hash Map is the **Dictionary**.\nHash maps use a hash function to compute an index into an array of buckets or slots, from which the desired value can be found.\nThis provides constant time **O(1)** complexity for lookups, insertions, and deletions on average."
+          "title": "2\ufe0f\u20e3 Official Documentation",
+          "time": "45:00",
+          "provider": "GeeksforGeeks",
+          "content": "## \ud83d\udcd6 Reading 1 \u2014 What is a Hash Table?\n**Estimated Time:** 5 mins\n\nA **Hash Table** (also called a **Hash Map** or **Dictionary**) is a data structure that stores data as **Key \u2192 Value** pairs.\n\nInstead of searching every element one by one, a Hash Table directly jumps to the required data using its key.\n\nExample\n```python\nstudent = {\n    \"name\": \"Sachin\",\n    \"age\": 22,\n    \"course\": \"Python\"\n}\nprint(student[\"name\"])\n```\nOutput\n```text\nSachin\n```\nHash Tables provide extremely fast lookup, insertion, and deletion.\n\n---\n\n## \ud83d\udcd6 Reading 2 \u2014 How Does a Hash Table Work?\n**Estimated Time:** 8 mins\n\nA Hash Table converts a key into an index using a **Hash Function**.\n\nFlow\n```text\nKey\n\u2193\nHash Function\n\u2193\nIndex\n\u2193\nMemory Location\n\u2193\nStored Value\n```\n\n---\n\n## \ud83d\udcd6 Reading 3 \u2014 Hash Table Operations\n**Estimated Time:** 8 mins\n\n### Insert\n```python\nstudents = {}\nstudents[\"Sachin\"] = 95\n```\n### Search\n```python\nprint(students[\"Sachin\"])\n```\n### Update\n```python\nstudents[\"Sachin\"] = 100\n```\n### Delete\n```python\ndel students[\"Sachin\"]\n```\n### Check Key\n```python\nif \"Sachin\" in students:\n    print(\"Found\")\n```\n\n---\n\n## \ud83d\udcd6 Reading 4 \u2014 Time Complexity\nHash Tables are famous because almost every operation is **O(1)** on average.\n\n| Operation | Complexity |\n| --------- | ---------- |\n| Search    | O(1)       |\n| Insert    | O(1)       |\n| Update    | O(1)       |\n| Delete    | O(1)       |\n\nWorst Case: O(n)\nAverage Case: O(1)\n\n---\n\n## \ud83d\udcd6 Reading 5 \u2014 Hash Collision\nSometimes two different keys generate the same index. This is called a **Hash Collision**.\n\nPython internally resolves collisions automatically using techniques like Open Addressing.\n\n---\n\n## \ud83d\udcd6 Reading 6 \u2014 Real World Examples\nHash Tables are everywhere.\n- Instagram: Username \u2192 User Profile\n- Bank: Account Number \u2192 Account Details\n- Google Chrome: Website URL \u2192 Cached Data"
         },
         {
           "id": "03",
           "type": "questions",
-          "title": "3️⃣ Practice Questions",
+          "title": "3\ufe0f\u20e3 Practice Questions",
           "time": "30:00",
-          "content": "## 🎯 Objective: Manual Frequency Counter using Dictionaries",
+          "content": "## \ud83c\udfaf Objective: Learn how Hash Tables store and retrieve data efficiently.",
           "tasks": [
             {
-              "name": "🚀 Action Plan",
-              "content": "Take a list (e.g. `['apple', 'banana', 'apple', 'orange', 'banana', 'apple']`) and count the frequency of each element using a hash map (dictionary)."
+              "name": "01 \u2014 Student Marks Lookup \ud83c\udf93",
+              "content": "Given:\n\n```python\nmarks = {\n    \"Aman\": 78,\n    \"Riya\": 91,\n    \"Sachin\": 88,\n    \"Neha\": 95\n}\n```\n\nUser se student ka naam lo.\nOutput:\n```text\nEnter student: Sachin\nMarks: 88\n```\n\nAgar naam nahi mile:\n```text\nStudent Not Found\n```"
+            },
+            {
+              "name": "02 \u2014 Frequency Counter \ud83d\udd22",
+              "content": "Given:\n\n```python\nnumbers = [2, 3, 2, 5, 3, 2, 7, 5]\n```\n\nDictionary ka use karke har number ki frequency calculate karo.\n\nExpected:\n```text\n2 \u2192 3\n3 \u2192 2\n5 \u2192 2\n7 \u2192 1\n```\n\n**Concept:** Hash Map as frequency table."
+            },
+            {
+              "name": "03 \u2014 First Duplicate \ud83d\udea8",
+              "content": "Given:\n\n```python\nnumbers = [4, 7, 2, 7, 9, 4]\n```\n\nHash Map/Set-based approach se **first repeated number** find karo.\n\nExpected:\n```text\nFirst duplicate: 7\n```\n\n**Challenge:** Brute-force nested loop use mat karo."
+            },
+            {
+              "name": "04 \u2014 Two Sum \ud83c\udfaf",
+              "content": "Given:\n\n```python\nnumbers = [2, 7, 11, 15]\ntarget = 9\n```\n\nHash Map ka use karke do numbers find karo jinka sum `target` ke equal ho.\n\nExpected:\n```text\n2 + 7 = 9\n```\n\n**Important:** Student ko solution ka **lookup idea** explain karna bhi hoga."
+            },
+            {
+              "name": "05 \u2014 Phone Book \ud83d\udcf1",
+              "content": "Ek phone-book program banao:\n\n```text\n1. Add Contact\n2. Search Contact\n3. Delete Contact\n4. View Contacts\n5. Exit\n```\n\nDictionary use karo:\n\n```python\nphone_book = {}\n```\n\n**Requirements:**\n* Add name + phone\n* Search by name\n* Delete contact\n* Unknown contact handle karo"
+            },
+            {
+              "name": "06 \u2014 Hash Map Complexity Challenge \ud83d\udd25",
+              "content": "Neeche ke operations ke average-case complexity batao:\n\n```python\ndata[key]\ndata[key] = value\ndel data[key]\nkey in data\n```\n\nPhir explain karo:\n> Hash Map me ye operations generally `O(1)` kyun hote hain?\n\n**Bonus:** Collision hone par performance kyun affect ho sakti hai?"
             }
           ]
         },
         {
           "id": "04",
           "type": "questions",
-          "title": "4️⃣ Mini Challenge",
+          "title": "4\ufe0f\u20e3 Mini Challenge",
           "time": "20:00",
-          "content": "## 🚀 Scenario: DSA Mission\n\nYou are a Software Engineer tasked with solving a real-world problem using DSA Mission.\n\nReview the options below and make your engineering decision.",
-          "tasks": [
-            {
-              "name": "Option A",
-              "content": "Approach A details..."
-            },
-            {
-              "name": "Option B",
-              "content": "Approach B details..."
-            },
-            {
-              "name": "📝 Final Decision",
-              "content": "Which approach is better and why?"
-            }
-          ]
+          "content": "## \ud83c\udf93 Student Marks Lookup\n\nGiven:\n```python\nmarks = {\n    \"Amit\": 91,\n    \"Sachin\": 98,\n    \"Riya\": 87,\n    \"Ankit\": 92\n}\n```\nUser se naam input lo.\n\n### Example 1\n```text\nEnter student name: Sachin\n\nMarks Found\nMarks: 98\n```\n\n### Example 2\n```text\nEnter student name: Rahul\n\nStudent Not Found\n```\n\n### Requirements\n* Dictionary use karo.\n* User input lo.\n* Key existence check karo.\n* Matching value display karo.\n* Missing key ko safely handle karo.\n\n### \u2b50 Bonus\nProgram ke end me batao:\n```text\nAverage Lookup Complexity: O(1)\n```\n\n**Reward: +30 XP**\n",
+          "tasks": []
         },
         {
           "id": "05",
           "type": "project",
-          "title": "5️⃣ Code Assignment: DSA Mission Implementation ⭐",
-          "time": "45:00",
-          "content": "## Objective\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\nBuild a small program demonstrating DSA Mission.\n\n---\n\n### Requirements\n- ✅ Functionality works\n- ✅ Edge cases handled\n- ✅ Clean code structure\n\n---\n\n## 🎯 Submission Checklist\n- [ ] Program Runs\n- [ ] No Errors\n- [ ] Correct Output\n- [ ] Code Formatted"
+          "title": "Code Assignment",
+          "content": "## \ud83e\udde0 Code Assignment: Fast Student Record System\n\nCreate a Hash Map based student system with CRUD operations.\n\nInitial data:\n```python\nstudents = {\n    \"Amit\": 91,\n    \"Sachin\": 98,\n    \"Riya\": 87,\n    \"Ankit\": 92\n}\n```\n\n**Features to implement:**\n1. Search Student\n2. Add Student\n3. Update Marks\n4. Delete Student\n5. Display All\n\n**\ud83d\udd25 DSA Mastery Round (Answer in comments):**\n1. Why is dictionary lookup fast?\n2. What is the average lookup complexity?\n3. What happens if the key does not exist?\n"
         },
         {
           "id": "06",
           "type": "ai_review",
-          "title": "6️⃣ AI Review & Hints",
+          "title": "6\ufe0f\u20e3 AI Review & Hints",
           "time": "10:00",
-          "content": "## 🤖 AI Review (Optional)\nInstead of giving the answer directly, ask your AI mentor for help.\n\nClick on one of the prompts below to get started in the IDE:\n\n> 💡 **Hint**\n> 🤖 **Explain My Mistake**\n> 🔍 **Review My Code**\n> ⚡ **Optimize My Code**\n\n*Note: The AI will only give hints to help you figure it out yourself.*"
+          "content": "Ask ChatGPT:\n`Explain Hash Tables using a library book index analogy.`\n\nPrompt 2:\n`Why is dictionary lookup O(1)?`\n\nPrompt 3:\n`Generate five Hash Table interview questions for beginners.`"
         },
         {
           "id": "07",
           "type": "quiz",
-          "title": "7️⃣ Knowledge Check Quiz",
+          "title": "7\ufe0f\u20e3 Knowledge Check Quiz",
           "time": "15:00",
           "questions": [
             {
-              "q": "What is the primary purpose of DSA Mission?",
+              "q": "What does a Hash Table store?",
               "options": [
-                "Option A",
-                "Option B",
-                "Option C",
-                "Option D"
+                "Arrays",
+                "Key \u2192 Value Pairs",
+                "Linked Lists",
+                "Trees"
               ],
-              "correctOption": 0,
-              "explanation": "Option A is the correct core concept."
+              "correctOption": 1,
+              "explanation": "A hash table uses key-value pairs."
+            },
+            {
+              "q": "Average lookup complexity?",
+              "options": [
+                "O(n)",
+                "O(log n)",
+                "O(1)",
+                "O(n\u00b2)"
+              ],
+              "correctOption": 2,
+              "explanation": "Average case lookup is O(1)."
+            },
+            {
+              "q": "Python Dictionary is based on",
+              "options": [
+                "Stack",
+                "Queue",
+                "Hash Table",
+                "Heap"
+              ],
+              "correctOption": 2,
+              "explanation": "Python's dict is an implementation of a hash table."
+            },
+            {
+              "q": "What is a Hash Collision?",
+              "options": [
+                "Duplicate Values",
+                "Two keys mapping to the same index",
+                "Empty Table",
+                "Invalid Key"
+              ],
+              "correctOption": 1,
+              "explanation": "A collision occurs when the hash function maps two different keys to the same index."
+            },
+            {
+              "q": "Which operation is NOT usually O(1)?",
+              "options": [
+                "Search",
+                "Insert",
+                "Delete",
+                "Sorting"
+              ],
+              "correctOption": 3,
+              "explanation": "Sorting a hash table is generally O(n log n) because hash tables are inherently unordered."
             }
           ]
         },
         {
           "id": "08",
           "type": "flashcard",
-          "title": "8️⃣ Spaced Repetition (Flashcards)",
+          "title": "8\ufe0f\u20e3 Spaced Repetition (Flashcards)",
           "time": "05:00",
-          "content": "## 🧠 Concept Review\n\n> **Front:** Explain the core concept of DSA Mission.\n> \n> **Back:** It is the mechanism used to solve this specific class of problems.\n\n---\n\n> **Front:** What is the most common pitfall?\n> \n> **Back:** Forgetting to handle edge cases."
+          "content": "### Card 01\n**Q:** Hash Table kya hai?\n\n**A:** Key \u2192 Value pairs store karne wali data structure.\n\n```python\nstudent = {\n    \"name\": \"Sachin\",\n    \"age\": 22\n}\n```\n\n### Card 02\n**Q:** Hash Table ko aur kis naam se jana jata hai?\n\n**A:**\n\n```text\nHash Map\nDictionary\n```\n\nPython me `dict` iska common example hai.\n\n### Card 03\n**Q:** Hash Table ka main advantage kya hai?\n\n**A:** Fast:\n\n```text\nSearch\nInsert\nUpdate\nDelete\n```\n\nAverage case me ye operations `O(1)` hote hain.\n\n### Card 04\n**Q:** Hash Table me data kis form me store hota hai?\n\n**A:**\n\n```text\nKey \u2192 Value\n```\n\nExample:\n\n```python\n{\n    \"Sachin\": 95\n}\n```\n\n### Card 05\n**Q:** Python Dictionary ka example?\n\n**A:**\n\n```python\nstudent = {\n    \"name\": \"Sachin\",\n    \"age\": 22,\n    \"course\": \"Python\"\n}\n```\n\n### Card 06\n**Q:** Dictionary se value kaise access karoge?\n\n**A:**\n\n```python\nstudent[\"name\"]\n```\n\nOutput:\n\n```text\nSachin\n```\n\n### Card 07\n**Q:** Hash Function kya karta hai?\n\n**A:** Key ko ek index/location me convert karta hai.\n\n```text\nKey\n \u2193\nHash Function\n \u2193\nIndex\n \u2193\nMemory Location\n \u2193\nValue\n```\n\n### Card 08\n**Q:** Hash Table me insertion kaise karte hain?\n\n**A:**\n\n```python\nstudents = {}\n\nstudents[\"Sachin\"] = 95\n```\n\n### Card 09\n**Q:** Hash Table me value search kaise karte hain?\n\n**A:**\n\n```python\nprint(students[\"Sachin\"])\n```\n\nOutput:\n\n```text\n95\n```\n\n### Card 10\n**Q:** Dictionary value update kaise karte hain?\n\n**A:**\n\n```python\nstudents[\"Sachin\"] = 100\n```\n\n### Card 11\n**Q:** Dictionary se key delete kaise karte hain?\n\n**A:**\n\n```python\ndel students[\"Sachin\"]\n```\n\n### Card 12\n**Q:** Dictionary me key exist karti hai ya nahi kaise check karoge?\n\n**A:**\n\n```python\nif \"Sachin\" in students:\n    print(\"Found\")\n```\n\n### Card 13\n**Q:** Average Hash Table lookup complexity kya hai?\n\n**A:**\n\n```text\nO(1)\n```\n\n### Card 14\n**Q:** Hash Table insertion ki average complexity?\n\n**A:**\n\n```text\nO(1)\n```\n\n### Card 15\n**Q:** Hash Table deletion ki average complexity?\n\n**A:**\n\n```text\nO(1)\n```\n\n### Card 16\n**Q:** Hash Table ka worst-case complexity kya ho sakta hai?\n\n**A:**\n\n```text\nO(n)\n```\n\nAverage:\n\n```text\nO(1)\n```\n\n### Card 17\n**Q:** Hash Collision kya hai?\n\n**A:** Jab **do different keys same index** generate karte hain.\n\n```text\nApple\n  \u2193\nIndex 5\n\nOrange\n  \u2193\nIndex 5\n```\n\n### Card 18\n**Q:** Hash Collision handle karne ki kuch techniques?\n\n**A:**\n\n```text\nChaining\nOpen Addressing\nLinear Probing\n```\n\nBeginner level par collision ko identify karna enough hai.\n\n### Card 19\n**Q:** Hash Table ka real-world example do.\n\n**A:**\n\n```text\nPatient ID \u2192 Medical Record\n```\n\nYa:\n\n```text\nAccount Number \u2192 Account Details\n```\n\n### Card 20\n**Q:** Student marks lookup ke liye Hash Map kaise use karoge?\n\n**A:**\n\n```python\nmarks = {\n    \"Amit\": 91,\n    \"Sachin\": 98,\n    \"Riya\": 87\n}\n\nprint(marks[\"Sachin\"])\n```\n\nOutput:\n\n```text\n98\n```\n\n### Card 21\n**Q:** Agar student dictionary me nahi hai to safe lookup ka idea kya hai?\n\n**A:**\n\n```python\nif name in marks:\n    print(marks[name])\nelse:\n    print(\"Student Not Found\")\n```\n\n### Card 22\n**Q:** Hash Table kab useful hoti hai?\n\n**A:** Jab hume kisi **key ke basis par fast lookup** karna ho.\n\nExamples:\n\n```text\nUsername \u2192 Profile\nPatient ID \u2192 Record\nStudent Name \u2192 Marks\nAccount Number \u2192 Details\n```\n\n### Card 23\n**Q:** Hash Table aur normal linear search me basic difference kya hai?\n\n**A:** Linear search generally elements ko one-by-one check karta hai, jabki Hash Table key ke through fast lookup provide karti hai.\n\nAverage Hash lookup:\n\n```text\nO(1)\n```\n\n### Card 24 \u2b50\n**Q:** Phone Book ko Hash Map se kaise represent karoge?\n\n**A:**\n\n```python\nphone_book = {\n    \"Sachin\": \"9876543210\",\n    \"Amit\": \"9123456780\",\n    \"Riya\": \"9988776655\"\n}\n\nname = input(\"Enter name: \")\n\nif name in phone_book:\n    print(phone_book[name])\nelse:\n    print(\"Contact Not Found\")\n```\n\nYe directly Day 008 ke **Phone Book Application** concept ko practice karata hai.\n"
         },
         {
           "id": "09",
           "type": "ai_summary",
-          "title": "9️⃣ AI Session Summary",
+          "title": "9\ufe0f\u20e3 AI Session Summary",
           "time": "02:00",
-          "content": "## 🤖 Your Daily Wrap-up\n\n### Today you learned:\n- ✅ Core concepts of DSA Mission\n- ✅ Implementation strategies\n- ✅ Best practices\n\n### Recommendation:\nReview the official documentation before tomorrow's lesson."
+          "content": "Today's Summary\n\u2713 Learned Hash Tables\n\u2713 Understood Hash Functions\n\u2713 Learned Key \u2192 Value Storage\n\u2713 Explored Hash Collisions\n\u2713 Built Phone Book Application\n\nTomorrow\nHash Sets & Duplicate Detection"
         },
         {
           "id": "10",
           "type": "reward",
-          "title": "🔟 Mission Complete 🏆",
+          "title": "\ud83d\udd1f Mission Complete \ud83c\udfc6",
           "time": "01:00",
-          "content": "## 🎉 Congratulations!\n\nYou have successfully finished the DSA Mission Mission.\n\n### Rewards Earned:\n- **+40 XP**\n- 🔥 **Streak +1**\n- 📊 **Progress Updated**\n\n### Mission Complete ✔\nHead back to the dashboard to claim your XP!"
+          "content": "## \ud83c\udf89 Mission Complete\n\n**+300 XP**\n\ud83c\udfc5 **Hash Table Explorer Badge**\n\ud83d\udd13 **Unlock Day 009 \u2013 Hash Sets & Duplicate Detection**"
         }
       ]
     },
     {
       "id": "sql_mission",
       "title": "SQL Mission",
-      "subtitle": "Window Functions (ML Data Pipelines)",
+      "subtitle": "SQL Window Functions",
       "icon": "database",
       "tasks": [
         {
           "id": "01",
           "type": "video",
-          "title": "1️⃣ Watch Video",
-          "time": "45 min",
+          "title": "1\ufe0f\u20e3 Watch Video",
+          "time": "20:00",
           "videos": [
             {
-              "title": "SQL Window Function | How to write SQL Query using RANK, DENSE RANK (techTFQ)",
-              "concept": "Run analytics on data without grouping it using OVER() and PARTITION BY. This is highly useful for creating features used in training AI models.",
-              "youtubeId": "Ww71knvhQ-s"
+              "title": "SQL Window Functions for Data Analysts",
+              "concept": "ROW_NUMBER, RANK, and DENSE_RANK explained.",
+              "youtubeId": "Ww71qlZIcgE"
             }
           ]
         },
         {
           "id": "02",
           "type": "doc",
-          "title": "2️⃣ Official Documentation",
-          "time": "20:00",
-          "provider": "W3Schools",
-          "content": "## Official Resources\n- [PostgreSQL Window Functions](https://www.postgresql.org/docs/current/tutorial-window.html)\n\n---\n\n## Window Functions\nA window function performs a calculation across a set of table rows that are somehow related to the current row. Unlike regular aggregate functions, use of a window function does not cause rows to become grouped into a single output row."
+          "title": "2\ufe0f\u20e3 Official Documentation",
+          "time": "45:00",
+          "provider": "PostgreSQL",
+          "content": "## \ud83d\udcd6 Reading 1 \u2014 What are Window Functions?\nA **Window Function** performs calculations across a group of rows while **keeping every row in the result**.\n\nUnlike `GROUP BY`, Window Functions do **not** combine rows into one.\n\n---\n\n## \ud83d\udcd6 Reading 2 \u2014 OVER() Clause\nEvery Window Function uses the **OVER()** clause.\n```sql\nSELECT\nname,\nsalary,\nROW_NUMBER() OVER()\nFROM employees;\n```\nIt can include `ORDER BY` and `PARTITION BY`.\n\n---\n\n## \ud83d\udcd6 Reading 3 \u2014 ROW_NUMBER()\n`ROW_NUMBER()` gives every row a unique number.\nEven if salaries are the same, row numbers are always unique.\n\n---\n\n## \ud83d\udcd6 Reading 4 \u2014 RANK() vs DENSE_RANK()\n### RANK()\nEqual values receive the same rank. The next rank is skipped (e.g. 1, 1, 3, 4).\n\n### DENSE_RANK()\nEqual values receive the same rank. The next rank is **not skipped** (e.g. 1, 1, 2, 3).\n\n---\n\n## \ud83d\udcd6 Reading 5 \u2014 PARTITION BY\n`PARTITION BY` divides data into groups before applying the Window Function.\n\n```sql\nSELECT\ndepartment,\nname,\nsalary,\nRANK() OVER(\nPARTITION BY department\nORDER BY salary DESC\n)\nFROM employees;\n```\nEach department gets its own ranking."
         },
         {
           "id": "03",
           "type": "questions",
-          "title": "3️⃣ Practice Questions",
-          "time": "20:00",
-          "content": "## 🎯 Objective: SQLBolt Lesson on GROUP BY",
+          "title": "3\ufe0f\u20e3 Practice Questions",
+          "time": "30:00",
+          "content": "## \ud83c\udfaf Objective: Learn to rank records using SQL Window Functions.",
           "tasks": [
             {
-              "name": "📝 Problem Challenge",
-              "content": "**Problem: Window Functions**\n\nUsing a 'Sales' table, utilize a Window function and `RANK()` to extract the top 3 highest spending customers for each city."
+              "name": "01 \u2014 Employee Leaderboard \ud83c\udfc6",
+              "content": "Har employee ko salary ke basis par rank karo.\n\nOutput:\n```text\nname | salary | salary_rank\n```\n\n**Requirement:** `RANK()` + `OVER()` use karo.\nHighest salary = Rank 1."
+            },
+            {
+              "name": "02 \u2014 Ranking Ties \ud83e\udd47\ud83e\udd47",
+              "content": "Data:\n\n```text\nAman   90000\nRiya   80000\nSachin 80000\nNeha   70000\n```\n\n`RANK()` aur `DENSE_RANK()` dono calculate karo.\n\n**Question:** Output me difference kya hoga?"
+            },
+            {
+              "name": "03 \u2014 Employee Number \ud83d\udd22",
+              "content": "Har employee ko salary descending order me unique number do.\n\nExample:\n```text\nAman   \u2192 1\nRiya   \u2192 2\nSachin \u2192 3\nNeha   \u2192 4\n```\n\n**Requirement:** `ROW_NUMBER()`."
+            },
+            {
+              "name": "04 \u2014 Department Leaderboard \ud83c\udfe2",
+              "content": "Har department ke andar employees ko salary ke basis par rank karo.\n\nExpected:\n```text\nIT\n  Employee A \u2192 1\n  Employee B \u2192 2\n\nSales\n  Employee C \u2192 1\n  Employee D \u2192 2\n```\n\n**Requirement:**\n```sql\nPARTITION BY department\n```"
+            },
+            {
+              "name": "05 \u2014 Top Employee Per Department \ud83d\udd25",
+              "content": "Har department ka **highest-paid employee** find karo.\n\n**Hint:** Pehle:\n```sql\nROW_NUMBER() OVER(\n    PARTITION BY department\n    ORDER BY salary DESC\n)\n```\nuse karke ranking banao.\n\nThen sirf rank `1` wale records return karo."
+            },
+            {
+              "name": "06 \u2014 Ranking Investigation \ud83e\udde0",
+              "content": "Given:\n\n```text\nname   salary\n----------------\nAman   100000\nRiya    90000\nSachin  90000\nNeha    80000\nRaj     70000\n```\n\nCalculate:\n```text\nROW_NUMBER()\nRANK()\nDENSE_RANK()\n```\n\n**Task:** Final output table khud predict karo.\n\nThen answer:\n> Agar company ko **competition ranking** chahiye to `RANK()` better hai ya `DENSE_RANK()`? Why?"
             }
           ]
         },
         {
           "id": "04",
           "type": "questions",
-          "title": "4️⃣ Mini Challenge",
+          "title": "4\ufe0f\u20e3 Mini Challenge",
           "time": "20:00",
-          "content": "## 🚀 Scenario: SQL Mission\n\nYou are a Software Engineer tasked with solving a real-world problem using SQL Mission.\n\nReview the options below and make your engineering decision.",
-          "tasks": [
-            {
-              "name": "Option A",
-              "content": "Approach A details..."
-            },
-            {
-              "name": "Option B",
-              "content": "Approach B details..."
-            },
-            {
-              "name": "📝 Final Decision",
-              "content": "Which approach is better and why?"
-            }
-          ]
+          "content": "## \ud83c\udfc6 Employee Salary Leaderboard\n\nGiven `employees` table:\n```text\nname     department    salary\n--------------------------------\nAman     IT             90000\nRiya     IT             80000\nRahul    IT             80000\nNeha     IT             70000\nSachin   Sales          95000\nPriya    Sales          85000\nKaran    Sales          85000\n```\n\n### Mission\nEk leaderboard query banao jo display kare:\n```text\nEmployee\nDepartment\nSalary\nRow Number\nRank\nDense Rank\n```\nSalary: `Highest \u2192 Lowest`\n\n### Required Functions\n```sql\nROW_NUMBER()\nRANK()\nDENSE_RANK()\nOVER()\nORDER BY\n```\n\n### Expected Concept\nAgar salary `90000, 80000, 80000, 70000` hai to output ranking:\n```text\nROW_NUMBER: 1, 2, 3, 4\nRANK: 1, 2, 2, 4\nDENSE_RANK: 1, 2, 2, 3\n```\n\n### \u2b50 Bonus\nDepartment-wise ranking try karo:\n```sql\nPARTITION BY department\n```\n\n**Reward: +30 XP**\n",
+          "tasks": []
         },
         {
           "id": "05",
           "type": "project",
-          "title": "5️⃣ Code Assignment: SQL Mission Implementation ⭐",
-          "time": "45:00",
-          "content": "## Objective\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\nBuild a small program demonstrating SQL Mission.\n\n---\n\n### Requirements\n- ✅ Functionality works\n- ✅ Edge cases handled\n- ✅ Clean code structure\n\n---\n\n## 🎯 Submission Checklist\n- [ ] Program Runs\n- [ ] No Errors\n- [ ] Correct Output\n- [ ] Code Formatted"
+          "title": "Code Assignment",
+          "content": "## \ud83d\uddc4\ufe0f Code Assignment: Employee Performance Ranking System\n\nCreate an `employees` table with `id, name, department, salary`. Insert 10 employees across 3 departments.\n\n**Queries to write:**\n1. **Row Number**: Generate row numbers sorted by salary highest to lowest using `ROW_NUMBER()`.\n2. **Salary Rank**: Use `RANK()` and observe ties.\n3. **Dense Rank**: Use `DENSE_RANK()`.\n4. **Department Ranking**: Introduce `PARTITION BY department` to rank within departments.\n5. **Compare All**: Produce one table with ROW_NUMBER, RANK, and DENSE_RANK. Add comments explaining the difference.\n"
         },
         {
           "id": "06",
           "type": "ai_review",
-          "title": "6️⃣ AI Review & Hints",
+          "title": "6\ufe0f\u20e3 AI Review & Hints",
           "time": "10:00",
-          "content": "## 🤖 AI Review (Optional)\nInstead of giving the answer directly, ask your AI mentor for help.\n\nClick on one of the prompts below to get started in the IDE:\n\n> 💡 **Hint**\n> 🤖 **Explain My Mistake**\n> 🔍 **Review My Code**\n> ⚡ **Optimize My Code**\n\n*Note: The AI will only give hints to help you figure it out yourself.*"
+          "content": "Ask ChatGPT:\n`Explain ROW_NUMBER(), RANK() and DENSE_RANK() using a sports leaderboard analogy.`\n\nPrompt 2:\n`When should I use ROW_NUMBER instead of RANK in SQL?`"
         },
         {
           "id": "07",
           "type": "quiz",
-          "title": "7️⃣ Knowledge Check Quiz",
-          "time": "10:00",
+          "title": "7\ufe0f\u20e3 Knowledge Check Quiz",
+          "time": "15:00",
           "questions": [
             {
-              "q": "What keyword defines the 'window' of rows that a Window Function operates on?",
+              "q": "Which function always gives unique numbers?",
               "options": [
-                "GROUP BY",
-                "WINDOW",
-                "OVER()",
-                "PARTITION()"
+                "RANK()",
+                "DENSE_RANK()",
+                "ROW_NUMBER()",
+                "COUNT()"
               ],
               "correctOption": 2,
-              "explanation": "The OVER() clause dictates how the rows are partitioned and ordered for the window function."
+              "explanation": "ROW_NUMBER always produces a distinct sequence."
             },
             {
-              "q": "How is a Window Function different from GROUP BY?",
+              "q": "Which function skips rank numbers after duplicates?",
               "options": [
-                "Window functions collapse the rows into a single summary row.",
-                "Window functions maintain the original rows while adding the calculated column.",
-                "They are exactly the same.",
-                "Window functions can only be used with numbers."
+                "ROW_NUMBER()",
+                "DENSE_RANK()",
+                "RANK()",
+                "AVG()"
+              ],
+              "correctOption": 2,
+              "explanation": "RANK skips positions after identical values."
+            },
+            {
+              "q": "Which function does not skip ranking numbers?",
+              "options": [
+                "RANK()",
+                "DENSE_RANK()",
+                "ROW_NUMBER()",
+                "GROUP BY"
               ],
               "correctOption": 1,
-              "explanation": "Unlike GROUP BY, window functions do not reduce the number of rows returned."
+              "explanation": "DENSE_RANK maintains a contiguous sequence of ranks."
             },
             {
-              "q": "What does the RANK() window function do?",
+              "q": "Which clause is required for Window Functions?",
               "options": [
-                "Assigns a unique ID to every row.",
-                "Calculates the average of the partition.",
-                "Assigns a rank based on the ORDER BY clause within the partition.",
-                "Sorts the table randomly."
+                "WHERE",
+                "HAVING",
+                "OVER()",
+                "GROUP BY"
               ],
               "correctOption": 2,
-              "explanation": "RANK() is extremely useful for 'Top N per category' queries."
+              "explanation": "OVER() defines the window."
+            },
+            {
+              "q": "Which clause creates separate ranking groups?",
+              "options": [
+                "GROUP BY",
+                "ORDER BY",
+                "PARTITION BY",
+                "LIMIT"
+              ],
+              "correctOption": 2,
+              "explanation": "PARTITION BY breaks the data into partitions or groups."
             }
           ]
         },
         {
           "id": "08",
           "type": "flashcard",
-          "title": "8️⃣ Spaced Repetition (Flashcards)",
+          "title": "8\ufe0f\u20e3 Spaced Repetition (Flashcards)",
           "time": "05:00",
-          "content": "## 🧠 Concept Review\n\n> **Front:** Explain the core concept of SQL Mission.\n> \n> **Back:** It is the mechanism used to solve this specific class of problems.\n\n---\n\n> **Front:** What is the most common pitfall?\n> \n> **Back:** Forgetting to handle edge cases."
+          "content": "### Card 01\n**Q:** SQL Window Function kya hota hai?\n\n**A:** Aisi function jo related rows par calculation karti hai **lekin result me individual rows ko retain rakhti hai**.\n\n### Card 02\n**Q:** Window Function aur `GROUP BY` me main difference?\n\n**A:**\n\n`GROUP BY` rows ko combine karta hai.\n\nWindow Function rows ko combine nahi karta.\n\n### Card 03\n**Q:** Window Function ka basic syntax?\n\n**A:**\n\n```sql\nFUNCTION() OVER(...)\n```\n\nExample:\n\n```sql\nROW_NUMBER() OVER()\n```\n\n### Card 04\n**Q:** `OVER()` ka purpose kya hai?\n\n**A:** SQL ko batata hai ki Window Function ko rows par kaise apply karna hai.\n\nIsme commonly:\n\n```sql\nORDER BY\nPARTITION BY\n```\n\nuse hote hain.\n\n### Card 05\n**Q:** Basic `ROW_NUMBER()` query likho.\n\n**A:**\n\n```sql\nSELECT\n    name,\n    salary,\n    ROW_NUMBER() OVER(ORDER BY salary DESC) AS row_no\nFROM employees;\n```\n\n### Card 06\n**Q:** `ROW_NUMBER()` kya karta hai?\n\n**A:** Har row ko **unique sequential number** deta hai.\n\n```text\n1\n2\n3\n4\n```\n\n### Card 07\n**Q:** Agar do employees ki salary same ho to `ROW_NUMBER()` kya karega?\n\n**A:** Dono ko different row numbers dega.\n\nExample:\n\n```text\nSachin  80000 \u2192 1\nAnkit   80000 \u2192 2\n```\n\n### Card 08\n**Q:** `RANK()` kya karta hai?\n\n**A:** Equal values ko same rank deta hai aur tie ke baad rank skip karta hai.\n\n```text\n80000 \u2192 1\n80000 \u2192 1\n65000 \u2192 3\n50000 \u2192 4\n```\n\n### Card 09\n**Q:** `DENSE_RANK()` kya karta hai?\n\n**A:** Equal values ko same rank deta hai **lekin next rank skip nahi karta**.\n\n```text\n80000 \u2192 1\n80000 \u2192 1\n65000 \u2192 2\n50000 \u2192 3\n```\n\n### Card 10\n**Q:** `ROW_NUMBER()` vs `RANK()`?\n\n**A:**\n\n```text\nROW_NUMBER()\n\u2192 duplicate values ko same number nahi deta\n\nRANK()\n\u2192 duplicate values ko same rank deta\n\u2192 gap create karta\n```\n\n### Card 11\n**Q:** `RANK()` vs `DENSE_RANK()`?\n\n**A:**\n\n```text\nRANK()\n1\n1\n3\n\nDENSE_RANK()\n1\n1\n2\n```\n\n`RANK()` gap karta hai; `DENSE_RANK()` nahi.\n\n### Card 12\n**Q:** Teeno functions ko ek line me compare karo.\n\n**A:**\n\n```text\nROW_NUMBER \u2192 unique numbers\nRANK       \u2192 ties + gaps\nDENSE_RANK \u2192 ties + no gaps\n```\n\n### Card 13\n**Q:** `PARTITION BY` kya karta hai?\n\n**A:** Data ko groups me divide karta hai aur har group ke andar Window Function apply hota hai.\n\n### Card 14\n**Q:** Department-wise ranking ka query likho.\n\n**A:**\n\n```sql\nSELECT\n    department,\n    name,\n    salary,\n    RANK() OVER(\n        PARTITION BY department\n        ORDER BY salary DESC\n    ) AS rank\nFROM employees;\n```\n\n### Card 15\n**Q:** `ORDER BY salary DESC` ka purpose kya hai?\n\n**A:** Highest salary ko pehle rank karna.\n\n```text\n80000\n65000\n50000\n```\n\n### Card 16\n**Q:** Highest salary ko rank 1 kaise doge?\n\n**A:**\n\n```sql\nRANK() OVER(\n    ORDER BY salary DESC\n)\n```\n\n### Card 17\n**Q:** `PARTITION BY department` ka practical meaning?\n\n**A:** Har department ki ranking alag start hogi.\n\n```text\nIT:\nSachin \u2192 1\nRiya   \u2192 2\n\nSales:\nAmit   \u2192 1\nAnkit  \u2192 2\n```\n\n### Card 18\n**Q:** Window Function ka common real-world use?\n\n**A:**\n\n```text\nLeaderboards\nSalary Ranking\nTop Products\nBanking Rankings\nSales Dashboards\n```\n\n### Card 19\n**Q:** Top-selling products rank karne ke liye Window Function useful hai?\n\n**A:** Haan.\n\nConcept:\n\n```sql\nRANK() OVER(\n    ORDER BY sales DESC\n)\n```\n\n### Card 20\n**Q:** Company-wide employee salary ranking query?\n\n**A:**\n\n```sql\nSELECT\n    name,\n    salary,\n    RANK() OVER(\n        ORDER BY salary DESC\n    ) AS salary_rank\nFROM employees;\n```\n\n### Card 21\n**Q:** Department-wise salary ranking aur company-wide ranking me difference?\n\n**A:**\n\n```sql\n-- Company-wide\nRANK() OVER(ORDER BY salary DESC)\n\n-- Department-wise\nRANK() OVER(\n    PARTITION BY department\n    ORDER BY salary DESC\n)\n```\n\n### Card 22\n**Q:** Kaunsa function always unique number deta hai?\n\n**A:**\n\n```sql\nROW_NUMBER()\n```\n\n### Card 23\n**Q:** Kaunsa function ties ke baad number skip karta hai?\n\n**A:**\n\n```sql\nRANK()\n```\n\nExample:\n\n```text\n1\n1\n3\n```\n\n### Card 24 \u2b50\n**Q:** Ek query me ROW_NUMBER, RANK aur DENSE_RANK kaise use karoge?\n\n**A:**\n\n```sql\nSELECT\n    name,\n    salary,\n\n    ROW_NUMBER() OVER(\n        ORDER BY salary DESC\n    ) AS row_no,\n\n    RANK() OVER(\n        ORDER BY salary DESC\n    ) AS rank_no,\n\n    DENSE_RANK() OVER(\n        ORDER BY salary DESC\n    ) AS dense_rank_no\n\nFROM employees;\n```\n\nYe Day 008 ke **Employee Performance Dashboard** ka core pattern hai.\n"
         },
         {
           "id": "09",
           "type": "ai_summary",
-          "title": "9️⃣ AI Session Summary",
+          "title": "9\ufe0f\u20e3 AI Session Summary",
           "time": "02:00",
-          "content": "## 🤖 Your Daily Wrap-up\n\n### Today you learned:\n- ✅ Core concepts of SQL Mission\n- ✅ Implementation strategies\n- ✅ Best practices\n\n### Recommendation:\nReview the official documentation before tomorrow's lesson."
+          "content": "Today's Summary\n\u2713 Learned Window Functions\n\u2713 Used OVER()\n\u2713 Mastered ROW_NUMBER()\n\u2713 Learned RANK()\n\u2713 Learned DENSE_RANK()\n\u2713 Used PARTITION BY\n\u2713 Built Employee Performance Dashboard\n\nTomorrow\nCommon Table Expressions (CTEs) & Advanced SQL Queries"
         },
         {
           "id": "10",
           "type": "reward",
-          "title": "🔟 Mission Complete 🏆",
+          "title": "\ud83d\udd1f Mission Complete \ud83c\udfc6",
           "time": "01:00",
-          "content": "## 🎉 Congratulations!\n\nYou have successfully finished the SQL Mission Mission.\n\n### Rewards Earned:\n- **+40 XP**\n- 🔥 **Streak +1**\n- 📊 **Progress Updated**\n\n### Mission Complete ✔\nHead back to the dashboard to claim your XP!"
+          "content": "## \ud83c\udf89 Mission Complete\n\n**+300 XP**\n\ud83c\udfc5 **SQL Window Functions Badge**\n\ud83d\udd13 **Unlock Day 009 \u2013 Common Table Expressions (CTEs) & Advanced Query Patterns**"
         }
       ]
     },
     {
-      "id": "git_ai_mission",
+      "id": "linux_mission",
       "title": "Linux, Git & AI",
-      "subtitle": "Curl, Merge Conflicts & Prompt Injection",
-      "icon": "ai",
+      "subtitle": "cURL \u2013 Making HTTP Requests",
+      "icon": "git",
       "tasks": [
         {
           "id": "01",
           "type": "video",
-          "title": "1️⃣ Watch Video",
-          "time": "1.5 hr",
+          "title": "1\ufe0f\u20e3 Watch Video",
+          "time": "25:00",
           "videos": [
             {
-              "title": "Linux Curl Command Tutorial (NetworkChuck)",
-              "concept": "Using curl to send HTTP requests from Terminal, manually resolving Git merge conflicts, and understanding the concepts of 'Prompt Injection' in LLM security.",
-              "youtubeId": "xWIKxqESld0"
+              "title": "Mastering cURL in Linux",
+              "concept": "Making HTTP requests from the terminal.",
+              "youtubeId": "HSRghjwTTOQ"
+            },
+            {
+              "title": "cURL Crash Course (Optional)",
+              "concept": "Deep dive into APIs with cURL.",
+              "youtubeId": "7XUibDYw4mc"
             }
           ]
         },
         {
           "id": "02",
           "type": "doc",
-          "title": "2️⃣ Official Documentation",
-          "time": "20:00",
-          "provider": "Git-SCM",
-          "content": "## Official Resources\n- [Git Basic Branching - Merge Conflicts (Git-SCM)](https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging#_basic_merge_conflicts)\n\n---\n\n## Basic Merge Conflicts\nOccasionally, a process doesn't go smoothly. If you changed the same part of the same file differently in two branches you're merging together, Git won't be able to merge them cleanly.\n\nGit pauses the merge process and leaves conflict markers in the files. You have to open those files, resolve the logic manually, and then run `git add` and `git commit` to finalize the merge."
+          "title": "2\ufe0f\u20e3 Official Documentation",
+          "time": "30:00",
+          "provider": "curl docs",
+          "content": "## \ud83d\udcd6 Reading 1 \u2014 What is cURL?\n**cURL (Client URL)** is a command-line tool used to send HTTP requests and communicate with servers directly from the terminal.\n\nExample:\n```bash\ncurl https://api.github.com\n```\n\n---\n\n## \ud83d\udcd6 Reading 2 \u2014 Common cURL Commands\n### GET Request\n```bash\ncurl https://jsonplaceholder.typicode.com/posts/1\n```\n### Download a File\n```bash\ncurl -O https://example.com/file.zip\n```\n### Save with Custom Name\n```bash\ncurl -o notes.txt https://example.com/file.txt\n```\n### View Only Headers\n```bash\ncurl -I https://google.com\n```\n\n---\n\n## \ud83d\udcd6 Reading 3 \u2014 Sending Data (POST Requests)\nMany APIs require sending data.\n\nExample:\n```bash\ncurl -X POST https://jsonplaceholder.typicode.com/posts \\\n-H \"Content-Type: application/json\" \\\n-d '{\"title\":\"Hello\",\"body\":\"Learning cURL\"}'\n```\n\nOptions:\n- `-X`: HTTP Method\n- `-H`: Header\n- `-d`: Request Body\n\n---\n\n## \ud83d\udcd6 Reading 4 \u2014 HTTP Status Codes\n- 200: Success\n- 201: Created\n- 400: Bad Request\n- 401: Unauthorized\n- 404: Not Found\n- 500: Internal Server Error"
         },
         {
           "id": "03",
           "type": "questions",
-          "title": "3️⃣ Practice Questions",
+          "title": "3\ufe0f\u20e3 Practice Questions",
           "time": "30:00",
-          "content": "## 🎯 Objective: Curl Request & Conflict Resolution",
+          "content": "## \ud83c\udfaf Objective: Learn to communicate with web servers using cURL.",
           "tasks": [
             {
-              "name": "🚀 Action Plan",
-              "content": "1. Fetch data from a public API with the `curl` command on Terminal.\n2. Create a deliberate merge conflict in your local Git branch and then resolve it manually in the text editor."
+              "name": "01 \u2014 API Explorer \ud83c\udf10",
+              "content": "Use cURL to fetch:\n```text\nhttps://jsonplaceholder.typicode.com/posts/1\n```\n\n**Task:**\n* Request execute karo.\n* Response identify karo.\n* Batao response JSON hai ya plain text."
+            },
+            {
+              "name": "02 \u2014 Download Manager \ud83d\udce5",
+              "content": "cURL se kisi publicly available file ko download karo.\n\n**Requirements:**\n* Original filename preserve karo.\n* File successfully local directory me save honi chahiye.\n\n**Concept:** `-O`"
+            },
+            {
+              "name": "03 \u2014 Custom Download \ud83d\udcc4",
+              "content": "Same type ki file ko custom filename ke saath save karo:\n```text\noriginal-file \u2192 day08-data.json\n```\n\n**Requirement:** `-o` use karo."
+            },
+            {
+              "name": "04 \u2014 API POST Request \ud83d\ude80",
+              "content": "JSONPlaceholder API par POST request bhejo.\n\nData:\n```json\n{\n  \"title\": \"AgenEra\",\n  \"body\": \"Day 008 Practice\"\n}\n```\n\nUse:\n```text\n-X POST\n-H \"Content-Type: application/json\"\n-d\n```\n\n**Task:** Response me server ne kya return kiya identify karo."
+            },
+            {
+              "name": "05 \u2014 HTTP Status Detective \ud83d\udd0e",
+              "content": "cURL response se status codes identify karo:\n```text\n200\n201\n400\n401\n403\n404\n500\n```\n\nHar status ka one-line meaning likho.\n\n**Bonus:** Aisi URL request karo jo `404` return kare."
+            },
+            {
+              "name": "06 \u2014 Real API Debug Mission \ud83d\udd25",
+              "content": "Tumhe ek API request di gayi:\n```bash\ncurl -X POST https://api.example.com/users \\\n-H \"Content-Type: application/json\" \\\n-d '{\"name\":\"Sachin\"}'\n```\n\nServer response:\n```text\n401 Unauthorized\n```\n\n**Tasks:**\n1. `401` ka meaning batao.\n2. Request me kya missing ho sakta hai?\n3. Authorization header ka example likho:\n```bash\n-H \"Authorization: Bearer YOUR_API_KEY\"\n```\n4. Explain karo API key ko code/repository me hard-code karna risky kyun hai."
             }
           ]
         },
         {
           "id": "04",
           "type": "questions",
-          "title": "4️⃣ Mini Challenge",
+          "title": "4\ufe0f\u20e3 Mini Challenge",
           "time": "20:00",
-          "content": "## 🚀 Scenario: Linux, Git & AI\n\nYou are a Software Engineer tasked with solving a real-world problem using Linux, Git & AI.\n\nReview the options below and make your engineering decision.",
-          "tasks": [
-            {
-              "name": "Option A",
-              "content": "Approach A details..."
-            },
-            {
-              "name": "Option B",
-              "content": "Approach B details..."
-            },
-            {
-              "name": "📝 Final Decision",
-              "content": "Which approach is better and why?"
-            }
-          ]
+          "content": "## \ud83c\udf26\ufe0f API Response Tester\n\n### \ud83c\udfaf Mission\ncURL se ek public API ko call karo aur response ko save karo.\n\n### Step 1 \u2014 GET Request\nPublic API ko call karo:\n```bash\ncurl <API_URL>\n```\n\n### Step 2 \u2014 Response Save Karo\nResponse ko `weather.json` me save karo.\n\n### Step 3 \u2014 Response Inspect Karo\nTerminal me verify karo ki JSON response mila.\n\n### Step 4 \u2014 Status Check\nRequest ke HTTP response ko inspect karo.\nStudent ko identify karna hai:\n```text\n200 \u2192 Success\n404 \u2192 Not Found\n```\n\n### \u2b50 Bonus\nHeaders display karo:\n```bash\ncurl -I <API_URL>\n```\nAur identify karo:\n```text\nContent-Type\nHTTP Status\n```\n\n**Reward: +30 XP**\n",
+          "tasks": []
         },
         {
           "id": "05",
           "type": "project",
-          "title": "5️⃣ Code Assignment: Linux, Git & AI Implementation ⭐",
-          "time": "45:00",
-          "content": "## Objective\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\nBuild a small program demonstrating Linux, Git & AI.\n\n---\n\n### Requirements\n- ✅ Functionality works\n- ✅ Edge cases handled\n- ✅ Clean code structure\n\n---\n\n## 🎯 Submission Checklist\n- [ ] Program Runs\n- [ ] No Errors\n- [ ] Correct Output\n- [ ] Code Formatted"
+          "title": "Code Assignment",
+          "content": "## \ud83c\udf10 Code Assignment: API Testing Console\n\nBuild a small API testing workflow.\n\n**Tasks:**\n1. **GET**: Send a GET request to a public API and save it (`curl <API_URL> -o response.json`).\n2. **Headers**: Inspect response headers (`curl -I <API_URL>`). Identify HTTP Status and Content-Type.\n3. **POST**: Send JSON data to a public testing API (`curl -X POST ... -H ... -d ...`).\n4. **Investigation**: Compare a 200 Success and a 404 Not Found response.\n"
         },
         {
           "id": "06",
           "type": "ai_review",
-          "title": "6️⃣ AI Review & Hints",
+          "title": "6\ufe0f\u20e3 AI Review & Hints",
           "time": "10:00",
-          "content": "## 🤖 AI Review (Optional)\nInstead of giving the answer directly, ask your AI mentor for help.\n\nClick on one of the prompts below to get started in the IDE:\n\n> 💡 **Hint**\n> 🤖 **Explain My Mistake**\n> 🔍 **Review My Code**\n> ⚡ **Optimize My Code**\n\n*Note: The AI will only give hints to help you figure it out yourself.*"
+          "content": "Ask ChatGPT:\n`Explain cURL like I'm testing a website without a browser.`\n\nPrompt 2:\n`Difference between GET and POST requests with cURL examples.`"
         },
         {
           "id": "07",
           "type": "quiz",
-          "title": "7️⃣ Knowledge Check Quiz",
+          "title": "7\ufe0f\u20e3 Knowledge Check Quiz",
           "time": "15:00",
           "questions": [
             {
-              "q": "What is the primary purpose of Linux, Git & AI?",
+              "q": "What is cURL primarily used for?",
               "options": [
-                "Option A",
-                "Option B",
-                "Option C",
-                "Option D"
+                "Editing files",
+                "Sending HTTP Requests",
+                "Compiling Programs",
+                "Managing Databases"
+              ],
+              "correctOption": 1,
+              "explanation": "cURL lets you make requests to URLs."
+            },
+            {
+              "q": "Which option downloads a file using its original filename?",
+              "options": [
+                "-I",
+                "-O",
+                "-d",
+                "-X"
+              ],
+              "correctOption": 1,
+              "explanation": "Capital -O saves it with the original filename."
+            },
+            {
+              "q": "Which option is used to send JSON data?",
+              "options": [
+                "-H",
+                "-X",
+                "-d",
+                "-L"
+              ],
+              "correctOption": 2,
+              "explanation": "-d stands for data."
+            },
+            {
+              "q": "What does HTTP status code 404 mean?",
+              "options": [
+                "Success",
+                "Unauthorized",
+                "Not Found",
+                "Redirect"
+              ],
+              "correctOption": 2,
+              "explanation": "404 is Not Found."
+            },
+            {
+              "q": "Which option displays only HTTP response headers?",
+              "options": [
+                "-I",
+                "-O",
+                "-d",
+                "-L"
               ],
               "correctOption": 0,
-              "explanation": "Option A is the correct core concept."
+              "explanation": "Capital -I tells cURL to perform a HEAD request, fetching only headers."
             }
           ]
         },
         {
           "id": "08",
           "type": "flashcard",
-          "title": "8️⃣ Spaced Repetition (Flashcards)",
+          "title": "8\ufe0f\u20e3 Spaced Repetition (Flashcards)",
           "time": "05:00",
-          "content": "## 🧠 Concept Review\n\n> **Front:** Explain the core concept of Linux, Git & AI.\n> \n> **Back:** It is the mechanism used to solve this specific class of problems.\n\n---\n\n> **Front:** What is the most common pitfall?\n> \n> **Back:** Forgetting to handle edge cases."
+          "content": "### Card 01\n**Q:** cURL kya hai?\n\n**A:** Command-line tool jo HTTP requests bhejne aur web servers/API ke saath communicate karne ke liye use hota hai.\n\n### Card 02\n**Q:** cURL ka basic syntax?\n\n**A:**\n\n```bash\ncurl <URL>\n```\n\n### Card 03\n**Q:** Kisi API se GET data kaise fetch karoge?\n\n**A:**\n\n```bash\ncurl https://jsonplaceholder.typicode.com/posts/1\n```\n\n### Card 04\n**Q:** cURL se GitHub API ko kaise call kar sakte ho?\n\n**A:**\n\n```bash\ncurl https://api.github.com\n```\n\n### Card 05\n**Q:** GET request kya karti hai?\n\n**A:** Server se data fetch karti hai.\n\n```bash\ncurl https://example.com/api/users\n```\n\n### Card 06\n**Q:** File ko original filename ke saath download karne ka command?\n\n**A:**\n\n```bash\ncurl -O https://example.com/file.zip\n```\n\n### Card 07\n**Q:** `-O` ka purpose kya hai?\n\n**A:** Remote file ko uske **original filename** ke saath save karta hai.\n\n### Card 08\n**Q:** Custom filename ke saath file kaise download karoge?\n\n**A:**\n\n```bash\ncurl -o notes.txt https://example.com/file.txt\n```\n\n### Card 09\n**Q:** `-o` ka purpose?\n\n**A:** Output ko custom filename ke saath save karna.\n\n```bash\ncurl -o output.json <URL>\n```\n\n### Card 10\n**Q:** Sirf HTTP headers kaise dekhoge?\n\n**A:**\n\n```bash\ncurl -I https://google.com\n```\n\n### Card 11\n**Q:** `-I` kya karta hai?\n\n**A:** HTTP response ke headers display karta hai.\n\n### Card 12\n**Q:** Redirect follow karne ke liye kaunsa option?\n\n**A:**\n\n```bash\n-L\n```\n\nExample:\n\n```bash\ncurl -L https://github.com\n```\n\n### Card 13\n**Q:** POST request ka basic cURL structure?\n\n**A:**\n\n```bash\ncurl -X POST <URL>\n```\n\n### Card 14\n**Q:** `-X` ka purpose?\n\n**A:** HTTP method specify karta hai.\n\n```bash\n-X GET\n-X POST\n-X PUT\n-X DELETE\n```\n\n### Card 15\n**Q:** cURL me HTTP header kaise bhejte hain?\n\n**A:**\n\n```bash\n-H \"Content-Type: application/json\"\n```\n\n`-H` header specify karta hai.\n\n### Card 16\n**Q:** Request body send karne ke liye kaunsa option?\n\n**A:**\n\n```bash\n-d\n```\n\nExample:\n\n```bash\n-d '{\"name\":\"Sachin\"}'\n```\n\n### Card 17\n**Q:** JSON POST request ka complete example?\n\n**A:**\n\n```bash\ncurl -X POST https://jsonplaceholder.typicode.com/posts \\\n-H \"Content-Type: application/json\" \\\n-d '{\"title\":\"Hello\",\"body\":\"Learning cURL\"}'\n```\n\n### Card 18\n**Q:** cURL me API key kaise send karte hain?\n\n**A:**\n\n```bash\n-H \"Authorization: Bearer YOUR_API_KEY\"\n```\n\nReal API key ko source code ya public repository me expose nahi karna chahiye.\n\n### Card 19\n**Q:** HTTP 200 ka meaning?\n\n**A:**\n\n```text\nSuccess\n```\n\n### Card 20\n**Q:** HTTP 201 ka meaning?\n\n**A:**\n\n```text\nCreated\n```\n\n### Card 21\n**Q:** HTTP 400, 401 aur 403 ka meaning?\n\n**A:**\n\n```text\n400 \u2192 Bad Request\n401 \u2192 Unauthorized\n403 \u2192 Forbidden\n```\n\n### Card 22\n**Q:** HTTP 404 aur 500 ka meaning?\n\n**A:**\n\n```text\n404 \u2192 Not Found\n500 \u2192 Internal Server Error\n```\n\n### Card 23\n**Q:** cURL AI developers ke liye important kyun hai?\n\n**A:** AI APIs ko terminal se directly test kar sakte ho.\n\n```text\nAI API\n\u2193\nHTTP Request\n\u2193\ncURL\n\u2193\nTerminal\n```\n\nCurriculum me OpenAI, Gemini aur Claude jaise AI APIs ko real-world examples ke roop me diya gaya hai.\n\n### Card 24 \u2b50\n**Q:** Ek practical API testing command likho jisme POST + JSON + Header + Body ho.\n\n**A:**\n\n```bash\ncurl -X POST https://api.example.com/v1/chat \\\n-H \"Authorization: Bearer YOUR_API_KEY\" \\\n-H \"Content-Type: application/json\" \\\n-d '{\"message\":\"Hello AI\"}'\n```\n\nIs pattern ko samajhne se tu actual REST/AI API requests padhna aur banana start kar sakta hai.\n"
         },
         {
           "id": "09",
           "type": "ai_summary",
-          "title": "9️⃣ AI Session Summary",
+          "title": "9\ufe0f\u20e3 AI Session Summary",
           "time": "02:00",
-          "content": "## 🤖 Your Daily Wrap-up\n\n### Today you learned:\n- ✅ Core concepts of Linux, Git & AI\n- ✅ Implementation strategies\n- ✅ Best practices\n\n### Recommendation:\nReview the official documentation before tomorrow's lesson."
+          "content": "Today's Summary\n\u2713 Learned cURL Basics\n\u2713 Sent GET Requests\n\u2713 Sent POST Requests\n\u2713 Used HTTP Headers\n\u2713 Learned HTTP Status Codes\n\nTomorrow\nAuthentication, API Tokens & Secure Requests"
         },
         {
           "id": "10",
           "type": "reward",
-          "title": "🔟 Mission Complete 🏆",
+          "title": "\ud83d\udd1f Mission Complete \ud83c\udfc6",
           "time": "01:00",
-          "content": "## 🎉 Congratulations!\n\nYou have successfully finished the Linux, Git & AI Mission.\n\n### Rewards Earned:\n- **+40 XP**\n- 🔥 **Streak +1**\n- 📊 **Progress Updated**\n\n### Mission Complete ✔\nHead back to the dashboard to claim your XP!"
+          "content": "## \ud83c\udf89 Mission Complete\n\n**+300 XP**\n\ud83c\udfc5 **cURL Explorer Badge**\n\ud83d\udd13 **Unlock Day 009 \u2013 API Authentication, Tokens & Secure Requests**"
         }
       ]
     },
     {
       "id": "project_mission",
       "title": "Core Project",
-      "subtitle": "Mock API Fetcher & CLI Summarizer",
+      "subtitle": "Developer Operations Toolkit",
       "icon": "project",
       "tasks": [
         {
           "id": "01",
           "type": "doc",
-          "title": "1️⃣ Project Brief",
+          "title": "1\ufe0f\u20e3 Project Brief",
           "time": "2 hr",
-          "content": "## 🎒 Project: Mock API Fetcher & CLI Summarizer\n\n### 📋 Requirements\n1. Fetch data from a free public API using the `requests` module or `curl` command in Python.\n2. Create a custom wrapper function using `*args` / `**kwargs` that filters the response payload.\n3. Parse the data using Hash Map (Dictionary) and generate summary count.\n4. Commit your code by tracking it on Git (`git add .`, `git commit -m \"Day 008: Mock API Fetcher Project completed\"`).",
-          "projectName": "Mock API Fetcher Project"
+          "content": "## \ud83d\ude80 Core Project: Developer Operations Toolkit\n\nBuild a Developer Operations Toolkit containing four independent modules that perfectly combine Python scope, Hash Maps, SQL Window Functions, and cURL API requests.\n\n### \ud83d\udccb Modules to Build\n1. **Python**: Session & Configuration Manager (Variable Scope & LEGB)\n2. **DSA**: Fast Student Record System (Hash Maps)\n3. **SQL**: Employee Performance Ranking System (Window Functions)\n4. **Linux**: API Testing Console (cURL)\n\nReview the instructions provided in your individual modules and implement them all together here in the workspace!",
+          "projectName": "Developer Operations Toolkit",
+          "projectDetails": {
+            "title": "Developer Operations Toolkit",
+            "difficulty": "Intermediate",
+            "description": "Combine the concepts from Day 8 to build a toolkit for daily developer operations.",
+            "time": "2 hr",
+            "xp": "+200 XP",
+            "concepts": [
+              "Python Scope",
+              "Hash Maps",
+              "Window Functions",
+              "cURL"
+            ],
+            "requirements": [
+              "Complete all 4 modules",
+              "Test everything locally"
+            ],
+            "bonus": [
+              "Combine them into a single CLI tool"
+            ],
+            "expectedOutput": "All 4 modules working perfectly according to the specs."
+          }
         },
         {
           "id": "02",
           "type": "workspace",
-          "title": "2️⃣ Workspace",
+          "title": "2\ufe0f\u20e3 Workspace",
           "time": "2 hr"
         }
       ]

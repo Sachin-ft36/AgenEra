@@ -1,3 +1,6 @@
+import { useLearningStore } from '../store/useLearningStore';
+import { WorkspaceManager } from '../services/WorkspaceManager';
+
 export interface LinuxFileNode {
   name: string;
   type: 'file' | 'dir';
@@ -112,7 +115,7 @@ const MANUAL_DB: Record<string, { summary: string; description: string }> = {
 };
 
 class LinuxEngineClass {
-  private cwd: string = '/home/student';
+  private cwd: string = '/home/student/workspace';
   private history: string[] = [];
   private rootFS!: LinuxFileNode;
 
@@ -121,7 +124,7 @@ class LinuxEngineClass {
   }
 
   public resetFS() {
-    this.cwd = '/home/student';
+    this.cwd = '/home/student/workspace';
     this.rootFS = {
       name: '/',
       type: 'dir',
@@ -161,7 +164,7 @@ class LinuxEngineClass {
                     'main.py': {
                       name: 'main.py',
                       type: 'file',
-                      content: "# Python Linux Demo\nprint('Hello CodeDex Linux Sandbox!')\nfor i in range(5):\n    print(f'Count: {i}')\n",
+                      content: "# Python Linux Demo\nprint('Hello AgenEra Linux Sandbox!')\nfor i in range(5):\n    print(f'Count: {i}')\n",
                       permissions: '-rw-r--r--',
                       owner: 'student',
                       group: 'student',
@@ -202,7 +205,7 @@ class LinuxEngineClass {
                     'todo.txt': {
                       name: 'todo.txt',
                       type: 'file',
-                      content: "1. Learn Linux grep command & pattern matching\n2. Master piping with grep (| grep)\n3. Practice file permissions with chmod\n4. Complete CodeDex Linux Mission\n",
+                      content: "1. Learn Linux grep command & pattern matching\n2. Master piping with grep (| grep)\n3. Practice file permissions with chmod\n4. Complete AgenEra Linux Mission\n",
                       permissions: '-rw-r--r--',
                       owner: 'student',
                       group: 'student',
@@ -214,7 +217,7 @@ class LinuxEngineClass {
                 'script.sh': {
                   name: 'script.sh',
                   type: 'file',
-                  content: "#!/bin/bash\necho 'Running CodeDex bash automation script...'\necho 'Current User: ' $(whoami)\n",
+                  content: "#!/bin/bash\necho 'Running AgenEra bash automation script...'\necho 'Current User: ' $(whoami)\n",
                   permissions: '-rwxr-xr-x',
                   owner: 'student',
                   group: 'student',
@@ -224,12 +227,33 @@ class LinuxEngineClass {
                 'README.md': {
                   name: 'README.md',
                   type: 'file',
-                  content: "# CodeDex Ubuntu Linux Learning Environment\nWelcome to your isolated Linux Bash terminal. You can run all standard commands:\n- whatis grep\n- ls -la\n- cat notes/todo.txt\n- grep 'Linux' notes/todo.txt\n",
+                  content: "# AgenEra Ubuntu Linux Learning Environment\nWelcome to your isolated Linux Bash terminal. You can run all standard commands:\n- whatis grep\n- ls -la\n- cat notes/todo.txt\n- grep 'Linux' notes/todo.txt\n",
                   permissions: '-rw-r--r--',
                   owner: 'student',
                   group: 'student',
                   size: 215,
                   modified: 'Aug 08 09:00'
+                },
+                day8: {
+                  name: 'day8',
+                  type: 'dir',
+                  permissions: 'drwxr-xr-x',
+                  owner: 'student',
+                  group: 'student',
+                  size: 4096,
+                  modified: 'Aug 08 09:30',
+                  children: {
+                    project: {
+                      name: 'project',
+                      type: 'dir',
+                      permissions: 'drwxr-xr-x',
+                      owner: 'student',
+                      group: 'student',
+                      size: 4096,
+                      modified: 'Aug 08 09:30',
+                      children: {}
+                    }
+                  }
                 }
               }
             }
@@ -237,6 +261,90 @@ class LinuxEngineClass {
         }
       }
     };
+  }
+
+  private getOrCreateDir(parent: LinuxFileNode, name: string): LinuxFileNode {
+    if (!parent.children) parent.children = {};
+    if (!parent.children[name]) {
+      parent.children[name] = {
+        name: name,
+        type: 'dir',
+        permissions: 'drwxr-xr-x',
+        owner: 'student',
+        group: 'student',
+        size: 4096,
+        modified: 'Aug 08 09:30',
+        children: {}
+      };
+    }
+    return parent.children[name];
+  }
+
+  private syncProjectFS() {
+    const studentHome = this.getNodeAtPath('/home/student');
+    if (!studentHome) return;
+    
+    let workspaceNode = studentHome.children?.['workspace'];
+    if (!workspaceNode) {
+        workspaceNode = this.getOrCreateDir(studentHome, 'workspace');
+    }
+    
+    // Clear out workspace to rebuild from store
+    workspaceNode.children = {};
+    
+    const files = useLearningStore.getState().files;
+    files.forEach(f => {
+      const isFolder = f.name.endsWith('/');
+      const cleanName = isFolder ? f.name.slice(0, -1) : f.name;
+      const parts = cleanName.split('/');
+      const fileName = parts.pop()!;
+      
+      let curr = workspaceNode!;
+      for (const dir of parts) {
+        curr = this.getOrCreateDir(curr, dir);
+      }
+      
+      if (isFolder) {
+        this.getOrCreateDir(curr, fileName);
+      } else {
+        if (!curr.children) curr.children = {};
+        curr.children[fileName] = {
+          name: fileName,
+          type: 'file',
+          content: f.code,
+          permissions: '-rw-r--r--',
+          owner: 'student',
+          group: 'student',
+          size: f.code.length,
+          modified: 'Aug 08 10:00'
+        };
+      }
+    });
+  }
+
+  private getAllFilesInNode(node: LinuxFileNode, pathPrefix: string = ''): {name: string, code: string}[] {
+    let result: {name: string, code: string}[] = [];
+    if (!node.children) return result;
+    
+    for (const key of Object.keys(node.children)) {
+      const child = node.children[key];
+      const fullPath = pathPrefix ? `${pathPrefix}/${key}` : key;
+      if (child.type === 'file') {
+        result.push({ name: fullPath, code: child.content || '' });
+      } else if (child.type === 'dir') {
+        result = result.concat(this.getAllFilesInNode(child, fullPath));
+      }
+    }
+    return result;
+  }
+
+  private persistProjectFS() {
+    const workspaceNode = this.getNodeAtPath('/home/student/workspace');
+    if (workspaceNode) {
+      const store = useLearningStore.getState();
+      const projectFiles = this.getAllFilesInNode(workspaceNode);
+      store.setFiles(projectFiles);
+    }
   }
 
   public getCwd(): string {
@@ -248,6 +356,7 @@ class LinuxEngineClass {
   }
 
   public autocomplete(prefix: string): string[] {
+    this.syncProjectFS();
     const trimmed = prefix.trim();
     if (!trimmed) return [];
 
@@ -266,36 +375,80 @@ class LinuxEngineClass {
     return [];
   }
 
-  public executeCommand(rawInput: string): CommandExecutionResult {
-    const trimmed = rawInput.trim();
-    if (!trimmed) {
-      return { output: '', newCwd: this.cwd };
+  public async executeCommand(command: string): Promise<CommandExecutionResult> {
+    if (!command.trim()) return { output: '', newCwd: this.cwd };
+    
+    // Sync with frontend state before executing to ensure tree is up-to-date
+    this.syncProjectFS();
+    
+    this.history.push(command);
+    if (this.history.length > 50) this.history.shift();
+    let cmdToRun = command;
+    let redirectFile = '';
+    let append = false;
+
+    if (cmdToRun.includes('>>')) {
+      const parts = cmdToRun.split('>>');
+      cmdToRun = parts[0].trim();
+      redirectFile = parts[1].trim();
+      append = true;
+    } else if (cmdToRun.includes('>')) {
+      const parts = cmdToRun.split('>');
+      cmdToRun = parts[0].trim();
+      redirectFile = parts[1].trim();
     }
 
-    this.history.push(trimmed);
+    let result: CommandExecutionResult;
 
     // Support piping e.g. "cat notes/todo.txt | grep Linux"
-    if (trimmed.includes('|')) {
-      const parts = trimmed.split('|').map(p => p.trim());
+    if (cmdToRun.includes('|')) {
+      const parts = cmdToRun.split('|').map(p => p.trim());
       let pipedInput = '';
 
       for (let i = 0; i < parts.length; i++) {
         const subCmd = parts[i];
         if (i === 0) {
-          const res = this.executeSingleCommand(subCmd);
+          const res = await this.executeSingleCommand(subCmd);
           pipedInput = res.output;
         } else {
           // Pipe into subCmd e.g. "grep Linux"
-          pipedInput = this.executePipedCommand(subCmd, pipedInput);
+          pipedInput = await this.executePipedCommand(subCmd, pipedInput);
         }
       }
-      return { output: pipedInput, newCwd: this.cwd };
+      result = { output: pipedInput, newCwd: this.cwd };
+    } else {
+      result = await this.executeSingleCommand(cmdToRun);
     }
 
-    return this.executeSingleCommand(trimmed);
+    if (redirectFile && !(result as any).error) {
+      await this.writeFile(redirectFile, result.output, append);
+      result.output = '';
+    }
+
+    // Removed persistProjectFS since we are directly mutating backend
+    return result;
   }
 
-  private executePipedCommand(cmdStr: string, inputData: string): string {
+  private async writeFile(filePath: string, content: string, append: boolean) {
+    const fullPath = this.resolvePath(filePath);
+    const relPath = fullPath.replace('/home/student/workspace', '').replace(/^\//, '');
+    const subjectId = new URLSearchParams(window.location.search).get('subject') || 'python';
+    WorkspaceManager.setWorkspaceScope(subjectId);
+    
+    if (append) {
+      // Need to read existing content if appending
+      // For MVP, we might just fetch the file from state
+      const stateFiles = useLearningStore.getState().files;
+      const existing = stateFiles.find(f => f.name === relPath);
+      const newContent = existing ? (existing.code + '\n' + content) : content;
+      await WorkspaceManager.saveFile(relPath, newContent);
+    } else {
+      await WorkspaceManager.saveFile(relPath, content);
+    }
+    await useLearningStore.getState().refreshWorkspace();
+  }
+
+  private async executePipedCommand(cmdStr: string, inputData: string): Promise<string> {
     const tokens = cmdStr.split(/\s+/);
     const cmd = tokens[0];
 
@@ -333,7 +486,7 @@ class LinuxEngineClass {
     return inputData;
   }
 
-  private executeSingleCommand(cmdStr: string): CommandExecutionResult {
+  private async executeSingleCommand(cmdStr: string): Promise<CommandExecutionResult> {
     const tokens = cmdStr.split(/\s+/);
     const cmd = tokens[0];
     const args = tokens.slice(1);
@@ -416,9 +569,10 @@ class LinuxEngineClass {
       }
 
       case 'cd': {
-        const targetPath = args[0] || '~';
+        const targetPath = args[0] || '~/workspace';
         let dest = targetPath;
         if (dest === '~') dest = '/home/student';
+        if (dest === '~/workspace') dest = '/home/student/workspace';
         if (dest === '..') {
           const parts = this.cwd.split('/').filter(Boolean);
           parts.pop();
@@ -510,41 +664,37 @@ class LinuxEngineClass {
       case 'mkdir': {
         const dirName = args[0];
         if (!dirName) return { output: 'mkdir: missing operand', newCwd: this.cwd };
-        const parent = this.getNodeAtPath('.');
-        if (parent && parent.children) {
-          parent.children[dirName] = {
-            name: dirName,
-            type: 'dir',
-            permissions: 'drwxr-xr-x',
-            owner: 'student',
-            group: 'student',
-            size: 4096,
-            modified: 'Aug 08 09:35',
-            children: {}
-          };
-          return { output: '', newCwd: this.cwd };
-        }
-        return { output: 'mkdir: cannot create directory', newCwd: this.cwd };
+        const fullPath = this.resolvePath(dirName);
+        const relPath = fullPath.replace('/home/student/workspace', '').replace(/^\//, '');
+        const subjectId = new URLSearchParams(window.location.search).get('subject') || 'python';
+        WorkspaceManager.setWorkspaceScope(subjectId);
+        await WorkspaceManager.createFolder(relPath);
+        await useLearningStore.getState().refreshWorkspace();
+        return { output: '', newCwd: this.cwd };
+      }
+
+      case 'rm': {
+        const fileName = args[0];
+        if (!fileName) return { output: 'rm: missing operand', newCwd: this.cwd };
+        const fullPath = this.resolvePath(fileName);
+        const relPath = fullPath.replace('/home/student/workspace', '').replace(/^\//, '');
+        const subjectId = new URLSearchParams(window.location.search).get('subject') || 'python';
+        WorkspaceManager.setWorkspaceScope(subjectId);
+        await WorkspaceManager.deleteFile(relPath);
+        await useLearningStore.getState().refreshWorkspace();
+        return { output: '', newCwd: this.cwd };
       }
 
       case 'touch': {
         const fileName = args[0];
         if (!fileName) return { output: 'touch: missing file operand', newCwd: this.cwd };
-        const parent = this.getNodeAtPath('.');
-        if (parent && parent.children) {
-          parent.children[fileName] = {
-            name: fileName,
-            type: 'file',
-            content: '',
-            permissions: '-rw-r--r--',
-            owner: 'student',
-            group: 'student',
-            size: 0,
-            modified: 'Aug 08 09:35'
-          };
-          return { output: '', newCwd: this.cwd };
-        }
-        return { output: 'touch: cannot touch file', newCwd: this.cwd };
+        const fullPath = this.resolvePath(fileName);
+        const relPath = fullPath.replace('/home/student/workspace', '').replace(/^\//, '');
+        const subjectId = new URLSearchParams(window.location.search).get('subject') || 'python';
+        WorkspaceManager.setWorkspaceScope(subjectId);
+        await WorkspaceManager.saveFile(relPath, '');
+        await useLearningStore.getState().refreshWorkspace();
+        return { output: '', newCwd: this.cwd };
       }
 
       default:
@@ -558,6 +708,7 @@ class LinuxEngineClass {
   private resolvePath(target: string): string {
     if (target.startsWith('/')) return target;
     if (target === '~') return '/home/student';
+    if (target === '~/workspace') return '/home/student/workspace';
 
     const parts = this.cwd.split('/').concat(target.split('/')).filter(Boolean);
     const resolved: string[] = [];

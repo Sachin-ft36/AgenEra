@@ -20,6 +20,8 @@ export const WorkspaceSwitcher = () => {
 
     if (id === 'project_mission' || icon === 'project') {
       return <CoreWorkspace />;
+    } else if (id.includes('orientation')) {
+      targetSubject = 'python';
     } else if (icon === 'database' || icon === 'sql' || id.includes('sql') || title.includes('sql')) {
       targetSubject = 'sql';
     } else if (icon === 'git' || icon === 'linux' || id.includes('linux') || id.includes('git') || title.includes('linux') || title.includes('git')) {

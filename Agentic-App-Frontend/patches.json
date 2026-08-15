@@ -1,0 +1,562 @@
+[
+  {
+    "step": 741,
+    "chunks": [
+      {
+        "TargetContent": "\"        {/* Unified Sticky Top Header \u2014 Fixed across ALL pages */}\\n        {!isDayComplete && !isWeekComplete && (\\n          <div style={{\\n            padding: '0',\\n            borderBottom: '1px solid rgba(255,255,255,0.07)',\\n            background: 'linear-gradient(180deg, #0f1420 0%, #0a0d16 100%)',\\n            flexShrink: 0,\\n            position: 'sticky',\\n            top: 0,\\n            zIndex: 100,\\n          }}>\\n            {/* Top accent line */}\\n            <div style={{ height: '2px', background: 'linear-gradient(90deg, #7c3aed 0%, #a855f7 50%, #6366f1 100%)', opacity: 0.8 }} />\\n\\n            {/* Header content */}\\n            <div style={{ padding: '10px 22px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px' }}>\\n\\n              {/* Left: breadcrumb + title */}\\n              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0, overflow: 'hidden' }}>\\n                {/* Mission breadcrumb */}\\n                <span style={{\\n                  color: '#6366f1',\\n                  fontSize: '0.72rem',\\n                  fontWeight: 700,\\n                  textTransform: 'uppercase',\\n                  letterSpacing: '0.8px',\\n                  whiteSpace: 'nowrap',\\n                  flexShrink: 0,\\n                  background: 'rgba(99, 102, 241, 0.1)',\\n                  padding: '3px 8px',\\n                  borderRadius: '6px',\\n                  border: '1px solid rgba(99, 102, 241, 0.2)',\\n                }}>\\n                  {activeMission?.title || 'Mission'}\\n                </span>\\n\\n                {/* Separator */}\\n                <svg width=\\\"14\\\" height=\\\"14\\\" viewBox=\\\"0 0 24 24\\\" fill=\\\"none\\\" stroke=\\\"rgba(255,255,255,0.2)\\\" strokeWidth=\\\"2.5\\\" strokeLinecap=\\\"round\\\" strokeLinejoin=\\\"round\\\" style={{ flexShrink: 0 }}>\\n                  <polyline points=\\\"9 18 15 12 9 6\\\" />\\n                </svg>\\n\\n                {/* Task title */}\\n                <span style={{\\n                  fontSize: '0.98rem\n<truncated 4490 bytes>",
+        "ReplacementContent": "\"\""
+      }
+    ]
+  },
+  {
+    "step": 779,
+    "chunks": [
+      {
+        "TargetContent": "\"      <div ref={containerRef} style={ flex: 1, display: 'flex', flexDirection: 'column', background: '#000000', borderRadius: '14px', border: '1px solid #333', overflow: 'hidden', boxShadow: '0 8px 32px rgba(0,0,0,0.4)', height: '100%', maxHeight: '100%', minHeight: 0, position: 'relative' }>\"",
+        "ReplacementContent": "\"      <div ref={containerRef} style={{ flex: 1, display: 'flex', flexDirection: 'column', background: '#000000', borderRadius: '14px', border: '1px solid #333', overflow: 'hidden', boxShadow: '0 8px 32px rgba(0,0,0,0.4)', height: '100%', maxHeight: '100%', minHeight: 0, position: 'relative' }}>\""
+      }
+    ]
+  },
+  {
+    "step": 835,
+    "chunks": [
+      {
+        "TargetContent": "\"        <div style={{\\n          padding: '8px 24px',\\n          borderTop: '1px solid rgba(255,255,255,0.08)',\\n          background: '#0a0d16',\\n          display: 'flex',\"",
+        "ReplacementContent": "\"        <div style={{\\n          padding: '8px 24px',\\n          borderTop: 'none',\\n          background: 'transparent',\\n          display: 'flex',\""
+      }
+    ]
+  },
+  {
+    "step": 844,
+    "chunks": [
+      {
+        "AllowMultiple": false,
+        "EndLine": 173,
+        "ReplacementContent": "        <div style={{\n          padding: '8px 24px',\n          borderTop: 'none',\n          background: 'transparent',\n          display: 'flex',\n          justifyContent: 'space-between',\n          alignItems: 'center',\n          position: 'absolute',\n          bottom: '10px',\n          left: 0,\n          right: 0,\n          zIndex: 50,\n          pointerEvents: 'none'\n        }}>\n          <button",
+        "StartLine": 162,
+        "TargetContent": "        <div style={{\n          padding: '8px 24px',\n          borderTop: 'none',\n          background: 'transparent',\n          display: 'flex',\n          justifyContent: 'space-between',\n          alignItems: 'center',\n          flexShrink: 0,\n          position: 'sticky',\n          bottom: 0,\n          zIndex: 50\n        }}>\n          <button"
+      },
+      {
+        "AllowMultiple": false,
+        "EndLine": 182,
+        "ReplacementContent": "            style={{\n              pointerEvents: 'auto',\n              background: 'rgba(255,255,255,0.06)',\n              border: '1px solid rgba(255,255,255,0.14)',\n              color: currentTaskIndex > 0 ? '#f1f5f9' : '#64748b',\n              display: 'flex',",
+        "StartLine": 177,
+        "TargetContent": "            style={{\n              background: 'rgba(255,255,255,0.06)',\n              border: '1px solid rgba(255,255,255,0.14)',\n              color: currentTaskIndex > 0 ? '#f1f5f9' : '#64748b',\n              display: 'flex',"
+      },
+      {
+        "AllowMultiple": false,
+        "EndLine": 206,
+        "ReplacementContent": "            style={{\n              pointerEvents: 'auto',\n              background: 'linear-gradient(135deg, #a855f7 0%, #7e22ce 100%)',\n              border: 'none',\n              color: '#ffffff',\n              display: 'flex',",
+        "StartLine": 201,
+        "TargetContent": "            style={{\n              background: 'linear-gradient(135deg, #a855f7 0%, #7e22ce 100%)',\n              border: 'none',\n              color: '#ffffff',\n              display: 'flex',"
+      }
+    ]
+  },
+  {
+    "step": 853,
+    "chunks": [
+      {
+        "TargetContent": "\"        {/* Main Content Area Container with Scrollability */}\\n        <div ref={scrollRef} style={{ flex: 1, display: 'flex', flexDirection: 'column', overflowY: 'auto', minHeight: 0, background: '#000000' }}>\"",
+        "ReplacementContent": "\"        {/* Main Content Area Container with Scrollability */}\\n        <div ref={scrollRef} style={{ flex: 1, display: 'flex', flexDirection: 'column', overflowY: 'auto', minHeight: 0, background: '#000000', zoom: 0.9, paddingBottom: '80px' }}>\""
+      }
+    ]
+  },
+  {
+    "step": 902,
+    "chunks": [
+      {
+        "AllowMultiple": false,
+        "EndLine": 48,
+        "ReplacementContent": "",
+        "StartLine": 39,
+        "TargetContent": "  React.useEffect(() => {\n    checkScrollable();\n    const timeout = setTimeout(checkScrollable, 1000); // Check after render/animations\n    window.addEventListener('resize', checkScrollable);\n    return () => {\n      clearTimeout(timeout);\n      window.removeEventListener('resize', checkScrollable);\n    };\n  }, [activeTaskId, dayData, checkScrollable]);\n\n"
+      },
+      {
+        "AllowMultiple": false,
+        "EndLine": 74,
+        "ReplacementContent": "    completedTasks, toggleTaskCompleted\n  } = useLearningStore();\n\n  React.useEffect(() => {\n    checkScrollable();\n    const timeout = setTimeout(checkScrollable, 1000); // Check after render/animations\n    window.addEventListener('resize', checkScrollable);\n    return () => {\n      clearTimeout(timeout);\n      window.removeEventListener('resize', checkScrollable);\n    };\n  }, [activeTaskId, dayData, checkScrollable]);",
+        "StartLine": 73,
+        "TargetContent": "    completedTasks, toggleTaskCompleted\n  } = useLearningStore();"
+      }
+    ]
+  },
+  {
+    "step": 915,
+    "chunks": [
+      {
+        "TargetContent": "\"        {/* Scroll Down Indicator */}\\n        <div className={`absolute bottom-24 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 z-40 pointer-events-none transition-opacity duration-500 animate-bounce ${showScrollHint ? 'opacity-100' : 'opacity-0'}`} style={{ color: 'rgba(255,255,255,0.4)' }}>\\n          <span style={{ fontSize: '0.75rem', letterSpacing: '2px', textTransform: 'uppercase', fontWeight: 700 }}>Scroll</span>\\n          <ChevronDown size={20} />\\n        </div>\"",
+        "ReplacementContent": "\"        {/* Scroll Down Indicator */}\\n        <div className={`absolute bottom-4 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 z-40 pointer-events-none transition-opacity duration-500 animate-bounce ${showScrollHint ? 'opacity-100' : 'opacity-0'}`} style={{ color: 'rgba(255,255,255,0.4)' }}>\\n          <span style={{ fontSize: '0.6rem', letterSpacing: '2px', textTransform: 'uppercase', fontWeight: 700 }}>Scroll</span>\\n          <ChevronDown size={16} />\\n        </div>\""
+      }
+    ]
+  },
+  {
+    "step": 921,
+    "chunks": [
+      {
+        "TargetContent": "\"        {/* Main Content Area Container with Scrollability */}\\n        <div onScroll={handleScroll} ref={scrollRef} style={{ flex: 1, display: 'flex', flexDirection: 'column', overflowY: 'auto', minHeight: 0, background: '#000000', zoom: 0.9, paddingBottom: '80px' }}>\"",
+        "ReplacementContent": "\"        {/* Main Content Area Container with Scrollability */}\\n        <div onScroll={handleScroll} ref={scrollRef} style={{ flex: 1, display: 'flex', flexDirection: 'column', overflowY: 'auto', minHeight: 0, background: '#000000', zoom: 0.8, paddingBottom: '80px' }}>\""
+      }
+    ]
+  },
+  {
+    "step": 972,
+    "chunks": [
+      {
+        "AllowMultiple": false,
+        "EndLine": 173,
+        "ReplacementContent": "        {/* Main Content Area Container with Scrollability */}\n        <div onScroll={handleScroll} ref={scrollRef} style={{ flex: 1, display: 'flex', flexDirection: 'column', overflowY: 'auto', minHeight: 0, background: '#000000', paddingBottom: '80px' }}>\n          <div style={{ zoom: 0.8, flex: 1, display: 'flex', flexDirection: 'column' }}>",
+        "StartLine": 172,
+        "TargetContent": "        {/* Main Content Area Container with Scrollability */}\n        <div onScroll={handleScroll} ref={scrollRef} style={{ flex: 1, display: 'flex', flexDirection: 'column', overflowY: 'auto', minHeight: 0, background: '#000000', zoom: 0.8, paddingBottom: '80px' }}>"
+      },
+      {
+        "AllowMultiple": false,
+        "EndLine": 191,
+        "ReplacementContent": "            <Documentation activeTask={activeTask} />\n          )}\n          </div>\n        </div>",
+        "StartLine": 188,
+        "TargetContent": "            <Documentation activeTask={activeTask} />\n          )}\n        </div>"
+      }
+    ]
+  },
+  {
+    "step": 983,
+    "chunks": [
+      {
+        "TargetContent": "\"        \\n        {/* Scroll Down Indicator */}\\n        <div className={`absolute bottom-4 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 z-40 pointer-events-none transition-opacity duration-500 animate-bounce ${showScrollHint ? 'opacity-100' : 'opacity-0'}`} style={{ color: 'rgba(255,255,255,0.4)' }}>\\n          <span style={{ fontSize: '0.6rem', letterSpacing: '2px', textTransform: 'uppercase', fontWeight: 700 }}>Scroll</span>\\n          <ChevronDown size={16} />\\n        </div>\"",
+        "ReplacementContent": "\"\""
+      }
+    ]
+  },
+  {
+    "step": 1119,
+    "chunks": [
+      {
+        "TargetContent": "\"              {activeTask.questions && !(dayData?.id === 'Day-002' && ['01_1', '01_2', '01_3', '02_2', '02_3', '02_4', '03_1', '03_2', '03_3', '03_4'].includes(activeTask.id)) && <Quiz questions={activeTask.questions} />}\"",
+        "ReplacementContent": "\"              {/* <Quiz questions={activeTask.questions} /> */}\""
+      }
+    ]
+  },
+  {
+    "step": 1198,
+    "chunks": [
+      {
+        "AllowMultiple": false,
+        "EndLine": 12,
+        "ReplacementContent": "import { BaselinePredictionLab } from './diagrams/BaselinePredictionLab';\nimport { WhatIsAnExpressionFull } from './diagrams/WhatIsAnExpression';\nimport { CheckoutMiniProjectLab } from './CheckoutMiniProjectLab';",
+        "StartLine": 11,
+        "TargetContent": "import { BaselinePredictionLab } from './diagrams/BaselinePredictionLab';\nimport { WhatIsAnExpressionFull } from './diagrams/WhatIsAnExpression';"
+      },
+      {
+        "AllowMultiple": false,
+        "EndLine": 190,
+        "ReplacementContent": "          {isWeekComplete ? (\n            <WeekCompleteScreen />\n          ) : isDayComplete ? (\n            <DayCompleteScreen />\n          ) : isFlashcardTask ? (\n            <FlashcardWorkspace />\n          ) : activeTask.type === 'video' ? (\n            <VideoPlayer activeTask={activeTask} />\n          ) : activeTask.id === '08_1' ? (\n            <CheckoutMiniProjectLab />\n          ) : activeTask.type === 'practice' || activeTask.questions ? (\n            <div style={{ padding: '24px 36px' }}>\n              {activeTask.type !== 'quiz' && <Documentation activeTask={activeTask} />}\n              {/* <Quiz questions={activeTask.questions} /> */}\n            </div>\n          ) : (\n            <Documentation activeTask={activeTask} />\n          )}",
+        "StartLine": 175,
+        "TargetContent": "          {isWeekComplete ? (\n            <WeekCompleteScreen />\n          ) : isDayComplete ? (\n            <DayCompleteScreen />\n          ) : isFlashcardTask ? (\n            <FlashcardWorkspace />\n          ) : activeTask.type === 'video' ? (\n            <VideoPlayer activeTask={activeTask} />\n          ) : activeTask.type === 'practice' || activeTask.questions ? (\n            <div style={{ padding: '24px 36px' }}>\n              {activeTask.type !== 'quiz' && <Documentation activeTask={activeTask} />}\n              {/* <Quiz questions={activeTask.questions} /> */}\n            </div>\n          ) : (\n            <Documentation activeTask={activeTask} />\n          )}"
+      }
+    ]
+  },
+  {
+    "step": 1224,
+    "chunks": [
+      {
+        "AllowMultiple": false,
+        "EndLine": 13,
+        "ReplacementContent": "import { BaselinePredictionLab } from './diagrams/BaselinePredictionLab';\nimport { WhatIsAnExpressionFull } from './diagrams/WhatIsAnExpression';\nimport { CheckoutMiniProjectLab } from './CheckoutMiniProjectLab';\nimport { CheckoutTestMatrixLab } from './CheckoutTestMatrixLab';",
+        "StartLine": 11,
+        "TargetContent": "import { BaselinePredictionLab } from './diagrams/BaselinePredictionLab';\nimport { WhatIsAnExpressionFull } from './diagrams/WhatIsAnExpression';\nimport { CheckoutMiniProjectLab } from './CheckoutMiniProjectLab';"
+      },
+      {
+        "AllowMultiple": false,
+        "EndLine": 183,
+        "ReplacementContent": "          ) : activeTask.type === 'video' ? (\n            <VideoPlayer activeTask={activeTask} />\n          ) : activeTask.id === '08_1' ? (\n            <CheckoutMiniProjectLab />\n          ) : activeTask.id === '08_2' ? (\n            <CheckoutTestMatrixLab />\n          ) : activeTask.type === 'practice' || activeTask.questions ? (",
+        "StartLine": 179,
+        "TargetContent": "          ) : activeTask.type === 'video' ? (\n            <VideoPlayer activeTask={activeTask} />\n          ) : activeTask.id === '08_1' ? (\n            <CheckoutMiniProjectLab />\n          ) : activeTask.type === 'practice' || activeTask.questions ? ("
+      }
+    ]
+  },
+  {
+    "step": 1263,
+    "chunks": [
+      {
+        "AllowMultiple": false,
+        "EndLine": 14,
+        "ReplacementContent": "import { BaselinePredictionLab } from './diagrams/BaselinePredictionLab';\nimport { WhatIsAnExpressionFull } from './diagrams/WhatIsAnExpression';\nimport { CheckoutMiniProjectLab } from './CheckoutMiniProjectLab';\nimport { CheckoutTestMatrixLab } from './CheckoutTestMatrixLab';\nimport { CheckoutDataTraceLab } from './CheckoutDataTraceLab';\nimport { CheckoutDefinitionOfDoneLab } from './CheckoutDefinitionOfDoneLab';",
+        "StartLine": 11,
+        "TargetContent": "import { BaselinePredictionLab } from './diagrams/BaselinePredictionLab';\nimport { WhatIsAnExpressionFull } from './diagrams/WhatIsAnExpression';\nimport { CheckoutMiniProjectLab } from './CheckoutMiniProjectLab';\nimport { CheckoutTestMatrixLab } from './CheckoutTestMatrixLab';"
+      },
+      {
+        "AllowMultiple": false,
+        "EndLine": 186,
+        "ReplacementContent": "          ) : activeTask.id === '08_1' ? (\n            <CheckoutMiniProjectLab />\n          ) : activeTask.id === '08_2' ? (\n            <CheckoutTestMatrixLab />\n          ) : activeTask.id === '08_3' ? (\n            <CheckoutDataTraceLab />\n          ) : activeTask.id === '08_4' ? (\n            <CheckoutDefinitionOfDoneLab />\n          ) : activeTask.type === 'practice' || activeTask.questions ? (",
+        "StartLine": 181,
+        "TargetContent": "          ) : activeTask.id === '08_1' ? (\n            <CheckoutMiniProjectLab />\n          ) : activeTask.id === '08_2' ? (\n            <CheckoutTestMatrixLab />\n          ) : activeTask.type === 'practice' || activeTask.questions ? ("
+      }
+    ]
+  },
+  {
+    "step": 1308,
+    "chunks": [
+      {
+        "AllowMultiple": false,
+        "EndLine": 15,
+        "ReplacementContent": "import { CheckoutDataTraceLab } from './CheckoutDataTraceLab';\nimport { CheckoutDefinitionOfDoneLab } from './CheckoutDefinitionOfDoneLab';\nimport { Day2InterviewLab } from './Day2InterviewLab';\nimport { Day2MasteryLab } from './Day2MasteryLab';",
+        "StartLine": 12,
+        "TargetContent": "import { CheckoutDataTraceLab } from './CheckoutDataTraceLab';\nimport { CheckoutDefinitionOfDoneLab } from './CheckoutDefinitionOfDoneLab';"
+      },
+      {
+        "AllowMultiple": false,
+        "EndLine": 195,
+        "ReplacementContent": "          ) : activeTask.id === '09_1' ? (\n            <Day2InterviewLab />\n          ) : activeTask.id === '10_1' ? (\n            <Day2MasteryLab />\n          ) : activeTask.type === 'practice' || activeTask.questions ? (",
+        "StartLine": 193,
+        "TargetContent": "          ) : activeTask.id === '09_1' ? (\n            <Day2InterviewLab />\n          ) : activeTask.type === 'practice' || activeTask.questions ? ("
+      }
+    ]
+  },
+  {
+    "step": 1308,
+    "chunks": [
+      {
+        "AllowMultiple": false,
+        "EndLine": 15,
+        "ReplacementContent": "import { CheckoutDataTraceLab } from './CheckoutDataTraceLab';\nimport { CheckoutDefinitionOfDoneLab } from './CheckoutDefinitionOfDoneLab';\nimport { Day2InterviewLab } from './Day2InterviewLab';\nimport { Day2MasteryLab } from './Day2MasteryLab';",
+        "StartLine": 12,
+        "TargetContent": "import { CheckoutDataTraceLab } from './CheckoutDataTraceLab';\nimport { CheckoutDefinitionOfDoneLab } from './CheckoutDefinitionOfDoneLab';"
+      },
+      {
+        "AllowMultiple": false,
+        "EndLine": 195,
+        "ReplacementContent": "          ) : activeTask.id === '09_1' ? (\n            <Day2InterviewLab />\n          ) : activeTask.id === '10_1' ? (\n            <Day2MasteryLab />\n          ) : activeTask.type === 'practice' || activeTask.questions ? (",
+        "StartLine": 193,
+        "TargetContent": "          ) : activeTask.id === '09_1' ? (\n            <Day2InterviewLab />\n          ) : activeTask.type === 'practice' || activeTask.questions ? ("
+      }
+    ]
+  },
+  {
+    "step": 1330,
+    "chunks": [
+      {
+        "AllowMultiple": false,
+        "EndLine": 16,
+        "ReplacementContent": "import { CheckoutDefinitionOfDoneLab } from './CheckoutDefinitionOfDoneLab';\nimport { Day2InterviewLab } from './Day2InterviewLab';\nimport { Day2MasteryLab } from './Day2MasteryLab';\nimport { Day2DebuggingLab } from './Day2DebuggingLab';",
+        "StartLine": 13,
+        "TargetContent": "import { CheckoutDefinitionOfDoneLab } from './CheckoutDefinitionOfDoneLab';\nimport { Day2InterviewLab } from './Day2InterviewLab';\nimport { Day2MasteryLab } from './Day2MasteryLab';"
+      },
+      {
+        "AllowMultiple": false,
+        "EndLine": 197,
+        "ReplacementContent": "          ) : activeTask.id === '10_1' ? (\n            <Day2MasteryLab />\n          ) : activeTask.id === '11_1' ? (\n            <Day2DebuggingLab />\n          ) : activeTask.type === 'practice' || activeTask.questions ? (",
+        "StartLine": 195,
+        "TargetContent": "          ) : activeTask.id === '10_1' ? (\n            <Day2MasteryLab />\n          ) : activeTask.type === 'practice' || activeTask.questions ? ("
+      }
+    ]
+  },
+  {
+    "step": 1356,
+    "chunks": [
+      {
+        "AllowMultiple": false,
+        "EndLine": 17,
+        "ReplacementContent": "import { Day2InterviewLab } from './Day2InterviewLab';\nimport { Day2MasteryLab } from './Day2MasteryLab';\nimport { Day2DebuggingLab } from './Day2DebuggingLab';\nimport { Day2AIEngineerBridge } from './Day2AIEngineerBridge';",
+        "StartLine": 14,
+        "TargetContent": "import { Day2InterviewLab } from './Day2InterviewLab';\nimport { Day2MasteryLab } from './Day2MasteryLab';\nimport { Day2DebuggingLab } from './Day2DebuggingLab';"
+      },
+      {
+        "AllowMultiple": false,
+        "EndLine": 199,
+        "ReplacementContent": "          ) : activeTask.id === '11_1' ? (\n            <Day2DebuggingLab />\n          ) : activeTask.id === '12_1' ? (\n            <Day2AIEngineerBridge />\n          ) : activeTask.type === 'practice' || activeTask.questions ? (",
+        "StartLine": 197,
+        "TargetContent": "          ) : activeTask.id === '11_1' ? (\n            <Day2DebuggingLab />\n          ) : activeTask.type === 'practice' || activeTask.questions ? ("
+      }
+    ]
+  },
+  {
+    "step": 1386,
+    "chunks": [
+      {
+        "AllowMultiple": false,
+        "EndLine": 208,
+        "ReplacementContent": "          ) : activeTask.id === '09_2' ? (\n            <Day2InterviewLab />\n          ) : activeTask.id === '09_3' ? (\n            <Day2MasteryLab />\n          ) : activeTask.id === '09_4' ? (\n            <Day2DebuggingLab />\n          ) : activeTask.id === '09_5' ? (\n            <Day2AIEngineerBridge />\n          ) : activeTask.type === 'practice' || activeTask.questions ? (",
+        "StartLine": 199,
+        "TargetContent": "          ) : activeTask.id === '09_1' ? (\n            <Day2InterviewLab />\n          ) : activeTask.id === '10_1' ? (\n            <Day2MasteryLab />\n          ) : activeTask.id === '11_1' ? (\n            <Day2DebuggingLab />\n          ) : activeTask.id === '12_1' ? (\n            <Day2AIEngineerBridge />\n          ) : activeTask.type === 'practice' || activeTask.questions ? ("
+      }
+    ]
+  },
+  {
+    "step": 1410,
+    "chunks": [
+      {
+        "AllowMultiple": false,
+        "EndLine": 18,
+        "ReplacementContent": "import { Day2MasteryLab } from './Day2MasteryLab';\nimport { Day2DebuggingLab } from './Day2DebuggingLab';\nimport { Day2AIEngineerBridge } from './Day2AIEngineerBridge';\nimport { Day2CompletionGate } from './Day2CompletionGate';",
+        "StartLine": 16,
+        "TargetContent": "import { Day2MasteryLab } from './Day2MasteryLab';\nimport { Day2DebuggingLab } from './Day2DebuggingLab';\nimport { Day2AIEngineerBridge } from './Day2AIEngineerBridge';"
+      },
+      {
+        "AllowMultiple": false,
+        "EndLine": 206,
+        "ReplacementContent": "          ) : activeTask.id === '09_4' ? (\n            <Day2DebuggingLab />\n          ) : activeTask.id === '09_5' ? (\n            <Day2AIEngineerBridge />\n          ) : activeTask.id === '09_6' ? (\n            <Day2CompletionGate />\n          ) : activeTask.type === 'practice' || activeTask.questions ? (",
+        "StartLine": 204,
+        "TargetContent": "          ) : activeTask.id === '09_4' ? (\n            <Day2DebuggingLab />\n          ) : activeTask.id === '09_5' ? (\n            <Day2AIEngineerBridge />\n          ) : activeTask.type === 'practice' || activeTask.questions ? ("
+      }
+    ]
+  },
+  {
+    "step": 1448,
+    "chunks": [
+      {
+        "AllowMultiple": false,
+        "EndLine": 19,
+        "ReplacementContent": "import { Day2DebuggingLab } from './Day2DebuggingLab';\nimport { Day2AIEngineerBridge } from './Day2AIEngineerBridge';\nimport { Day2CompletionGate } from './Day2CompletionGate';\nimport { EngineeringPracticeLab } from './EngineeringPracticeLab';",
+        "StartLine": 17,
+        "TargetContent": "import { Day2DebuggingLab } from './Day2DebuggingLab';\nimport { Day2AIEngineerBridge } from './Day2AIEngineerBridge';\nimport { Day2CompletionGate } from './Day2CompletionGate';"
+      },
+      {
+        "AllowMultiple": false,
+        "EndLine": 208,
+        "ReplacementContent": "          ) : activeTask.id === '09_6' ? (\n            <Day2CompletionGate />\n          ) : activeTask.type === 'practice_lab' ? (\n            <EngineeringPracticeLab taskConfig={activeTask.practice_config} />\n          ) : activeTask.type === 'practice' || activeTask.questions ? (",
+        "StartLine": 206,
+        "TargetContent": "          ) : activeTask.id === '09_6' ? (\n            <Day2CompletionGate />\n          ) : activeTask.type === 'practice' || activeTask.questions ? ("
+      }
+    ]
+  },
+  {
+    "step": 4257,
+    "chunks": [
+      {
+        "AllowMultiple": false,
+        "EndLine": 121,
+        "ReplacementContent": "  const handleNextTopic = () => {\n    // Automatically mark non-coding tasks as complete when clicking Next\n    if (!isCompleted && activeTask && (activeTask.type === 'doc' || activeTask.type === 'video' || activeTask.type === 'practice' || activeTask.type === 'questions' || !activeTask.type)) {\n      toggleTaskCompleted(activeTaskId || taskKey, 20); // Give 20 XP for reading/video\n    }\n\n    if (currentTaskIndex >= 0 && currentTaskIndex < allTasksList.length - 1) {\n      const nextItem = allTasksList[currentTaskIndex + 1];\n      setActiveMissionId(nextItem.missionId);\n      setActiveTaskId(nextItem.task.id);\n    }\n  };",
+        "StartLine": 115,
+        "TargetContent": "  const handleNextTopic = () => {\n    if (currentTaskIndex >= 0 && currentTaskIndex < allTasksList.length - 1) {\n      const nextItem = allTasksList[currentTaskIndex + 1];\n      setActiveMissionId(nextItem.missionId);\n      setActiveTaskId(nextItem.task.id);\n    }\n  };"
+      },
+      {
+        "AllowMultiple": false,
+        "EndLine": 289,
+        "ReplacementContent": "            {(!isCompleted && activeTask && (activeTask.type === 'doc' || activeTask.type === 'video' || activeTask.type === 'practice' || activeTask.type === 'questions' || !activeTask.type)) \n              ? 'Complete & Continue' \n              : 'Next Topic'} <ChevronRight size={18} />\n          </button>",
+        "StartLine": 289,
+        "TargetContent": "            Next Topic <ChevronRight size={18} />\n          </button>"
+      }
+    ]
+  },
+  {
+    "step": 4334,
+    "chunks": [
+      {
+        "AllowMultiple": false,
+        "EndLine": 166,
+        "ReplacementContent": "  const isWeekComplete = titleLower.includes('mission complete') && dayData?.id === 'day_007';\n\n  const currentDay = new URLSearchParams(location.search).get('day') || 'day001';\n  const dayNum = parseInt(currentDay.replace('day', ''));\n  const nextDayNum = !isNaN(dayNum) ? dayNum + 1 : 2;\n  const isLastTask = currentTaskIndex === allTasksList.length - 1;\n  const isDocTask = activeTask && (activeTask.type === 'doc' || activeTask.type === 'video' || activeTask.type === 'practice' || activeTask.type === 'questions' || !activeTask.type);\n\n  const getButtonText = () => {\n    if (isLastTask) {\n      return (!isCompleted && isDocTask) ? `Complete & Start Day ${nextDayNum}` : `Start Day ${nextDayNum}`;\n    }\n    return (!isCompleted && isDocTask) ? 'Complete & Continue' : 'Next Topic';\n  };\n\n  return (",
+        "StartLine": 165,
+        "TargetContent": "  const isWeekComplete = titleLower.includes('mission complete') && dayData?.id === 'day_007';\n\n  return ("
+      },
+      {
+        "AllowMultiple": false,
+        "EndLine": 295,
+        "ReplacementContent": "            {getButtonText()} <ChevronRight size={18} />\n          </button>",
+        "StartLine": 293,
+        "TargetContent": "            {(!isCompleted && activeTask && (activeTask.type === 'doc' || activeTask.type === 'video' || activeTask.type === 'practice' || activeTask.type === 'questions' || !activeTask.type)) \n              ? 'Complete & Continue' \n              : currentTaskIndex === allTasksList.length - 1 ? 'Next Day' : 'Next Topic'} <ChevronRight size={18} />\n          </button>"
+      }
+    ]
+  },
+  {
+    "step": 4363,
+    "chunks": [
+      {
+        "TargetContent": "\"    } else if (currentTaskIndex === allTasksList.length - 1) {\\n      const searchParams = new URLSearchParams(location.search);\\n      const currentDay = searchParams.get('day') || 'day001';\\n      const dayNum = parseInt(currentDay.replace('day', ''));\\n      if (!isNaN(dayNum)) {\\n        const nextDay = `day${String(dayNum + 1).padStart(3, '0')}`;\\n        searchParams.set('day', nextDay);\\n        navigate(`${location.pathname}?${searchParams.toString()}`);\\n      }\\n    }\"",
+        "ReplacementContent": "\"    } else if (currentTaskIndex === allTasksList.length - 1) {\\n      const searchParams = new URLSearchParams(location.search);\\n      const currentDay = searchParams.get('day') || 'day001';\\n      useLearningStore.getState().markDayCompleted(currentDay);\\n      \\n      const dayNum = parseInt(currentDay.replace('day', ''));\\n      if (!isNaN(dayNum)) {\\n        const nextDay = `day${String(dayNum + 1).padStart(3, '0')}`;\\n        searchParams.set('day', nextDay);\\n        navigate(`${location.pathname}?${searchParams.toString()}`);\\n      }\\n    }\""
+      }
+    ]
+  },
+  {
+    "step": 4381,
+    "chunks": [
+      {
+        "TargetContent": "\"    // Automatically mark non-coding tasks as complete when clicking Next\\n    if (!isCompleted && activeTask && (activeTask.type === 'doc' || activeTask.type === 'video' || activeTask.type === 'practice' || activeTask.type === 'questions' || !activeTask.type)) {\\n      toggleTaskCompleted(activeTaskId || taskKey, 20); // Give 20 XP for reading/video\\n    }\"",
+        "ReplacementContent": "\"    // Automatically mark non-coding tasks as complete when clicking Next\\n    if (!isCompleted && activeTask && activeTask.type !== 'code') {\\n      toggleTaskCompleted(activeTaskId || taskKey, 20); // Give 20 XP\\n    }\""
+      }
+    ]
+  },
+  {
+    "step": 4384,
+    "chunks": [
+      {
+        "TargetContent": "\"  const isLastTask = currentTaskIndex === allTasksList.length - 1;\\n  const isDocTask = activeTask && (activeTask.type === 'doc' || activeTask.type === 'video' || activeTask.type === 'practice' || activeTask.type === 'questions' || !activeTask.type);\\n\\n  const getButtonText = () => {\\n    if (isLastTask) {\\n      return (!isCompleted && isDocTask) ? `Complete & Start Day ${nextDayNum}` : `Start Day ${nextDayNum}`;\\n    }\\n    return (!isCompleted && isDocTask) ? 'Complete & Continue' : 'Next Topic';\\n  };\"",
+        "ReplacementContent": "\"  const isLastTask = currentTaskIndex === allTasksList.length - 1;\\n  const isNonCodeTask = activeTask && activeTask.type !== 'code';\\n\\n  const getButtonText = () => {\\n    if (isLastTask) {\\n      return (!isCompleted && isNonCodeTask) ? `Complete & Start Day ${nextDayNum}` : `Start Day ${nextDayNum}`;\\n    }\\n    return (!isCompleted && isNonCodeTask) ? 'Complete & Continue' : 'Next Topic';\\n  };\""
+      }
+    ]
+  },
+  {
+    "step": 4520,
+    "chunks": [
+      {
+        "AllowMultiple": false,
+        "EndLine": 16,
+        "ReplacementContent": "import { useLearningStore } from '../../store/useLearningStore';\nimport { EvidenceEngine } from '../../utils/EvidenceEngine';\nimport MarkdownRenderer from '../MarkdownRenderer';",
+        "StartLine": 15,
+        "TargetContent": "import { useLearningStore } from '../../store/useLearningStore';\nimport MarkdownRenderer from '../MarkdownRenderer';"
+      },
+      {
+        "AllowMultiple": false,
+        "EndLine": 123,
+        "ReplacementContent": "  const handleNextTopic = () => {\n    // Only require evidence if we're completing a new task\n    if (!isCompleted && activeTask) {\n      const evidence = useLearningStore.getState().evidence;\n      const result = EvidenceEngine.validateTask(activeTask, evidence);\n      \n      if (!result.success) {\n        alert(`Complete the required evidence to continue:\\n- ${result.missing.join('\\n- ')}`);\n        return; // Block progression\n      }\n      \n      toggleTaskCompleted(activeTaskId || taskKey, 20); // Give 20 XP\n    }",
+        "StartLine": 118,
+        "TargetContent": "  const handleNextTopic = () => {\n    // Automatically mark non-coding tasks as complete when clicking Next\n    if (!isCompleted && activeTask && activeTask.type !== 'code') {\n      toggleTaskCompleted(activeTaskId || taskKey, 20); // Give 20 XP\n    }"
+      }
+    ]
+  },
+  {
+    "step": 5266,
+    "chunks": [
+      {
+        "AllowMultiple": false,
+        "EndLine": 195,
+        "ReplacementContent": "      <div ref={containerRef} style={{ flex: 1, display: 'flex', flexDirection: 'column', background: 'linear-gradient(180deg, #161233 0%, #050505 100%)', borderRadius: '14px', border: '1px solid rgba(255,255,255,0.05)', overflow: 'hidden', boxShadow: '0 8px 32px rgba(0,0,0,0.4)', height: '100%', maxHeight: '100%', minHeight: 0, position: 'relative' }}>",
+        "StartLine": 191,
+        "TargetContent": "    <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '15px', minWidth: 0, height: '100%', maxHeight: '100%', minHeight: 0, overflow: 'hidden' }}>\n      <div ref={containerRef} style={{ flex: 1, display: 'flex', flexDirection: 'column', background: '#000000', borderRadius: '14px', border: '1px solid #333', overflow: 'hidden', boxShadow: '0 8px 32px rgba(0,0,0,0.4)', height: '100%', maxHeight: '100%', minHeight: 0, position: 'relative' }}>\n\n        <button"
+      },
+      {
+        "AllowMultiple": false,
+        "EndLine": 226,
+        "ReplacementContent": "        {/* Main Content Area Container with Scrollability */}\n        <div onScroll={handleScroll} ref={scrollRef} style={{ flex: 1, display: 'flex', flexDirection: 'column', overflowY: 'auto', minHeight: 0, background: 'transparent', paddingBottom: '80px' }}>\n          <div style={{ zoom: 0.8, flex: 1, display: 'flex', flexDirection: 'column' }}>",
+        "StartLine": 222,
+        "TargetContent": "        {/* Main Content Area Container with Scrollability */}\n        <div onScroll={handleScroll} ref={scrollRef} style={{ flex: 1, display: 'flex', flexDirection: 'column', overflowY: 'auto', minHeight: 0, background: '#000000', paddingBottom: '80px' }}>\n          <div style={{ zoom: 0.8, flex: 1, display: 'flex', flexDirection: 'column' }}>"
+      }
+    ]
+  },
+  {
+    "step": 5269,
+    "chunks": [
+      {
+        "TargetContent": "\"  };\\n\\n      <div ref={containerRef} style={{ flex: 1, display: 'flex', flexDirection: 'column', background: 'linear-gradient(180deg, #161233 0%, #050505 100%)', borderRadius: '14px', border: '1px solid rgba(255,255,255,0.05)', overflow: 'hidden', boxShadow: '0 8px 32px rgba(0,0,0,0.4)', height: '100%', maxHeight: '100%', minHeight: 0, position: 'relative' }}>\\n          onClick={toggleFullscreen}\"",
+        "ReplacementContent": "\"  return (\\n    <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '15px', minWidth: 0, height: '100%', maxHeight: '100%', minHeight: 0, overflow: 'hidden' }}>\\n      <div ref={containerRef} style={{ flex: 1, display: 'flex', flexDirection: 'column', background: 'linear-gradient(180deg, #161233 0%, #050505 100%)', borderRadius: '14px', border: '1px solid rgba(255,255,255,0.05)', overflow: 'hidden', boxShadow: '0 8px 32px rgba(0,0,0,0.4)', height: '100%', maxHeight: '100%', minHeight: 0, position: 'relative' }}>\\n\\n        <button\""
+      }
+    ]
+  },
+  {
+    "step": 5534,
+    "chunks": [
+      {
+        "TargetContent": "\"      <div ref={containerRef} style={{ flex: 1, display: 'flex', flexDirection: 'column', background: 'linear-gradient(180deg, #161233 0%, #050505 100%)', borderRadius: '14px', border: '1px solid rgba(255,255,255,0.05)', overflow: 'hidden', boxShadow: '0 8px 32px rgba(0,0,0,0.4)', height: '100%', maxHeight: '100%', minHeight: 0, position: 'relative' }}>\"",
+        "ReplacementContent": "\"      <div ref={containerRef} style={{ flex: 1, display: 'flex', flexDirection: 'column', background: '#000000', borderRadius: '14px', border: '1px solid rgba(255,255,255,0.05)', overflow: 'hidden', boxShadow: '0 8px 32px rgba(0,0,0,0.4)', height: '100%', maxHeight: '100%', minHeight: 0, position: 'relative' }}>\""
+      }
+    ]
+  },
+  {
+    "step": 5570,
+    "chunks": [
+      {
+        "TargetContent": "\"      <div ref={containerRef} style={{ flex: 1, display: 'flex', flexDirection: 'column', background: '#000000', borderRadius: '14px', border: '1px solid rgba(255,255,255,0.05)', overflow: 'hidden', boxShadow: '0 8px 32px rgba(0,0,0,0.4)', height: '100%', maxHeight: '100%', minHeight: 0, position: 'relative' }}>\"",
+        "ReplacementContent": "\"      <div ref={containerRef} style={{ \\n        flex: 1, \\n        display: 'flex', \\n        flexDirection: 'column', \\n        background: 'linear-gradient(180deg, #0A0D18 0%, #070912 30%, #070912 70%, #05060B 100%)', \\n        borderRadius: '14px', \\n        border: '1px solid rgba(255,255,255,0.07)', \\n        overflow: 'hidden', \\n        boxShadow: '0 8px 32px rgba(0,0,0,0.4)', \\n        height: '100%', \\n        maxHeight: '100%', \\n        minHeight: 0, \\n        position: 'relative' \\n      }}>\\n        {/* Subtle Ambient Light (TOP CENTER) */}\\n        <div style={{\\n          position: 'absolute',\\n          top: 0,\\n          left: '50%',\\n          transform: 'translateX(-50%)',\\n          width: '100%',\\n          maxWidth: '1000px',\\n          height: '600px',\\n          background: 'radial-gradient(ellipse at 50% 0%, rgba(124, 58, 237, 0.10), transparent 55%)',\\n          pointerEvents: 'none',\\n          zIndex: 0\\n        }} />\""
+      }
+    ]
+  },
+  {
+    "step": 5707,
+    "chunks": [
+      {
+        "TargetContent": "\"            style={{\\n              pointerEvents: 'auto',\\n              background: 'rgba(255,255,255,0.06)',\\n              border: '1px solid rgba(255,255,255,0.14)',\\n              color: currentTaskIndex > 0 ? '#f1f5f9' : '#64748b',\\n              display: 'flex',\\n              alignItems: 'center',\\n              gap: '8px',\\n              cursor: currentTaskIndex > 0 ? 'pointer' : 'not-allowed',\\n              fontSize: '0.85rem',\\n              fontWeight: 700,\\n              padding: '8px 18px',\\n              borderRadius: '10px',\\n              transition: 'all 0.2s ease',\\n              opacity: currentTaskIndex > 0 ? 1 : 0.4\\n            }}\\n            onMouseEnter={(e) => { if (currentTaskIndex > 0) e.currentTarget.style.background = 'rgba(255,255,255,0.12)'; }}\\n            onMouseLeave={(e) => { if (currentTaskIndex > 0) e.currentTarget.style.background = 'rgba(255,255,255,0.06)'; }}\\n          >\\n            <ChevronLeft size={18} /> Previous Topic\\n          </button>\\n\\n          <button\\n            onClick={handleNextTopic}\\n            style={{\\n              pointerEvents: 'auto',\\n              background: 'linear-gradient(135deg, #a855f7 0%, #7e22ce 100%)',\\n              border: 'none',\\n              color: '#ffffff',\\n              display: 'flex',\\n              alignItems: 'center',\\n              gap: '8px',\\n              cursor: 'pointer',\\n              fontSize: '0.85rem',\\n              fontWeight: 800,\\n              padding: '8px 20px',\\n              borderRadius: '10px',\\n              boxShadow: '0 1px 3px rgba(0,0,0,0.1)',\\n              transition: 'all 0.2s ease',\\n              opacity: 1\\n            }}\\n            onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-1px)'; e.currentTarget.style.boxShadow = '0 2px 5px rgba(0,0,0,0.2)'; }}\\n            onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 2px 5px rgba(0,0,0,0.2)'; }}\\n          >\\n            {getButtonText()} <ChevronRight \n<truncated 34 bytes>",
+        "ReplacementContent": "\"            style={{\\n              pointerEvents: 'auto',\\n              background: 'rgba(255,255,255,0.06)',\\n              border: '1px solid rgba(255,255,255,0.14)',\\n              color: currentTaskIndex > 0 ? '#f1f5f9' : '#64748b',\\n              display: 'flex',\\n              alignItems: 'center',\\n              gap: '6px',\\n              cursor: currentTaskIndex > 0 ? 'pointer' : 'not-allowed',\\n              fontSize: '0.75rem',\\n              fontWeight: 700,\\n              padding: '6px 12px',\\n              borderRadius: '8px',\\n              transition: 'all 0.2s ease',\\n              opacity: currentTaskIndex > 0 ? 1 : 0.4\\n            }}\\n            onMouseEnter={(e) => { if (currentTaskIndex > 0) e.currentTarget.style.background = 'rgba(255,255,255,0.12)'; }}\\n            onMouseLeave={(e) => { if (currentTaskIndex > 0) e.currentTarget.style.background = 'rgba(255,255,255,0.06)'; }}\\n          >\\n            <ChevronLeft size={14} /> Previous Topic\\n          </button>\\n\\n          <button\\n            onClick={handleNextTopic}\\n            style={{\\n              pointerEvents: 'auto',\\n              background: 'linear-gradient(135deg, #a855f7 0%, #7e22ce 100%)',\\n              border: 'none',\\n              color: '#ffffff',\\n              display: 'flex',\\n              alignItems: 'center',\\n              gap: '6px',\\n              cursor: 'pointer',\\n              fontSize: '0.75rem',\\n              fontWeight: 800,\\n              padding: '6px 14px',\\n              borderRadius: '8px',\\n              boxShadow: '0 1px 3px rgba(0,0,0,0.1)',\\n              transition: 'all 0.2s ease',\\n              opacity: 1\\n            }}\\n            onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-1px)'; e.currentTarget.style.boxShadow = '0 2px 5px rgba(0,0,0,0.2)'; }}\\n            onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 2px 5px rgba(0,0,0,0.2)'; }}\\n          >\\n            {getButtonText()} <ChevronRight si\n<truncated 32 bytes>"
+      }
+    ]
+  },
+  {
+    "step": 5758,
+    "chunks": [
+      {
+        "TargetContent": "\"        {/* Main Content Area Container with Scrollability */}\\n        <div onScroll={handleScroll} ref={scrollRef} style={{ flex: 1, display: 'flex', flexDirection: 'column', overflowY: 'auto', minHeight: 0, background: 'transparent', paddingBottom: '80px' }}>\"",
+        "ReplacementContent": "\"        {/* Main Content Area Container with Scrollability */}\\n        <div className=\\\"content-scroll-container\\\" onScroll={handleScroll} ref={scrollRef} style={{ flex: 1, display: 'flex', flexDirection: 'column', overflowY: 'auto', minHeight: 0, background: 'transparent', paddingBottom: '80px' }}>\""
+      }
+    ]
+  },
+  {
+    "step": 6577,
+    "chunks": [
+      {
+        "AllowMultiple": false,
+        "EndLine": 341,
+        "ReplacementContent": "            onClick={() => {\n              if (isRequirementsMet) {\n                handleNextTopic();\n              } else {\n                const result = EvidenceEngine.validateTask(activeTask, evidence);\n                if (result.missing && result.missing.length > 0) {\n                  alert(\"\u26a0\ufe0f Please complete the following:\\n\\n\u2022 \" + result.missing.join('\\n\u2022 '));\n                }\n\n                const unanswered = document.querySelector('.interactive-question-unanswered');",
+        "StartLine": 338,
+        "TargetContent": "            onClick={() => {\n              if (isRequirementsMet) {\n                handleNextTopic();\n              } else {\n                const unanswered = document.querySelector('.interactive-question-unanswered');"
+      }
+    ]
+  },
+  {
+    "step": 6718,
+    "chunks": [
+      {
+        "AllowMultiple": false,
+        "EndLine": 369,
+        "ReplacementContent": "                  overlay.style.display = 'flex';\n                  overlay.style.flexDirection = 'column';\n                  overlay.style.alignItems = 'center';\n                  overlay.style.paddingTop = '10vh';\n                  \n                  document.body.appendChild(overlay);",
+        "StartLine": 355,
+        "TargetContent": "                  overlay.style.display = 'flex';\n                  overlay.style.flexDirection = 'column';\n                  overlay.style.alignItems = 'center';\n                  overlay.style.paddingTop = '10vh';\n                  \n                  const text = document.createElement('div');\n                  text.innerText = '\u26a0\ufe0f Please complete this section to continue';\n                  text.style.color = '#f8fafc';\n                  text.style.fontSize = '1.5rem';\n                  text.style.fontWeight = '800';\n                  text.style.letterSpacing = '-0.5px';\n                  text.style.marginBottom = '20px';\n                  overlay.appendChild(text);\n\n                  document.body.appendChild(overlay);"
+      }
+    ]
+  },
+  {
+    "step": 6730,
+    "chunks": [
+      {
+        "TargetContent": "\"                  const removeSpotlight = () => {\\n                    if (overlay.style.opacity === '0') return; // Already removing\\n                  setTimeout(() => {\\n                    target.style.position = originalPosition;\\n                    target.style.zIndex = originalZIndex;\\n                    target.style.boxShadow = originalBoxShadow;\\n                  }, 1500);\\n                } else if (result.missing && result.missing.length > 0) {\"",
+        "ReplacementContent": "\"                  setTimeout(() => {\\n                    target.style.position = originalPosition;\\n                    target.style.zIndex = originalZIndex;\\n                    target.style.boxShadow = originalBoxShadow;\\n                  }, 1500);\\n                } else if (result.missing && result.missing.length > 0) {\""
+      }
+    ]
+  },
+  {
+    "step": 6850,
+    "chunks": [
+      {
+        "AllowMultiple": false,
+        "EndLine": 141,
+        "ReplacementContent": "    if (currentTaskIndex >= 0 && currentTaskIndex < allTasksList.length - 1) {\n      const nextItem = allTasksList[currentTaskIndex + 1];\n      useLearningStore.getState().setErrorMsg(`DEBUG: Setting next task to ${nextItem.task.id} (index ${currentTaskIndex + 1}) from ${activeTaskId}. isRequirementsMet=${isRequirementsMet}, isCompleted=${isCompleted}`);\n      setActiveMissionId(nextItem.missionId);\n      setActiveTaskId(nextItem.task.id);",
+        "StartLine": 138,
+        "TargetContent": "    if (currentTaskIndex >= 0 && currentTaskIndex < allTasksList.length - 1) {\n      const nextItem = allTasksList[currentTaskIndex + 1];\n      setActiveMissionId(nextItem.missionId);\n      setActiveTaskId(nextItem.task.id);"
+      }
+    ]
+  },
+  {
+    "step": 6853,
+    "chunks": [
+      {
+        "AllowMultiple": false,
+        "EndLine": 341,
+        "ReplacementContent": "                  } else {\n                    const result = EvidenceEngine.validateTask(activeTask, evidence);\n                    useLearningStore.getState().setErrorMsg(`DEBUG: isRequirementsMet is FALSE. result.missing=${JSON.stringify(result.missing)}. isCompleted=${isCompleted}`);\n                    \n                    const unanswered = document.querySelector('.interactive-question-unanswered');",
+        "StartLine": 337,
+        "TargetContent": "                  } else {\n                    const result = EvidenceEngine.validateTask(activeTask, evidence);\n                    \n                    const unanswered = document.querySelector('.interactive-question-unanswered');"
+      }
+    ]
+  },
+  {
+    "step": 6862,
+    "chunks": [
+      {
+        "TargetContent": "\"            onClick={() => {\\n                if (isRequirementsMet) {\\n                  handleNextTopic();\\n                } else {\\n                    const result = EvidenceEngine.validateTask(activeTask, evidence);\\n                    useLearningStore.getState().setErrorMsg(`DEBUG: isRequirementsMet is FALSE. result.missing=${JSON.stringify(result.missing)}. isCompleted=${isCompleted}`);\\n                    \\n                    const unanswered = document.querySelector('.interactive-question-unanswered');\\n                \\n                if (unanswered) {\\n                  unanswered.scrollIntoView({ behavior: 'smooth', block: 'center' });\\n                  \\n                  const target = unanswered as HTMLElement;\\n                  const originalZIndex = target.style.zIndex;\\n                  const originalPosition = target.style.position;\\n                  const originalBoxShadow = target.style.boxShadow;\\n                  \\n                  target.style.position = 'relative';\\n                  target.style.zIndex = '10000';\\n                  target.style.boxShadow = '0 0 0 4px #ef4444, 0 0 50px rgba(239,68,68,0.4)';\\n                  target.style.borderRadius = '12px';\\n                  target.style.transition = 'all 0.3s ease';\\n\\n                  setTimeout(() => {\\n                    target.style.position = originalPosition;\\n                    target.style.zIndex = originalZIndex;\\n                    target.style.boxShadow = originalBoxShadow;\\n                  }, 1500);\\n                } else if (result.missing && result.missing.length > 0) {\\n                  // Custom toast for other missing requirements (e.g. scroll to bottom)\\n                  const overlay = document.createElement('div');\\n                  overlay.style.position = 'fixed';\\n                  overlay.style.top = '0';\\n                  overlay.style.left = '0';\\n                  overlay.style.width = '100vw';\\n                  overlay.style.height = '100vh';\\n                  overlay.style.backgr\n<truncated 2260 bytes>",
+        "ReplacementContent": "\"            onClick={() => {\\n                if (isRequirementsMet) {\\n                  handleNextTopic();\\n                } else {\\n                  const result = EvidenceEngine.validateTask(activeTask, evidence);\\n                  const unanswered = document.querySelector('.interactive-question-unanswered');\\n                  \\n                  if (unanswered) {\\n                    unanswered.scrollIntoView({ behavior: 'smooth', block: 'center' });\\n                    \\n                    const target = unanswered as HTMLElement;\\n                    const originalZIndex = target.style.zIndex;\\n                    const originalPosition = target.style.position;\\n                    const originalBoxShadow = target.style.boxShadow;\\n                    \\n                    target.style.position = 'relative';\\n                    target.style.zIndex = '10000';\\n                    target.style.boxShadow = '0 0 0 4px #ef4444, 0 0 50px rgba(239,68,68,0.4)';\\n                    target.style.borderRadius = '12px';\\n                    target.style.transition = 'all 0.3s ease';\\n\\n                    setTimeout(() => {\\n                      target.style.position = originalPosition;\\n                      target.style.zIndex = originalZIndex;\\n                      target.style.boxShadow = originalBoxShadow;\\n                    }, 1500);\\n                  } else if (result.missing && result.missing.length > 0) {\\n                    // Custom toast for other missing requirements (e.g. scroll to bottom)\\n                    const overlay = document.createElement('div');\\n                    overlay.style.position = 'fixed';\\n                    overlay.style.top = '0';\\n                    overlay.style.left = '0';\\n                    overlay.style.width = '100vw';\\n                    overlay.style.height = '100vh';\\n                    overlay.style.backgroundColor = 'rgba(0,0,0,0.85)';\\n                    overlay.style.zIndex = '9999';\\n                    overlay.style.display = 'flex';\\n         \n<truncated 2216 bytes>"
+      }
+    ]
+  },
+  {
+    "step": 6887,
+    "chunks": [
+      {
+        "TargetContent": "\"    if (currentTaskIndex >= 0 && currentTaskIndex < allTasksList.length - 1) {\\n      const nextItem = allTasksList[currentTaskIndex + 1];\\n      useLearningStore.getState().setErrorMsg(`DEBUG: Setting next task to ${nextItem.task.id} (index ${currentTaskIndex + 1}) from ${activeTaskId}. isRequirementsMet=${isRequirementsMet}, isCompleted=${isCompleted}`);\\n      setActiveMissionId(nextItem.missionId);\\n      setActiveTaskId(nextItem.task.id);\"",
+        "ReplacementContent": "\"    if (currentTaskIndex >= 0 && currentTaskIndex < allTasksList.length - 1) {\\n      const nextItem = allTasksList[currentTaskIndex + 1];\\n      setActiveMissionId(nextItem.missionId);\\n      setActiveTaskId(nextItem.task.id);\""
+      }
+    ]
+  },
+  {
+    "step": 6955,
+    "chunks": [
+      {
+        "TargetContent": "\"            style={{\\n              pointerEvents: 'auto',\\n              background: isRequirementsMet ? 'linear-gradient(135deg, #a855f7 0%, #7e22ce 100%)' : 'rgba(255,255,255,0.05)',\\n              border: isRequirementsMet ? 'none' : '1px solid rgba(255,255,255,0.1)',\\n              color: isRequirementsMet ? '#ffffff' : '#64748b',\\n              display: 'flex',\\n              alignItems: 'center',\\n              gap: '6px',\\n              cursor: isRequirementsMet ? 'pointer' : 'default',\\n              fontSize: '0.75rem',\\n              fontWeight: 800,\\n              padding: '6px 14px',\\n              borderRadius: '8px',\\n              boxShadow: isRequirementsMet ? '0 1px 3px rgba(0,0,0,0.1)' : 'none',\\n              transition: 'all 0.2s ease',\\n              opacity: isRequirementsMet ? 1 : 0.7\\n            }}\\n            }}\\n            onMouseLeave={(e) => { \\n              if (isRequirementsMet) { \\n                e.currentTarget.style.transform = 'translateY(0)'; \\n                e.currentTarget.style.boxShadow = isRequirementsMet ? '0 1px 3px rgba(0,0,0,0.1)' : 'none'; \\n              } else {\\n                e.currentTarget.style.background = 'rgba(255,255,255,0.05)';\\n              }\\n            }}\\n          >\\n            {activeTask && activeTask.requirements && activeTask.requirements.length > 0 && !isRequirementsMet ? (\\n              <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '2px' }}>\\n                <span style={{ fontSize: '0.65rem', letterSpacing: '0.5px', color: '#94a3b8' }}>\\n                  {activeTask.requirements.length - validationResult.missing.length} / {activeTask.requirements.length} REQUIRED\\n                </span>\\n                <span>{validationResult.missing[0]} <ChevronRight size={14} style={{ display: 'inline', verticalAlign: 'middle' }} /></span>\\n              </div>\\n            ) : (\\n              <>Complete & Continue <ChevronRight size={14} /></>\\n            )}\\n          </button>\\n        </div>\\n      <\n<truncated 28 bytes>",
+        "ReplacementContent": "\"            style={{\\n              pointerEvents: 'auto',\\n              background: isRequirementsMet ? 'linear-gradient(135deg, #a855f7 0%, #7e22ce 100%)' : 'rgba(255,255,255,0.05)',\\n              border: isRequirementsMet ? 'none' : '1px solid rgba(255,255,255,0.1)',\\n              color: isRequirementsMet ? '#ffffff' : '#64748b',\\n              display: 'flex',\\n              alignItems: 'center',\\n              gap: '6px',\\n              cursor: isRequirementsMet ? 'pointer' : 'default',\\n              fontSize: '0.75rem',\\n              fontWeight: 800,\\n              padding: '6px 14px',\\n              borderRadius: '8px',\\n              boxShadow: isRequirementsMet ? '0 1px 3px rgba(0,0,0,0.1)' : 'none',\\n              transition: 'all 0.2s ease',\\n              opacity: isRequirementsMet ? 1 : 0.7\\n            }}\\n            onMouseEnter={(e) => {\\n              if (isRequirementsMet) e.currentTarget.style.transform = 'scale(1.02)';\\n            }}\\n            onMouseLeave={(e) => {\\n              if (isRequirementsMet) e.currentTarget.style.transform = 'scale(1)';\\n            }}\\n          >\\n            {activeTask && activeTask.requirements && activeTask.requirements.length > 0 && !isRequirementsMet ? (\\n              <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '2px' }}>\\n                <span style={{ fontSize: '0.65rem', letterSpacing: '0.5px', color: '#94a3b8' }}>\\n                  {activeTask.requirements.length - validationResult.missing.length} / {activeTask.requirements.length} REQUIRED\\n                </span>\\n                <span>{validationResult.missing[0]} <ChevronRight size={14} style={{ display: 'inline', verticalAlign: 'middle' }} /></span>\\n              </div>\\n            ) : (\\n              <>Complete & Continue <ChevronRight size={14} /></>\\n            )}\\n          </button>\\n        </div>\\n      </div>\\n    </div>\\n  );\\n};\""
+      }
+    ]
+  },
+  {
+    "step": 7970,
+    "chunks": [
+      {
+        "TargetContent": "\"          <button\\n            onClick={() => {\\n                if (isRequirementsMet) {\\n                  handleNextTopic();\\n                } else {\\n                  const result = validationResult;\\n                  const unanswered = document.querySelector('.interactive-question-unanswered');\\n                  \\n                  if (unanswered) {\\n                    unanswered.scrollIntoView({ behavior: 'smooth', block: 'center' });\\n                    \\n                    const target = unanswered as HTMLElement;\\n                    const originalZIndex = target.style.zIndex;\\n                    const originalPosition = target.style.position;\\n                    const originalBoxShadow = target.style.boxShadow;\\n                    \\n                    target.style.position = 'relative';\\n                    target.style.zIndex = '10000';\\n                    target.style.boxShadow = '0 0 0 4px #ef4444, 0 0 50px rgba(239,68,68,0.4)';\\n                    target.style.borderRadius = '12px';\\n                    target.style.transition = 'all 0.3s ease';\\n\\n                    setTimeout(() => {\\n                      target.style.position = originalPosition;\\n                      target.style.zIndex = originalZIndex;\\n                      target.style.boxShadow = originalBoxShadow;\\n                    }, 1500);\\n                  } else if (result.missing && result.missing.length > 0) {\\n                    // Custom toast for other missing requirements (e.g. scroll to bottom)\\n                    const overlay = document.createElement('div');\\n                    overlay.style.position = 'fixed';\\n                    overlay.style.top = '0';\\n                    overlay.style.left = '0';\\n                    overlay.style.width = '100vw';\\n                    overlay.style.height = '100vh';\\n                    overlay.style.backgroundColor = 'rgba(0,0,0,0.85)';\\n                    overlay.style.zIndex = '9999';\\n                    overlay.style.display = 'flex';\\n                    ove\n<truncated 4093 bytes>",
+        "ReplacementContent": "\"          <button\\n            onClick={handleNextTopic}\\n            style={{\\n              pointerEvents: 'auto',\\n              background: 'linear-gradient(135deg, #a855f7 0%, #7e22ce 100%)',\\n              border: 'none',\\n              color: '#ffffff',\\n              display: 'flex',\\n              alignItems: 'center',\\n              gap: '6px',\\n              cursor: 'pointer',\\n              fontSize: '0.75rem',\\n              fontWeight: 800,\\n              padding: '6px 14px',\\n              borderRadius: '8px',\\n              boxShadow: '0 1px 3px rgba(0,0,0,0.1)',\\n              transition: 'all 0.2s ease',\\n              opacity: 1\\n            }}\\n            onMouseEnter={(e) => { e.currentTarget.style.transform = 'scale(1.02)'; }}\\n            onMouseLeave={(e) => { e.currentTarget.style.transform = 'scale(1)'; }}\\n          >\\n            Complete & Continue <ChevronRight size={14} />\\n          </button>\""
+      }
+    ]
+  }
+]

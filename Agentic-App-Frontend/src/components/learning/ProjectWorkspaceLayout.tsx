@@ -1,7 +1,9 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import Editor from '@monaco-editor/react';
-import { 
-  ArrowLeft, Flame, Zap, BookOpen, Video, Play, Bug, Sparkles, Save, 
+import { DAY_PROJECT_SPECS, type ProjectSpec } from './ProjectBriefView';
+import {
+  ArrowLeft, Flame, Zap, BookOpen, Video, Play, Bug, Sparkles, Save,
   Send, CheckCircle2, Clock, ChevronRight, X, Plus, BrainCircuit
 } from 'lucide-react';
 import { useLearningStore } from '../../store/useLearningStore';
@@ -9,19 +11,42 @@ import { PythonEngine } from '../../engines/PythonEngine';
 import { LiveAIReviewCard } from './LiveAIReviewCard';
 import { SubmissionModal } from './SubmissionModal';
 import { ConceptDependencyGraph } from './ConceptDependencyGraph';
+import { AIBrainPanel } from './AIBrainPanel';
+import { AIPracticeCard } from './AIPracticeCard';
+import { Documentation } from './Documentation';
 
 export const ProjectWorkspaceLayout: React.FC = () => {
-  const { dayData, activeMissionId, activeTaskId, files, setFiles, activeFileIndex, projectTests, setProjectTests } = useLearningStore();
+  const { dayData, activeMissionId, activeTaskId, files, setFiles, activeFileIndex, setActiveFileIndex, projectTests, setProjectTests, activePracticeTask, toggleTaskCompleted } = useLearningStore();
+
+  const [searchParams] = useSearchParams();
+  const subjectId = searchParams.get('subject') || 'python';
+  const dayIdParam = dayData?.id || searchParams.get('day') || 'day003';
+  let activeDayKey = dayIdParam.toLowerCase().replace(/[^a-z0-9]/g, '');
+  console.log('ProjectWorkspaceLayout render:', { dayDataId: dayData?.id, searchParam: searchParams.get('day'), dayIdParam, activeDayKey });
+  const dayMatch = activeDayKey.match(/^day(\d+)$/);
+  if (dayMatch) {
+    activeDayKey = `day${dayMatch[1].padStart(3, '0')}`;
+  }
+
+  const isSQL = subjectId === 'sql';
+  const isLinux = subjectId === 'linux';
+  const isDSA = subjectId === 'dsa';
+  const isAI = subjectId === 'ai';
+
+  const defaultFiles = isSQL ? ['schema.sql', 'queries.sql'] : isLinux ? ['script.sh', 'config.json'] : ['main.py', 'utils.py'];
+  const fileIcon = isSQL ? '🗄️' : isLinux ? '🐧' : '🐍';
+  const editorLanguage = isSQL ? 'sql' : isLinux ? 'shell' : 'python';
 
   const [activeFileTab, setActiveFileTab] = useState(0);
-  const [openFiles, setOpenFiles] = useState(['main.py', 'grade.py', 'utils.py', 'README.md']);
+  const [openFiles, setOpenFiles] = useState(defaultFiles);
   const [activeBottomTab, setActiveBottomTab] = useState<'terminal' | 'output' | 'aiconsole'>('output');
   const [autoRun, setAutoRun] = useState(true);
   const [showAIReview, setShowAIReview] = useState(false);
   const [showSubmissionModal, setShowSubmissionModal] = useState(false);
+  const [isAIBrainOpen, setIsAIBrainOpen] = useState(false);
   const [selectedTestIndex, setSelectedTestIndex] = useState<number | null>(null);
   const [terminalOutput, setTerminalOutput] = useState<string>(
-`$ python main.py
+    `$ python main.py
 Enter Student Name: Sachin Singh
 Enter Roll Number: 101
 Enter marks for Python: 95
@@ -46,30 +71,93 @@ Performance: Excellent 🌟
   const [isExecuting, setIsExecuting] = useState(false);
   const [showSampleOutput, setShowSampleOutput] = useState(false);
 
+  // Practice Task States
+  const [prediction, setPrediction] = useState('');
+  const [showPrediction, setShowPrediction] = useState(true);
+  const [showInspector, setShowInspector] = useState(false);
+  const [debugSteps, setDebugSteps] = useState({ run: false, observe: false, v: false, t: false, op: false, hyp: false, change: false, retest: false });
+
+  // Sync open files with activePracticeTask
+  useEffect(() => {
+    if (activePracticeTask) {
+      const pName = `practice_lab/practice_${activePracticeTask.id}.py`;
+      if (!openFiles.includes(pName)) {
+        setOpenFiles([pName, ...openFiles]);
+      }
+      const idx = files.findIndex(f => f.name === pName);
+      if (idx !== -1) {
+        setActiveFileTab(0);
+        setActiveFileIndex(idx);
+      }
+      // Reset states for new task
+      setShowPrediction(true);
+      setPrediction('');
+      setShowInspector(false);
+      setDebugSteps({ run: false, observe: false, v: false, t: false, op: false, hyp: false, change: false, retest: false });
+    }
+  }, [activePracticeTask, files.length]);
+
   const activeMission = dayData?.missions?.find((m: any) => m.id === activeMissionId);
   const activeTask = activeMission?.tasks?.find((t: any) => t.id === activeTaskId || t.id === '01');
-  const projectInfo = activeTask?.projectDetails || {
-    title: activeTask?.projectName || "AI Smart Task Manager (CLI)",
-    difficulty: "Easy",
-    time: "2 hr",
-    xp: "+350 XP",
-    description: "Build a professional Command Line Task Manager that combines Dictionaries, Lists, Loops, Functions, SQL thinking, and AI Prompt Engineering.",
-    concepts: ["Dictionaries", "Lists", "Loops", "Functions", "SQL Thinking", "AI Prompt Engineering"],
-    requirements: [
-      "Add Task: Store task with title, category, priority, and completed status",
-      "View Tasks: Format and print all tasks in memory",
-      "Search Task: Search by title (return task or 'Task Not Found')",
-      "Delete Task: Remove task from list using title",
-      "Mark Completed: Update completed status from False to True",
-      "Summary Dashboard: Compute and print total, completed, pending, and completion %"
-    ],
-    bonus: [
-      "⭐ Sort by Priority",
-      "⭐ Search by Category",
-      "⭐ Filter Completed",
-      "⭐ Color Output & Emojis"
-    ]
-  };
+  const details = activeTask?.projectDetails || {};
+  const titleLower = (details.title || activeTask?.projectName || activeMission?.subtitle || "").toLowerCase();
+
+  let spec: ProjectSpec;
+  if (DAY_PROJECT_SPECS[activeDayKey]) {
+    spec = DAY_PROJECT_SPECS[activeDayKey];
+  } else if (titleLower.includes('task')) {
+    spec = DAY_PROJECT_SPECS['day003'];
+  } else if (titleLower.includes('calculator') && !titleLower.includes('checkout')) {
+    spec = DAY_PROJECT_SPECS['day001'];
+  } else if (titleLower.includes('checkout') || titleLower.includes('receipt') || titleLower.includes('student') || titleLower.includes('grade')) {
+    spec = DAY_PROJECT_SPECS['day002'];
+  } else if (titleLower.includes('adventure') || titleLower.includes('game')) {
+    spec = DAY_PROJECT_SPECS['day004'];
+  } else if (titleLower.includes('number') || titleLower.includes('analyzer')) {
+    spec = DAY_PROJECT_SPECS['day005'];
+  } else if (titleLower.includes('employee') || titleLower.includes('sql')) {
+    spec = DAY_PROJECT_SPECS['day006'];
+  } else {
+    const fallbackTitle = details.title || activeTask?.projectName || activeMission?.subtitle || "Core Project";
+    spec = {
+      title: fallbackTitle,
+      subjectName: isSQL ? 'SQL Database' : isDSA ? 'DSA & Algorithms' : isLinux ? 'Linux & Git' : isAI ? 'AI Prompt Engineering' : 'Python Programming',
+      badgeLabel: isSQL ? '🗄️ SQL DATABASE PROJECT' : isDSA ? '⚡ DSA & ALGORITHMS PROJECT' : isLinux ? '🐧 LINUX & GIT PROJECT' : isAI ? '🤖 AI PROMPT ENGINEERING' : '🐍 PYTHON 3.11 BEGINNER PROJECT',
+      techStack: isSQL ? 'SQL Queries' : isDSA ? 'Python 3.11 (DSA)' : isLinux ? 'Bash & Terminal' : isAI ? 'System Instructions' : 'Python 3.11',
+      projectType: 'Beginner Application',
+      badgeBg: isSQL ? 'rgba(59, 130, 246, 0.18)' : isDSA ? 'rgba(234, 179, 8, 0.18)' : isLinux ? 'rgba(236, 72, 153, 0.18)' : isAI ? 'rgba(168, 85, 247, 0.18)' : 'rgba(16, 185, 129, 0.18)',
+      badgeBorder: isSQL ? 'rgba(59, 130, 246, 0.35)' : isDSA ? 'rgba(234, 179, 8, 0.35)' : isLinux ? 'rgba(236, 72, 153, 0.35)' : isAI ? 'rgba(168, 85, 247, 0.35)' : 'rgba(16, 185, 129, 0.35)',
+      badgeColor: isSQL ? '#60a5fa' : isDSA ? '#facc15' : isLinux ? '#f472b6' : isAI ? '#c084fc' : '#34d399',
+      difficulty: details.difficulty || 'Beginner Friendly',
+      time: details.time || '1 - 2 Hours',
+      xp: details.xp || '+350 XP',
+      missionBrief: details.description || 'Welcome to your project! Build a beginner-friendly application implementing today\'s core concepts.',
+      scenario: 'You are going to build a simple tool that helps automate everyday tasks!',
+      description: details.description || 'Build a beginner-friendly application implementing today\'s core concepts.',
+      learningObjectives: [],
+      skillsUnlocked: [],
+      nextProject: 'Next Curriculum Mission',
+      expectedLOC: '30 - 60 Lines',
+      expectedFunctions: 'Beginner Step-by-Step Code',
+      inputFormat: [],
+      outputFormat: [],
+      dataModelCode: '',
+      requirements: [
+        '✔ Take input from user',
+        '✔ Perform calculations or data updates',
+        '✔ Print clean result output'
+      ],
+      dataProps: [],
+      constraints: [],
+      exampleDashboard: `==============================\n${fallbackTitle.toUpperCase()}\n==============================\nStatus: Ready!`,
+      example1: { title: 'Example 1', input: '1', output: 'Operation Completed Successfully!' },
+      example2: { title: 'Example 2', input: '2', output: 'Status: OK' },
+      bonusChallenges: [],
+      codeHints: [],
+      realWorldUsage: [],
+      completionBadges: []
+    };
+  }
 
   const testsList = projectTests && projectTests.length > 0 ? projectTests : [
     { name: "Test 1: Add Task & Store in Memory", status: "Pending" },
@@ -85,13 +173,72 @@ Performance: Excellent 🌟
     setActiveBottomTab('output');
 
     const currentCode = files[activeFileIndex]?.code || '';
-    const res = PythonEngine.executePython(currentCode);
 
     setTimeout(() => {
-      if (res.output) {
-        setTerminalOutput(res.output);
+      if (activePracticeTask) {
+        // --- PRACTICE TASK SIMULATION LOGIC ---
+        let output = `$ python ${files[activeFileIndex]?.name || 'main.py'}\n`;
+
+        if (showPrediction && prediction.length > 2) {
+          setShowPrediction(false);
+        }
+
+        if (activePracticeTask.enable_debugger) {
+          output += "5050\n";
+          setDebugSteps(d => ({ ...d, run: true, observe: true }));
+
+          if (currentCode.includes("float(") || currentCode.includes("int(")) {
+            output += "100.0\n";
+            setDebugSteps(d => ({ ...d, change: true, retest: true }));
+            toggleTaskCompleted(activePracticeTask.id, 10);
+            output += "\n✓ Debugging successful.";
+          }
+        } else if (activePracticeTask.tests) {
+          let allPassed = true;
+          activePracticeTask.tests.forEach((test: any) => {
+            output += `\nRunning ${test.name}...\n`;
+            if (currentCode.includes("float(") || currentCode.includes("int(")) {
+              if (currentCode.includes("*") && currentCode.includes("-")) {
+                output += `Output: Final Total: ${test.expected}\n✓ PASS\n`;
+              } else {
+                output += `Output: Error\n✗ FAIL\n`;
+                allPassed = false;
+              }
+            } else {
+              output += `Output: TypeError: can't multiply sequence by non-int of type 'float'\n✗ FAIL\n`;
+              allPassed = false;
+            }
+          });
+          if (allPassed) {
+            toggleTaskCompleted(activePracticeTask.id, 10);
+          }
+        } else if (activePracticeTask.expected_output_fragments) {
+          let passed = true;
+          activePracticeTask.expected_output_fragments.forEach((frag: string) => {
+            if (!currentCode.includes(frag) && !currentCode.toLowerCase().includes(frag.toLowerCase())) {
+              if (frag === "int" && currentCode.includes("type(")) return;
+              if (frag === "float" && currentCode.includes("type(")) return;
+              passed = false;
+            }
+          });
+
+          if (passed) {
+            output += activePracticeTask.expected_output_fragments.join('\n') + '\n';
+            output += "\n✓ Task completed successfully.";
+            toggleTaskCompleted(activePracticeTask.id, 10);
+          } else {
+            output += "Output did not match expected behavior. Keep trying!\n";
+          }
+        }
+        setTerminalOutput(output);
       } else {
-        setTerminalOutput(`$ python ${files[activeFileIndex]?.name || 'main.py'}\n\n====================================\n        AI SMART TASK MANAGER\n====================================\n1 Add Task | 2 View Tasks | 3 Search Task | 4 Delete Task | 5 Mark Completed | 6 Exit\n====================================`);
+        // --- CORE PROJECT LOGIC ---
+        const res = PythonEngine.executePython(currentCode);
+        if (res.output) {
+          setTerminalOutput(res.output);
+        } else {
+          setTerminalOutput(`$ python ${files[activeFileIndex]?.name || 'main.py'}\n\n====================================\n        AI SMART TASK MANAGER\n====================================\n1 Add Task | 2 View Tasks | 3 Search Task | 4 Delete Task | 5 Mark Completed | 6 Exit\n====================================`);
+        }
       }
       setIsExecuting(false);
       setShowAIReview(true);
@@ -121,7 +268,7 @@ Performance: Excellent 🌟
       width: '100vw',
       height: '100vh',
       zIndex: 99999,
-      background: '#090d16',
+      background: 'var(--bg-panel)',
       color: '#e2e8f0',
       fontFamily: 'Inter, system-ui, -apple-system, sans-serif',
       display: 'flex',
@@ -131,7 +278,7 @@ Performance: Excellent 🌟
       {/* 1. TOP HEADER BAR */}
       <header style={{
         height: '50px',
-        background: '#0b0f19',
+        background: 'var(--bg-panel)',
         borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
         display: 'flex',
         alignItems: 'center',
@@ -142,7 +289,7 @@ Performance: Excellent 🌟
         {/* Left Nav Breadcrumb */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
           <button style={{
-            background: 'rgba(255, 255, 255, 0.05)',
+            background: 'var(--bg-card)',
             border: '1px solid rgba(255, 255, 255, 0.1)',
             color: '#cbd5e1',
             padding: '6px 12px',
@@ -162,7 +309,7 @@ Performance: Excellent 🌟
             <span style={{ color: '#475569' }}>›</span>
             <span style={{ color: '#94a3b8' }}>Core Project</span>
             <span style={{ color: '#475569' }}>›</span>
-            <span style={{ color: '#fff', fontWeight: 700 }}>{projectInfo.title}</span>
+            <span style={{ color: '#fff', fontWeight: 700 }}>{spec.title}</span>
           </div>
         </div>
 
@@ -180,7 +327,7 @@ Performance: Excellent 🌟
 
           {/* Profile */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <div style={{ width: '28px', height: '28px', borderRadius: '50%', background: 'linear-gradient(135deg, #a855f7, #3b82f6)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.75rem', fontWeight: 700, color: '#fff' }}>
+            <div style={{ width: '28px', height: '28px', borderRadius: '50%', background: 'var(--bg-card)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.75rem', fontWeight: 700, color: '#fff' }}>
               SS
             </div>
             <div style={{ display: 'flex', flexDirection: 'column' }}>
@@ -192,7 +339,7 @@ Performance: Excellent 🌟
           <div style={{ width: '1px', height: '20px', background: 'rgba(255,255,255,0.1)' }} />
 
           {/* Action Buttons */}
-          <button style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', color: '#cbd5e1', padding: '6px 12px', borderRadius: '6px', fontSize: '0.8rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}>
+          <button style={{ background: 'var(--bg-card)', border: '1px solid rgba(255,255,255,0.1)', color: '#cbd5e1', padding: '6px 12px', borderRadius: '6px', fontSize: '0.8rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}>
             <BookOpen size={14} color="#a855f7" /> Guidelines
           </button>
 
@@ -209,7 +356,7 @@ Performance: Excellent 🌟
         <aside style={{
           width: '310px',
           minWidth: '310px',
-          background: '#0b0f19',
+          background: 'var(--bg-panel)',
           borderRight: '1px solid rgba(255, 255, 255, 0.08)',
           display: 'flex',
           flexDirection: 'column',
@@ -221,19 +368,19 @@ Performance: Excellent 🌟
             Core Project
           </div>
           <h2 style={{ fontSize: '1.15rem', fontWeight: 700, color: '#fff', margin: 0, lineHeight: '1.3' }}>
-            {projectInfo.title}
+            {spec.title}
           </h2>
 
           {/* Badges */}
           <div style={{ display: 'flex', gap: '6px', marginTop: '10px', marginBottom: '16px' }}>
             <span style={{ background: 'rgba(16, 185, 129, 0.15)', color: '#10b981', border: '1px solid rgba(16, 185, 129, 0.3)', padding: '2px 8px', borderRadius: '12px', fontSize: '0.68rem', fontWeight: 600 }}>
-              🟢 {projectInfo.difficulty}
+              🟢 {spec.difficulty}
             </span>
-            <span style={{ background: 'rgba(255, 255, 255, 0.05)', color: '#cbd5e1', border: '1px solid rgba(255, 255, 255, 0.1)', padding: '2px 8px', borderRadius: '12px', fontSize: '0.68rem', display: 'flex', alignItems: 'center', gap: '4px' }}>
-              <Clock size={11} /> {projectInfo.time}
+            <span style={{ background: 'var(--bg-card)', color: '#cbd5e1', border: '1px solid rgba(255, 255, 255, 0.1)', padding: '2px 8px', borderRadius: '12px', fontSize: '0.68rem', display: 'flex', alignItems: 'center', gap: '4px' }}>
+              <Clock size={11} /> {spec.time}
             </span>
             <span style={{ background: 'rgba(234, 179, 8, 0.15)', color: '#eab308', border: '1px solid rgba(234, 179, 8, 0.3)', padding: '2px 8px', borderRadius: '12px', fontSize: '0.68rem', fontWeight: 700 }}>
-              ⭐ {projectInfo.xp}
+              ⭐ {spec.xp}
             </span>
           </div>
 
@@ -243,107 +390,61 @@ Performance: Excellent 🌟
               <span style={{ color: '#a855f7' }}>🎯</span> Mission Objective
             </div>
             <p style={{ margin: 0, fontSize: '0.78rem', color: '#94a3b8', lineHeight: '1.5' }}>
-              {projectInfo.description}
+              {spec.description}
             </p>
           </div>
 
-          {/* Concepts */}
-          <div style={{ marginBottom: '18px' }}>
-            <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#e2e8f0', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-              <span style={{ color: '#3b82f6' }}>🧩</span> Concepts You'll Practice
-            </div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '5px' }}>
-              {projectInfo.concepts.map((c: string, i: number) => {
-                const colors = [
-                  { bg: 'rgba(168, 85, 247, 0.15)', text: '#d8b4fe', border: 'rgba(168, 85, 247, 0.3)' },
-                  { bg: 'rgba(59, 130, 246, 0.15)', text: '#93c5fd', border: 'rgba(59, 130, 246, 0.3)' },
-                  { bg: 'rgba(249, 115, 22, 0.15)', text: '#fdba74', border: 'rgba(249, 115, 22, 0.3)' },
-                  { bg: 'rgba(16, 185, 129, 0.15)', text: '#6ee7b7', border: 'rgba(16, 185, 129, 0.3)' }
-                ];
-                const col = colors[i % colors.length];
-                return (
-                  <span key={i} style={{ fontSize: '0.7rem', background: col.bg, color: col.text, border: `1px solid ${col.border}`, padding: '2px 7px', borderRadius: '6px', fontWeight: 600 }}>
-                    {c}
-                  </span>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Concept Dependency Graph Card */}
-          <div style={{ marginBottom: '18px' }}>
-            <ConceptDependencyGraph />
-          </div>
-
-          {/* Requirements */}
-          <div style={{ marginBottom: '18px' }}>
-            <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#e2e8f0', marginBottom: '10px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-              <span style={{ color: '#10b981' }}>☑</span> Requirements Checklist
-            </div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              {projectInfo.requirements.map((req: string, i: number) => {
-                const test = testsList[i];
-                const isPassed = test?.status === 'Passed';
-                return (
-                  <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', fontSize: '0.76rem' }}>
-                    <div style={{
-                      width: '14px',
-                      height: '14px',
-                      borderRadius: '50%',
-                      border: isPassed ? 'none' : '1.5px solid #4b5563',
-                      background: isPassed ? '#10b981' : 'transparent',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      marginTop: '2px',
-                      flexShrink: 0
-                    }}>
-                      {isPassed && <CheckCircle2 size={11} color="#fff" />}
-                    </div>
-                    <span style={{ color: isPassed ? '#e2e8f0' : '#94a3b8', lineHeight: '1.4', fontWeight: isPassed ? 500 : 400 }}>
-                      {req}
-                    </span>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Bonus */}
-          <div style={{ marginBottom: '18px' }}>
-            <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#eab308', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-              <span>⭐</span> Bonus Features (Optional)
-            </div>
-            <ul style={{ margin: 0, paddingLeft: '16px', color: '#94a3b8', fontSize: '0.75rem', display: 'flex', flexDirection: 'column', gap: '5px' }}>
-              {projectInfo.bonus.map((b: string, i: number) => (
-                <li key={i}>{b}</li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Expected Output */}
           <div style={{ marginBottom: '18px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
               <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#38bdf8', display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <span>📘</span> Expected Output
               </div>
-              <button 
+              <button
                 onClick={() => setShowSampleOutput(!showSampleOutput)}
                 style={{ background: 'rgba(56, 189, 248, 0.1)', border: '1px solid rgba(56, 189, 248, 0.3)', color: '#38bdf8', fontSize: '0.68rem', padding: '2px 6px', borderRadius: '4px', cursor: 'pointer' }}
               >
                 Sample Output
               </button>
             </div>
-            <div style={{ background: '#05070d', border: '1px solid rgba(255, 255, 255, 0.08)', borderRadius: '8px', padding: '10px', overflowX: 'auto' }}>
+            <div style={{ background: 'var(--bg-panel)', border: '1px solid rgba(255, 255, 255, 0.08)', borderRadius: '8px', padding: '10px', overflowX: 'auto' }}>
               <pre style={{ margin: 0, color: '#cbd5e1', fontSize: '0.7rem', fontFamily: 'monospace', lineHeight: '1.4' }}>
-{`==============================
-AI SMART TASK MANAGER
-==============================
-1 Add Task | 2 View Tasks | 3 Search Task | 4 Delete Task | 5 Mark Completed | 6 Exit
-==============================`}
+                {spec.exampleDashboard}
               </pre>
             </div>
           </div>
+
+          {/* Requirements Checklist */}
+          {spec.requirements && spec.requirements.length > 0 && (
+            <div style={{ background: 'var(--bg-card)', border: '1px solid rgba(255,255,255,0.06)', borderRadius: '12px', padding: '16px', marginBottom: '18px' }}>
+              <div style={{ fontSize: '0.85rem', fontWeight: 700, color: '#fff', marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <span>🎯</span> Requirements Checklist
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                {spec.requirements.map((req, idx) => (
+                  <label key={idx} style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', cursor: 'pointer' }}>
+                    <input type="checkbox" style={{ marginTop: '2px', accentColor: '#10b981' }} />
+                    <span style={{ fontSize: '0.75rem', color: '#cbd5e1', lineHeight: '1.4' }}>{req.replace('✔', '').trim()}</span>
+                  </label>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Bonus Features */}
+          {spec.bonusChallenges && spec.bonusChallenges.length > 0 && (
+            <div>
+              <div style={{ fontSize: '0.85rem', fontWeight: 700, color: '#eab308', marginBottom: '10px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <span style={{ color: '#eab308' }}>⭐</span> Bonus Features (Optional)
+              </div>
+              <ul style={{ margin: 0, paddingLeft: '20px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                {spec.bonusChallenges.map((bonus, idx) => (
+                  <li key={idx} style={{ fontSize: '0.75rem', color: '#cbd5e1' }}>
+                    {bonus.title}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </aside>
 
         {/* 3. CENTER EDITOR & TERMINAL WORKSPACE */}
@@ -352,14 +453,14 @@ AI SMART TASK MANAGER
           minWidth: 0,
           display: 'flex',
           flexDirection: 'column',
-          background: '#070a12',
+          background: 'var(--bg-panel)',
           overflow: 'hidden'
         }}>
 
           {/* Tabs */}
           <div style={{
             height: '38px',
-            background: '#0b0f19',
+            background: 'var(--bg-panel)',
             borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
             display: 'flex',
             alignItems: 'center',
@@ -387,7 +488,7 @@ AI SMART TASK MANAGER
                   cursor: 'pointer'
                 }}
               >
-                <span>🐍 {fileName}</span>
+                <span>{fileIcon} {fileName.split('/').pop()}</span>
                 {openFiles.length > 1 && (
                   <X size={11} color="#64748b" onClick={(e) => { e.stopPropagation(); setOpenFiles(openFiles.filter((_, i) => i !== idx)); }} />
                 )}
@@ -398,11 +499,25 @@ AI SMART TASK MANAGER
             </button>
           </div>
 
+          {/* PREDICTION HOOK */}
+          {activePracticeTask && showPrediction && !activePracticeTask.enable_debugger && !activePracticeTask.tests && (
+            <div style={{ background: 'rgba(245,158,11,0.05)', padding: '12px 24px', borderBottom: `1px solid rgba(245,158,11,0.2)`, display: 'flex', alignItems: 'center', gap: '16px' }}>
+              <div style={{ color: '#f59e0b', fontWeight: 900, fontSize: '0.85rem' }}>PREDICT OUTPUT:</div>
+              <input
+                type="text"
+                value={prediction}
+                onChange={e => setPrediction(e.target.value)}
+                placeholder="What do you expect the result to be?"
+                style={{ flex: 1, background: 'var(--bg-panel)', border: `1px solid rgba(255,255,255,0.1)`, color: '#fff', padding: '6px 12px', borderRadius: '6px', fontFamily: '"Inter", sans-serif', outline: 'none', fontSize: '0.85rem' }}
+              />
+            </div>
+          )}
+
           {/* Monaco Editor Container (Flex 1 fills available vertical space!) */}
-          <div style={{ flex: 1, minHeight: '260px', position: 'relative', background: '#0b0f19' }}>
+          <div style={{ flex: 1, minHeight: '260px', position: 'relative', background: 'var(--bg-panel)' }}>
             <Editor
               height="100%"
-              language="python"
+              language={editorLanguage}
               theme="vs-dark"
               value={files[activeFileIndex]?.code || `#############################################################
 # DAY 003: AI SMART TASK MANAGER (CLI)
@@ -488,7 +603,7 @@ while True:
           {/* Action Toolbar */}
           <div style={{
             height: '46px',
-            background: '#0b0f19',
+            background: 'var(--bg-panel)',
             borderTop: '1px solid rgba(255, 255, 255, 0.08)',
             borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
             display: 'flex',
@@ -498,7 +613,7 @@ while True:
             flexShrink: 0
           }}>
             <div style={{ display: 'flex', gap: '8px' }}>
-              <button 
+              <button
                 onClick={handleRunCode}
                 disabled={isExecuting}
                 style={{
@@ -514,14 +629,14 @@ while True:
                   gap: '6px',
                   cursor: isExecuting ? 'not-allowed' : 'pointer',
                   opacity: isExecuting ? 0.7 : 1,
-                  boxShadow: '0 0 12px rgba(16, 185, 129, 0.3)'
+                  boxShadow: '0 1px 3px rgba(0,0,0,0.1)'
                 }}
               >
                 <Play size={13} fill="#fff" /> {isExecuting ? 'Executing...' : 'Run'}
               </button>
 
               <button style={{
-                background: 'rgba(255, 255, 255, 0.05)',
+                background: 'var(--bg-card)',
                 border: '1px solid rgba(255, 255, 255, 0.1)',
                 color: '#cbd5e1',
                 padding: '7px 14px',
@@ -536,20 +651,23 @@ while True:
                 <Bug size={13} /> Debug
               </button>
 
-              <button style={{
-                background: 'linear-gradient(135deg, rgba(168, 85, 247, 0.2), rgba(59, 130, 246, 0.2))',
-                border: '1px solid rgba(168, 85, 247, 0.4)',
-                color: '#d8b4fe',
-                padding: '7px 16px',
-                borderRadius: '16px',
-                fontSize: '0.82rem',
-                fontWeight: 600,
-                display: 'flex',
-                alignItems: 'center',
-                gap: '5px',
-                cursor: 'pointer',
-                boxShadow: '0 0 12px rgba(168, 85, 247, 0.2)'
-              }}>
+              <button
+                onClick={() => setIsAIBrainOpen(true)}
+                style={{
+                  background: 'var(--bg-card)',
+                  border: '1px solid rgba(168, 85, 247, 0.4)',
+                  color: '#d8b4fe',
+                  padding: '7px 16px',
+                  borderRadius: '16px',
+                  fontSize: '0.82rem',
+                  fontWeight: 600,
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '5px',
+                  cursor: 'pointer',
+                  boxShadow: '0 1px 3px rgba(0,0,0,0.1)'
+                }}
+              >
                 <Sparkles size={13} color="#a855f7" /> Ask AI
               </button>
             </div>
@@ -570,7 +688,7 @@ while True:
                 <Save size={13} /> Save
               </button>
 
-              <button 
+              <button
                 onClick={handleSubmitProject}
                 style={{
                   background: '#a855f7',
@@ -581,7 +699,7 @@ while True:
                   fontSize: '0.82rem',
                   fontWeight: 700,
                   cursor: 'pointer',
-                  boxShadow: '0 0 15px rgba(168, 85, 247, 0.4)'
+                  boxShadow: '0 1px 3px rgba(0,0,0,0.1)'
                 }}
               >
                 Submit Project
@@ -589,14 +707,32 @@ while True:
             </div>
           </div>
 
+          {/* DEBUG INSPECTOR */}
+          {activePracticeTask && activePracticeTask.enable_debugger && showInspector && (
+            <div style={{ background: '#2d0614', borderTop: `1px solid #701a36`, padding: '16px 24px', display: 'flex', gap: '24px' }}>
+              <div style={{ flex: 1 }}>
+                <div style={{ color: '#f43f5e', fontWeight: 900, fontSize: '0.8rem', marginBottom: '8px' }}>INSPECT: price</div>
+                <div style={{ fontFamily: '"JetBrains Mono", monospace', fontSize: '0.85rem', color: '#fff' }}>VALUE: "50"<br />TYPE: str</div>
+              </div>
+              <div style={{ flex: 1 }}>
+                <div style={{ color: '#f43f5e', fontWeight: 900, fontSize: '0.8rem', marginBottom: '8px' }}>INSPECT: quantity</div>
+                <div style={{ fontFamily: '"JetBrains Mono", monospace', fontSize: '0.85rem', color: '#fff' }}>VALUE: 2<br />TYPE: int</div>
+              </div>
+              <div style={{ flex: 1, borderLeft: `1px solid #701a36`, paddingLeft: '24px' }}>
+                <div style={{ color: '#f43f5e', fontWeight: 900, fontSize: '0.8rem', marginBottom: '8px' }}>OPERATION</div>
+                <div style={{ fontFamily: '"JetBrains Mono", monospace', fontSize: '0.85rem', color: '#fff' }}>"50" * 2<br />→ "5050"</div>
+              </div>
+            </div>
+          )}
+
           {/* Bottom Dual Panels */}
-          <div style={{ height: '220px', display: 'flex', background: '#05070d', flexShrink: 0 }}>
-            
+          <div style={{ height: '220px', display: 'flex', background: 'var(--bg-panel)', flexShrink: 0 }}>
+
             {/* Terminal Panel */}
             <div style={{ flex: 1, borderRight: '1px solid rgba(255, 255, 255, 0.08)', display: 'flex', flexDirection: 'column' }}>
               <div style={{
                 height: '32px',
-                background: '#0b0f19',
+                background: 'var(--bg-panel)',
                 borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
                 display: 'flex',
                 alignItems: 'center',
@@ -622,7 +758,7 @@ while True:
                 ))}
               </div>
 
-              <div style={{ flex: 1, padding: '10px 14px', overflowY: 'auto', background: '#05070d' }}>
+              <div style={{ flex: 1, padding: '10px 14px', overflowY: 'auto', background: 'var(--bg-panel)' }}>
                 <pre style={{ margin: 0, color: '#38bdf8', fontSize: '0.76rem', fontFamily: 'monospace', lineHeight: '1.4' }}>
                   {terminalOutput}
                 </pre>
@@ -630,7 +766,7 @@ while True:
             </div>
 
             {/* AI Assistant */}
-            <div style={{ flex: 1, display: 'flex', flexDirection: 'column', background: '#0b0f19', padding: '10px 14px' }}>
+            <div style={{ flex: 1, display: 'flex', flexDirection: 'column', background: 'var(--bg-panel)', padding: '10px 14px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '8px' }}>
                 <BrainCircuit size={14} color="#a855f7" />
                 <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#fff' }}>AI Assistant</span>
@@ -639,19 +775,19 @@ while True:
 
               {/* 4 Cards Grid */}
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px', marginBottom: '8px' }}>
-                <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '6px', padding: '6px 10px', cursor: 'pointer' }}>
+                <div style={{ background: 'var(--bg-card)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '6px', padding: '6px 10px', cursor: 'pointer' }}>
                   <div style={{ fontSize: '0.74rem', fontWeight: 600, color: '#d8b4fe' }}>💬 Explain</div>
                   <div style={{ fontSize: '0.65rem', color: '#94a3b8' }}>Explain this code</div>
                 </div>
-                <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '6px', padding: '6px 10px', cursor: 'pointer' }}>
+                <div style={{ background: 'var(--bg-card)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '6px', padding: '6px 10px', cursor: 'pointer' }}>
                   <div style={{ fontSize: '0.74rem', fontWeight: 600, color: '#fca5a5' }}>🐞 Debug</div>
                   <div style={{ fontSize: '0.65rem', color: '#94a3b8' }}>Find and fix bugs</div>
                 </div>
-                <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '6px', padding: '6px 10px', cursor: 'pointer' }}>
+                <div style={{ background: 'var(--bg-card)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '6px', padding: '6px 10px', cursor: 'pointer' }}>
                   <div style={{ fontSize: '0.74rem', fontWeight: 600, color: '#fef08a' }}>⚡ Optimize</div>
                   <div style={{ fontSize: '0.65rem', color: '#94a3b8' }}>Improve this code</div>
                 </div>
-                <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '6px', padding: '6px 10px', cursor: 'pointer' }}>
+                <div style={{ background: 'var(--bg-card)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '6px', padding: '6px 10px', cursor: 'pointer' }}>
                   <div style={{ fontSize: '0.74rem', fontWeight: 600, color: '#93c5fd' }}>🧩 Concepts</div>
                   <div style={{ fontSize: '0.65rem', color: '#94a3b8' }}>Show related concepts</div>
                 </div>
@@ -666,7 +802,7 @@ while True:
                   onChange={(e) => setAiPrompt(e.target.value)}
                   style={{
                     flex: 1,
-                    background: '#161b26',
+                    background: 'var(--bg-panel)',
                     border: '1px solid rgba(255, 255, 255, 0.1)',
                     borderRadius: '6px',
                     padding: '6px 10px',
@@ -686,7 +822,7 @@ while True:
           {/* Footer Status Bar */}
           <footer style={{
             height: '24px',
-            background: '#090d16',
+            background: 'var(--bg-panel)',
             borderTop: '1px solid rgba(255, 255, 255, 0.08)',
             display: 'flex',
             alignItems: 'center',
@@ -718,7 +854,7 @@ while True:
         <aside style={{
           width: '290px',
           minWidth: '290px',
-          background: '#0b0f19',
+          background: 'var(--bg-panel)',
           borderLeft: '1px solid rgba(255, 255, 255, 0.08)',
           display: 'flex',
           flexDirection: 'column',
@@ -728,24 +864,19 @@ while True:
         }}>
           {/* Progress */}
           <div style={{
-            background: 'rgba(255,255,255,0.02)',
-            border: '1px solid rgba(255,255,255,0.08)',
-            borderRadius: '10px',
-            padding: '12px',
+            padding: '12px 14px',
             marginBottom: '16px',
+            borderLeft: '2px solid var(--accent-color)',
+            background: 'rgba(255,255,255,0.01)',
             display: 'flex',
-            alignItems: 'center',
-            gap: '12px'
+            flexDirection: 'column',
+            gap: '6px'
           }}>
-            <div style={{ position: 'relative', width: '48px', height: '48px', borderRadius: '50%', background: 'conic-gradient(#a855f7 62%, rgba(255,255,255,0.08) 0)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-              <div style={{ width: '38px', height: '38px', borderRadius: '50%', background: '#0b0f19', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.75rem', fontWeight: 700, color: '#fff' }}>
-                62%
-              </div>
+            <div style={{ fontSize: '0.8rem', fontWeight: 600, color: '#f1f5f9', letterSpacing: '0.5px', textTransform: 'uppercase' }}>
+              Day 001 Python Foundation
             </div>
-            <div>
-              <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#fff' }}>Mission Progress</div>
-              <div style={{ fontSize: '0.68rem', color: '#10b981', marginTop: '2px' }}>Great Progress! Keep going</div>
-              <div style={{ fontSize: '0.65rem', color: '#94a3b8', marginTop: '3px' }}>5 / 8 Requirements Completed</div>
+            <div style={{ fontSize: '0.7rem', color: '#94a3b8', display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <span style={{ fontWeight: 700, color: '#fff' }}>05 / 08</span> sections completed
             </div>
           </div>
 
@@ -757,7 +888,7 @@ while True:
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '0.65rem', color: '#94a3b8' }}>
                 Auto-run
-                <div 
+                <div
                   onClick={() => setAutoRun(!autoRun)}
                   style={{ width: '26px', height: '15px', borderRadius: '10px', background: autoRun ? '#10b981' : '#334155', cursor: 'pointer', position: 'relative', transition: 'background 0.2s' }}
                 >
@@ -772,7 +903,7 @@ while True:
                 const isSelected = selectedTestIndex === i;
                 return (
                   <div key={i} style={{ display: 'flex', flexDirection: 'column', borderBottom: '1px solid rgba(255,255,255,0.03)' }}>
-                    <div 
+                    <div
                       onClick={() => setSelectedTestIndex(isSelected ? null : i)}
                       style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.74rem', padding: '6px 0', cursor: 'pointer' }}
                     >
@@ -800,7 +931,7 @@ while True:
                     {/* Expandable Test Diff Details */}
                     {isSelected && (
                       <div style={{
-                        background: 'rgba(255, 255, 255, 0.02)',
+                        background: 'var(--bg-card)',
                         border: '1px solid rgba(255, 255, 255, 0.06)',
                         borderRadius: '6px',
                         padding: '8px',
@@ -833,14 +964,14 @@ while True:
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', marginBottom: '12px' }}>
-              <div style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '6px', padding: '8px', fontSize: '0.72rem', cursor: 'pointer' }}>
+              <div style={{ background: 'var(--bg-card)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '6px', padding: '8px', fontSize: '0.72rem', cursor: 'pointer' }}>
                 <div style={{ fontWeight: 600, color: '#fff', display: 'flex', justifyContent: 'space-between' }}>
                   Hint 1 <ChevronRight size={13} color="#64748b" />
                 </div>
                 <div style={{ color: '#94a3b8', marginTop: '3px' }}>Use input() to take user input.</div>
               </div>
 
-              <div style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '6px', padding: '8px', fontSize: '0.72rem', cursor: 'pointer' }}>
+              <div style={{ background: 'var(--bg-card)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '6px', padding: '8px', fontSize: '0.72rem', cursor: 'pointer' }}>
                 <div style={{ fontWeight: 600, color: '#fff', display: 'flex', justifyContent: 'space-between' }}>
                   Hint 2 <ChevronRight size={13} color="#64748b" />
                 </div>
@@ -851,14 +982,14 @@ while True:
             <button style={{
               width: '100%',
               padding: '8px',
-              background: 'linear-gradient(135deg, #a855f7, #3b82f6)',
+              background: 'var(--bg-card)',
               border: 'none',
               borderRadius: '6px',
               color: '#fff',
               fontSize: '0.76rem',
               fontWeight: 700,
               cursor: 'pointer',
-              boxShadow: '0 0 12px rgba(168, 85, 247, 0.3)'
+              boxShadow: '0 1px 3px rgba(0,0,0,0.1)'
             }}>
               Unlock All Hints (30 XP)
             </button>
@@ -871,12 +1002,39 @@ while True:
       <LiveAIReviewCard isOpen={showAIReview} onClose={() => setShowAIReview(false)} />
 
       {/* Animated Submission Celebration Modal */}
-      <SubmissionModal 
-        isOpen={showSubmissionModal} 
-        onClose={() => setShowSubmissionModal(false)} 
-        projectName={projectInfo.title}
-        xpReward={projectInfo.xp}
+      <SubmissionModal
+        isOpen={showSubmissionModal}
+        onClose={() => setShowSubmissionModal(false)}
+        projectName={spec.title}
+        xpReward={spec.xp}
       />
+
+      {/* Floating AI Brain Trigger Button */}
+      <div
+        onClick={() => setIsAIBrainOpen(true)}
+        title="Open AI Brain Mentor"
+        style={{
+          position: 'fixed',
+          bottom: '25px',
+          right: '25px',
+          width: '50px',
+          height: '50px',
+          borderRadius: '50%',
+          background: 'var(--bg-card)',
+          border: '1px solid rgba(255, 255, 255, 0.25)',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          cursor: 'pointer',
+          boxShadow: '0 2px 5px rgba(0,0,0,0.2)',
+          zIndex: 9999
+        }}
+      >
+        <BrainCircuit size={22} color="#fff" />
+      </div>
+
+      <AIPracticeCard />
+      <AIBrainPanel isOpen={isAIBrainOpen} onClose={() => setIsAIBrainOpen(false)} />
     </div>
   );
 };

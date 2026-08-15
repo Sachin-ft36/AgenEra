@@ -11,7 +11,7 @@
         {
           "id": "01",
           "type": "video",
-          "title": "1️⃣ Watch Video",
+          "title": "1\ufe0f\u20e3 Watch Video",
           "time": "1.5 hr",
           "videos": [
             {
@@ -24,7 +24,7 @@
         {
           "id": "02",
           "type": "doc",
-          "title": "2️⃣ Official Documentation",
+          "title": "2\ufe0f\u20e3 Official Documentation",
           "time": "30:00",
           "provider": "W3Schools",
           "content": "## Official Resources\n- [Python Dictionaries Methods (W3Schools)](https://www.w3schools.com/python/python_dictionaries_methods.asp)\n- [Python Sets (W3Schools)](https://www.w3schools.com/python/python_sets.asp)\n\n---\n\n## Python Set Operations\n\nSets support mathematical operations like union, intersection, difference, and symmetric difference.\n\n```python\na = {1, 2, 3, 4}\nb = {3, 4, 5, 6}\n\nprint(a.intersection(b)) # {3, 4}\nprint(a.union(b))        # {1, 2, 3, 4, 5, 6}\nprint(a.difference(b))   # {1, 2}\n```"
@@ -32,22 +32,42 @@
         {
           "id": "03",
           "type": "questions",
-          "title": "3️⃣ Practice Questions",
+          "title": "3\ufe0f\u20e3 Practice Questions",
           "time": "30:00",
-          "content": "## 🎯 Objective: Set Operations Challenge",
+          "content": "## \ud83c\udfaf Objective: Set Operations Challenge",
           "tasks": [
             {
-              "name": "🚀 Action Plan",
-              "content": "Create lists in your IDE that have duplicate elements. Convert them into Sets, extract unique elements and find their intersection (common elements)."
+              "name": "Problem 1 \u2014 Student Scores",
+              "content": "Given:\n```python\nscores = [45, 67, 78, 89, 92, 56, 71, 84, 95, 63]\n```\nUse slicing to print:\n1. First 5 scores\n2. Last 3 scores\n3. Scores from index `2` to `6`\n4. Every second score\n\n**Restriction:** `for` loop use nahi karna."
+            },
+            {
+              "name": "Problem 2 \u2014 Recent Transactions \ud83d\udcb0",
+              "content": "```python\ntransactions = [1200, 450, 780, 2300, 560, 900, 1500, 3200]\n```\nAssume last transaction is the most recent.\nPrint:\n```text\nLast 3 Transactions\n```\nusing slicing only."
+            },
+            {
+              "name": "Problem 3 \u2014 Reverse Data \ud83d\udd04",
+              "content": "Given:\n```python\nnumbers = [10, 20, 30, 40, 50]\n```\nCreate a reversed copy **without modifying the original list**.\nExpected:\n```text\nOriginal : [10, 20, 30, 40, 50]\nReversed : [50, 40, 30, 20, 10]\n```"
+            },
+            {
+              "name": "Problem 4 \u2014 Extract Username \ud83d\udce7",
+              "content": "Given:\n```python\nemail = \"sachin.singh@gmail.com\"\n```\nUsing slicing, extract:\n```text\nsachin.singh\n```\n**Restriction:** `.split()` use nahi karna."
+            },
+            {
+              "name": "Problem 5 \u2014 Text Processor \ud83d\udcdd",
+              "content": "Given:\n```python\ntext = \"Python Programming\"\n```\nPrint:\n```text\nFirst 6 characters\nLast 11 characters\nEvery second character\nReverse\n```"
+            },
+            {
+              "name": "Problem 6 \u2014 Tuple Data \ud83d\udd25",
+              "content": "Given:\n```python\nsubjects = (\n    \"Python\",\n    \"DSA\",\n    \"SQL\",\n    \"Linux\",\n    \"Git\",\n    \"AI\"\n)\n```\nUse slicing to display:\n```text\nFirst 3 subjects\nLast 2 subjects\nEvery second subject\nReverse order\n```\n**Restriction:** Original tuple modify nahi karna."
             }
           ]
         },
         {
           "id": "04",
           "type": "questions",
-          "title": "4️⃣ Mini Challenge",
+          "title": "4\ufe0f\u20e3 Mini Challenge",
           "time": "20:00",
-          "content": "## 🚀 Scenario: Python Foundation\n\nYou are a Software Engineer tasked with solving a real-world problem using Python Foundation.\n\nReview the options below and make your engineering decision.",
+          "content": "## \ud83d\udc0d Text Slice Analyzer\n\n### \ud83c\udfaf Mission\nEk program banao jo user ke sentence ko **slicing ke through analyze** kare.\n\n### Input\n```text\nEnter a sentence: Python Programming\n```\n\n### Program ko display karna hai:\n```text\n===== TEXT ANALYZER =====\n\nOriginal:\nPython Programming\n\nFirst 5 characters:\nPytho\n\nLast 5 characters:\nmming\n\nEvery second character:\nPto rgamn\n\nReversed:\ngnimmargorP nohtyP\n```\n\n### Requirements\nUse slicing for:\n* First 5 characters \u2192 `[:5]`\n* Last 5 characters \u2192 `[-5:]`\n* Every second character \u2192 `[::2]`\n* Reverse \u2192 `[::-1]`\n\n**Restriction:** In operations ke liye loops use nahi karne hain.\n\n### \ud83d\udd25 Bonus\nUser se `N` input lo:\n```text\nEnter N: 7\n```\nAur dynamically:\n```python\ntext[:N]\ntext[-N:]\n```\nuse karke first aur last `N` characters display karo.\n\n**Reward: +30 XP**\n",
           "tasks": [
             {
               "name": "Option A",
@@ -58,7 +78,7 @@
               "content": "Approach B details..."
             },
             {
-              "name": "📝 Final Decision",
+              "name": "\ud83d\udcdd Final Decision",
               "content": "Which approach is better and why?"
             }
           ]
@@ -66,56 +86,208 @@
         {
           "id": "05",
           "type": "project",
-          "title": "5️⃣ Code Assignment: Python Foundation Implementation ⭐",
-          "time": "45:00",
-          "content": "## Objective\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\nBuild a small program demonstrating Python Foundation.\n\n---\n\n### Requirements\n- ✅ Functionality works\n- ✅ Edge cases handled\n- ✅ Clean code structure\n\n---\n\n## 🎯 Submission Checklist\n- [ ] Program Runs\n- [ ] No Errors\n- [ ] Correct Output\n- [ ] Code Formatted"
+          "title": "Code Assignment",
+          "content": "## \ud83d\udc0d Code Assignment: Smart Text & Data Slicer\n\n### \ud83c\udfaf Objective\nCreate a Python program that uses slicing to analyze different types of data.\n\n### Starter Data\n```python\nstudents = [\n    \"Aman\",\n    \"Riya\",\n    \"Sachin\",\n    \"Neha\",\n    \"Rahul\",\n    \"Priya\",\n    \"Ankit\",\n    \"Pooja\"\n]\n\nmessage = \"Python Programming\"\n\nscores = (78, 91, 84, 67, 95, 88, 72, 90)\n```\n\n### Requirements\nYour program must produce:\n\n### 1. First 3 Students\n```text\nFirst 3 Students:\nAman\nRiya\nSachin\n```\nUse slicing.\n\n### 2. Last 3 Students\n```text\nLast 3 Students:\nPooja\nAnkit\nPriya\n```\nUse negative slicing.\n\n### 3. Alternate Students\nDisplay every second student.\n```text\nAman\nSachin\nRahul\nAnkit\n```\n\n### 4. Reverse Students\nDisplay the list in reverse order.\n**Restriction:** Do not use `list.reverse()`. Use slicing.\n\n### 5. Message Analyzer\nFor:\n```python\nmessage = \"Python Programming\"\n```\ndisplay:\n```text\nFirst 6 Characters:\nPython\n\nLast 11 Characters:\nProgramming\n\nReverse:\ngnimmargorP nohtyP\n```\n\n### 6. Score Analysis\nUsing slicing on `scores`, display:\n```text\nTop 3 Scores:\n95\n91\n90\n```\nand the last 3 scores.\n> **Important:** Don't sort the tuple just to solve this. The point of this assignment is slicing.\n\n### \ud83d\udd25 Mastery Challenge\nAsk the user: `Enter N:`\nThen dynamically display:\n```text\nFirst N elements\nLast N elements\nEvery Nth element\n```\n"
         },
         {
           "id": "06",
           "type": "ai_review",
-          "title": "6️⃣ AI Review & Hints",
+          "title": "6\ufe0f\u20e3 AI Review & Hints",
           "time": "10:00",
-          "content": "## 🤖 AI Review (Optional)\nInstead of giving the answer directly, ask your AI mentor for help.\n\nClick on one of the prompts below to get started in the IDE:\n\n> 💡 **Hint**\n> 🤖 **Explain My Mistake**\n> 🔍 **Review My Code**\n> ⚡ **Optimize My Code**\n\n*Note: The AI will only give hints to help you figure it out yourself.*"
+          "content": "## \ud83e\udd16 AI Review (Optional)\nInstead of giving the answer directly, ask your AI mentor for help.\n\nClick on one of the prompts below to get started in the IDE:\n\n> \ud83d\udca1 **Hint**\n> \ud83e\udd16 **Explain My Mistake**\n> \ud83d\udd0d **Review My Code**\n> \u26a1 **Optimize My Code**\n\n*Note: The AI will only give hints to help you figure it out yourself.*"
         },
         {
           "id": "07",
           "type": "quiz",
-          "title": "7️⃣ Knowledge Check Quiz",
+          "title": "7\ufe0f\u20e3 Knowledge Check Quiz",
           "time": "15:00",
           "questions": [
             {
-              "q": "What is the primary purpose of Python Foundation?",
+              "q": "What does this return?\n```python\nnumbers = [10, 20, 30, 40, 50]\nnumbers[1:4]\n```",
               "options": [
-                "Option A",
-                "Option B",
-                "Option C",
-                "Option D"
+                "[10, 20, 30]",
+                "[20, 30, 40]",
+                "[20, 30, 40, 50]",
+                "[10, 20, 30, 40]"
+              ],
+              "correctOption": 1,
+              "explanation": "Slicing is [start:stop]. Start is inclusive (index 1 -> 20), stop is exclusive (index 4 -> 50), so it returns [20, 30, 40]."
+            },
+            {
+              "q": "What does the **step** value control in slicing?",
+              "options": [
+                "Starting index",
+                "Ending index",
+                "Number of elements in the list",
+                "How many positions to move between selected elements"
+              ],
+              "correctOption": 3,
+              "explanation": "The step value [start:stop:step] defines the interval between items to pick. For example, step 2 skips every other item."
+            },
+            {
+              "q": "What is the output?\n```python\ntext = \"Python\"\nprint(text[::-1])\n```",
+              "options": [
+                "Python",
+                "nohtyP",
+                "Pto",
+                "Error"
+              ],
+              "correctOption": 1,
+              "explanation": "[::-1] means start from the end and step backward by 1, which reverses the string."
+            },
+            {
+              "q": "What does a negative index allow you to do?",
+              "options": [
+                "Start counting from the end of a sequence",
+                "Delete elements",
+                "Reverse automatically",
+                "Convert a list to tuple"
               ],
               "correctOption": 0,
-              "explanation": "Option A is the correct core concept."
+              "explanation": "Negative indexing (-1, -2) starts counting from the last element backwards."
+            },
+            {
+              "q": "What does this return?\n```python\nnums = [1, 2, 3, 4, 5, 6]\nnums[::2]\n```",
+              "options": [
+                "[1, 2, 3]",
+                "[2, 4, 6]",
+                "[1, 3, 5]",
+                "[6, 4, 2]"
+              ],
+              "correctOption": 2,
+              "explanation": "[::2] takes every second element starting from index 0."
+            },
+            {
+              "q": "Which expression creates a reversed copy using slicing?",
+              "options": [
+                "list.reverse()",
+                "list[::-1]",
+                "list[-1]",
+                "list[1:-1]"
+              ],
+              "correctOption": 1,
+              "explanation": "list[::-1] creates a new reversed copy via slicing, while list.reverse() modifies the list in place."
             }
           ]
         },
         {
           "id": "08",
           "type": "flashcard",
-          "title": "8️⃣ Spaced Repetition (Flashcards)",
+          "title": "8\ufe0f\u20e3 Spaced Repetition (Flashcards)",
           "time": "05:00",
-          "content": "## 🧠 Concept Review\n\n> **Front:** Explain the core concept of Python Foundation.\n> \n> **Back:** It is the mechanism used to solve this specific class of problems.\n\n---\n\n> **Front:** What is the most common pitfall?\n> \n> **Back:** Forgetting to handle edge cases."
+          "content": "## \ud83e\udde0 Concept Review\n\n> **Front:** Explain the core concept of Python Foundation.\n> \n> **Back:** It is the mechanism used to solve this specific class of problems.\n\n---\n\n> **Front:** What is the most common pitfall?\n> \n> **Back:** Forgetting to handle edge cases.",
+          "flashcards": [
+            {
+              "q": "Python slicing kya hai?",
+              "a": "```python\nsequence[start:stop:step]\n```\nSequence ka selected portion extract karna."
+            },
+            {
+              "q": "Basic list slice ka output kya hoga?\n```python\nnums = [10, 20, 30, 40, 50]\nprint(nums[1:4])\n```",
+              "a": "```text\n[20, 30, 40]\n```"
+            },
+            {
+              "q": "Stop index include hota hai?",
+              "a": "Nahi. `stop` exclusive hota hai."
+            },
+            {
+              "q": "`nums[:3]` kya karta hai?",
+              "a": "Beginning se index `3` se pehle tak elements leta hai.\n```python\nnums[:3]\n```"
+            },
+            {
+              "q": "`nums[3:]` kya karta hai?",
+              "a": "Index `3` se end tak elements leta hai."
+            },
+            {
+              "q": "Step parameter kya karta hai?",
+              "a": "Selected elements ke beech jump/interval control karta hai.\n```python\nnums[::2]\n```"
+            },
+            {
+              "q": "Output predict karo:\n```python\nnums = [1, 2, 3, 4, 5, 6]\nprint(nums[::2])\n```",
+              "a": "```text\n[1, 3, 5]\n```"
+            },
+            {
+              "q": "Negative indexing ka kya meaning hai?",
+              "a": "Sequence ke end se counting.\n```python\nnums[-1]\n```\nlast element deta hai."
+            },
+            {
+              "q": "Last 3 elements kaise nikaloge?",
+              "a": "```python\nnums[-3:]\n```"
+            },
+            {
+              "q": "First 3 elements kaise nikaloge?",
+              "a": "```python\nnums[:3]\n```"
+            },
+            {
+              "q": "List reverse kaise karoge?",
+              "a": "```python\nnums[::-1]\n```"
+            },
+            {
+              "q": "`[::-1]` ko break karke samjhao.",
+              "a": "```text\nstart \u2192 omitted\nstop  \u2192 omitted\nstep  \u2192 -1\n```\nIsliye sequence end se beginning ki taraf read hota hai."
+            },
+            {
+              "q": "Output predict karo:\n```python\ntext = \"Python\"\nprint(text[::-1])\n```",
+              "a": "```text\nnohtyP\n```"
+            },
+            {
+              "q": "Kya slicing original list ko modify karti hai?",
+              "a": "Normally nahi. Slicing ek new sequence/copy produce karti hai."
+            },
+            {
+              "q": "Original list ko preserve karke reverse copy kaise banaoge?",
+              "a": "```python\nreversed_nums = nums[::-1]\n```"
+            },
+            {
+              "q": "Every second element kaise loge?",
+              "a": "```python\nnums[::2]\n```"
+            },
+            {
+              "q": "Har second element end se kaise loge?",
+              "a": "```python\nnums[::-2]\n```"
+            },
+            {
+              "q": "Output predict karo:\n```python\nnums = [1, 2, 3, 4, 5]\nprint(nums[-1:-4:-1])\n```",
+              "a": "```text\n[5, 4, 3]\n```"
+            },
+            {
+              "q": "String par slicing kaam karti hai?",
+              "a": "Haan.\n```python\n\"Programming\"[0:6]\n```"
+            },
+            {
+              "q": "Tuple par slicing kaam karti hai?",
+              "a": "Haan.\n```python\nsubjects = (\"Python\", \"SQL\", \"DSA\", \"Git\")\nsubjects[1:3]\n```\nResult:\n```text\n(\"SQL\", \"DSA\")\n```"
+            },
+            {
+              "q": "Email se username slicing se kaise extract karoge?\n```python\nemail = \"sachin@gmail.com\"\n```",
+              "a": "```python\nemail[:6]\n```"
+            },
+            {
+              "q": "Slicing ka general syntax kya hai?",
+              "a": "```text\n[start : stop : step]\n```"
+            },
+            {
+              "q": "\ud83d\udd25 `nums[2:8:2]` ka meaning kya hai?",
+              "a": "Index `2` se start, index `8` se pehle stop, aur har 2 positions par element select."
+            },
+            {
+              "q": "\ud83d\udd25 Slicing me sabse common mistakes kya hain?",
+              "a": "* `stop` ko inclusive samajhna\n* negative index confuse karna\n* `step = 0` use karna\n* reverse slicing ka direction bhoolna\n* unnecessary loops use karna jab simple slicing sufficient ho"
+            }
+          ]
         },
         {
           "id": "09",
           "type": "ai_summary",
-          "title": "9️⃣ AI Session Summary",
+          "title": "9\ufe0f\u20e3 AI Session Summary",
           "time": "02:00",
-          "content": "## 🤖 Your Daily Wrap-up\n\n### Today you learned:\n- ✅ Core concepts of Python Foundation\n- ✅ Implementation strategies\n- ✅ Best practices\n\n### Recommendation:\nReview the official documentation before tomorrow's lesson."
+          "content": "## \ud83e\udd16 Your Daily Wrap-up\n\n### Today you learned:\n- \u2705 Core concepts of Python Foundation\n- \u2705 Implementation strategies\n- \u2705 Best practices\n\n### Recommendation:\nReview the official documentation before tomorrow's lesson."
         },
         {
           "id": "10",
           "type": "reward",
-          "title": "🔟 Mission Complete 🏆",
+          "title": "\ud83d\udd1f Mission Complete \ud83c\udfc6",
           "time": "01:00",
-          "content": "## 🎉 Congratulations!\n\nYou have successfully finished the Python Foundation Mission.\n\n### Rewards Earned:\n- **+40 XP**\n- 🔥 **Streak +1**\n- 📊 **Progress Updated**\n\n### Mission Complete ✔\nHead back to the dashboard to claim your XP!"
+          "content": "## \ud83c\udf89 Congratulations!\n\nYou have successfully finished the Python Foundation Mission.\n\n### Rewards Earned:\n- **+40 XP**\n- \ud83d\udd25 **Streak +1**\n- \ud83d\udcca **Progress Updated**\n\n### Mission Complete \u2714\nHead back to the dashboard to claim your XP!"
         }
       ]
     },
@@ -128,7 +300,7 @@
         {
           "id": "01",
           "type": "video",
-          "title": "1️⃣ Watch Video",
+          "title": "1\ufe0f\u20e3 Watch Video",
           "time": "1.5 hr",
           "videos": [
             {
@@ -141,7 +313,7 @@
         {
           "id": "02",
           "type": "doc",
-          "title": "2️⃣ Official Documentation",
+          "title": "2\ufe0f\u20e3 Official Documentation",
           "time": "30:00",
           "provider": "Python.org",
           "content": "## Official Resources\n- [Python Dictionary Lookups & Complexity (Python.org)](https://wiki.python.org/moin/TimeComplexity)\n\n---\n\n## Hash Map lookups (O(1))\n\nIn Python, a dictionary is a hash map. Retrieving an item, checking if a key exists (`key in dict`), or setting a value takes **O(1)** time on average. This makes dictionaries incredibly powerful for reducing time complexity from quadratic **O(N^2)** to linear **O(N)**."
@@ -149,22 +321,42 @@
         {
           "id": "03",
           "type": "questions",
-          "title": "3️⃣ Practice Questions",
+          "title": "3\ufe0f\u20e3 Practice Questions",
           "time": "45:00",
-          "content": "## 🎯 Objective: Two Sum Problem",
+          "content": "## \ud83c\udfaf Objective: Two Sum Problem",
           "tasks": [
             {
-              "name": "🚀 Action Plan",
-              "content": "**Problem: Two Sum (LC 1)**\n\nGiven an array of integers `nums` and an integer `target`, return indices of the two numbers such that they add up to `target`.\n\nYou may assume that each input would have exactly one solution, and you may not use the same element twice.\n\n---\n\n### Setup Script\n```python\ndef two_sum(nums, target):\n    # Write an O(N) Hash Map solution here\n    pass\n\n# Test the function\nprint(two_sum([2, 7, 11, 15], 9))\n```\n\n---\n\n### Example 1\n> **Input:** `nums = [2,7,11,15], target = 9`\n> \n> **Output:** `[0,1]`\n\n### Constraints\n- **Time Complexity:** O(N)\n- **Space Complexity:** O(N)"
+              "name": "Problem 1 \u2014 Basic Two Sum",
+              "content": "```python\nnums = [2, 7, 11, 15]\ntarget = 9\n```\nFind the **indices** of the two numbers whose sum is `9`.\nExpected:\n```text\n[0, 1]\n```"
+            },
+            {
+              "name": "Problem 2 \u2014 Different Target",
+              "content": "```python\nnums = [3, 2, 4]\ntarget = 6\n```\nReturn:\n```text\n[1, 2]\n```"
+            },
+            {
+              "name": "Problem 3 \u2014 Duplicate Numbers",
+              "content": "```python\nnums = [3, 3]\ntarget = 6\n```\nFind the two indices.\nExpected:\n```text\n[0, 1]\n```"
+            },
+            {
+              "name": "Problem 4 \u2014 Return Values",
+              "content": "```python\nnums = [5, 8, 12, 3]\ntarget = 11\n```\nInstead of indices, return the actual pair:\n```text\n[8, 3]\n```"
+            },
+            {
+              "name": "Problem 5 \u2014 Pair Exists?",
+              "content": "Create a function:\n```python\ndef has_two_sum(nums, target):\n    ...\n```\nReturn `True` if any two numbers produce the target. Otherwise `False`."
+            },
+            {
+              "name": "Problem 6 \u2014 Complexity Challenge \ud83d\udd25",
+              "content": "Solve Two Sum in **two different ways**:\n\n### Approach A\nBrute force using nested loops.\n\n### Approach B\nHashMap.\n\nThen write:\n```text\nBrute Force:\nTime  = ?\nSpace = ?\n\nHashMap:\nTime  = ?\nSpace = ?\n```\nFinally explain:\n> Why does storing previously seen values allow the HashMap solution to avoid checking every pair?"
             }
           ]
         },
         {
           "id": "04",
           "type": "questions",
-          "title": "4️⃣ Mini Challenge",
+          "title": "4\ufe0f\u20e3 Mini Challenge",
           "time": "20:00",
-          "content": "## 🚀 Scenario: DSA Mission\n\nYou are a Software Engineer tasked with solving a real-world problem using DSA Mission.\n\nReview the options below and make your engineering decision.",
+          "content": "## \ud83e\udde0 Two Sum Pair Finder\n\n### \ud83c\udfaf Mission\nEk program banao jo user se numbers aur target lekar **Two Sum pair** find kare.\n\n### Input\n```text\nEnter numbers:\n2 7 11 15\n\nEnter target:\n9\n```\n\n### Output\n```text\n===== TWO SUM RESULT =====\n\nPair Found!\n\nIndices : [0, 1]\nValues  : 2 + 7\nTarget  : 9\n```\n\nAgar pair nahi mile:\n```text\nNo Valid Pair Found\n```\n\n### Requirements\n* Numbers ko list me convert karo.\n* Target input lo.\n* Function banao:\n```python\ndef two_sum(nums, target):\n    ...\n```\n* **HashMap approach** use karo.\n* Valid pair ke indices return karo.\n* `O(n)` target complexity explain karo.\n\n### \ud83d\udd25 Bonus\nProgram me dono approaches implement karo:\n```text\n1. Brute Force\n2. HashMap\n```\nThen display:\n```text\nBrute Force Complexity : O(n\u00b2)\nHashMap Complexity     : O(n)\n```\n\n**Reward: +30 XP**\n",
           "tasks": [
             {
               "name": "Option A",
@@ -175,7 +367,7 @@
               "content": "Approach B details..."
             },
             {
-              "name": "📝 Final Decision",
+              "name": "\ud83d\udcdd Final Decision",
               "content": "Which approach is better and why?"
             }
           ]
@@ -183,56 +375,208 @@
         {
           "id": "05",
           "type": "project",
-          "title": "5️⃣ Code Assignment: DSA Mission Implementation ⭐",
-          "time": "45:00",
-          "content": "## Objective\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\nBuild a small program demonstrating DSA Mission.\n\n---\n\n### Requirements\n- ✅ Functionality works\n- ✅ Edge cases handled\n- ✅ Clean code structure\n\n---\n\n## 🎯 Submission Checklist\n- [ ] Program Runs\n- [ ] No Errors\n- [ ] Correct Output\n- [ ] Code Formatted"
+          "title": "Code Assignment",
+          "content": "## \ud83e\udde0 Code Assignment: Two Sum Interview Solver\n\n### \ud83c\udfaf Objective\nBuild a reusable **Two Sum Solver** using a HashMap.\n\n### Starter\n```python\ndef two_sum(nums, target):\n    # Your solution\n    pass\n\nnums = [2, 7, 11, 15]\ntarget = 9\n\nresult = two_sum(nums, target)\nprint(result)\n```\n### Expected\n```text\n[0, 1]\n```\n\n### Requirements\nYour function must:\n1. Return indices.\n2. Handle duplicates (`nums = [3, 3]`, target `6` \u2192 `[0, 1]`).\n3. Handle negative numbers (`nums = [-3, 4, 3, 90]`, target `0` \u2192 `[0, 2]`).\n4. Handle no solution (`nums = [1, 2, 3]`, target `100` \u2192 `No Pair Found`).\n\n### \ud83e\udde0 Required Explanation\nCode ke neeche comments me explain karo:\n1. Complement kya hota hai?\n2. HashMap me kya store kar rahe ho?\n3. Lookup kaise ho raha hai?\n4. Time complexity kya hai?\n5. Space complexity kya hai?\n\n### \ud83d\udd25 Mastery Challenge\nSame problem ko **brute force** aur **HashMap** dono approaches se solve karo.\nThen print:\n```text\nBrute Force : O(n\u00b2)\nHashMap     : O(n)\n```\n"
         },
         {
           "id": "06",
           "type": "ai_review",
-          "title": "6️⃣ AI Review & Hints",
+          "title": "6\ufe0f\u20e3 AI Review & Hints",
           "time": "10:00",
-          "content": "## 🤖 AI Review (Optional)\nInstead of giving the answer directly, ask your AI mentor for help.\n\nClick on one of the prompts below to get started in the IDE:\n\n> 💡 **Hint**\n> 🤖 **Explain My Mistake**\n> 🔍 **Review My Code**\n> ⚡ **Optimize My Code**\n\n*Note: The AI will only give hints to help you figure it out yourself.*"
+          "content": "## \ud83e\udd16 AI Review (Optional)\nInstead of giving the answer directly, ask your AI mentor for help.\n\nClick on one of the prompts below to get started in the IDE:\n\n> \ud83d\udca1 **Hint**\n> \ud83e\udd16 **Explain My Mistake**\n> \ud83d\udd0d **Review My Code**\n> \u26a1 **Optimize My Code**\n\n*Note: The AI will only give hints to help you figure it out yourself.*"
         },
         {
           "id": "07",
           "type": "quiz",
-          "title": "7️⃣ Knowledge Check Quiz",
+          "title": "7\ufe0f\u20e3 Knowledge Check Quiz",
           "time": "15:00",
           "questions": [
             {
-              "q": "What is the primary purpose of DSA Mission?",
+              "q": "What is the goal of Two Sum?",
               "options": [
-                "Option A",
-                "Option B",
-                "Option C",
-                "Option D"
+                "Find the largest number",
+                "Sort an array",
+                "Find two numbers whose sum equals the target",
+                "Remove duplicates"
               ],
-              "correctOption": 0,
-              "explanation": "Option A is the correct core concept."
+              "correctOption": 2,
+              "explanation": "The Two Sum problem asks to find the indices of two elements in an array that add up to a specific target."
+            },
+            {
+              "q": "What is the brute-force time complexity of Two Sum?",
+              "options": [
+                "O(1)",
+                "O(log n)",
+                "O(n)",
+                "O(n\u00b2)"
+              ],
+              "correctOption": 3,
+              "explanation": "Brute-force uses nested loops to check every pair, resulting in O(n\u00b2) time complexity."
+            },
+            {
+              "q": "Which data structure is used for the optimized Two Sum solution?",
+              "options": [
+                "Stack",
+                "Queue",
+                "HashMap",
+                "Tree"
+              ],
+              "correctOption": 2,
+              "explanation": "A HashMap (Dictionary in Python) stores previously seen numbers to allow O(1) lookups."
+            },
+            {
+              "q": "For `nums = [2, 7, 11, 15]`, `target = 9`. When the current number is `2`, what is its complement?",
+              "options": [
+                "2",
+                "7",
+                "9",
+                "11"
+              ],
+              "correctOption": 1,
+              "explanation": "complement = target - current (9 - 2 = 7)."
+            },
+            {
+              "q": "What is the average time complexity of HashMap lookup?",
+              "options": [
+                "O(n\u00b2)",
+                "O(n)",
+                "O(1)",
+                "O(log n)"
+              ],
+              "correctOption": 2,
+              "explanation": "HashMaps provide average O(1) time complexity for insertions and lookups."
+            },
+            {
+              "q": "In the optimized Two Sum solution, what is commonly stored in the HashMap?",
+              "options": [
+                "Target \u2192 value",
+                "Value \u2192 index",
+                "Index \u2192 target",
+                "Array \u2192 target"
+              ],
+              "correctOption": 1,
+              "explanation": "We store the number's value as the key and its array index as the value to quickly find the index of a complement later."
             }
           ]
         },
         {
           "id": "08",
           "type": "flashcard",
-          "title": "8️⃣ Spaced Repetition (Flashcards)",
+          "title": "8\ufe0f\u20e3 Spaced Repetition (Flashcards)",
           "time": "05:00",
-          "content": "## 🧠 Concept Review\n\n> **Front:** Explain the core concept of DSA Mission.\n> \n> **Back:** It is the mechanism used to solve this specific class of problems.\n\n---\n\n> **Front:** What is the most common pitfall?\n> \n> **Back:** Forgetting to handle edge cases."
+          "content": "## \ud83e\udde0 Concept Review\n\n> **Front:** Explain the core concept of DSA Mission.\n> \n> **Back:** It is the mechanism used to solve this specific class of problems.\n\n---\n\n> **Front:** What is the most common pitfall?\n> \n> **Back:** Forgetting to handle edge cases.",
+          "flashcards": [
+            {
+              "q": "Two Sum problem kya hai?",
+              "a": "Array me do numbers find karna jinka sum target ke equal ho aur normally unke indices return karna."
+            },
+            {
+              "q": "Example:\n```python\nnums = [2, 7, 11, 15]\ntarget = 9\n```\nAnswer?",
+              "a": "```text\n[0, 1]\n```"
+            },
+            {
+              "q": "Brute-force Two Sum ka idea kya hai?",
+              "a": "Har possible pair check karo."
+            },
+            {
+              "q": "Brute-force Two Sum ki time complexity?",
+              "a": "```text\nO(n\u00b2)\n```"
+            },
+            {
+              "q": "Optimized Two Sum me kaunsa data structure use hota hai?",
+              "a": "HashMap / Python dictionary."
+            },
+            {
+              "q": "Complement kya hota hai?",
+              "a": "```python\ncomplement = target - current\n```"
+            },
+            {
+              "q": "Agar target `10` aur current number `4` hai, complement?",
+              "a": "```text\n6\n```"
+            },
+            {
+              "q": "HashMap me kya store karte hain?",
+              "a": "```text\nnumber \u2192 index\n```"
+            },
+            {
+              "q": "Example:\n```python\nnums = [2, 7]\n```\n2 process hone ke baad map?",
+              "a": "```python\n{2: 0}\n```"
+            },
+            {
+              "q": "Current number `7`, target `9`. Complement?",
+              "a": "```text\n2\n```\nAgar `2` map me already hai, pair mil gaya."
+            },
+            {
+              "q": "Optimized Two Sum ki average time complexity?",
+              "a": "```text\nO(n)\n```"
+            },
+            {
+              "q": "Optimized Two Sum ki space complexity?",
+              "a": "```text\nO(n)\n```"
+            },
+            {
+              "q": "Duplicates ka example:\n```python\nnums = [3, 3]\ntarget = 6\n```\nAnswer?",
+              "a": "```text\n[0, 1]\n```"
+            },
+            {
+              "q": "Negative numbers Two Sum me work karte hain?",
+              "a": "Haan.\n```python\n[-3, 4, 3, 90]\ntarget = 0\n```\nAnswer:\n```text\n[0, 2]\n```"
+            },
+            {
+              "q": "No solution hone par kya return kar sakte hain?",
+              "a": "```python\n[]\n```\nya problem specification ke according `None`."
+            },
+            {
+              "q": "Two Sum ko function kaise define karoge?",
+              "a": "```python\ndef two_sum(nums, target):\n    pass\n```"
+            },
+            {
+              "q": "HashMap solution brute force se faster kyun hai?",
+              "a": "Har current number ke complement ko dictionary me direct lookup kar sakte hain instead of every possible pair checking."
+            },
+            {
+              "q": "Python dictionary lookup average-case complexity?",
+              "a": "```text\nO(1)\n```"
+            },
+            {
+              "q": "Dry run:\n```python\nnums = [2, 7, 11]\ntarget = 9\n```\nFirst iteration me map me kya hoga?",
+              "a": "```text\n{}\n```\n2 ka complement 7 hai, nahi mila \u2192 `2:0` store."
+            },
+            {
+              "q": "Second iteration me 7 ka complement?",
+              "a": "```text\n9 - 7 = 2\n```\n2 already map me hai \u2192 answer `[0, 1]`."
+            },
+            {
+              "q": "Two Sum me values store karna important hai ya indices?",
+              "a": "Standard Two Sum me **value \u2192 index** mapping useful hoti hai kyunki final answer indices chahiye."
+            },
+            {
+              "q": "Brute force aur HashMap approach compare karo.",
+              "a": "```text\nBrute Force \u2192 O(n\u00b2)\nHashMap     \u2192 O(n)\n```\nHashMap extra space use karta hai."
+            },
+            {
+              "q": "\ud83d\udd25 HashMap approach me `seen` dictionary ka role kya hai?",
+              "a": "Previously processed numbers ko remember karna, taaki future element ka complement immediately lookup ho sake."
+            },
+            {
+              "q": "\ud83d\udd25 Interview me Two Sum explain karte waqt sabse important 4 points?",
+              "a": "```text\n1. Complement = target - current\n2. HashMap me value \u2192 index\n3. Average lookup O(1)\n4. Overall time O(n), space O(n)\n```"
+            }
+          ]
         },
         {
           "id": "09",
           "type": "ai_summary",
-          "title": "9️⃣ AI Session Summary",
+          "title": "9\ufe0f\u20e3 AI Session Summary",
           "time": "02:00",
-          "content": "## 🤖 Your Daily Wrap-up\n\n### Today you learned:\n- ✅ Core concepts of DSA Mission\n- ✅ Implementation strategies\n- ✅ Best practices\n\n### Recommendation:\nReview the official documentation before tomorrow's lesson."
+          "content": "## \ud83e\udd16 Your Daily Wrap-up\n\n### Today you learned:\n- \u2705 Core concepts of DSA Mission\n- \u2705 Implementation strategies\n- \u2705 Best practices\n\n### Recommendation:\nReview the official documentation before tomorrow's lesson."
         },
         {
           "id": "10",
           "type": "reward",
-          "title": "🔟 Mission Complete 🏆",
+          "title": "\ud83d\udd1f Mission Complete \ud83c\udfc6",
           "time": "01:00",
-          "content": "## 🎉 Congratulations!\n\nYou have successfully finished the DSA Mission Mission.\n\n### Rewards Earned:\n- **+40 XP**\n- 🔥 **Streak +1**\n- 📊 **Progress Updated**\n\n### Mission Complete ✔\nHead back to the dashboard to claim your XP!"
+          "content": "## \ud83c\udf89 Congratulations!\n\nYou have successfully finished the DSA Mission Mission.\n\n### Rewards Earned:\n- **+40 XP**\n- \ud83d\udd25 **Streak +1**\n- \ud83d\udcca **Progress Updated**\n\n### Mission Complete \u2714\nHead back to the dashboard to claim your XP!"
         }
       ]
     },
@@ -245,7 +589,7 @@
         {
           "id": "01",
           "type": "video",
-          "title": "1️⃣ Watch Video",
+          "title": "1\ufe0f\u20e3 Watch Video",
           "time": "45 min",
           "videos": [
             {
@@ -258,7 +602,7 @@
         {
           "id": "02",
           "type": "doc",
-          "title": "2️⃣ Official Documentation",
+          "title": "2\ufe0f\u20e3 Official Documentation",
           "time": "20:00",
           "provider": "W3Schools",
           "content": "## Official Resources\n- [PostgreSQL JSON Types](https://www.postgresql.org/docs/current/datatype-json.html)\n\n---\n\n## JSONB in PostgreSQL\nPostgreSQL supports native JSON data types. `JSONB` stores data in a decomposed binary format, which makes it significantly faster to process and supports indexing. This is vital for storing unstructured AI agent memory."
@@ -266,22 +610,42 @@
         {
           "id": "03",
           "type": "questions",
-          "title": "3️⃣ Practice Questions",
+          "title": "3\ufe0f\u20e3 Practice Questions",
           "time": "20:00",
-          "content": "## 🎯 Objective: SQLBolt Aggregate & Having Exercises",
+          "content": "## \ud83c\udfaf Objective: SQLBolt Aggregate & Having Exercises",
           "tasks": [
             {
-              "name": "📝 Problem Challenge",
-              "content": "**Problem: JSONB Querying**\n\nCreate an `Agent_Logs` table containing a `payload` JSONB column. Use the `->>` operator to extract a specific key."
+              "name": "Problem 1 \u2014 Create JSONB Table",
+              "content": "Create `users` table with:\n```text\nid\nprofile JSONB\n```"
+            },
+            {
+              "name": "Problem 2 \u2014 Insert Profile",
+              "content": "Insert this JSON:\n```json\n{\n  \"name\": \"Sachin\",\n  \"age\": 22,\n  \"city\": \"Rewa\",\n  \"skills\": [\"Python\", \"SQL\", \"DSA\"]\n}\n```"
+            },
+            {
+              "name": "Problem 3 \u2014 Extract Name",
+              "content": "Write a query that returns:\n```text\nSachin\n```\nusing `->>`."
+            },
+            {
+              "name": "Problem 4 \u2014 Extract City",
+              "content": "Return only:\n```text\nRewa\n```\nfrom the JSONB profile."
+            },
+            {
+              "name": "Problem 5 \u2014 Nested Data \ud83d\udd25",
+              "content": "Change the JSON structure to:\n```json\n{\n  \"name\": \"Sachin\",\n  \"address\": {\n    \"city\": \"Rewa\",\n    \"state\": \"Madhya Pradesh\"\n  }\n}\n```\nWrite a query that extracts `Madhya Pradesh` using the appropriate JSON operator."
+            },
+            {
+              "name": "Problem 6 \u2014 Update JSON",
+              "content": "Given:\n```json\n{\n  \"name\": \"Sachin\",\n  \"age\": 22,\n  \"city\": \"Rewa\"\n}\n```\nUpdate `age \u2192 23`, `city \u2192 Indore` without replacing the complete JSON document.\n**Bonus:** Add a `skills` array and retrieve it."
             }
           ]
         },
         {
           "id": "04",
           "type": "questions",
-          "title": "4️⃣ Mini Challenge",
+          "title": "4\ufe0f\u20e3 Mini Challenge",
           "time": "20:00",
-          "content": "## 🚀 Scenario: SQL Mission\n\nYou are a Software Engineer tasked with solving a real-world problem using SQL Mission.\n\nReview the options below and make your engineering decision.",
+          "content": "## \ud83d\uddc4\ufe0f Student JSON Profile Explorer\n\n### \ud83c\udfaf Mission\nPostgreSQL me ek **JSONB-based student profile** create karo aur JSON ke andar se information extract karo.\n\n### Step 1 \u2014 Table\nCreate:\n```sql\nstudents\n----------------\nid\nprofile JSONB\n```\n\n### Step 2 \u2014 Data\nAt least 3 students insert karo.\nExample:\n```json\n{\n  \"name\": \"Sachin\",\n  \"age\": 22,\n  \"city\": \"Rewa\",\n  \"college\": \"ABC College\",\n  \"skills\": [\"Python\", \"SQL\", \"DSA\"]\n}\n```\n\n### Step 3 \u2014 Explorer Queries\nStudent ka:\n```text\nName\nCity\nCollege\n```\nextract karo.\nPhir `skills` array se data retrieve karo.\n\n### Step 4 \u2014 Update\nEk student's:\n```text\ncity\n```\nko JSON ke andar update karo.\nExample: `Rewa \u2192 Indore`\n\n### Expected Output\n```text\n===== STUDENT PROFILE =====\n\nName    : Sachin\nCity    : Indore\nCollege : ABC College\n```\n\n### \ud83d\udd25 Bonus\nNested structure use karo:\n```json\n{\n  \"name\": \"Sachin\",\n  \"address\": {\n    \"city\": \"Rewa\",\n    \"state\": \"Madhya Pradesh\"\n  }\n}\n```\nThen nested `state` retrieve karo.\n\n**Reward: +30 XP**\n",
           "tasks": [
             {
               "name": "Option A",
@@ -292,7 +656,7 @@
               "content": "Approach B details..."
             },
             {
-              "name": "📝 Final Decision",
+              "name": "\ud83d\udcdd Final Decision",
               "content": "Which approach is better and why?"
             }
           ]
@@ -300,78 +664,208 @@
         {
           "id": "05",
           "type": "project",
-          "title": "5️⃣ Code Assignment: SQL Mission Implementation ⭐",
-          "time": "45:00",
-          "content": "## Objective\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\nBuild a small program demonstrating SQL Mission.\n\n---\n\n### Requirements\n- ✅ Functionality works\n- ✅ Edge cases handled\n- ✅ Clean code structure\n\n---\n\n## 🎯 Submission Checklist\n- [ ] Program Runs\n- [ ] No Errors\n- [ ] Correct Output\n- [ ] Code Formatted"
+          "title": "Code Assignment",
+          "content": "## \ud83d\uddc4\ufe0f Code Assignment: JSONB Student Profile Database\n\n### \ud83c\udfaf Objective\nPostgreSQL me real-world JSONB student profiles store aur query karna.\n\n### Step 1 \u2014 Create Table\n```sql\nCREATE TABLE students (\n    id SERIAL PRIMARY KEY,\n    profile JSONB\n);\n```\n\n### Step 2 \u2014 Insert Data\nAt least **5 students** insert karo.\nExample:\n```json\n{\n  \"name\": \"Sachin\",\n  \"age\": 22,\n  \"course\": \"Computer Science\",\n  \"address\": {\n    \"city\": \"Rewa\",\n    \"state\": \"Madhya Pradesh\"\n  },\n  \"skills\": [\"Python\", \"SQL\", \"DSA\"]\n}\n```\n\n### Query Requirements\n1. Extract only the student's name using `->>`.\n2. Extract `Rewa` from nested JSON.\n3. Retrieve the `skills` JSON array.\n4. Extract `Madhya Pradesh` using a nested JSON operator.\n5. Update `age: 22 \u2192 23` without replacing the complete JSON document.\n6. Update `Rewa \u2192 Indore` inside the nested `address` object.\n\n### \ud83d\udd25 Mastery Challenge\nCreate profiles where different students have different `skills`, `city`, `age`, `course`.\nThen write queries to retrieve specific nested values.\nFinally answer:\n> Why would you choose JSONB instead of JSON for a production application?\n"
         },
         {
           "id": "06",
           "type": "ai_review",
-          "title": "6️⃣ AI Review & Hints",
+          "title": "6\ufe0f\u20e3 AI Review & Hints",
           "time": "10:00",
-          "content": "## 🤖 AI Review (Optional)\nInstead of giving the answer directly, ask your AI mentor for help.\n\nClick on one of the prompts below to get started in the IDE:\n\n> 💡 **Hint**\n> 🤖 **Explain My Mistake**\n> 🔍 **Review My Code**\n> ⚡ **Optimize My Code**\n\n*Note: The AI will only give hints to help you figure it out yourself.*"
+          "content": "## \ud83e\udd16 AI Review (Optional)\nInstead of giving the answer directly, ask your AI mentor for help.\n\nClick on one of the prompts below to get started in the IDE:\n\n> \ud83d\udca1 **Hint**\n> \ud83e\udd16 **Explain My Mistake**\n> \ud83d\udd0d **Review My Code**\n> \u26a1 **Optimize My Code**\n\n*Note: The AI will only give hints to help you figure it out yourself.*"
         },
         {
           "id": "07",
           "type": "quiz",
-          "title": "7️⃣ Knowledge Check Quiz",
+          "title": "7\ufe0f\u20e3 Knowledge Check Quiz",
           "time": "10:00",
           "questions": [
             {
-              "q": "What is the primary difference between the JSON and JSONB datatypes in PostgreSQL?",
+              "q": "Which PostgreSQL type is generally recommended for production JSON data in the Day 9 material?",
               "options": [
-                "JSONB stores data as text; JSON is binary.",
-                "JSONB validates the data structure and supports indexing; JSON just stores raw text.",
-                "There is no difference.",
-                "JSON is faster to query than JSONB."
+                "TEXT",
+                "JSON",
+                "JSONB",
+                "VARCHAR"
               ],
-              "correctOption": 1,
-              "explanation": "JSONB parses the data upon insertion, allowing for high-performance querying and GIN indexing."
+              "correctOption": 2,
+              "explanation": "JSONB is recommended because it stores data in a decomposed binary format, making processing and querying faster."
             },
             {
-              "q": "Which operator is used to extract a JSON object field as text in PostgreSQL?",
+              "q": "What is the primary difference between JSON and JSONB?",
               "options": [
-                "->",
+                "JSON is encrypted",
+                "JSONB stores data in binary form and supports faster querying/indexing",
+                "JSONB can only store strings",
+                "JSON cannot store objects"
+              ],
+              "correctOption": 1,
+              "explanation": "JSONB parses the data upon insertion to store it in a binary format, allowing fast indexing and lookups."
+            },
+            {
+              "q": "What does `->` return in `profile -> 'name'`?",
+              "options": [
+                "Plain text only",
+                "JSON value/object",
+                "Integer only",
+                "Table"
+              ],
+              "correctOption": 1,
+              "explanation": "The -> operator returns the extracted JSON data exactly as a JSON object/value."
+            },
+            {
+              "q": "What does `->>` return in `profile ->> 'name'`?",
+              "options": [
+                "JSON object",
+                "JSON array",
+                "Plain text",
+                "Boolean only"
+              ],
+              "correctOption": 2,
+              "explanation": "The ->> operator extracts the JSON data and returns it as plain text (text/string format)."
+            },
+            {
+              "q": "Suppose you have a nested JSON `{ \"name\": \"Sachin\", \"address\": { \"city\": \"Rewa\" } }`. Which operator is used for nested JSON access?",
+              "options": [
+                "#>",
                 "->>",
-                "=>",
-                "::"
-              ],
-              "correctOption": 1,
-              "explanation": "The ->> operator extracts the value of a JSON key and casts it to a standard text string."
-            },
-            {
-              "q": "Why would you use JSONB instead of standard relational columns?",
-              "options": [
-                "To store highly dynamic or schema-less data (like API payloads).",
-                "To enforce strict data types.",
-                "To reduce database file size.",
-                "To replace Primary Keys."
+                "&&",
+                "@"
               ],
               "correctOption": 0,
-              "explanation": "JSONB is perfect when the schema is unpredictable, like storing diverse metadata or LLM chat histories."
+              "explanation": "#> extracts a nested JSON object at the specified path."
+            },
+            {
+              "q": "Why can JSONB be useful in production?",
+              "options": [
+                "It prevents all database errors",
+                "It supports efficient querying and indexing",
+                "It automatically creates tables",
+                "It replaces SQL completely"
+              ],
+              "correctOption": 1,
+              "explanation": "JSONB allows you to build GIN indexes on the JSON structure, making nested queries extremely fast."
             }
           ]
         },
         {
           "id": "08",
           "type": "flashcard",
-          "title": "8️⃣ Spaced Repetition (Flashcards)",
+          "title": "8\ufe0f\u20e3 Spaced Repetition (Flashcards)",
           "time": "05:00",
-          "content": "## 🧠 Concept Review\n\n> **Front:** Explain the core concept of SQL Mission.\n> \n> **Back:** It is the mechanism used to solve this specific class of problems.\n\n---\n\n> **Front:** What is the most common pitfall?\n> \n> **Back:** Forgetting to handle edge cases."
+          "content": "## \ud83e\udde0 Concept Review\n\n> **Front:** Explain the core concept of SQL Mission.\n> \n> **Back:** It is the mechanism used to solve this specific class of problems.\n\n---\n\n> **Front:** What is the most common pitfall?\n> \n> **Back:** Forgetting to handle edge cases.",
+          "flashcards": [
+            {
+              "q": "JSON kya hai?",
+              "a": "Structured data store/exchange karne ka lightweight format."
+            },
+            {
+              "q": "PostgreSQL me JSON ke liye kaunse main data types hain?",
+              "a": "```text\nJSON\nJSONB\n```"
+            },
+            {
+              "q": "JSONB ka main advantage?",
+              "a": "Binary storage, faster searching aur indexing support."
+            },
+            {
+              "q": "Production me JSONB commonly preferred kyun hai?",
+              "a": "Efficient querying aur indexing ki wajah se."
+            },
+            {
+              "q": "JSONB column kaise create karoge?",
+              "a": "```sql\nCREATE TABLE users (\n    id SERIAL PRIMARY KEY,\n    profile JSONB\n);\n```"
+            },
+            {
+              "q": "JSON data insert kaise karoge?",
+              "a": "```sql\nINSERT INTO users(profile)\nVALUES (\n    '{\"name\":\"Sachin\",\"age\":22}'\n);\n```"
+            },
+            {
+              "q": "`->` operator kya karta hai?",
+              "a": "JSON value/object return karta hai.\n```sql\nprofile -> 'name'\n```"
+            },
+            {
+              "q": "`->>` operator kya karta hai?",
+              "a": "JSON value ko plain text ke roop me return karta hai.\n```sql\nprofile ->> 'name'\n```"
+            },
+            {
+              "q": "`->` aur `->>` ka difference?",
+              "a": "```text\n->  \u2192 JSON\n->> \u2192 Text\n```"
+            },
+            {
+              "q": "Given:\n```json\n{\n  \"name\": \"Sachin\"\n}\n```\nName text ke form me kaise retrieve karoge?",
+              "a": "```sql\nprofile ->> 'name'\n```"
+            },
+            {
+              "q": "Nested JSON kya hota hai?",
+              "a": "JSON ke andar another object.\n```json\n{\n  \"address\": {\n    \"city\": \"Rewa\"\n  }\n}\n```"
+            },
+            {
+              "q": "Nested JSON ko path ke through access karne ke liye kaunse operators important hain?",
+              "a": "```text\n#>\n#>>\n```"
+            },
+            {
+              "q": "`#>` kya return karta hai?",
+              "a": "Nested JSON value/object."
+            },
+            {
+              "q": "`#>>` kya return karta hai?",
+              "a": "Nested JSON ko text ke form me."
+            },
+            {
+              "q": "Nested city retrieve karo:\n```json\n{\n  \"address\": {\n    \"city\": \"Rewa\"\n  }\n}\n```",
+              "a": "```sql\nprofile #>> '{address,city}'\n```"
+            },
+            {
+              "q": "JSON array kya hai?",
+              "a": "JSON ke andar ordered values ka collection.\n```json\n\"skills\": [\"Python\", \"SQL\", \"DSA\"]\n```"
+            },
+            {
+              "q": "JSONB me array store kar sakte hain?",
+              "a": "Haan."
+            },
+            {
+              "q": "JSONB update ka purpose kya hai?",
+              "a": "Pura JSON object replace kiye bina specific field update karna."
+            },
+            {
+              "q": "Student ka age `22` se `23` karna ho to conceptually kya karoge?",
+              "a": "JSONB ke specific key/value ko update karoge, complete document replace nahi."
+            },
+            {
+              "q": "JSONB indexing useful kyun hai?",
+              "a": "JSON data par queries ko efficiently search karne ke liye."
+            },
+            {
+              "q": "JSON aur JSONB me kaunsa original formatting preserve karta hai?",
+              "a": "`JSON`."
+            },
+            {
+              "q": "JSONB data internally kaise store hota hai?",
+              "a": "Binary representation me."
+            },
+            {
+              "q": "\ud83d\udd25 `->` kab use karoge aur `->>` kab?",
+              "a": "```text\nJSON/object chahiye \u2192 ->\nPlain text chahiye   \u2192 ->>\n```"
+            },
+            {
+              "q": "\ud83d\udd25 Day 9 JSONB ka practical workflow kya hai?",
+              "a": "```text\nCREATE TABLE\n      \u2193\nJSONB column\n      \u2193\nINSERT JSON\n      \u2193\n-> / ->>\n      \u2193\nNested JSON\n      \u2193\nUpdate fields\n      \u2193\nIndex/query efficiently\n```"
+            }
+          ]
         },
         {
           "id": "09",
           "type": "ai_summary",
-          "title": "9️⃣ AI Session Summary",
+          "title": "9\ufe0f\u20e3 AI Session Summary",
           "time": "02:00",
-          "content": "## 🤖 Your Daily Wrap-up\n\n### Today you learned:\n- ✅ Core concepts of SQL Mission\n- ✅ Implementation strategies\n- ✅ Best practices\n\n### Recommendation:\nReview the official documentation before tomorrow's lesson."
+          "content": "## \ud83e\udd16 Your Daily Wrap-up\n\n### Today you learned:\n- \u2705 Core concepts of SQL Mission\n- \u2705 Implementation strategies\n- \u2705 Best practices\n\n### Recommendation:\nReview the official documentation before tomorrow's lesson."
         },
         {
           "id": "10",
           "type": "reward",
-          "title": "🔟 Mission Complete 🏆",
+          "title": "\ud83d\udd1f Mission Complete \ud83c\udfc6",
           "time": "01:00",
-          "content": "## 🎉 Congratulations!\n\nYou have successfully finished the SQL Mission Mission.\n\n### Rewards Earned:\n- **+40 XP**\n- 🔥 **Streak +1**\n- 📊 **Progress Updated**\n\n### Mission Complete ✔\nHead back to the dashboard to claim your XP!"
+          "content": "## \ud83c\udf89 Congratulations!\n\nYou have successfully finished the SQL Mission Mission.\n\n### Rewards Earned:\n- **+40 XP**\n- \ud83d\udd25 **Streak +1**\n- \ud83d\udcca **Progress Updated**\n\n### Mission Complete \u2714\nHead back to the dashboard to claim your XP!"
         }
       ]
     },
@@ -384,7 +878,7 @@
         {
           "id": "01",
           "type": "video",
-          "title": "1️⃣ Watch Video",
+          "title": "1\ufe0f\u20e3 Watch Video",
           "time": "1.5 hr",
           "videos": [
             {
@@ -397,7 +891,7 @@
         {
           "id": "02",
           "type": "doc",
-          "title": "2️⃣ Official Documentation",
+          "title": "2\ufe0f\u20e3 Official Documentation",
           "time": "20:00",
           "provider": "Git-SCM",
           "content": "## Official Resources\n- [Git Branching - Rebasing (Git-SCM)](https://git-scm.com/book/en/v2/Git-Branching-Rebasing)\n\n---\n\n## Rebasing\n\nIn Git, there are two main ways to integrate changes from one branch into another: the `merge` and the `rebase`.\nRebasing takes the commits from your branch and replays them on top of another branch, resulting in a cleaner, linear project history.\n\n## Role Prompting\n\nRole prompting involves giving the LLM a specific persona or character. By saying \"Act as a senior database administrator\", the LLM narrows down its vocabulary and structure to fit that specific archetype."
@@ -405,12 +899,12 @@
         {
           "id": "03",
           "type": "questions",
-          "title": "3️⃣ Practice Questions",
+          "title": "3\ufe0f\u20e3 Practice Questions",
           "time": "30:00",
-          "content": "## 🎯 Objective: Wget Download & Role Prompt Setup",
+          "content": "## \ud83c\udfaf Objective: Wget Download & Role Prompt Setup",
           "tasks": [
             {
-              "name": "🚀 Action Plan",
+              "name": "\ud83d\ude80 Action Plan",
               "content": "1. Download any sample file from `wget` on Terminal.\n2. Do system prompt to LLM: *\"You are an expert database administrator. Review my query...\"* and observe his responses."
             }
           ]
@@ -418,9 +912,9 @@
         {
           "id": "04",
           "type": "questions",
-          "title": "4️⃣ Mini Challenge",
+          "title": "4\ufe0f\u20e3 Mini Challenge",
           "time": "20:00",
-          "content": "## 🚀 Scenario: Linux, Git & AI\n\nYou are a Software Engineer tasked with solving a real-world problem using Linux, Git & AI.\n\nReview the options below and make your engineering decision.",
+          "content": "## \ud83d\ude80 Scenario: Linux, Git & AI\n\nYou are a Software Engineer tasked with solving a real-world problem using Linux, Git & AI.\n\nReview the options below and make your engineering decision.",
           "tasks": [
             {
               "name": "Option A",
@@ -431,7 +925,7 @@
               "content": "Approach B details..."
             },
             {
-              "name": "📝 Final Decision",
+              "name": "\ud83d\udcdd Final Decision",
               "content": "Which approach is better and why?"
             }
           ]
@@ -439,21 +933,21 @@
         {
           "id": "05",
           "type": "project",
-          "title": "5️⃣ Code Assignment: Linux, Git & AI Implementation ⭐",
+          "title": "5\ufe0f\u20e3 Code Assignment: Linux, Git & AI Implementation \u2b50",
           "time": "45:00",
-          "content": "## Objective\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\nBuild a small program demonstrating Linux, Git & AI.\n\n---\n\n### Requirements\n- ✅ Functionality works\n- ✅ Edge cases handled\n- ✅ Clean code structure\n\n---\n\n## 🎯 Submission Checklist\n- [ ] Program Runs\n- [ ] No Errors\n- [ ] Correct Output\n- [ ] Code Formatted"
+          "content": "## Objective\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\nBuild a small program demonstrating Linux, Git & AI.\n\n---\n\n### Requirements\n- \u2705 Functionality works\n- \u2705 Edge cases handled\n- \u2705 Clean code structure\n\n---\n\n## \ud83c\udfaf Submission Checklist\n- [ ] Program Runs\n- [ ] No Errors\n- [ ] Correct Output\n- [ ] Code Formatted"
         },
         {
           "id": "06",
           "type": "ai_review",
-          "title": "6️⃣ AI Review & Hints",
+          "title": "6\ufe0f\u20e3 AI Review & Hints",
           "time": "10:00",
-          "content": "## 🤖 AI Review (Optional)\nInstead of giving the answer directly, ask your AI mentor for help.\n\nClick on one of the prompts below to get started in the IDE:\n\n> 💡 **Hint**\n> 🤖 **Explain My Mistake**\n> 🔍 **Review My Code**\n> ⚡ **Optimize My Code**\n\n*Note: The AI will only give hints to help you figure it out yourself.*"
+          "content": "## \ud83e\udd16 AI Review (Optional)\nInstead of giving the answer directly, ask your AI mentor for help.\n\nClick on one of the prompts below to get started in the IDE:\n\n> \ud83d\udca1 **Hint**\n> \ud83e\udd16 **Explain My Mistake**\n> \ud83d\udd0d **Review My Code**\n> \u26a1 **Optimize My Code**\n\n*Note: The AI will only give hints to help you figure it out yourself.*"
         },
         {
           "id": "07",
           "type": "quiz",
-          "title": "7️⃣ Knowledge Check Quiz",
+          "title": "7\ufe0f\u20e3 Knowledge Check Quiz",
           "time": "15:00",
           "questions": [
             {
@@ -472,44 +966,65 @@
         {
           "id": "08",
           "type": "flashcard",
-          "title": "8️⃣ Spaced Repetition (Flashcards)",
+          "title": "8\ufe0f\u20e3 Spaced Repetition (Flashcards)",
           "time": "05:00",
-          "content": "## 🧠 Concept Review\n\n> **Front:** Explain the core concept of Linux, Git & AI.\n> \n> **Back:** It is the mechanism used to solve this specific class of problems.\n\n---\n\n> **Front:** What is the most common pitfall?\n> \n> **Back:** Forgetting to handle edge cases."
+          "content": "## \ud83e\udde0 Concept Review\n\n> **Front:** Explain the core concept of Linux, Git & AI.\n> \n> **Back:** It is the mechanism used to solve this specific class of problems.\n\n---\n\n> **Front:** What is the most common pitfall?\n> \n> **Back:** Forgetting to handle edge cases."
         },
         {
           "id": "09",
           "type": "ai_summary",
-          "title": "9️⃣ AI Session Summary",
+          "title": "9\ufe0f\u20e3 AI Session Summary",
           "time": "02:00",
-          "content": "## 🤖 Your Daily Wrap-up\n\n### Today you learned:\n- ✅ Core concepts of Linux, Git & AI\n- ✅ Implementation strategies\n- ✅ Best practices\n\n### Recommendation:\nReview the official documentation before tomorrow's lesson."
+          "content": "## \ud83e\udd16 Your Daily Wrap-up\n\n### Today you learned:\n- \u2705 Core concepts of Linux, Git & AI\n- \u2705 Implementation strategies\n- \u2705 Best practices\n\n### Recommendation:\nReview the official documentation before tomorrow's lesson."
         },
         {
           "id": "10",
           "type": "reward",
-          "title": "🔟 Mission Complete 🏆",
+          "title": "\ud83d\udd1f Mission Complete \ud83c\udfc6",
           "time": "01:00",
-          "content": "## 🎉 Congratulations!\n\nYou have successfully finished the Linux, Git & AI Mission.\n\n### Rewards Earned:\n- **+40 XP**\n- 🔥 **Streak +1**\n- 📊 **Progress Updated**\n\n### Mission Complete ✔\nHead back to the dashboard to claim your XP!"
+          "content": "## \ud83c\udf89 Congratulations!\n\nYou have successfully finished the Linux, Git & AI Mission.\n\n### Rewards Earned:\n- **+40 XP**\n- \ud83d\udd25 **Streak +1**\n- \ud83d\udcca **Progress Updated**\n\n### Mission Complete \u2714\nHead back to the dashboard to claim your XP!"
         }
       ]
     },
     {
       "id": "project_mission",
       "title": "Core Project",
-      "subtitle": "CLI Contact Book & Search Engine",
+      "subtitle": "Four-Module Developer Challenge",
       "icon": "project",
       "tasks": [
         {
           "id": "01",
           "type": "doc",
-          "title": "1️⃣ Project Brief",
+          "title": "1\ufe0f\u20e3 Project Brief",
           "time": "2 hr",
-          "content": "## 🎒 Project: CLI Contact Book & Search Engine\n\n### 📋 Requirements\n1. Create a dictionary-based contact management system in Python where contacts' details (name, phone, email) can be stored.\n2. Manage unique categories or tags using Sets (e.g., 'Family', 'Work').\n3. Integrate AI role prompting to automatically format or validate contact details based on user input.\n4. Commit your code to Git (`git add .`, `git commit -m \"Day 009: Contact Book Project completed\"`).",
-          "projectName": "Contact Book Project"
+          "content": "## \ud83d\ude80 Core Project: Four-Module Developer Challenge\n\nBuild four small real-world developer tools demonstrating today's exact topics: Python Slicing, Two Sum & HashMaps, PostgreSQL JSONB, and Git Merge/Rebase.\n\n### \ud83d\udccb Modules to Build\n1. **Python**: Smart Text & Data Slicer\n2. **DSA**: Two Sum Interview Solver\n3. **SQL**: JSONB Student Profile Database\n4. **Git**: Git Workflow Simulator\n\nReview the instructions provided in your individual modules and implement them all together here in the workspace!",
+          "projectName": "Four-Module Developer Challenge",
+          "projectDetails": {
+            "title": "Four-Module Developer Challenge",
+            "difficulty": "Intermediate",
+            "description": "Combine the concepts from Day 9 to build four independent developer tools.",
+            "time": "2 hr",
+            "xp": "+200 XP",
+            "concepts": [
+              "Python Slicing",
+              "DSA Two Sum",
+              "SQL JSONB",
+              "Git Rebase"
+            ],
+            "requirements": [
+              "Complete all 4 modules",
+              "Answer all reflection questions"
+            ],
+            "bonus": [
+              "Mastery challenges for each module"
+            ],
+            "expectedOutput": "All 4 modules completed and working."
+          }
         },
         {
           "id": "02",
           "type": "workspace",
-          "title": "2️⃣ Workspace",
+          "title": "2\ufe0f\u20e3 Workspace",
           "time": "2 hr"
         }
       ]

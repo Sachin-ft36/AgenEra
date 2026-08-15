@@ -1,865 +1,642 @@
 {
   "id": "Day-001",
-  "title": "Day 001: The Engineering Initialization",
+  "title": "Day 001: Your First Programming Day",
+  "description": "A true zero-to-programming first day for career switchers. No prior Computer Science knowledge is assumed. Today builds the mental model of a program, Python values and variables, input/output, basic type conversion, simple debugging, and one tiny working program. DSA, SQL, Linux, Git and Agent implementation are intentionally deferred until their prerequisites are ready.",
   "missions": [
     {
-      "id": "python_mission",
-      "title": "Python Foundation",
-      "subtitle": "Variables, Data Types & I/O",
-      "icon": "python",
+      "id": "m_01_orientation",
+      "title": "01 🎯 Orientation",
+      "subtitle": "Start Without Fear",
+      "icon": "book",
       "tasks": [
         {
-          "id": "01",
-          "type": "video",
-          "title": "1️⃣ Watch Video",
-          "time": "40:00",
-          "videos": [
-            {
-              "title": "Harvard CS50's Introduction to Programming with Python",
-              "concept": "Declaring variables, matching data types, and printing output by taking dynamic input from the terminal.",
-              "youtubeId": "nLRL_NcnK-4",
-              "startTime": 630
-            }
-          ]
-        },
-        {
-          "id": "02",
+          "id": "01_1",
           "type": "doc",
-          "title": "2️⃣ Official Documentation",
-          "time": "45:00",
-          "provider": "Official Docs",
-          "content": "## Official Resources\n- [Python Variables (W3Schools)](https://www.w3schools.com/python/python_variables.asp)\n- [Python Data Types (W3Schools)](https://www.w3schools.com/python/python_datatypes.asp)\n- [Python String Formatting (W3Schools)](https://www.w3schools.com/python/python_string_formatting.asp)\n\n## Reading 1: Complete Python Introduction & Ecosystem\n\nPython is an exceptionally powerful, high-level, interpreted programming language created by **Guido van Rossum** in **1991**. Built around the philosophical core of code readability and developer productivity, Python powers modern technology stacks across top global enterprises (Google, NASA, Netflix, Instagram, Spotify).\n\n### Key Applications & Industry Domains:\n- **Web Development (Backend)**: Building scalable web services and APIs using high-performance frameworks like **Django**, **FastAPI**, and **Flask**.\n- **Data Science & Artificial Intelligence (AI)**: Powering modern Machine Learning, Deep Learning, and Analytics with **NumPy**, **Pandas**, **PyTorch**, **TensorFlow**, and **Scikit-Learn**.\n- **Automated Scripting & DevOps**: Streamlining server automation, web scraping, and workflow orchestration with tools like **BeautifulSoup** and **Selenium**.\n\n### Core Philosophical Strengths:\n- **Readability**: Python's syntax is heavily inspired by natural English, making code self-documenting and beginner-friendly.\n- **Productivity**: Eliminates mandatory semicolons and curly braces. Uses clean indentation to define execution blocks.\n- **Interpreted Execution**: Runs code line-by-line via the CPython interpreter, allowing for instant prototyping and interactive testing.\n- **Vast Ecosystem**: Access to hundreds of thousands of open-source packages via PyPI.\n\n---\n\n## 📖 Reading 2: Variables\n⏱ **15 min**\n\nA **variable** is simply a container that stores data values. Unlike other languages (like C++ or Java), Python has **Dynamic Typing**, meaning you don't need to declare the variable type beforehand.\n\n```python\n# Creating variables\nname = \"Sachin\"  # This is a string\nage = 22         # This is an integer\n```\n\n**Naming Rules:**\n1. Must start with a letter or underscore (`_`).\n2. Cannot start with a number.\n3. Can only contain alpha-numeric characters and underscores (A-z, 0-9, and _).\n4. Case-sensitive (`age`, `Age`, and `AGE` are three different variables).\n\n---\n\n## 📖 Reading 3: Data Types\n⏱ **10 min**\n\nVariables can store data of different types. The most common built-in types you'll use are:\n- `int`: Whole numbers (e.g., `10`, `-5`)\n- `float`: Decimal numbers (e.g., `3.14`, `199.99`)\n- `str`: Text data (Strings), always wrapped in quotes (e.g., `\"Hello\"`, `'World'`)\n- `bool`: Boolean values representing Truth (e.g., `True`, `False`)\n\nYou can check the type of any variable using the `type()` function:\n```python\nprice = 199.99\nprint(type(price)) # Output: <class 'float'>\n```\n\n---\n\n## 📖 Reading 4: F-Strings\n⏱ **10 min**\n\nString formatting allows you to dynamically insert variables into strings. In modern Python (3.6+), **f-strings** are the standard and most readable way to do this.\n\nJust prefix your string with an `f` or `F`, and put variables inside curly braces `{}`.\n\n```python\nname = \"Google\"\nyear = 1998\n\n# Without f-string (Clunky)\nprint(\"Company: \" + name + \", Founded: \" + str(year))\n\n# With f-string (Clean & Professional)\nprint(f\"Company: {name}, Founded: {year}\")\n```\n\n---\n\n### ✅ Completion Checklist\n\n```text\n□ Read all official docs\n□ Understood Variables\n□ Understood Data Types\n□ Understood f-strings\n```"
-        },
-        {
-          "id": "03",
-          "type": "questions",
-          "title": "3️⃣ Practice Questions",
-          "time": "30:00",
-          "content": "## 🎯 Objective: Basic Concepts\nApply your knowledge of variables, data types, user input, and string formatting to solve these problems.",
-          "tasks": [
-            {
-              "name": "Problem 1 — Variable Assignment",
-              "content": "**Analyze this code:**\n```python\nname = \"Sachin\"\nprint(name)\n```\n\n**Your Tasks:**\n- Predict the exact output.\n- Explain why the quotes around `\"Sachin\"` are necessary, but not around `name` in the print statement."
-            },
-            {
-              "name": "Problem 2 — Data Types (Int)",
-              "content": "**Analyze this code:**\n```python\nage = 22\nprint(type(age))\n```\n\n**Your Tasks:**\n- Predict the exact output.\n- What happens if you change `22` to `\"22\"`?"
-            },
-            {
-              "name": "Problem 3 — Data Types (Float)",
-              "content": "**Analyze this code:**\n```python\nprice = 199.99\nprint(type(price))\n```\n\n**Your Tasks:**\n- Predict the exact output.\n- Why do we have a separate data type for decimals instead of using `int` for everything?"
-            },
-            {
-              "name": "Problem 4 — String Formatting",
-              "content": "**Analyze this code:**\n```python\nname = \"Sachin\"\nage = 22\nprint(f\"My name is {name} and I am {age} years old.\")\n```\n\n**Your Tasks:**\n- Predict the exact output.\n- What would happen if you forgot the `f` before the string?"
-            },
-            {
-              "name": "Problem 5 — User Input",
-              "content": "**Analyze this code:**\n```python\nname = input(\"Enter your name: \")\nprint(f\"Hello, {name}!\")\n```\n\n**Your Tasks:**\n- What will be printed if the user types `Alex` and presses Enter?\n- What data type does the `input()` function return by default?"
-            },
-            {
-              "name": "Problem 6 — Debugging",
-              "content": "**Find the Error:**\n```python\nage = input(\"Enter age: \")\nprint(age + 5)\n```\n\n**Your Tasks:**\n- Why does this code fail when it runs?\n- How would you fix it using type conversion (casting)?"
-            }
-          ]
-        },
-        {
-          "id": "04",
-          "type": "questions",
-          "title": "4️⃣ Mini Challenge",
-          "time": "20:00",
-          "content": "## 🚀 Scenario: Variable Detective\nTest your analytical skills by predicting the state of memory and variable outputs before executing the code.",
-          "tasks": [
-            {
-              "name": "Challenge 1 — Memory Reference",
-              "content": "**Analyze this code:**\n```python\nx = 10\ny = x\nx = 20\n\nprint(y)\n```\n\n**Your Task:**\n- Predict the output.\n- Does changing `x` to `20` also change `y`? Explain why or why not."
-            },
-            {
-              "name": "Challenge 2 — String Concatenation",
-              "content": "**Analyze this code:**\n```python\nfirst = \"Google\"\nsecond = \"Microsoft\"\n\nprint(first + second)\n```\n\n**Your Task:**\n- Predict the exact output.\n- How would you modify the code to add a space between the two words?"
-            },
-            {
-              "name": "Challenge 3 — String Multiplication",
-              "content": "**Analyze this code:**\n```python\nage = \"22\"\nprint(age * 3)\n```\n\n**Your Task:**\n- Predict the exact output.\n- Why does it not print `66`?"
-            },
-            {
-              "name": "Challenge 4 — Type Identification",
-              "content": "**Analyze this code:**\n```python\na = 10\nb = 15.5\nc = \"Python\"\n```\n\n**Your Task:**\nWithout running the code, identify the data type for each variable:\n- `a` is a ________\n- `b` is a ________\n- `c` is a ________"
-            },
-            {
-              "name": "💭 Reflection",
-              "content": "Answer in your own words:\n\n```text\nWhy does Python not require explicit type declarations like C++ or Java?\n\nFor example, why don't we need to write:\nint age = 20;\n```"
-            }
-          ]
-        },
-        {
-          "id": "05",
-          "type": "project",
-          "title": "5️⃣ Code Assignment: Python Foundation Implementation ⭐",
-          "time": "45:00",
-          "content": "## 🧮 Project: CLI Profile Generator ⭐\n\nBuild a Command-Line Interface (CLI) profile card generator. This project tests your knowledge of variables, dynamic input, and string formatting.\n\n---\n\n### 📋 Requirements\n1. Use `input()` to ask the user for their:\n   - Name\n   - Age\n   - Dream Company\n   - Career Goal\n2. Store these inputs in appropriately named variables.\n3. Print a formatted profile card using **f-strings**.\n\n### Example Output\n```text\n============================\n       PROFILE CARD\n============================\nName          : Sachin\nAge           : 22\nDream Company : Google\nGoal          : AI Engineer\n============================\n```\n\n---\n\n### 🚀 Bonus Challenges\nAdd these extra features to your program:\n- Prompt the user for the **Current Year** and **Learning Day**.\n- Cast the age to an integer and calculate their birth year, then display it.\n\n---\n\n### 🏆 Bonus+ Challenge\nMake an ASCII Border Card instead of simple lines!\n\n```text\n+--------------------------+\n| Name : Sachin            |\n| Age  : 22                |\n+--------------------------+\n```\n\n---\n\n## 🎯 Submission Checklist\n- [ ] Used `input()` for all fields\n- [ ] Stored values in variables\n- [ ] Used `f-strings` for printing\n- [ ] Program runs without errors\n- [ ] Output formatting looks clean"
-        },
-        {
-          "id": "06",
-          "type": "ai_review",
-          "title": "6️⃣ AI Review & Hints",
+          "title": "1️⃣ Understand the 6-Month Journey",
           "time": "10:00",
-          "content": "Student pastes code.\n\nAvailable buttons\n```text\n💡 Give Hint\n🔍 Explain Error\n⚡ Improve Code\n🧠 Explain Like I'm 10\n🎯 Best Practices\n```\n\n---\n\nAI should NOT give full solution.\nOnly hints.\n\nExample\n```text\nHint\n\nCan you use an f-string instead of multiple print statements?\n```"
-        },
-        {
-          "id": "07",
-          "type": "quiz",
-          "title": "7️⃣ Knowledge Check Quiz",
-          "time": "15:00",
-          "questions": [
-            {
-              "q": "Which datatype stores decimal numbers?",
-              "options": [
-                "int",
-                "float",
-                "bool",
-                "string"
-              ],
-              "correctOption": 1,
-              "explanation": "Float is used to store numbers with decimal points."
-            },
-            {
-              "q": "What does input() return?",
-              "options": [
-                "integer",
-                "float",
-                "boolean",
-                "string"
-              ],
-              "correctOption": 3,
-              "explanation": "input() always returns a string, regardless of what the user types."
-            },
-            {
-              "q": "Which function shows datatype?",
-              "options": [
-                "datatype()",
-                "print()",
-                "type()",
-                "typeof()"
-              ],
-              "correctOption": 2,
-              "explanation": "The type() function returns the class/type of the variable passed to it."
-            },
-            {
-              "q": "Which string formatting is recommended in modern Python?",
-              "options": [
-                "f-strings",
-                ".format()",
-                "%s formatting",
-                "concatenation"
-              ],
-              "correctOption": 0,
-              "explanation": "f-strings (introduced in Python 3.6) are the most readable and efficient way to format strings."
-            },
-            {
-              "q": "What is Python's typing system?",
-              "options": [
-                "Static typing",
-                "Dynamic typing",
-                "Strong typing",
-                "Weak typing"
-              ],
-              "correctOption": 1,
-              "explanation": "Python is dynamically typed, meaning you don't have to declare the variable type explicitly."
-            }
-          ]
-        },
-        {
-          "id": "08",
-          "type": "flashcard",
-          "title": "8️⃣ Spaced Repetition (Flashcards)",
-          "time": "05:00",
-          "content": "## 🧠 Concept Review\n\n> **Front:** What is a Variable?\n> \n> **Back:** A named memory location.\n\n---\n\n> **Front:** Which datatype stores text?\n> \n> **Back:** String\n\n---\n\n> **Front:** input() returns?\n> \n> **Back:** String\n\n---\n\n> **Front:** Best formatting?\n> \n> **Back:** f-string"
-        },
-        {
-          "id": "09",
-          "type": "ai_summary",
-          "title": "9️⃣ AI Session Summary",
-          "time": "02:00",
-          "content": "## Today's Learning\n\n✅ Variables\n✅ Memory Basics\n✅ Strings\n✅ User Input\n✅ Data Types\n✅ f-Strings\n\n---\n\n### Completed\n\n✔ Video\n✔ Docs\n✔ Practice\n✔ Assignment\n✔ Quiz\n\n---\n\n### Progress\n\n**XP Earned**: +120 XP\n\n**Weak Area**: Type Conversion\n\n**Tomorrow**: Operators & Expressions"
-        },
-        {
-          "id": "10",
-          "type": "reward",
-          "title": "🔟 Mission Complete 🏆",
-          "time": "01:00",
-          "content": "## 🎉 Python Foundation Completed\n\n### Mission XP\n**+250 XP**\n\n### Mission Bonus\n**+50 XP**\n\n### Total\n**300 XP**\n\n---\n\n### Completed\n✔ Video\n✔ Docs\n✔ Practice\n✔ Assignment\n✔ Quiz\n✔ Flashcards\n\n🔥 **Streak +1**\n\n---\n\n### Next Mission\n🧠 **DSA Mission**: Big-O Notation"
-        }
-      ]
-    },
-    {
-      "id": "dsa_mission",
-      "title": "DSA Mission",
-      "subtitle": "Big O & Arrays Intro",
-      "icon": "dsa",
-      "tasks": [
-        {
-          "id": "01",
-          "type": "video",
-          "title": "1️⃣ Watch Video",
-          "time": "20:00",
-          "videos": [
-            {
-              "title": "Big-O Notation - For Coding Interviews (NeetCode)",
-              "concept": "Time & Space complexity (O(1), O(n)) is calculated to measure the efficiency and scalability of the code.",
-              "youtubeId": "BgLTDT03QtU"
-            }
-          ]
-        },
-        {
-          "id": "02",
-          "type": "doc",
-          "title": "2️⃣ Official Documentation",
-          "time": "20:00",
-          "provider": "GeeksforGeeks",
-          "content": "## Official Resources\n- [Time Complexity Explained (GeeksforGeeks)](https://www.geeksforgeeks.org/understanding-time-complexity-simple-examples/)\n\n---\n\n## Understanding Time Complexity\n\n**Time complexity** is a concept in computer science that deals with the quantification of the amount of time taken by a set of code or algorithm to process or run as a function of the amount of input.\n\n### Why do we need Time Complexity?\nImagine you have written a program to search for a specific name in a contact book. If the book contains 10 names, checking one by one takes minimal time. But what if the contact book contains a billion names? Your simple one-by-one check could take hours!\n\nThis is where Time Complexity and **Big-O Notation** come in.\n\n### Common Time Complexities\n- **O(1) - Constant Time**: The algorithm takes the same amount of time regardless of the input size. Example: Accessing an array element by index.\n- **O(n) - Linear Time**: The time taken increases linearly with the input size. Example: Searching through a list element by element.\n- **O(n²) - Quadratic Time**: The time taken is proportional to the square of the input size. Example: A nested loop traversing a 2D array.\n\n### Space Complexity\nSpace complexity relates to the amount of memory (RAM) an algorithm requires to run, which also scales relative to input size."
-        },
-        {
-          "id": "03",
-          "type": "questions",
-          "title": "3️⃣ Practice Questions",
-          "time": "30:00",
-          "content": "## 🎯 Objective\n\nDevelop algorithmic thinking and understand Time Complexity (Big-O) before writing code.",
-          "tasks": [
-            {
-              "name": "Question 1 — Predict the Time Complexity",
-              "content": "Determine the Big-O Time Complexity of each snippet.\n\n### Snippet A\n\n```python\nx = 10\nprint(x)\n```\n\nAnswer:\n\n```text\nO(1)\n```\n\n---\n\n### Snippet B\n\n```python\nfor i in range(n):\n    print(i)\n```\n\nWrite the Time Complexity.\n\n---\n\n### Snippet C\n\n```python\nfor i in range(n):\n    for j in range(n):\n        print(i, j)\n```\n\nWrite the Time Complexity.\n\n---\n\n### Snippet D\n\n```python\nnumbers = [4, 8, 2, 9]\n\nprint(numbers[2])\n```\n\nWrite the Time Complexity.\n\n---\n\n### Snippet E\n\n```python\nfor num in numbers:\n    if num == 9:\n        print(\"Found\")\n```\n\nWrite the Time Complexity."
-            },
-            {
-              "name": "Question 2 — Which Algorithm is Better?",
-              "content": "Two programmers wrote different solutions.\n\n### Solution A\n\n```python\nfor i in range(n):\n    print(i)\n```\n\n### Solution B\n\n```python\nfor i in range(n):\n    for j in range(n):\n        print(i, j)\n```\n\n### Task\n\nWhich solution is faster for very large input?\n\nExplain why."
-            },
-            {
-              "name": "Question 3 — Array Access",
-              "content": "Given\n\n```python\nnumbers = [12, 45, 67, 89, 10]\n```\n\nAnswer:\n\n* What is the first element?\n* What is the last element?\n* What is stored at index 3?\n* Is accessing index 3 constant time or linear time?"
-            },
-            {
-              "name": "Question 4 — Array Traversal",
-              "content": "Given\n\n```python\nscores = [45, 80, 66, 91, 72]\n```\n\nWithout writing code,\n\npredict the order in which every element will be visited during traversal."
-            },
-            {
-              "name": "Question 5 — Search Analysis",
-              "content": "Given\n\n```python\nids = [11, 25, 37, 42, 59]\n```\n\nYou need to find **42**.\n\nAnswer:\n\n* How many comparisons are needed in the **best case**?\n* How many comparisons are needed in the **worst case**?\n* Time Complexity?"
-            },
-            {
-              "name": "Question 6 — Memory Thinking",
-              "content": "You have these two arrays.\n\n```python\nA = [1,2,3,4]\n\nB = [5,6,7,8]\n```\n\nAnswer:\n\n* Which uses more memory?\n* What happens if both arrays become 1 million elements long?"
-            },
-            {
-              "name": "Question 7 — Real-Life Big-O",
-              "content": "Choose the correct complexity.\n\n### Situation 1\n\nOpening the first page of a book.\n\n```text\nO( ? )\n```\n\n---\n\n### Situation 2\n\nFinding your friend in an unsorted classroom.\n\n```text\nO( ? )\n```\n\n---\n\n### Situation 3\n\nChecking every student against every other student.\n\n```text\nO( ? )\n```"
-            },
-            {
-              "name": "Question 8 — Dry Run",
-              "content": "Given\n\n```python\nnumbers = [3, 6, 9, 12]\n```\n\nPredict the output.\n\n```python\nfor num in numbers:\n    print(num)\n```"
-            },
-            {
-              "name": "Question 9 — Explain in Your Own Words",
-              "content": "In 2–3 lines explain:\n\n* What is an Array?\n* Why is Big-O important?\n* Why do software companies care about efficient algorithms?"
-            },
-            {
-              "name": "🎯 Learning Outcome",
-              "content": "After completing these practice questions, the learner should be able to:\n\n* ✅ Identify **O(1)**, **O(n)**, and **O(n²)** complexities.\n* ✅ Understand how arrays store data.\n* ✅ Predict algorithm performance before coding.\n* ✅ Analyze simple loops and array operations.\n* ✅ Build the analytical mindset expected in coding interviews."
-            }
-          ]
-        },
-        {
-          "id": "04",
-          "type": "questions",
-          "title": "4️⃣ Mini Challenge",
-          "time": "20:00",
-          "content": "## 🚀 Scenario: Algorithm Selection\n\nYou are a Software Engineer at Netflix tasked with finding a specific movie in a massive database.\n\nReview the options below and make your engineering decision.",
-          "tasks": [
-            {
-              "name": "Option A: Linear Search",
-              "content": "You decide to check every single movie one by one from the start until you find the right one.\n\n**Pros:** Very simple to write.\n**Cons:** Might take a long time."
-            },
-            {
-              "name": "Option B: Direct Access",
-              "content": "You use a unique movie ID to jump exactly to that movie's location in memory (like an Array index).\n\n**Pros:** Instant access.\n**Cons:** Requires knowing the ID."
-            },
-            {
-              "name": "📝 Final Decision",
-              "content": "Which approach has **O(n)** time complexity and which has **O(1)**?\n\nIf the database has 200 million movies, which approach is absolutely required for performance?"
-            }
-          ]
-        },
-        {
-          "id": "05",
-          "type": "project",
-          "title": "5️⃣ Code Assignment: CLI Complexity Analyzer ⭐",
-          "time": "45:00",
-          "content": "## 5️⃣ Code Assignment / Mini Project\n\n**Title:** CLI Complexity Analyzer\n\n### Objective\n\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\n\nCreate a Python program that displays the time complexity of different algorithms.\n\nThe user enters a number.\n\n```text\n1 -> O(1)\n2 -> O(n)\n3 -> O(n²)\n```\n\nExample\n\n```text\nChoose Algorithm\n\n1. Direct Array Access\n2. Linear Search\n3. Nested Loop\n\nEnter Choice: 2\n\nResult\n\nAlgorithm : Linear Search\nComplexity: O(n)\n\nReason:\nEvery element may need to be checked.\n```\n\n---\n\n### Requirements\n\n✅ Use variables\n\n✅ Use input()\n\n✅ Use if-elif\n\n✅ Use functions\n\n✅ Print formatted output\n\n---\n\n### Bonus\n\nAdd colors (Rich Library later)\n\nOR\n\nRepeat until Exit.\n\n---\n\n## 🎯 Submission Checklist\n\n```text\n□ Program Runs\n\n□ No Errors\n\n□ Correct Output\n\n□ Used Functions\n\n□ Used Input()\n\n□ Code Formatted\n\n□ Explanation Written\n```"
-        },
-        {
-          "id": "06",
-          "type": "ai_review",
-          "title": "6️⃣ AI Review & Hints",
-          "time": "10:00",
-          "content": "## 🤖 AI Review (Optional)\n\nInstead of giving the answer directly.\n\nStudent clicks\n\n```text\n💡 Hint\n\n🤖 Explain My Mistake\n\n🔍 Review My Code\n\n⚡ Optimize My Code\n```\n\nAI only gives hints."
-        },
-        {
-          "id": "07",
-          "type": "quiz",
-          "title": "7️⃣ Knowledge Check Quiz",
-          "time": "15:00",
-          "questions": [
-            {
-              "q": "What does O(1) represent in Time Complexity?",
-              "options": [
-                "Constant Time",
-                "Linear Time",
-                "Quadratic Time",
-                "Logarithmic Time"
-              ],
-              "correctOption": 0,
-              "explanation": "O(1) means the algorithm takes the exact same amount of time regardless of input size."
-            },
-            {
-              "q": "Which time complexity is generally considered the fastest?",
-              "options": [
-                "O(n²)",
-                "O(n)",
-                "O(1)",
-                "O(log n)"
-              ],
-              "correctOption": 2,
-              "explanation": "O(1) Constant Time is the fastest as it never slows down even if data grows infinitely."
-            },
-            {
-              "q": "If you have a nested loop (a loop inside a loop) traversing an array of size N, what is the expected time complexity?",
-              "options": [
-                "O(1)",
-                "O(n)",
-                "O(n²)",
-                "O(n log n)"
-              ],
-              "correctOption": 2,
-              "explanation": "A nested loop generally results in O(n²) Quadratic Time, which is slow for large datasets."
-            },
-            {
-              "q": "What is the time complexity of directly accessing a value in an array by its index?",
-              "options": [
-                "O(n)",
-                "O(1)",
-                "O(n²)",
-                "O(log n)"
-              ],
-              "correctOption": 1,
-              "explanation": "Direct array access uses contiguous memory blocks to calculate the memory address instantly, resulting in O(1)."
-            },
-            {
-              "q": "Space Complexity refers to:",
-              "options": [
-                "The amount of time a code takes to compile.",
-                "The amount of memory (RAM) an algorithm requires.",
-                "The hard drive space used by the database.",
-                "The distance between CPU and RAM."
-              ],
-              "correctOption": 1,
-              "explanation": "Space complexity is a measure of how much extra memory (RAM) an algorithm needs as the input size grows."
-            }
-          ]
-        },
-        {
-          "id": "08",
-          "type": "flashcard",
-          "title": "8️⃣ Spaced Repetition (Flashcards)",
-          "time": "05:00",
-          "content": "## 🧠 Flashcards\n\n### Card 1\n> **Front:** What is Big O?\n> \n> **Back:** Big O measures algorithm efficiency.\n\n---\n\n### Card 2\n> **Front:** O(1)\n> \n> **Back:** Constant Time\n\n---\n\n### Card 3\n> **Front:** O(n)\n> \n> **Back:** Linear Time\n\n---\n\n### Card 4\n> **Front:** Nested Loops Complexity\n> \n> **Back:** O(n²)"
-        },
-        {
-          "id": "09",
-          "type": "ai_summary",
-          "title": "9️⃣ AI Session Summary",
-          "time": "02:00",
-          "content": "## 🤖 AI Summary\n\n### Today you learned\n\n✅ Constant Time\n\n✅ Linear Time\n\n✅ Quadratic Time\n\n✅ Memory Access\n\n✅ Array Traversal\n\n### Weak Areas\n\n⚠ Nested Loop Complexity\n\n### Recommendation\n\nPractice 2 more Array questions tomorrow."
-        },
-        {
-          "id": "10",
-          "type": "reward",
-          "title": "🔟 Mission Complete 🏆",
-          "time": "01:00",
-          "content": "## 🏆 Mission Complete\n\n**+40 XP**\n\n🔥 **Streak +1**\n\n🐍 Python Progress +5%\n\n🧠 DSA Progress +4%\n\n📊 Day Progress 22%\n\n**Mission Complete ✔**"
-        }
-      ]
-    },
-    {
-      "id": "sql_mission",
-      "title": "SQL Mission",
-      "subtitle": "SQL Basics & Setup",
-      "icon": "database",
-      "tasks": [
-        {
-          "id": "01",
-          "type": "video",
-          "title": "1️⃣ Watch Video",
-          "time": "15:00",
-          "videos": [
-            {
-              "title": "SQL Tutorial (Overview) (Socratica)",
-              "concept": "Introduction to SQL, choosing a database engine, and installing PostgreSQL on your system.",
-              "youtubeId": "nWyyDHhTxYU"
-            },
-            {
-              "title": "Relational Databases (Socratica)",
-              "concept": "Understanding how relational databases work and table structures.",
-              "youtubeId": "OfM5lC-7R4Y"
-            },
-            {
-              "title": "PostgreSQL Installation (Socratica)",
-              "concept": "Step-by-step installation guide for PostgreSQL.",
-              "youtubeId": "WzfDLqt-WIg"
-            }
-          ]
-        },
-        {
-          "id": "02",
-          "type": "doc",
-          "title": "2️⃣ Official Documentation",
-          "time": "30:00",
-          "provider": "PostgreSQL",
-          "content": "## Official Resources\n- [PostgreSQL Installation](https://www.postgresql.org/download/)\n\n---\n\n## Relational Database Management Systems (RDBMS)\nA relational database stores data in tables consisting of rows and columns. PostgreSQL is an advanced, enterprise-class, and open-source relational database system known for its reliability, feature robustness, and performance."
-        },
-        {
-          "id": "03",
-          "type": "questions",
-          "title": "3️⃣ Practice Questions",
-          "time": "30:00",
-          "content": "## 🎯 Objective\n\nLearn to retrieve data using basic SQL queries.",
-          "tasks": [
-            {
-              "name": "Problem 1 — SELECT",
-              "content": "Table\n\n```sql\nusers\n\n+----+---------+-----+\n| id | name    | age |\n+----+---------+-----+\n| 1  | Sachin  | 22  |\n| 2  | Rahul   | 24  |\n| 3  | Alex    | 20  |\n+----+---------+-----+\n```\n\n### Task\n\nWrite a query to display every record."
-            },
-            {
-              "name": "Problem 2 — SELECT Specific Columns",
-              "content": "Using the same table.\n\nWrite a query that displays only\n\n* name\n* age"
-            },
-            {
-              "name": "Problem 3 — WHERE",
-              "content": "Using\n\n```text\nusers\n```\n\nReturn only users whose\n\n```text\nage = 22\n```"
-            },
-            {
-              "name": "Problem 4 — AND",
-              "content": "Return users\n\n```text\nage > 20\n\nAND\n\nname = 'Sachin'\n```"
-            },
-            {
-              "name": "Problem 5 — OR",
-              "content": "Return users whose name is\n\n```text\nSachin\n\nOR\n\nAlex\n```"
-            },
-            {
-              "name": "Problem 6 — Predict Output",
-              "content": "Query\n\n```sql\nSELECT name\nFROM users;\n```\n\nWrite the output."
-            },
-            {
-              "name": "Problem 7 — Fix the Error",
-              "content": "```sql\nSELECT FROM users;\n```\n\nFind the mistake.\n\nWrite the corrected query."
-            },
-            {
-              "name": "🎯 Skills",
-              "content": "✅ SELECT\n\n✅ FROM\n\n✅ WHERE\n\n✅ AND\n\n✅ OR"
-            }
-          ]
-        },
-        {
-          "id": "04",
-          "type": "questions",
-          "title": "4️⃣ Mini Challenge",
-          "time": "20:00",
-          "content": "## Employee Database\n\nTable\n\n```text\nemployees\n```\n\n| id | name   | department | salary |\n| -- | ------ | ---------- | ------ |\n| 1  | John   | HR         | 40000  |\n| 2  | Alex   | IT         | 70000  |\n| 3  | Emma   | IT         | 80000  |\n| 4  | Sophia | Finance    | 65000  |\n| 5  | David  | HR         | 45000  |",
-          "tasks": [
-            {
-              "name": "Challenge 1",
-              "content": "Show every employee."
-            },
-            {
-              "name": "Challenge 2",
-              "content": "Show only\n\n```text\nname\n\nsalary\n```"
-            },
-            {
-              "name": "Challenge 3",
-              "content": "Show employees\n\n```text\ndepartment = 'IT'\n```"
-            },
-            {
-              "name": "Challenge 4",
-              "content": "Show employees\n\n```text\nsalary > 60000\n```"
-            },
-            {
-              "name": "Challenge 5",
-              "content": "Show employees\n\n```text\nDepartment = HR\n\nOR\n\nFinance\n```"
-            },
-            {
-              "name": "Reflection",
-              "content": "Explain\n\n```text\nWhy do databases use SQL instead of manually searching records?\n```"
-            }
-          ]
-        },
-        {
-          "id": "05",
-          "type": "project",
-          "title": "5️⃣ Code Assignment: Employee Search Console ⭐",
-          "time": "45:00",
-          "content": "## Employee Search Console ⭐\n\nCreate a SQL script that performs the following.\n\n---\n\n### Create Table\n\n```sql\nemployees\n```\n\n---\n\n### Insert\n\nMinimum\n\n```text\n5 Employees\n```\n\n---\n\n### Perform Queries\n\nDisplay\n\n```text\nAll Employees\n```\n\n---\n\nDisplay\n\n```text\nOnly Name\n```\n\n---\n\nDisplay\n\n```text\nSalary > 50000\n```\n\n---\n\nDisplay\n\n```text\nDepartment = IT\n```\n\n---\n\nDisplay\n\n```text\nDepartment = HR\n\nAND\n\nSalary > 40000\n```\n\n---\n\n### Bonus\n\nSort salary highest first.\n\n---\n\n### Bonus+\n\nFind employees\n\n```text\nsalary BETWEEN\n\n50000\n\nAND\n\n80000\n```"
-        },
-        {
-          "id": "06",
-          "type": "ai_review",
-          "title": "6️⃣ AI Review & Hints",
-          "time": "10:00",
-          "content": "Student pastes SQL query.\n\nAvailable\n\n```text\n💡 Give Hint\n\n🔍 Explain Error\n\n⚡ Optimize Query\n\n🧠 Explain SQL\n\n🎯 Best Practice\n```\n\n---\n\nExample\n\nStudent writes\n\n```sql\nSELECT users;\n```\n\nAI\n\n```text\nHint\n\nSELECT requires column names or *\n\nDid you mean\n\nSELECT *\n\nFROM users;\n```"
-        },
-        {
-          "id": "07",
-          "type": "quiz",
-          "title": "7️⃣ Knowledge Check Quiz",
-          "time": "15:00",
-          "questions": [
-            {
-              "q": "Which keyword retrieves data from a database?",
-              "options": [
-                "GET",
-                "SELECT",
-                "PULL",
-                "FETCH"
-              ],
-              "correctOption": 1,
-              "explanation": "The SELECT statement is used to retrieve data from a database."
-            },
-            {
-              "q": "Which clause is used to filter records?",
-              "options": [
-                "FILTER",
-                "WHERE",
-                "ORDER",
-                "HAVING"
-              ],
-              "correctOption": 1,
-              "explanation": "The WHERE clause is used to extract only those records that fulfill a specified condition."
-            },
-            {
-              "q": "What is the difference between AND and OR?",
-              "options": [
-                "AND checks if any condition is true, OR checks if all are true",
-                "AND displays a record if all conditions are true, OR displays if any condition is true",
-                "They are exactly the same",
-                "AND is for numbers, OR is for text"
-              ],
-              "correctOption": 1,
-              "explanation": "AND requires all conditions to be met, while OR requires only one condition to be met."
-            },
-            {
-              "q": "Which symbol is used to select ALL columns from a table?",
-              "options": [
-                "$",
-                "&",
-                "*",
-                "#"
-              ],
-              "correctOption": 2,
-              "explanation": "The asterisk (*) is a wildcard that means 'all columns'."
-            },
-            {
-              "q": "Which clause specifies the table you want to query?",
-              "options": [
-                "TABLE",
-                "INTO",
-                "FROM",
-                "SOURCE"
-              ],
-              "correctOption": 2,
-              "explanation": "The FROM clause tells SQL which table to pull the data from."
-            }
-          ]
-        },
-        {
-          "id": "08",
-          "type": "flashcard",
-          "title": "8️⃣ Spaced Repetition (Flashcards)",
-          "time": "05:00",
-          "content": "### Card 1\n\n> **Front:** SELECT does what?\n>\n> **Back:** Retrieves data\n\n---\n\n### Card 2\n\n> **Front:** WHERE\n>\n> **Back:** Filters rows\n\n---\n\n### Card 3\n\n> **Front:** *\n>\n> **Back:** All Columns\n\n---\n\n### Card 4\n\n> **Front:** FROM\n>\n> **Back:** Specifies table\n\n---\n\n### Card 5\n\n> **Front:** Difference AND OR\n>\n> **Back:** AND - Both conditions | OR - Any condition"
-        },
-        {
-          "id": "09",
-          "type": "ai_summary",
-          "title": "9️⃣ AI Session Summary",
-          "time": "02:00",
-          "content": "## Today's Learning\n\n✅ SQL Basics\n✅ SELECT\n✅ FROM\n✅ WHERE\n✅ AND\n✅ OR\n\n---\n\n### Completed\n\n✔ Video\n✔ Docs\n✔ Practice\n✔ Assignment\n✔ Quiz\n\n---\n\n### XP Earned\n\n+110 XP\n\n### Weak Area\n\nFiltering Conditions\n\n### Tomorrow\n\nORDER BY\nLIMIT\nAliases"
-        },
-        {
-          "id": "10",
-          "type": "reward",
-          "title": "🔟 Mission Complete 🏆",
-          "time": "01:00",
-          "content": "## 🎉 SQL Mission Completed\n\n### Mission XP\n\n+220 XP\n\n### Mission Bonus\n\n+30 XP\n\n### Total\n\n**250 XP**\n\n---\n\n### Completed\n\n✔ Video\n✔ Docs\n✔ Practice\n✔ Assignment\n✔ Quiz\n✔ Flashcards\n\n🔥 **SQL Level +1**\n\n---\n\n### Next Mission\n\n🤖 **AI Foundation**\nIntroduction to LLMs"
-        }
-      ]
-    },
-    {
-      "id": "linux_mission",
-      "title": "Linux & Git",
-      "subtitle": "Terminal & Version Control",
-      "icon": "git",
-      "tasks": [
-        {
-          "id": "01",
-          "type": "video",
-          "title": "1️⃣ Watch Video",
-          "time": "15:00",
-          "videos": [
-            {
-              "title": "Linux for Hackers // EP 1 (NetworkChuck)",
-              "concept": "To manage the file system using terminal commands (pwd, ls, cd, mkdir, touch) without mouse.",
-              "youtubeId": "VbEx7B_PTOE"
-            }
-          ]
-        },
-        {
-          "id": "02",
-          "type": "doc",
-          "title": "2️⃣ Official Documentation",
-          "time": "25:00",
-          "provider": "Ubuntu",
-          "content": "## 📘 Reading 1: What is Linux?\n⏱ **5 mins**\n\n**What is Linux?**\nLinux is an open-source operating system (like Windows or macOS). It directly manages a system's hardware and resources. It powers most of the internet—from web servers to Android phones.\n\n**Why developers prefer Linux:**\n- **Control & Power:** You have complete control over your system.\n- **Speed & Efficiency:** It's incredibly fast and lightweight.\n- **Open Source:** It's free and backed by a massive community.\n\n**Linux vs Windows:**\nWhile Windows relies heavily on a Graphical User Interface (GUI) where you point and click, Linux is often managed entirely through a text-based interface.\n\n**What is a Terminal?**\nThe Terminal (or Command Line) is a text-based interface used to control the computer. Instead of clicking icons, you type commands to tell the computer what to do.\n\n---\n\n## 📘 Reading 2: File System Basics\n⏱ **5 mins**\n\nThe Linux file system is organized like an upside-down tree.\n\n- **Root Directory (`/`)**: The absolute top level of the file system. Everything stems from here.\n- **Home Directory (`~`)**: Your personal space where your files (Desktop, Downloads) live.\n- **Files & Folders (Directories)**: Just like in Windows, data is stored in files, which are organized in folders.\n\n**Paths:**\n- **Absolute Path:** The full address starting from the root (e.g., `/home/user/projects/app.py`).\n- **Relative Path:** The address starting from where you currently are (e.g., `projects/app.py`).\n\n---\n\n## 📘 Reading 3: Basic Commands\n⏱ **10 mins**\n\nThese are the essential commands you will use every day.\n\n```bash\n# 1. Print Working Directory (Where am I?)\npwd\n\n# 2. List (What files/folders are here?)\nls\n\n# 3. Change Directory (Move to a folder)\ncd Documents\n\n# 4. Make Directory (Create a new folder)\nmkdir my_project\n\n# 5. Touch (Create a new empty file)\ntouch index.html\n\n# 6. Clear (Clean up the terminal screen)\nclear\n```\n\n---\n\n## 📘 Reading 4: Terminal Best Practices\n⏱ **5 mins**\n\nTyping commands manually can be slow. Real engineers use shortcuts!\n\n- **Auto Completion (TAB):** Start typing a file or folder name and press `TAB`. The terminal will auto-complete it for you!\n- **Command History:** Press the **Up Arrow** key to bring up previously typed commands so you don't have to retype them.\n- **Why Terminal is Faster:** Once you build muscle memory, creating folders, moving files, and running code via the terminal takes a fraction of a second compared to clicking through menus.\n\n---\n\n### ✅ Completion Checklist\n\n```text\n□ Read Linux Introduction\n□ Understood Linux File System\n□ Learned pwd, ls, cd\n□ Learned mkdir, touch, clear\n□ Tried using the TAB key\n```"
-        },
-        {
-          "id": "03",
-          "type": "questions",
-          "title": "3️⃣ Practice Questions",
-          "time": "20:00",
-          "content": "## 🎯 Objective\n\nBecome comfortable navigating the Linux terminal.",
-          "tasks": [
-            {
-              "name": "Problem 1",
-              "content": "Which command prints your current directory?"
-            },
-            {
-              "name": "Problem 2",
-              "content": "Which command lists all files?"
-            },
-            {
-              "name": "Problem 3",
-              "content": "Create a folder named\n\n```text\nCodeDex\n```"
-            },
-            {
-              "name": "Problem 4",
-              "content": "Move inside\n\n```text\nCodeDex\n```"
-            },
-            {
-              "name": "Problem 5",
-              "content": "Create an empty file named\n\n```text\nnotes.txt\n```"
-            },
-            {
-              "name": "Problem 6",
-              "content": "Return back one directory."
-            },
-            {
-              "name": "Problem 7",
-              "content": "Predict Output\n\n```bash\nmkdir Python\n\ncd Python\n\npwd\n```\n\nWhat will the last command display?"
-            },
-            {
-              "name": "Problem 8",
-              "content": "Find the Error\n\n```bash\ncd notes.txt\n```\n\nWhy does this fail?"
-            },
-            {
-              "name": "🎯 Skills",
-              "content": "✅ pwd\n\n✅ ls\n\n✅ cd\n\n✅ mkdir\n\n✅ touch"
-            }
-          ]
-        },
-        {
-          "id": "04",
-          "type": "questions",
-          "title": "4️⃣ Mini Challenge",
-          "time": "20:00",
-          "content": "## Build Your First Developer Workspace\n\nWithout copying notes,\n\nperform these commands in order.",
-          "tasks": [
-            {
-              "name": "Step 1",
-              "content": "Create\n\n```text\nAI_Engineer\n```"
-            },
-            {
-              "name": "Step 2",
-              "content": "Go inside it."
-            },
-            {
-              "name": "Step 3",
-              "content": "Create\n\n```text\nProjects\n\nNotes\n\nPython\n```"
-            },
-            {
-              "name": "Step 4",
-              "content": "Move inside\n\n```text\nPython\n```"
-            },
-            {
-              "name": "Step 5",
-              "content": "Create\n\n```text\nday001.py\n```"
-            },
-            {
-              "name": "Step 6",
-              "content": "Go back to\n\n```text\nAI_Engineer\n```"
-            },
-            {
-              "name": "Step 7",
-              "content": "Display the directory structure."
-            },
-            {
-              "name": "Reflection",
-              "content": "Explain\n\n```text\nWhy is using the terminal faster than manually creating folders using File Explorer?\n```"
-            }
-          ]
-        },
-        {
-          "id": "05",
-          "type": "project",
-          "title": "5️⃣ Code Assignment: Developer Workspace Builder ⭐",
-          "time": "45:00",
-          "content": "## Developer Workspace Builder ⭐\n\nCreate the following project structure entirely using terminal commands.\n\n```text\nAI_Engineer/\n│\n├── Python/\n│ ├── day001.py\n│ └── notes.txt\n│\n├── DSA/\n│ └── arrays.txt\n│\n├── SQL/\n│ └── queries.sql\n│\n└── README.md\n```\n\n---\n\n### Requirements\n\nUse only\n\n```bash\npwd\nls\ncd\nmkdir\ntouch\n```\n\n---\n\n### Bonus\n\nNavigate to every folder without using the mouse.\n\n---\n\n### Bonus+\n\nDelete one unnecessary file using\n\n```bash\nrm\n```\n\nCreate it again."
-        },
-        {
-          "id": "06",
-          "type": "ai_review",
-          "title": "6️⃣ AI Review & Hints",
-          "time": "10:00",
-          "content": "Paste your terminal history.\n\nAvailable Actions\n\n```text\n💡 Give Hint\n🔍 Explain Command\n⚡ Better Command\n🧠 Explain Like Beginner\n🎯 Best Practice\n```\n\n---\n\nExample\n\nStudent\n\n```bash\nmkdir Project\ncd Project\ntouch app.py\n```\n\nAI\n\n```text\nExcellent!\n\nYou created the folder,\nentered it,\nand created your first Python file.\n\nNext, try using ls to verify everything.\n```"
-        },
-        {
-          "id": "07",
-          "type": "quiz",
-          "title": "7️⃣ Knowledge Check Quiz",
-          "time": "10:00",
-          "questions": [
-            {
-              "q": "Which command shows your current directory?",
-              "options": [
-                "ls",
-                "pwd",
-                "cd",
-                "echo"
-              ],
-              "correctOption": 1,
-              "explanation": "pwd stands for Print Working Directory."
-            },
-            {
-              "q": "Which command creates a folder?",
-              "options": [
-                "mkdir",
-                "touch",
-                "create",
-                "new"
-              ],
-              "correctOption": 0,
-              "explanation": "mkdir stands for Make Directory."
-            },
-            {
-              "q": "Which command creates an empty file?",
-              "options": [
-                "touch",
-                "file",
-                "make",
-                "create"
-              ],
-              "correctOption": 0,
-              "explanation": "touch is used to create empty files."
-            },
-            {
-              "q": "Which command moves into another folder?",
-              "options": [
-                "mv",
-                "go",
-                "cd",
-                "pwd"
-              ],
-              "correctOption": 2,
-              "explanation": "cd stands for Change Directory."
-            },
-            {
-              "q": "Which command lists directory contents?",
-              "options": [
-                "list",
-                "show",
-                "dir",
-                "ls"
-              ],
-              "correctOption": 3,
-              "explanation": "ls stands for List, and it shows the contents of the current directory."
-            }
-          ]
-        },
-        {
-          "id": "08",
-          "type": "flashcard",
-          "title": "8️⃣ Spaced Repetition (Flashcards)",
-          "time": "05:00",
-          "content": "### Card 1\n\n> **Front:** pwd\n>\n> **Back:** Print Working Directory\n\n---\n\n### Card 2\n\n> **Front:** ls\n>\n> **Back:** List Files & Folders\n\n---\n\n### Card 3\n\n> **Front:** mkdir\n>\n> **Back:** Create Folder\n\n---\n\n### Card 4\n\n> **Front:** touch\n>\n> **Back:** Create Empty File\n\n---\n\n### Card 5\n\n> **Front:** cd\n>\n> **Back:** Change Directory"
-        },
-        {
-          "id": "09",
-          "type": "ai_summary",
-          "title": "9️⃣ AI Session Summary",
-          "time": "02:00",
-          "content": "## Today's Learning\n\n✅ Linux Introduction\n✅ Linux File System\n✅ pwd\n✅ ls\n✅ cd\n✅ mkdir\n✅ touch\n\n---\n\n### Completed\n\n✔ Video\n✔ Docs\n✔ Practice\n✔ Assignment\n✔ Quiz\n\n---\n\n### XP Earned\n\n+90 XP\n\n### Weak Area\n\nDirectory Navigation\n\n### Tomorrow\n\ncp\nmv\nrm\ncat"
-        },
-        {
-          "id": "10",
-          "type": "reward",
-          "title": "🔟 Mission Complete 🏆",
-          "time": "01:00",
-          "content": "## 🎉 Linux & Git Mission Completed\n\n### Mission XP\n\n+180 XP\n\n### Mission Bonus\n\n+20 XP\n\n### Total\n\n**200 XP**\n\n---\n\n### Completed\n\n✔ Video\n✔ Docs\n✔ Practice\n✔ Assignment\n✔ Quiz\n✔ Flashcards\n\n🔥 **Linux Level +1**\n\n---\n\n### Next Mission\n\n🗄️ **SQL Mission**\nDatabase Fundamentals"
-        }
-      ]
-    },
-    {
-      "id": "project_mission",
-      "title": "Core Project",
-      "subtitle": "CLI Calculator MVP",
-      "icon": "project",
-      "tasks": [
-        {
-          "id": "01",
-          "type": "doc",
-          "title": "1️⃣ Project Brief",
-          "time": "2 hr",
-          "content": "## 🧮 Project: CLI Calculator MVP\n\nBuild a functioning Command-Line Calculator. This project perfectly combines Python input/output, conditional logic, terminal navigation, and your first Git workflow!\n\n### 📋 Requirements\n1. **Setup**: Use the terminal to create a new folder, navigate inside it, and create a `calculator.py` file.\n2. **Gather Intel**: Use the `input()` function to ask the user for three things:\n   - The first number (cast it to `float`)\n   - The operator (`+`, `-`, `*`, or `/`)\n   - The second number (cast it to `float`)\n3. **The Brain**: Write a block of `if-elif-else` conditional logic that checks the operator variable and performs the correct mathematical operation.\n4. **The Output**: Print the final result in a beautifully formatted string using f-strings (e.g., `\"Result: 5.0 + 3.0 = 8.0\"`).\n5. **Version Control**: Track your masterpiece! Run these commands in your terminal to commit your code to Git:\n   ```bash\n   git init\n   git add.\n   git commit -m \"Day 001: CLI Calculator MVP\"\n   ```\n\n---\n\n> **Goal:** This project is the ultimate test of both your foundational Python concepts and modern developer workflows (Terminal & Git)!",
-          "projectName": "CLI Calculator MVP",
-          "projectDetails": {
-            "title": "CLI Calculator",
-            "difficulty": "Easy",
-            "description": "Build a simple command line calculator that can perform basic arithmetic operations.",
-            "time": "45 min",
-            "xp": "+300 XP",
-            "concepts": [
-              "Variables",
-              "Input",
-              "Functions",
-              "if-else"
-            ],
-            "requirements": [
-              "Addition of two numbers",
-              "Subtraction of two numbers",
-              "Multiplication of two numbers",
-              "Division of two numbers",
-              "Handle division by zero",
-              "Exit the program"
-            ],
-            "bonus": [
-              "Support decimal numbers",
-              "Clear screen after each operation"
-            ],
-            "expectedOutput": "=== CLI CALCULATOR ===\n1. Add\n2. Subtract\n3. Multiply\n4. Divide\n5. Exit\n\nEnter your choice: 1\nEnter first number: 10\nEnter second number: 5\nResult: 10 + 5 = 15"
+          "content": "<day-one-orientation-lab></day-one-orientation-lab>\n\n### Today's Target\n\nEvery program you write follows the same simple idea.\n\n<program-flow-diagram></program-flow-diagram>\n\n<program-example-diagram></program-example-diagram>\n\n<mental-model-callout></mental-model-callout>",
+          "diagram": null,
+          "requirements": [
+            { "id": "req_orientation_ready", "type": "checkpoint", "description": "Acknowledge orientation" }
+          ],
+          "interaction": {
+            "mode": "read_only",
+            "show_response_box": false,
+            "show_understanding_check": false,
+            "purpose": "orientation_only"
           }
         },
         {
-          "id": "02",
-          "type": "workspace",
-          "title": "2️⃣ Workspace",
-          "time": "2 hr"
+          "id": "01_2",
+          "type": "doc",
+          "title": "2️⃣ Set Up Your Coding Workspace",
+          "time": "10:00",
+          "content": "<workspace-setup-lab></workspace-setup-lab>",
+          "diagram": null,
+          "requirements": [
+            { "id": "req_setup_tools", "type": "interactive", "description": "Meet your tools" },
+            { "id": "req_setup_run", "type": "interactive", "description": "Run your first program" },
+            { "id": "req_setup_verify", "type": "checkpoint", "description": "Verify your workspace" }
+          ],
+          "interaction": {
+            "mode": "task_native",
+            "show_response_box": false,
+            "show_understanding_check": false,
+            "purpose": "setup"
+          }
+        }
+      ],
+      "diagram": {
+        "type": "roadmap",
+        "title": "Day 1: Start Small",
+        "nodes": [
+          "Understand Programming",
+          "Learn Python",
+          "Run Code",
+          "Debug",
+          "Build One Tiny Program"
+        ],
+        "edges": "→"
+      }
+    },
+    {
+      "id": "m_02_python",
+      "title": "02 🐍 Python Foundation",
+      "subtitle": "Your First Real Programming Mental Model",
+      "icon": "code",
+      "tasks": [
+        {
+          "id": "02_1",
+          "type": "video",
+          "title": "1️⃣ Watch + Code Along: Python Basics",
+          "time": "20:00",
+          "content": "## Your Day 1 Video\n\nUse this **Corey Schafer** video to set up your environment and write your very first Python program.\n\nWatch only the setup portion for your Operating System:\n\n- **Mac:** `1:25`\n- **Windows:** `5:44`\n- **Installs Complete:** `8:37`\n\nYou do **not** need to finish the full video today. Watch only the setup, verify your terminal, and create your first `.py` file.\n\n### Important\n\nIf the video moves faster than you, stop the video and return to the lesson below. We will use Corey's series going forward.\n\n**YouTube:** Corey Schafer — Python Tutorial for Beginners 1: Install and Setup",
+          "videoUrl": "https://www.youtube.com/embed/YYXdXT2l-Gg",
+          "videoTitle": "Python Tutorial for Beginners 1: Install and Setup",
+          "videoWatchNote": "Watch only the setup portion (Mac 1:25 or Windows 5:44) and verify your first program.",
+          "diagram": {
+            "type": "flow",
+            "title": "How Your First Program Runs",
+            "nodes": [
+              "You",
+              "Python Code",
+              "Python Interpreter",
+              "Output"
+            ],
+            "edges": "write → run →"
+          },
+          "interaction": {
+            "mode": "task_native",
+            "show_response_box": false,
+            "show_understanding_check": false
+          }
+        },
+        {
+          "id": "02_2",
+          "type": "doc",
+          "title": "2️⃣ What Is a Program?",
+          "time": "15:00",
+          "content": "<what-is-programming-lab></what-is-programming-lab>",
+          "requirements": [
+            { "id": "req_wip_tea", "type": "interactive", "description": "Run the tea instructions" },
+            { "id": "req_wip_sim", "type": "interactive", "description": "Watch python execute" },
+            { "id": "req_wip_mcq", "type": "interactive", "description": "Answer the question correctly" },
+            { "id": "req_wip_understand", "type": "checkpoint", "description": "Confirm understanding" }
+          ],
+          "interaction": {
+            "mode": "task_native",
+            "show_response_box": false,
+            "show_understanding_check": false
+          }
+        },
+        {
+          "id": "02_3",
+          "type": "doc",
+          "title": "3️⃣ Values, Names and Types",
+          "time": "20:00",
+          "content": "<values-names-types-lab></values-names-types-lab>",
+          "requirements": [
+            { "id": "req_vnt_name_change", "type": "interactive", "description": "Change variable name" },
+            { "id": "req_vnt_inspect", "type": "interactive", "description": "Inspect types" },
+            { "id": "req_vnt_trace", "type": "interactive", "description": "Trace variables" },
+            { "id": "req_vnt_predict", "type": "interactive", "description": "Predict result" },
+            { "id": "req_vnt_understand", "type": "checkpoint", "description": "Confirm understanding" }
+          ],
+          "interaction": {
+            "mode": "task_native",
+            "show_response_box": false,
+            "show_understanding_check": false
+          }
+        },
+        {
+          "id": "02_4",
+          "type": "questions",
+          "title": "4️⃣ Predict Before You Run",
+          "time": "15:00",
+          "content": "<prediction-before-run-lab></prediction-before-run-lab>",
+          "requirements": [
+            { "id": "req_pbr_trace", "type": "interactive", "description": "Trace step-by-step execution" },
+            { "id": "req_pbr_cases", "type": "interactive", "description": "Complete all 5 prediction cases" }
+          ],
+          "interaction": {
+            "mode": "task_native",
+            "show_response_box": false,
+            "show_understanding_check": false
+          }
+        },
+        {
+          "id": "02_5",
+          "type": "doc",
+          "title": "5️⃣ input(): The Boundary Between You and the Program",
+          "time": "20:00",
+          "content": "<user-types-something></user-types-something>\n\n### But conversion can fail\n\n```python\nint(\"abc\")\n```\n\nPython cannot turn `\"abc\"` into an integer, so the program raises an error.\n\nThis is why real programs validate external input.\n\n### Mini Interactive Prediction\n\nWhat is the type of `age` after this program runs and the user enters `22`?\n\n```python\nage = input(\"Age: \")\n```\n\nWrite your answer:\n\nState the input boundary in one simple chain from what the user types to what the Python program receives.\n\n<!-- [AI_INPUT_BOX_TRIGGER] Remove this line and the line below if you do not want an input box here -->\nExplain it in your own words.",
+          "diagram": {
+            "type": "pipeline",
+            "title": "Input Boundary",
+            "nodes": [
+              "User Types Text",
+              "input()",
+              "str",
+              "Validate / Convert",
+              "Program Logic"
+            ],
+            "edges": "→"
+          },
+          "interaction": {
+            "mode": "task_native",
+            "show_response_box": false,
+            "show_understanding_check": false
+          },
+          "requirements": [
+            { "id": "req_uts_live_input", "type": "interactive", "description": "See what Python receives" },
+            { "id": "req_uts_predict", "type": "interactive", "description": "Predict what Python receives" },
+            { "id": "req_uts_challenge", "type": "interactive", "description": "Solve string math challenge" },
+            { "id": "req_uts_finish", "type": "checkpoint", "description": "Finish Lab" }
+          ]
+        },
+        {
+          "id": "02_6",
+          "type": "questions",
+          "title": "6️⃣ Explain the Input Boundary",
+          "time": "10:00",
+          "content": "<input-boundary-lab></input-boundary-lab>",
+          "tasks": [],
+          "diagram": null,
+          "requirements": [
+            { "id": "req_run_prog1", "type": "interactive", "description": "Run the broken program" },
+            { "id": "req_inspect_ans", "type": "checkpoint", "description": "Diagnose the actual error" },
+            { "id": "req_master_run", "type": "interactive", "description": "Run the fixed program" }
+          ],
+          "interaction": {
+            "mode": "task_native",
+            "show_response_box": false,
+            "show_understanding_check": false
+          }
+        },
+        {
+          "id": "02_7",
+          "type": "doc",
+          "title": "7️⃣ 🧨 Break It: Read the Error",
+          "time": "15:00",
+          "content": "<break-it-read-error></break-it-read-error>",
+          "requirements": [
+            { "id": "req_bire_type_error", "type": "interactive", "description": "Diagnose the TypeError" },
+            { "id": "req_bire_value_error", "type": "interactive", "description": "Diagnose the ValueError" }
+          ],
+          "interaction": {
+            "mode": "task_native",
+            "show_response_box": false,
+            "show_understanding_check": false
+          }
+        },
+        {
+          "id": "02_8",
+          "type": "project",
+          "title": "8️⃣ Build Your First Program",
+          "time": "25:00",
+          "content": "<first-program-build-lab></first-program-build-lab>",
+          "requirements": [
+            { "id": "req_fpb_preview", "type": "interactive", "description": "Preview Program Execution" },
+            { "id": "req_fpb_anatomy", "type": "interactive", "description": "Explore Program Anatomy" },
+            { "id": "req_fpb_step_by_step", "type": "interactive", "description": "Complete Step-by-Step Build" },
+            { "id": "req_fpb_break_it", "type": "interactive", "description": "Run the broken program" },
+            { "id": "req_fpb_checklist", "type": "checkpoint", "description": "Complete self-assessment checklist" }
+          ],
+          "interaction": {
+            "mode": "task_native",
+            "show_response_box": false,
+            "show_understanding_check": false
+          }
+        },
+        {
+          "id": "02_9",
+          "type": "flashcards",
+          "title": "9️⃣ Spaced Repetition: Python Day 1",
+          "time": "10:00",
+          "content": "## Progressive Recall\n\nThe cards move from recognition → understanding → scenarios → engineering explanation.",
+          "cards": [
+            {
+              "id": "py_d1_c_01",
+              "front": "What is Python?",
+              "back": "A programming language used to write instructions that a Python interpreter can execute."
+            },
+            {
+              "id": "py_d1_c_02",
+              "front": "What is a program?",
+              "back": "A set of instructions that a computer can execute to produce a result."
+            },
+            {
+              "id": "py_d1_c_03",
+              "front": "What does print() do?",
+              "back": "It displays a representation of values to the program's output."
+            },
+            {
+              "id": "py_d1_c_04",
+              "front": "What does input() return?",
+              "back": "User input as a string (str)."
+            },
+            {
+              "id": "py_d1_c_05",
+              "front": "What is an int?",
+              "back": "A Python integer value such as 22."
+            },
+            {
+              "id": "py_d1_c_06",
+              "front": "What is a str?",
+              "back": "A Python text/string value such as '22'."
+            },
+            {
+              "id": "py_d1_c_07",
+              "front": "What is a variable name?",
+              "back": "A name bound to an object/value."
+            },
+            {
+              "id": "py_d1_c_08",
+              "front": "What is a type?",
+              "back": "It describes what kind of object/value Python is working with and what operations are supported."
+            },
+            {
+              "id": "py_d1_c_09",
+              "front": "Difference between 22 and '22'?",
+              "back": "22 is an int; '22' is a str."
+            },
+            {
+              "id": "py_d1_c_10",
+              "front": "Why is input() not an integer when the user types 22?",
+              "back": "Because input() returns text."
+            },
+            {
+              "id": "py_d1_c_11",
+              "front": "How do you convert numeric text to an integer?",
+              "back": "Use int(), for example int('22')."
+            },
+            {
+              "id": "py_d1_c_12",
+              "front": "What can int('abc') raise?",
+              "back": "ValueError because 'abc' is not valid integer text."
+            },
+            {
+              "id": "py_d1_c_13",
+              "front": "What happens when you add str and int directly?",
+              "back": "Python raises a type-related error because the operands are incompatible for that operation."
+            },
+            {
+              "id": "py_d1_c_14",
+              "front": "Why validate user input?",
+              "back": "External input can have an unexpected type or format."
+            },
+            {
+              "id": "py_d1_c_15",
+              "front": "What is type(22)?",
+              "back": "int."
+            },
+            {
+              "id": "py_d1_c_16",
+              "front": "What is type('22')?",
+              "back": "str."
+            },
+            {
+              "id": "py_d1_c_17",
+              "front": "What is the basic program model?",
+              "back": "Input → instructions/processing → output."
+            },
+            {
+              "id": "py_d1_c_18",
+              "front": "What is type conversion?",
+              "back": "Changing a value from one representation/type to another when the conversion is valid."
+            },
+            {
+              "id": "py_d1_c_19",
+              "front": "Why can conversion fail?",
+              "back": "The input text may not represent a valid value of the requested type."
+            },
+            {
+              "id": "py_d1_c_20",
+              "front": "What should you inspect when a simple Python line fails?",
+              "back": "The error message, the values involved, and their types."
+            },
+            {
+              "id": "py_d1_c_21",
+              "front": "Interview: Why does input() return str?",
+              "back": "It treats what the user typed as text; the program converts and validates it when another type is required."
+            },
+            {
+              "id": "py_d1_c_22",
+              "front": "Interview: Explain a variable simply.",
+              "back": "A variable name is a name bound to an object/value; the name can later be rebound."
+            },
+            {
+              "id": "py_d1_c_23",
+              "front": "Engineering: What should you do before changing broken code?",
+              "back": "Reproduce the problem, read the evidence, inspect values/types, then make the smallest useful change."
+            },
+            {
+              "id": "py_d1_c_24",
+              "front": "Engineering: What should a beginner optimize for on Day 1?",
+              "back": "Understanding the mental model and learning to run, test and debug small programs independently."
+            }
+          ],
+          "diagram": {
+            "type": "cycle",
+            "title": "Recall That Builds Understanding",
+            "nodes": [
+              "Recognize",
+              "Recall",
+              "Explain",
+              "Use",
+              "Recall Again"
+            ],
+            "edges": "→"
+          },
+          "interaction": {
+            "mode": "task_native",
+            "show_response_box": false,
+            "show_understanding_check": false
+          }
+        }
+      ],
+      "diagram": {
+        "type": "pipeline",
+        "title": "Day 1 Python Boundary",
+        "nodes": [
+          "User",
+          "input()",
+          "Text",
+          "Convert / Validate",
+          "Python Logic",
+          "Output"
+        ],
+        "edges": "→"
+      }
+    },
+    {
+      "id": "m_03_engineering_habit",
+      "title": "03 🧠 Engineering Habit",
+      "subtitle": "Learn How Engineers Learn",
+      "icon": "brain",
+      "tasks": [
+        {
+          "id": "03_1",
+          "type": "doc",
+          "title": "1️⃣ The Debugging Habit",
+          "time": "10:00",
+          "content": "<debugging-habit-flow></debugging-habit-flow>",
+          "requirements": [
+            { "id": "req_dbhf_loop", "type": "interactive", "description": "Complete the 10-step Debugging Loop Lab" },
+            { "id": "req_dbhf_master", "type": "interactive", "description": "Complete the Master Debugging Lab" },
+            { "id": "req_dbhf_test", "type": "checkpoint", "description": "Complete the Final Mastery Check" }
+          ],
+          "interaction": {
+            "mode": "task_native",
+            "show_response_box": false,
+            "show_understanding_check": false
+          }
+        },
+        {
+          "id": "03_2",
+          "type": "doc",
+          "title": "2️⃣ Explain Your Engineering Loop",
+          "time": "10:00",
+          "content": "<engineering-loop-sort-lab></engineering-loop-sort-lab>",
+          "requirements": [
+            { "id": "req_el_loop", "type": "interactive", "description": "Build Your Engineering Loop" }
+          ],
+          "interaction": {
+            "mode": "task_native",
+            "show_response_box": false,
+            "show_understanding_check": false
+          }
         }
       ]
+    },
+    {
+      "id": "m_04_interview",
+      "title": "04 🎤 Interview Foundation",
+      "subtitle": "Speak Clearly About What You Just Learned",
+      "icon": "interview",
+      "tasks": [
+        {
+          "id": "04_1",
+          "type": "questions",
+          "title": "1️⃣ First Technical Questions",
+          "time": "10:00",
+          "content": "<technical-answer-framework></technical-answer-framework>",
+          "requirements": [
+            { "id": "req_taf_q1_model", "type": "interactive", "description": "Complete the 'Think Before You Speak' block" },
+            { "id": "req_taf_pbr", "type": "interactive", "description": "Predict Before Running" },
+            { "id": "req_taf_rf_done", "type": "interactive", "description": "Complete the Rapid Fire quiz" }
+          ],
+          "interaction": {
+            "mode": "task_native",
+            "show_response_box": false,
+            "show_understanding_check": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "m_05_mastery",
+      "title": "05 🏆 Day 1 Mastery Gate",
+      "subtitle": "Confidence Before Complexity",
+      "icon": "shield",
+      "tasks": [
+        {
+          "id": "05_1",
+          "type": "doc",
+          "title": "1️⃣ Prove the Foundation",
+          "time": "10:00",
+          "content": "<day-mastery-gate></day-mastery-gate>\n\nBefore leaving Day 1, write the single most important idea you want to remember tomorrow.\n\n<!-- [AI_INPUT_BOX_TRIGGER] Remove this line and the line below if you do not want an input box here -->\nExplain it in your own words.",
+          "requirements": [
+            { "id": "req_dmg_complete", "type": "checkpoint", "description": "Complete Day Mastery Gate" }
+          ],
+          "diagram": {
+            "type": "gate",
+            "title": "Day 1 Completion Gate",
+            "nodes": [
+              "Mental Model",
+              "Small Program",
+              "Debugging",
+              "Explain",
+              "Ready for Day 2"
+            ],
+            "edges": "→"
+          },
+          "interaction": {
+            "mode": "reflection_after_content",
+            "show_response_box": false,
+            "show_understanding_check": true,
+            "prompt": "Reflect on the strongest idea you learned today."
+          }
+        }
+      ],
+      "diagram": {
+        "type": "gate",
+        "title": "Day 1 Mastery",
+        "nodes": [
+          "Understand",
+          "Build",
+          "Debug",
+          "Explain",
+          "Day 1 Complete"
+        ],
+        "edges": "→"
+      }
     }
-  ]
+  ],
+  "version": "Day-001-FINAL-BEGINNER-PYTHON-v1",
+  "status": "FINAL_CANDIDATE",
+  "learning_protocol": {
+    "core_loop": "Understand → Predict → Run → Change → Observe → Debug → Test → Explain",
+    "career_switch_rule": "Never assume prior CS knowledge. Teach the mental model before asking for application.",
+    "difficulty_rule": "Introduce one new cognitive load at a time. Never test a concept before its prerequisite has been taught.",
+    "project_rule": "Day 1 uses one tiny project. Project size must match the learner's current ability.",
+    "video_rule": "Video is a companion. Never require completion of a long course during one day.",
+    "ai_rule": "AI is a mentor. The learner must attempt, observe and reason before requesting a solution.",
+    "scope_rule": "Defer DSA, SQL, Linux administration, Git, APIs, LLM implementation and Agent frameworks until their prerequisites are taught."
+  },
+  "diagram_system": {
+    "enabled": true,
+    "format": "structured",
+    "supported_types": [
+      "flow",
+      "cycle",
+      "pipeline",
+      "hierarchy",
+      "relationship",
+      "comparison",
+      "boundary",
+      "system",
+      "roadmap",
+      "gate",
+      "answer_framework",
+      "project_architecture",
+      "debug_loop"
+    ],
+    "render_rule": "Render diagrams as visual blocks/arrows when the client supports them; otherwise fall back to readable text."
+  },
+  "scope_boundaries": {
+    "today": [
+      "What a program is",
+      "Input → processing → output",
+      "Python values and basic types",
+      "Names and objects at a beginner-safe level",
+      "print()",
+      "input()",
+      "str and int",
+      "basic type conversion",
+      "reading a simple Python error",
+      "one tiny Python program",
+      "basic technical explanation"
+    ],
+    "later": [
+      "Loops",
+      "Lists and dictionaries",
+      "Functions in depth",
+      "Files and JSON",
+      "Testing",
+      "DSA",
+      "SQL",
+      "Linux",
+      "Git",
+      "APIs/backend",
+      "LLM applications",
+      "RAG",
+      "Agent tools and frameworks",
+      "Production systems"
+    ]
+  },
+  "day1_definition_of_done": [
+    "Learner can describe a program as instructions that transform input into output.",
+    "Learner can distinguish basic int and str values.",
+    "Learner understands that input() returns text.",
+    "Learner can perform basic numeric conversion.",
+    "Learner can inspect a simple Python error instead of guessing.",
+    "Learner can build and run the Personal Introduction program.",
+    "Learner can explain the basic debugging loop.",
+    "Learner can answer five beginner Python interview questions.",
+    "Learner can continue to Day 2 without needing DSA, SQL, Linux or Agent knowledge."
+  ],
+  "interaction_policy": {
+    "orientation": {
+      "tasks": [
+        "01_1",
+        "01_2"
+      ],
+      "rule": "Do not show an answer box during orientation.",
+      "reason": "The learner first needs a calm map of the journey and a working environment."
+    },
+    "teaching_tasks": {
+      "rule": "Use an interactive answer box only when the learner is explicitly required to type a response.",
+      "default_prompt": "Write your answer after completing the lesson."
+    },
+    "questions_are_not_precontent": true
+  },
+  "frontend_contract": {
+    "interactive_answer_trigger": "AI_INPUT_BOX_TRIGGER",
+    "trigger_rule": "Only markdown content ending with the exact trigger snippet renders an interactive answer textbox.",
+    "solution_format": "Use **Answer:** or **Solution:** only when a solution is intentionally shown.",
+    "no_accidental_triggers": true
+  },
+  "youtube_resources": [
+    {
+      "title": "CS50P - Lecture 0 - Functions, Variables",
+      "provider": "CS50 / Harvard",
+      "url": "https://www.youtube.com/watch?v=JP7ITIXGpHk",
+      "embedUrl": "https://www.youtube.com/embed/JP7ITIXGpHk",
+      "useOnDay": "Day 1",
+      "watchSegments": [
+        "00:00–05:06 — introduction, hello.py, command line and interpreter",
+        "12:16–19:56 — return values and variables",
+        "59:35–01:14:36 — integers, operators and type conversion"
+      ],
+      "instruction": "Pause frequently and code along. Do not finish the entire lecture on Day 1."
+    },
+    {
+      "title": "Python Full Course for free",
+      "provider": "Bro Code",
+      "url": "https://www.youtube.com/watch?v=ix9cRaBkVe0",
+      "embedUrl": "https://www.youtube.com/embed/ix9cRaBkVe0",
+      "useOnDay": "Optional backup",
+      "watchSegments": [
+        "00:00–05:49 — Python introduction",
+        "05:49–16:05 — variables",
+        "16:05–21:15 — type casting",
+        "21:15–32:42 — user input"
+      ],
+      "instruction": "Use this only if the learner prefers a faster visual explanation. Do not watch beyond today's topics."
+    }
+  ],
+  "day_1_video_rule": {
+    "mode": "companion_segments",
+    "estimated_total_video_watch": "20–30 minutes",
+    "reason": "Day 1 must prioritize active coding and explanation over passive video watching."
+  },
+  "course_position": {
+    "day": 1,
+    "total_days": 108,
+    "month": 1,
+    "month_focus": "Absolute Python Foundation",
+    "next_dependency": "Day 2 continues Python basics. Formal DSA begins in Month 2 after Python foundations are established.",
+    "final_goal": "By Day 108, combine Python, DSA, SQL, backend, AI/LLM engineering and Agentic AI into production-style projects and interview readiness."
+  }
 }

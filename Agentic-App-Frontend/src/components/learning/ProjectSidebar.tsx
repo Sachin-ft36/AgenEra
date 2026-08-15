@@ -1,15 +1,40 @@
-import { CheckCircle2, ChevronRight } from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
+import { useSearchParams } from 'react-router-dom';
 import { useLearningStore } from '../../store/useLearningStore';
+import { DAY_PROJECT_SPECS } from './ProjectBriefView';
 
 export const ProjectSidebar: React.FC = () => {
-  const { dayData, activeMissionId, setActiveTaskId, projectTests } = useLearningStore();
+  const { dayData, activeMissionId, projectTests, files, setActiveFileIndex } = useLearningStore();
+  const [searchParams] = useSearchParams();
 
   const activeMission = dayData?.missions?.find((m: any) => m.id === activeMissionId);
   const activeTask = activeMission?.tasks?.[0]; 
 
   if (!activeTask) return null;
   
-  const p = activeTask.projectDetails || {
+  // Resolve activeDayKey based on current context
+  const dayIdParam = dayData?.id || searchParams.get('day') || 'day003';
+  let activeDayKey = dayIdParam.toLowerCase().replace(/[^a-z0-9]/g, '');
+  const dayMatch = activeDayKey.match(/^day(\d+)$/);
+  if (dayMatch) {
+    activeDayKey = `day${dayMatch[1].padStart(3, '0')}`;
+  }
+
+  // Fallback to DAY_PROJECT_SPECS if the task itself doesn't have projectDetails
+  const spec = DAY_PROJECT_SPECS[activeDayKey];
+  
+  // Prioritize DAY_PROJECT_SPECS if available, then fallback to activeTask.projectDetails
+  const p = spec ? {
+    title: spec.title,
+    difficulty: spec.difficulty,
+    description: spec.description,
+    time: spec.time,
+    xp: spec.xp,
+    concepts: spec.skillsUnlocked || [],
+    requirements: spec.requirements || [],
+    bonus: spec.bonusChallenges?.map((b: any) => b.title) || [],
+    expectedOutput: typeof spec.exampleDashboard === 'string' ? spec.exampleDashboard : ''
+  } : (activeTask.projectDetails || {
     title: activeTask.projectName || "CLI Number Analyzer",
     difficulty: 'Beginner+',
     description: 'Build an interactive command-line analytics application in Python that analyzes numbers entered by the user using loops, lists, conditionals, and dictionaries.',
@@ -33,7 +58,7 @@ export const ProjectSidebar: React.FC = () => {
       "Sum of all numbers, Median & Frequency Counter"
     ],
     expectedOutput: `========= Number Analyzer =========\n1. Enter Numbers\n2. Display All Numbers\n3. Find Maximum\n4. Find Minimum\n5. Calculate Average\n6. Show Even Numbers\n7. Show Odd Numbers\n8. Search Number\n9. Check Duplicate Numbers\n10. Exit`
-  };
+  });
 
   return (
     <div style={{
@@ -63,7 +88,7 @@ export const ProjectSidebar: React.FC = () => {
               {p.time} • <span style={{ color: '#eab308', fontWeight: 700 }}>{p.xp}</span>
             </div>
           </div>
-          <h2 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#ffffff', margin: 0, lineHeight: '1.35' }}>
+          <h2 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#ffffff', margin: 0, lineHeight: '1.35' }}>
             {p.title}
           </h2>
         </div>
@@ -127,9 +152,38 @@ export const ProjectSidebar: React.FC = () => {
               <span style={{ color: '#eab308' }}>⭐</span> Bonus Features (Optional)
             </h3>
             <ul style={{ color: '#a1a1aa', fontSize: '0.85rem', paddingLeft: '20px', margin: 0, display: 'flex', flexDirection: 'column', gap: '10px' }}>
-              {p.bonus.map((b: string, i: number) => (
-                <li key={i}>{b}</li>
-              ))}
+              {p.bonus.map((b: string, i: number) => {
+                let targetExt = '';
+                if (b.toLowerCase().includes('sql')) targetExt = '.sql';
+                else if (b.toLowerCase().includes('api') || b.toLowerCase().includes('curl')) targetExt = '.sh';
+                
+                return (
+                  <li 
+                    key={i}
+                    onClick={() => {
+                      if (targetExt) {
+                        const fileIdx = files.findIndex(f => f.name.endsWith(targetExt));
+                        if (fileIdx !== -1) setActiveFileIndex(fileIdx);
+                      }
+                    }}
+                    style={{ 
+                      cursor: targetExt ? 'pointer' : 'default',
+                      textDecoration: targetExt ? 'underline' : 'none',
+                      color: targetExt ? '#38bdf8' : '#a1a1aa',
+                      transition: 'color 0.2s'
+                    }}
+                    onMouseEnter={(e) => {
+                      if (targetExt) e.currentTarget.style.color = '#7dd3fc';
+                    }}
+                    onMouseLeave={(e) => {
+                      if (targetExt) e.currentTarget.style.color = '#38bdf8';
+                    }}
+                    title={targetExt ? `Click to open the ${targetExt} bonus file` : ''}
+                  >
+                    {b}
+                  </li>
+                );
+              })}
             </ul>
           </div>
         )}
@@ -147,14 +201,6 @@ export const ProjectSidebar: React.FC = () => {
           </div>
         )}
         
-      </div>
-      
-      <div style={{ marginTop: 'auto', padding: '20px', borderTop: '1px solid rgba(255,255,255,0.05)', background: '#12121a' }}>
-         <button 
-           onClick={() => setActiveTaskId('02')}
-           style={{ width: '100%', background: '#a855f7', color: '#fff', border: 'none', padding: '12px', borderRadius: '8px', cursor: 'pointer', fontSize: '0.95rem', fontWeight: 600, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
-           Start Project <ChevronRight size={18} />
-         </button>
       </div>
     </div>
   );

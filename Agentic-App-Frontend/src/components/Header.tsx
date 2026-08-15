@@ -35,7 +35,9 @@ const Header = ({ isSidebarOpen, setIsSidebarOpen }: HeaderProps) => {
   const dayParam = searchParams.get('day') || 'day001';
 
   const [isDayDropdownOpen, setIsDayDropdownOpen] = useState(false);
+  const [isProfileDropdownOpen, setIsProfileDropdownOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const profileDropdownRef = useRef<HTMLDivElement>(null);
 
   const { dayData, activeMissionId, xp, streak, completedTasks } = useLearningStore();
 
@@ -44,6 +46,9 @@ const Header = ({ isSidebarOpen, setIsSidebarOpen }: HeaderProps) => {
     const handleClickOutside = (e: MouseEvent) => {
       if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
         setIsDayDropdownOpen(false);
+      }
+      if (profileDropdownRef.current && !profileDropdownRef.current.contains(e.target as Node)) {
+        setIsProfileDropdownOpen(false);
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
@@ -74,7 +79,7 @@ const Header = ({ isSidebarOpen, setIsSidebarOpen }: HeaderProps) => {
 
   const progressPercent = totalTasks > 0 
     ? Math.min(100, Math.round((finishedTasks / totalTasks) * 100))
-    : 23;
+    : 0;
 
   const currentDayMeta = ALL_DAYS_LIST.find(d => d.id === dayParam) || {
     id: dayParam,
@@ -126,7 +131,7 @@ const Header = ({ isSidebarOpen, setIsSidebarOpen }: HeaderProps) => {
         <div 
           onClick={() => navigate('/')}
           style={{ 
-            display: 'flex', alignItems: 'center', gap: '8px', fontSize: '1.05rem', fontWeight: '900', cursor: 'pointer', userSelect: 'none'
+            display: 'flex', alignItems: 'center', gap: '8px', fontSize: '1.15rem', fontWeight: '900', cursor: 'pointer', userSelect: 'none'
           }}
         >
           <div style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -134,7 +139,7 @@ const Header = ({ isSidebarOpen, setIsSidebarOpen }: HeaderProps) => {
             <div style={{ position: 'absolute', width: '2px', height: '8px', background: '#a855f7', transform: 'rotate(20deg)', boxShadow: '0 0 8px #a855f7' }}></div>
           </div>
           <span style={{ background: 'linear-gradient(90deg, #fff 0%, #cbd5e1 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', letterSpacing: '-0.3px' }}>
-            CodeDex
+            AgenEra
           </span>
         </div>
       </div>
@@ -160,12 +165,12 @@ const Header = ({ isSidebarOpen, setIsSidebarOpen }: HeaderProps) => {
                 onClick={() => setIsDayDropdownOpen(!isDayDropdownOpen)}
                 style={{ 
                   background: isDayDropdownOpen ? 'rgba(168, 85, 247, 0.2)' : 'rgba(255,255,255,0.06)', 
-                  padding: '5px 11px', 
+                  padding: '6px 12px', 
                   borderRadius: '8px', 
                   display: 'flex', 
                   alignItems: 'center', 
                   gap: '6px', 
-                  fontSize: '0.74rem', 
+                  fontSize: '0.82rem', 
                   border: isDayDropdownOpen ? '1px solid #a855f7' : '1px solid rgba(255,255,255,0.12)', 
                   cursor: 'pointer', 
                   color: '#fff', 
@@ -245,39 +250,70 @@ const Header = ({ isSidebarOpen, setIsSidebarOpen }: HeaderProps) => {
               )}
 
               <div style={{ width: '1px', height: '16px', background: 'rgba(255,255,255,0.1)' }}></div>
-              <span style={{ color: '#e2e8f0', fontSize: '0.82rem', fontWeight: 800, letterSpacing: '0.2px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '180px' }}>
+              <span style={{ color: '#e2e8f0', fontSize: '0.9rem', fontWeight: 800, letterSpacing: '0.2px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '200px' }}>
                 {activeSubjectTitle}
               </span>
             </div>
 
             {/* Middle Col: Real Dynamic Progress Bar */}
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '12px', flex: 1, color: '#fff', padding: '0 16px' }}>
-              <span style={{ fontSize: '0.64rem', color: '#94a3b8', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.5px' }}>Overall Progress</span>
-              <div style={{ flex: 1, maxWidth: '320px', height: '6px', background: 'rgba(255,255,255,0.06)', borderRadius: '3px', overflow: 'hidden', boxShadow: 'inset 0 1px 3px rgba(0,0,0,0.5)' }}>
-                <div style={{ width: `${progressPercent}%`, height: '100%', background: 'linear-gradient(90deg, #a855f7, #3b82f6)', borderRadius: '3px', boxShadow: '0 0 10px rgba(168, 85, 247, 0.5)', transition: 'width 0.4s ease' }}></div>
+              <span style={{ fontSize: '0.7rem', color: '#94a3b8', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.5px' }}>Overall Progress</span>
+              <div style={{ flex: 1, maxWidth: '320px', height: '8px', background: 'rgba(255,255,255,0.06)', borderRadius: '4px', overflow: 'hidden', boxShadow: 'inset 0 1px 3px rgba(0,0,0,0.5)' }}>
+                <div style={{ width: `${progressPercent}%`, height: '100%', background: 'linear-gradient(90deg, #a855f7, #3b82f6)', borderRadius: '4px', boxShadow: '0 1px 3px rgba(0,0,0,0.1)', transition: 'width 0.4s ease' }}></div>
               </div>
-              <span style={{ fontSize: '0.75rem', fontWeight: '900', color: '#fff', minWidth: '32px' }}>{progressPercent}%</span>
+              <span style={{ fontSize: '0.85rem', fontWeight: '900', color: '#fff', minWidth: '36px' }}>{progressPercent}%</span>
             </div>
 
             {/* Right Col: Live Streak, XP, Avatar */}
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '12px', flexShrink: 0 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px', background: 'rgba(0,0,0,0.3)', padding: '5px 12px', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.08)' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '5px', color: '#fff', fontSize: '0.7rem', fontWeight: '800' }}>
-                  <Zap size={13} color="#f97316" fill="#f97316" style={{ filter: 'drop-shadow(0 0 5px rgba(249, 115, 22, 0.4))' }} /> Streak: <span style={{ color: '#fed7aa', fontWeight: '800' }}>{streak} days</span>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#fff', fontSize: '0.78rem', fontWeight: '800' }}>
+                  <Zap size={14} color="#f97316" fill="#f97316" style={{ filter: 'drop-shadow(0 0 5px rgba(249, 115, 22, 0.4))' }} /> Streak: <span style={{ color: '#fed7aa', fontWeight: '800' }}>{streak} days</span>
                 </div>
-                <div style={{ width: '1px', height: '12px', background: 'rgba(255,255,255,0.1)' }}></div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '5px', color: '#fff', fontSize: '0.7rem', fontWeight: '800' }}>
-                  <Award size={13} color="#FBBF24" style={{ filter: 'drop-shadow(0 0 5px rgba(251, 191, 36, 0.4))' }} /> XP: <span style={{ color: '#fef08a', fontWeight: '800' }}>{xp}</span>
+                <div style={{ width: '1px', height: '14px', background: 'rgba(255,255,255,0.1)' }}></div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#fff', fontSize: '0.78rem', fontWeight: '800' }}>
+                  <Award size={14} color="#FBBF24" style={{ filter: 'drop-shadow(0 0 5px rgba(251, 191, 36, 0.4))' }} /> XP: <span style={{ color: '#fef08a', fontWeight: '800' }}>{xp}</span>
                 </div>
               </div>
               
-              <div 
-                title="User Profile"
-                style={{ width: '32px', height: '32px', borderRadius: '8px', background: 'linear-gradient(135deg, #7c3aed 0%, #3b82f6 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontWeight: '900', fontSize: '0.82rem', cursor: 'pointer', boxShadow: '0 4px 12px rgba(124, 58, 237, 0.3)', border: '1px solid rgba(255,255,255,0.15)', transition: 'transform 0.2s' }} 
-                onMouseEnter={(e) => e.currentTarget.style.transform = 'scale(1.06)'} 
-                onMouseLeave={(e) => e.currentTarget.style.transform = 'scale(1)'}
-              >
-                S
+              <div style={{ position: 'relative' }} ref={profileDropdownRef}>
+                <div 
+                  title="User Profile"
+                  onClick={() => setIsProfileDropdownOpen(!isProfileDropdownOpen)}
+                  style={{ width: '32px', height: '32px', borderRadius: '8px', background: 'linear-gradient(135deg, #7c3aed 0%, #3b82f6 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontWeight: '900', fontSize: '0.82rem', cursor: 'pointer', boxShadow: '0 1px 3px rgba(0,0,0,0.1)', border: '1px solid rgba(255,255,255,0.15)', transition: 'transform 0.2s' }} 
+                  onMouseEnter={(e) => e.currentTarget.style.transform = 'scale(1.06)'} 
+                  onMouseLeave={(e) => e.currentTarget.style.transform = 'scale(1)'}
+                >
+                  S
+                </div>
+                
+                {isProfileDropdownOpen && (
+                  <div style={{
+                    position: 'absolute',
+                    top: '42px',
+                    right: '0',
+                    width: '160px',
+                    background: '#0d111c',
+                    border: '1px solid rgba(168, 85, 247, 0.3)',
+                    borderRadius: '12px',
+                    boxShadow: '0 12px 36px rgba(0, 0, 0, 0.6)',
+                    zIndex: 9999,
+                    padding: '6px'
+                  }}>
+                    <div 
+                      onClick={() => {
+                        useLearningStore.getState().setIsAuthenticated(false);
+                        useLearningStore.getState().setSubscriptionStatus('FREE');
+                        navigate('/login');
+                      }}
+                      style={{ padding: '8px 12px', cursor: 'pointer', color: '#ef4444', fontSize: '0.8rem', fontWeight: '600', borderRadius: '8px', display: 'flex', alignItems: 'center', gap: '8px' }}
+                      onMouseEnter={(e) => e.currentTarget.style.background = 'rgba(239, 68, 68, 0.1)'}
+                      onMouseLeave={(e) => e.currentTarget.style.background = 'transparent'}
+                    >
+                      Log Out
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
 

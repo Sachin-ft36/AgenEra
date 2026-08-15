@@ -1,6 +1,6 @@
 {
   "id": "Day-010",
-  "title": "Day 010: Modules, LC Group Anagrams & INNER JOIN",
+  "title": "Day 010: Modularity & Advanced Concepts",
   "missions": [
     {
       "id": "python_mission",
@@ -12,11 +12,11 @@
           "id": "01",
           "type": "video",
           "title": "1️⃣ Watch Video",
-          "time": "1.5 hr",
+          "time": "22:00",
           "videos": [
             {
-              "title": "Python Tutorial for Beginners 12: Modules (Corey Schafer)",
-              "concept": "Easy usage of Python built-in modules (math, os, sys), importing custom files, and import vs from ... import ....",
+              "title": "Python Tutorial: Modules & Imports",
+              "concept": "Understanding how to import and create modules in Python.",
               "youtubeId": "CqvZ3vGoGs0"
             }
           ]
@@ -25,20 +25,40 @@
           "id": "02",
           "type": "doc",
           "title": "2️⃣ Official Documentation",
-          "time": "30:00",
-          "provider": "W3Schools",
-          "content": "## Official Resources\n- [Python Modules (W3Schools)](https://www.w3schools.com/python/python_modules.asp)\n\n---\n\n## What is a Module?\n\nConsider a module to be the same as a code library.\nA file containing a set of functions you want to include in your application.\n\n### Create and Use a Module\nTo create a module just save the code you want in a file with the file extension `.py`.\nTo use the module, we use the `import` statement.\n\n```python\n# mymodule.py\ndef greeting(name):\n  print(\"Hello, \" + name)\n\n# main.py\nimport mymodule\nmymodule.greeting(\"Jonathan\")\n```"
+          "time": "45:00",
+          "provider": "Official Docs",
+          "content": "## 📖 Reading 1 — What is a Module?\n**Estimated Time:** 5 mins\n\nA **module** is a Python file (`.py`) containing reusable code such as functions, classes, and variables.\n\nInstead of writing the same code repeatedly, you can place it in a module and import it wherever needed.\n\nExample\n```python\n# math_utils.py\n\ndef add(a, b):\n    return a + b\n```\nImport it into another file:\n```python\nimport math_utils\n\nprint(math_utils.add(10, 20))\n```\nOutput: `30`\n\n---\n\n## 📖 Reading 2 — Importing Modules\n**Estimated Time:** 8 mins\n\nPython provides several ways to import modules.\n\nImport entire module:\n```python\nimport math\n```\nImport specific function:\n```python\nfrom math import sqrt\n```\nImport with alias:\n```python\nimport numpy as np\n```\nMultiple imports:\n```python\nfrom math import sqrt, factorial\n```\n\n---\n\n## 📖 Reading 3 — Python Standard Library\n**Estimated Time:** 8 mins\n\nPython includes hundreds of built-in modules.\n\nPopular examples:\n- `math`: Mathematical operations\n- `random`: Random values\n- `datetime`: Date & Time\n- `os`: File System\n- `sys`: System Information\n- `json`: JSON Processing\n\nExample:\n```python\nimport random\nprint(random.randint(1,10))\n```\n\n---\n\n## 📖 Reading 4 — Creating Your Own Module\n**Estimated Time:** 8 mins\n\nCreate `calculator.py`\n```python\ndef add(a,b):\n    return a+b\n\ndef subtract(a,b):\n    return a-b\n```\nUse it:\n```python\nimport calculator\nprint(calculator.add(5,3))\n```\nThis makes code modular and reusable.\n\n---\n\n## 📖 Reading 5 — `__name__ == \"__main__\"`\n**Estimated Time:** 8 mins\n\nPython automatically assigns the variable `__name__`.\nIf a file is executed directly, `__name__ == \"__main__\"`.\n\nExample:\n```python\ndef greet():\n    print(\"Hello\")\n\nif __name__ == \"__main__\":\n    greet()\n```\nThis prevents code from executing automatically when imported.\n\n---\n\n## 📖 Reading 6 — Best Practices\nProfessional Python developers:\n* Keep one responsibility per module\n* Use meaningful module names\n* Avoid wildcard imports (`from module import *`)\n* Group related modules into packages\n* Write documentation for reusable code"
         },
         {
           "id": "03",
           "type": "questions",
           "title": "3️⃣ Practice Questions",
           "time": "30:00",
-          "content": "## 🎯 Objective: Custom Module Creation",
+          "content": "## 🎯 Objective: Learn how to create and use Python modules.",
           "tasks": [
             {
-              "name": "🚀 Action Plan",
-              "content": "Create a `math_utils.py` file in your IDE that contains custom functions (e.g. add, subtract, multiply), and import them into another `main.py` file to execute the functions."
+              "name": "Problem 1",
+              "content": "Import the `math` module and calculate the square root of 144."
+            },
+            {
+              "name": "Problem 2",
+              "content": "Generate a random number between 1 and 100."
+            },
+            {
+              "name": "Problem 3",
+              "content": "Create a custom module named `calculator.py` with add() and subtract()."
+            },
+            {
+              "name": "Problem 4",
+              "content": "Import your custom module into `main.py`."
+            },
+            {
+              "name": "Problem 5",
+              "content": "Print today's date using `datetime`."
+            },
+            {
+              "name": "Problem 6",
+              "content": "Use the `os` module to print the current working directory."
             }
           ]
         },
@@ -47,35 +67,22 @@
           "type": "questions",
           "title": "4️⃣ Mini Challenge",
           "time": "20:00",
-          "content": "## 🚀 Scenario: Python Foundation\n\nYou are a Software Engineer tasked with solving a real-world problem using Python Foundation.\n\nReview the options below and make your engineering decision.",
-          "tasks": [
-            {
-              "name": "Option A",
-              "content": "Approach A details..."
-            },
-            {
-              "name": "Option B",
-              "content": "Approach B details..."
-            },
-            {
-              "name": "📝 Final Decision",
-              "content": "Which approach is better and why?"
-            }
-          ]
+          "content": "## Utility Module\n\nCreate your own utility module containing:\n* Calculator\n* Greeting Function\n* Temperature Converter\n* Even/Odd Checker\n\nImport it into another file and use every function.\n\nReward: **+30 XP**",
+          "tasks": []
         },
         {
           "id": "05",
           "type": "project",
-          "title": "5️⃣ Code Assignment: Python Foundation Implementation ⭐",
+          "title": "5️⃣ Code Assignment: Modular Calculator",
           "time": "45:00",
-          "content": "## Objective\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\nBuild a small program demonstrating Python Foundation.\n\n---\n\n### Requirements\n- ✅ Functionality works\n- ✅ Edge cases handled\n- ✅ Clean code structure\n\n---\n\n## 🎯 Submission Checklist\n- [ ] Program Runs\n- [ ] No Errors\n- [ ] Correct Output\n- [ ] Code Formatted"
+          "content": "## Modular Calculator\n\nProject Structure:\n```text\ncalculator_project/\n├── main.py\n├── calculator.py\n├── utils.py\n└── README.md\n```\n\nFeatures:\n1. Addition\n2. Subtraction\n3. Multiplication\n4. Division\n5. Random Number\n6. Date & Time\n7. Exit\n\nRequirements:\n✅ Separate logic into modules\n✅ Use imports correctly\n✅ Clean folder structure\n✅ Proper comments\n\nReward: **+120 XP**"
         },
         {
           "id": "06",
           "type": "ai_review",
           "title": "6️⃣ AI Review & Hints",
           "time": "10:00",
-          "content": "## 🤖 AI Review (Optional)\nInstead of giving the answer directly, ask your AI mentor for help.\n\nClick on one of the prompts below to get started in the IDE:\n\n> 💡 **Hint**\n> 🤖 **Explain My Mistake**\n> 🔍 **Review My Code**\n> ⚡ **Optimize My Code**\n\n*Note: The AI will only give hints to help you figure it out yourself.*"
+          "content": "Ask ChatGPT:\n`Explain Python modules using a real-world office analogy.`\n\nPrompt 2:\n`Explain \"__name__ == '__main__'\" with simple examples.`"
         },
         {
           "id": "07",
@@ -84,15 +91,34 @@
           "time": "15:00",
           "questions": [
             {
-              "q": "What is the primary purpose of Python Foundation?",
-              "options": [
-                "Option A",
-                "Option B",
-                "Option C",
-                "Option D"
-              ],
-              "correctOption": 0,
-              "explanation": "Option A is the correct core concept."
+              "q": "What is a Python module?",
+              "options": ["A variable", "A Python file containing reusable code", "A database", "A package manager"],
+              "correctOption": 1,
+              "explanation": "A module is simply a Python file with functions, classes, and variables."
+            },
+            {
+              "q": "Which keyword imports a module?",
+              "options": ["include", "using", "import", "require"],
+              "correctOption": 2,
+              "explanation": "The 'import' keyword is used in Python to bring in code from other modules."
+            },
+            {
+              "q": "Which module generates random numbers?",
+              "options": ["math", "random", "datetime", "json"],
+              "correctOption": 1,
+              "explanation": "The 'random' module is part of the standard library for generating random numbers."
+            },
+            {
+              "q": "What does __name__ == \"__main__\" indicate?",
+              "options": ["The file is imported", "The file is executed directly", "The module has errors", "The program has finished"],
+              "correctOption": 1,
+              "explanation": "It checks if the script is being run directly as the main program."
+            },
+            {
+              "q": "Which import style is generally discouraged?",
+              "options": ["import math", "from math import sqrt", "import numpy as np", "from math import *"],
+              "correctOption": 3,
+              "explanation": "Wildcard imports (from module import *) pollute the namespace and make code harder to read."
             }
           ]
         },
@@ -101,40 +127,40 @@
           "type": "flashcard",
           "title": "8️⃣ Spaced Repetition (Flashcards)",
           "time": "05:00",
-          "content": "## 🧠 Concept Review\n\n> **Front:** Explain the core concept of Python Foundation.\n> \n> **Back:** It is the mechanism used to solve this specific class of problems.\n\n---\n\n> **Front:** What is the most common pitfall?\n> \n> **Back:** Forgetting to handle edge cases."
+          "content": "### Card 1\n**Front**: What is a Python module?\n**Back**: A reusable Python (.py) file containing functions, classes or variables.\n\n### Card 2\n**Front**: Keyword used to import modules?\n**Back**: import\n\n### Card 3\n**Front**: Purpose of `__name__ == '__main__'`?\n**Back**: Runs code only when the file is executed directly.\n\n### Card 4\n**Front**: Module for random numbers?\n**Back**: random\n\n### Card 5\n**Front**: Module for mathematical operations?\n**Back**: math"
         },
         {
           "id": "09",
           "type": "ai_summary",
           "title": "9️⃣ AI Session Summary",
           "time": "02:00",
-          "content": "## 🤖 Your Daily Wrap-up\n\n### Today you learned:\n- ✅ Core concepts of Python Foundation\n- ✅ Implementation strategies\n- ✅ Best practices\n\n### Recommendation:\nReview the official documentation before tomorrow's lesson."
+          "content": "Today's Summary\n✓ Learned Python Modules\n✓ Imported Built-in Libraries\n✓ Created Custom Modules\n✓ Understood __main__\n✓ Built Modular Calculator\n\nWeak Areas\n• Package Structure\n• Import Paths\n\nTomorrow\nPython Packages, Virtual Environments & pip"
         },
         {
           "id": "10",
           "type": "reward",
           "title": "🔟 Mission Complete 🏆",
           "time": "01:00",
-          "content": "## 🎉 Congratulations!\n\nYou have successfully finished the Python Foundation Mission.\n\n### Rewards Earned:\n- **+40 XP**\n- 🔥 **Streak +1**\n- 📊 **Progress Updated**\n\n### Mission Complete ✔\nHead back to the dashboard to claim your XP!"
+          "content": "## 🎉 Mission Complete\n\n**+300 XP**\n🏅 **Python Modules Master Badge**\n🔓 **Unlock Day 011 – Packages, pip & Virtual Environments**"
         }
       ]
     },
     {
       "id": "dsa_mission",
       "title": "DSA Mission",
-      "subtitle": "LC 49 - Group Anagrams",
+      "subtitle": "Group Anagrams",
       "icon": "dsa",
       "tasks": [
         {
           "id": "01",
           "type": "video",
           "title": "1️⃣ Watch Video",
-          "time": "1.5 hr",
+          "time": "14:00",
           "videos": [
             {
-              "title": "Group Anagrams - LeetCode 49 - Python (NeetCode)",
-              "concept": "To efficiently map groups of strings into anagram categories using Hash Maps and frequency arrays.",
-              "youtubeId": "vSczTbgc8Aj"
+              "title": "Group Anagrams - Leetcode 49 - Python",
+              "concept": "Using HashMaps to group anagrams together.",
+              "youtubeId": "vzdNOK2oB2E"
             }
           ]
         },
@@ -142,20 +168,36 @@
           "id": "02",
           "type": "doc",
           "title": "2️⃣ Official Documentation",
-          "time": "30:00",
-          "provider": "Python.org",
-          "content": "## Official Resources\n- [Python collections - defaultdict (Python.org)](https://docs.python.org/3/library/collections.html#collections.defaultdict)\n\n---\n\n## The `defaultdict` Dictionary\n\nA `defaultdict` works exactly like a normal dictionary, but it is initialized with a function (\"default factory\") that takes no arguments and provides the default value for a nonexistent key.\n\nA `defaultdict` will never raise a `KeyError`.\n\n```python\nfrom collections import defaultdict\n\n# Automatically creates an empty list for missing keys\nanagram_map = defaultdict(list)\nanagram_map['aet'].append('eat')\nanagram_map['aet'].append('tea')\n```"
+          "time": "45:00",
+          "provider": "LeetCode",
+          "content": "## 📖 Reading 1 — What are Group Anagrams?\n**Estimated Time:** 5 mins\n\nAn **anagram** is a word or string formed by rearranging the letters of another word while using exactly the same characters.\n\nExamples:\n`eat → tea → ate`\n`listen → silent`\n\nThe **Group Anagrams** problem asks us to group all strings that are anagrams of each other.\n\nExample:\n`words = [\"eat\",\"tea\",\"tan\",\"ate\",\"nat\",\"bat\"]`\n\nOutput:\n```python\n[\n [\"eat\",\"tea\",\"ate\"],\n [\"tan\",\"nat\"],\n [\"bat\"]\n]\n```\n\n---\n\n## 📖 Reading 2 — Brute Force Approach\n**Estimated Time:** 8 mins\n\nA simple approach is:\n- Compare every word with every other word.\n- Sort both strings.\n- If sorted strings match, they belong to the same group.\n\nComplexity: `Time → O(n² × k log k)`\nThis becomes slow as the number of words grows.\n\n---\n\n## 📖 Reading 3 — Optimized HashMap Solution\n**Estimated Time:** 10 mins\n\nInstead of comparing every pair:\n1. Sort each word.\n2. Use the sorted word as the HashMap key.\n3. Append the original word into that group.\n\nExample:\n`\"eat\" → \"aet\"`\n`\"tea\" → \"aet\"`\n\nHashMap:\n```python\n{\n\"aet\":[\"eat\",\"tea\",\"ate\"]\n}\n```\n\n---\n\n## 📖 Reading 4 — Character Frequency Method\n**Estimated Time:** 8 mins\n\nInstead of sorting every string, we can count the frequency of each letter.\n\nExample `eat`:\n`a=1, e=1, t=1`\n\nFrequency tuple becomes the HashMap key.\n\nAdvantages:\n- Faster for long strings.\n- Avoids repeated sorting.\n\n---\n\n## 📖 Reading 5 — Complexity Analysis\n### Sorting Approach\nTime → O(n × k log k)\nSpace → O(n × k)\n\n### Frequency Array Approach\nTime → O(n × k)\nSpace → O(n × k)\nWhere `n` = Number of strings, `k` = Average string length."
         },
         {
           "id": "03",
           "type": "questions",
           "title": "3️⃣ Practice Questions",
-          "time": "45:00",
-          "content": "## 🎯 Objective: Group Anagrams Problem",
+          "time": "30:00",
+          "content": "## 🎯 Objective: Learn to group similar strings efficiently using HashMaps.",
           "tasks": [
             {
-              "name": "🚀 Action Plan",
-              "content": "**Problem: Merge Two Sorted Lists (LeetCode 21)**\n\nYou are given the heads of two sorted linked lists `list1` and `list2`.\n\nMerge the two lists into one sorted list. The list should be made by splicing together the nodes of the first two lists.\n\nReturn the head of the merged linked list.\n\n---\n\n### Setup Script\n```python\n# Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\nclass Solution:\n    def mergeTwoLists(self, list1: Optional[ListNode], list2: Optional[ListNode]) -> Optional[ListNode]:\n        # Write your code here\n        pass\n```\n\n---\n\n### Example 1\n> **Input:** `list1 = [1,2,4], list2 = [1,3,4]`\n> \n> **Output:** `[1,1,2,3,4,4]`\n\n### Constraints\n- The number of nodes in both lists is in the range `[0, 50]`.\n- `-100 <= Node.val <= 100`\n- Both `list1` and `list2` are sorted in non-decreasing order."
+              "name": "Problem 1",
+              "content": "Group `[\"eat\",\"tea\",\"ate\"]`"
+            },
+            {
+              "name": "Problem 2",
+              "content": "Group `[\"cat\",\"act\",\"tac\"]`"
+            },
+            {
+              "name": "Problem 3",
+              "content": "Group `[\"abc\",\"cab\",\"bac\",\"xyz\"]`"
+            },
+            {
+              "name": "Problem 4",
+              "content": "Count how many anagram groups exist."
+            },
+            {
+              "name": "Problem 5",
+              "content": "Find the largest anagram group."
             }
           ]
         },
@@ -164,35 +206,22 @@
           "type": "questions",
           "title": "4️⃣ Mini Challenge",
           "time": "20:00",
-          "content": "## 🚀 Scenario: DSA Mission\n\nYou are a Software Engineer tasked with solving a real-world problem using DSA Mission.\n\nReview the options below and make your engineering decision.",
-          "tasks": [
-            {
-              "name": "Option A",
-              "content": "Approach A details..."
-            },
-            {
-              "name": "Option B",
-              "content": "Approach B details..."
-            },
-            {
-              "name": "📝 Final Decision",
-              "content": "Which approach is better and why?"
-            }
-          ]
+          "content": "## Word Organizer\n\nTake input:\n`eat tea bat ate tan nat`\n\nOutput:\n```text\nGroup 1\neat, tea, ate\n\nGroup 2\ntan, nat\n\nGroup 3\nbat\n```\n\nReward: **+30 XP**",
+          "tasks": []
         },
         {
           "id": "05",
           "type": "project",
-          "title": "5️⃣ Code Assignment: DSA Mission Implementation ⭐",
+          "title": "5️⃣ Code Assignment: Anagram Grouping Tool",
           "time": "45:00",
-          "content": "## Objective\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\nBuild a small program demonstrating DSA Mission.\n\n---\n\n### Requirements\n- ✅ Functionality works\n- ✅ Edge cases handled\n- ✅ Clean code structure\n\n---\n\n## 🎯 Submission Checklist\n- [ ] Program Runs\n- [ ] No Errors\n- [ ] Correct Output\n- [ ] Code Formatted"
+          "content": "## Anagram Grouping Tool\n\nCreate `group_anagrams.py`\n\nFeatures:\n1. Enter List of Words\n2. Group Anagrams\n3. Count Total Groups\n4. Largest Group\n5. Ignore Case Option\n\nRequirements:\n✅ Use Dictionary / HashMap\n✅ Functions\n✅ Clean Code\n✅ Input Validation\n✅ Complexity Analysis Comments\n\nReward: **+120 XP**"
         },
         {
           "id": "06",
           "type": "ai_review",
           "title": "6️⃣ AI Review & Hints",
           "time": "10:00",
-          "content": "## 🤖 AI Review (Optional)\nInstead of giving the answer directly, ask your AI mentor for help.\n\nClick on one of the prompts below to get started in the IDE:\n\n> 💡 **Hint**\n> 🤖 **Explain My Mistake**\n> 🔍 **Review My Code**\n> ⚡ **Optimize My Code**\n\n*Note: The AI will only give hints to help you figure it out yourself.*"
+          "content": "Ask ChatGPT:\n`Explain Group Anagrams using a library bookshelf analogy.`\n\nPrompt 2:\n`Explain why HashMaps are perfect for Group Anagrams.`"
         },
         {
           "id": "07",
@@ -201,15 +230,34 @@
           "time": "15:00",
           "questions": [
             {
-              "q": "What is the primary purpose of DSA Mission?",
-              "options": [
-                "Option A",
-                "Option B",
-                "Option C",
-                "Option D"
-              ],
-              "correctOption": 0,
-              "explanation": "Option A is the correct core concept."
+              "q": "Which data structure is most commonly used?",
+              "options": ["Queue", "Stack", "HashMap", "Heap"],
+              "correctOption": 2,
+              "explanation": "HashMaps allow fast lookups to group anagrams."
+            },
+            {
+              "q": "Which operation groups anagrams?",
+              "options": ["Reverse", "Sort Characters", "Search", "Delete"],
+              "correctOption": 1,
+              "explanation": "Sorting the characters of anagrams yields the same string, making it an ideal key."
+            },
+            {
+              "q": "Optimized Time Complexity (Sorting Approach)?",
+              "options": ["O(n²)", "O(n × k log k)", "O(log n)", "O(k²)"],
+              "correctOption": 1,
+              "explanation": "We iterate n strings and sort each string of length k, taking k log k."
+            },
+            {
+              "q": "Which can replace sorting for better performance?",
+              "options": ["Linked List", "Character Frequency Count", "Queue", "Stack"],
+              "correctOption": 1,
+              "explanation": "Using a 26-element array for character frequencies provides O(k) hashing."
+            },
+            {
+              "q": "What becomes the HashMap key?",
+              "options": ["Original String", "Sorted String", "String Length", "First Character"],
+              "correctOption": 1,
+              "explanation": "The sorted string is used to bucket anagrams together."
             }
           ]
         },
@@ -218,179 +266,166 @@
           "type": "flashcard",
           "title": "8️⃣ Spaced Repetition (Flashcards)",
           "time": "05:00",
-          "content": "## 🧠 Concept Review\n\n> **Front:** Explain the core concept of DSA Mission.\n> \n> **Back:** It is the mechanism used to solve this specific class of problems.\n\n---\n\n> **Front:** What is the most common pitfall?\n> \n> **Back:** Forgetting to handle edge cases."
+          "content": "### Card 1\n**Front**: What is an Anagram?\n**Back**: A word formed by rearranging the letters of another word using the same characters.\n\n### Card 2\n**Front**: Best data structure for Group Anagrams?\n**Back**: HashMap (Dictionary)\n\n### Card 3\n**Front**: Common HashMap key?\n**Back**: Sorted version of each word.\n\n### Card 4\n**Front**: Optimized Time Complexity?\n**Back**: O(n × k log k)\n\n### Card 5\n**Front**: Alternative to sorting?\n**Back**: Character Frequency Array"
         },
         {
           "id": "09",
           "type": "ai_summary",
           "title": "9️⃣ AI Session Summary",
           "time": "02:00",
-          "content": "## 🤖 Your Daily Wrap-up\n\n### Today you learned:\n- ✅ Core concepts of DSA Mission\n- ✅ Implementation strategies\n- ✅ Best practices\n\n### Recommendation:\nReview the official documentation before tomorrow's lesson."
+          "content": "Today's Summary\n✓ Learned Group Anagrams\n✓ Used HashMap Grouping\n✓ Compared Sorting vs Frequency\n✓ Solved LeetCode 49\n✓ Built Anagram Grouping Tool\n\nTomorrow\nTop K Frequent Elements & Advanced HashMap Problems"
         },
         {
           "id": "10",
           "type": "reward",
           "title": "🔟 Mission Complete 🏆",
           "time": "01:00",
-          "content": "## 🎉 Congratulations!\n\nYou have successfully finished the DSA Mission Mission.\n\n### Rewards Earned:\n- **+40 XP**\n- 🔥 **Streak +1**\n- 📊 **Progress Updated**\n\n### Mission Complete ✔\nHead back to the dashboard to claim your XP!"
+          "content": "## 🎉 Mission Complete\n\n**+300 XP**\n🏅 **HashMap Grouping Master Badge**\n🔓 **Unlock Day 011 – Top K Frequent Elements & Frequency Maps**"
         }
       ]
     },
     {
       "id": "sql_mission",
       "title": "SQL Mission",
-      "subtitle": "pgvector & Vector Databases (The Heart of RAG)",
+      "subtitle": "Vector Databases & pgvector",
       "icon": "database",
       "tasks": [
         {
           "id": "01",
-          "type": "video",
-          "title": "1️⃣ Watch Video",
-          "time": "45 min",
-          "videos": [
-            {
-              "title": "Supabase Postgres Vector DB Crash Course (aiwithbrandon)",
-              "concept": "Convert text into vector embeddings and perform semantic search using the pgvector extension. This is the core functionality behind RAG (Retrieval-Augmented Generation) systems.",
-              "youtubeId": "cyPZsbO5i5U"
-            }
-          ]
+          "type": "doc",
+          "title": "1️⃣ Official Documentation",
+          "time": "45:00",
+          "provider": "Supabase / pgvector",
+          "content": "## 📖 Reading 1 — What is a Vector Database?\n**Estimated Time:** 6 mins\n\nA **Vector Database** stores data as **high-dimensional vectors (embeddings)** instead of plain text.\n\nInstead of matching exact words, it searches based on **meaning (semantic similarity)**.\n\nExample:\nUser Query: \"I want a laptop for coding\"\nStored Text: \"MacBook Pro for Software Developers\"\nResult: Matched because meanings are similar.\n\nVector databases power modern AI applications like ChatGPT and recommendation systems.\n\n---\n\n## 📖 Reading 2 — What are Embeddings?\n**Estimated Time:** 8 mins\n\nAn **embedding** is a numerical representation of text, images, or other data.\n\nExample:\n`\"Apple\" → [0.12, 0.84, -0.45, 0.91, ...]`\n\nWords with similar meanings have vectors that are close together.\n\n---\n\n## 📖 Reading 3 — pgvector Extension\n**Estimated Time:** 8 mins\n\n`pgvector` is a PostgreSQL extension that allows storing and querying vectors directly inside PostgreSQL.\n\nExample:\n```sql\nCREATE EXTENSION vector;\n\nCREATE TABLE documents (\n  id SERIAL PRIMARY KEY,\n  content TEXT,\n  embedding VECTOR(1536)\n);\n```\n\n---\n\n## 📖 Reading 4 — Similarity Search\nInstead of `WHERE name='Laptop'`, AI Search uses \"Find documents MOST SIMILAR\".\n\nExample:\n```sql\nSELECT *\nFROM documents\nORDER BY embedding <-> query_embedding\nLIMIT 5;\n```\n\n---\n\n## 📖 Reading 5 — Distance Metrics\n### Cosine Similarity\nMeasures angle between vectors. Best for text embeddings.\n\n### Euclidean Distance\nMeasures actual distance. Useful for numerical data.\n\n### Inner Product\nFast similarity calculation used in many AI systems.\n\n---\n\n## 📖 Reading 6 — Real World Applications\nVector databases are used in:\n- 🤖 ChatGPT Memory\n- 📚 RAG Systems\n- 🔎 Semantic Search\n- 🎵 Recommendation Engines"
         },
         {
           "id": "02",
-          "type": "doc",
-          "title": "2️⃣ Official Documentation",
-          "time": "20:00",
-          "provider": "W3Schools",
-          "content": "## Official Resources\n- [pgvector Documentation](https://github.com/pgvector/pgvector)\n\n---\n\n## Vector Databases & pgvector\n`pgvector` is an open-source extension for PostgreSQL that enables vector similarity search. By storing text embeddings (high-dimensional arrays of floats) in PostgreSQL, you can easily build robust Retrieval-Augmented Generation (RAG) AI applications."
+          "type": "questions",
+          "title": "2️⃣ Practice Questions",
+          "time": "30:00",
+          "content": "## 🎯 Objective: Understand AI-powered search using PostgreSQL vectors.",
+          "tasks": [
+            {
+              "name": "Problem 1",
+              "content": "What is an embedding?"
+            },
+            {
+              "name": "Problem 2",
+              "content": "Difference between SQL Search and Semantic Search."
+            },
+            {
+              "name": "Problem 3",
+              "content": "Why are vectors useful in AI?"
+            },
+            {
+              "name": "Problem 4",
+              "content": "Which PostgreSQL extension supports vectors?"
+            },
+            {
+              "name": "Problem 5",
+              "content": "What does Cosine Similarity measure?"
+            }
+          ]
         },
         {
           "id": "03",
           "type": "questions",
-          "title": "3️⃣ Practice Questions",
+          "title": "3️⃣ Mini Challenge",
           "time": "20:00",
-          "content": "## 🎯 Objective: SQLBolt Lesson on JOINs",
-          "tasks": [
-            {
-              "name": "📝 Problem Challenge",
-              "content": "**Problem: Vector Embeddings**\n\nRun `CREATE EXTENSION vector;` and create a table containing a `vector` datatype column to store LLM embeddings."
-            }
-          ]
+          "content": "## Semantic Search Design\n\nImagine you are building an AI search system for an online bookstore.\n\nExplain:\n- How books will be stored.\n- How embeddings are generated.\n- How similarity search works.\n- Why it is better than keyword search.\n\nReward: **+30 XP**",
+          "tasks": []
         },
         {
           "id": "04",
-          "type": "questions",
-          "title": "4️⃣ Mini Challenge",
-          "time": "20:00",
-          "content": "## 🚀 Scenario: SQL Mission\n\nYou are a Software Engineer tasked with solving a real-world problem using SQL Mission.\n\nReview the options below and make your engineering decision.",
-          "tasks": [
-            {
-              "name": "Option A",
-              "content": "Approach A details..."
-            },
-            {
-              "name": "Option B",
-              "content": "Approach B details..."
-            },
-            {
-              "name": "📝 Final Decision",
-              "content": "Which approach is better and why?"
-            }
-          ]
+          "type": "project",
+          "title": "4️⃣ Code Assignment: AI Knowledge Search Database",
+          "time": "45:00",
+          "content": "## AI Knowledge Search Database\n\nDesign a PostgreSQL database for an AI assistant.\n\nRequirements:\nCreate a table `documents` with columns:\n- id\n- title\n- content\n- embedding\n- created_at\n\nWrite SQL to:\n- Create table\n- Insert records\n- Search top 5 similar documents\n\nReward: **+150 XP**"
         },
         {
           "id": "05",
-          "type": "project",
-          "title": "5️⃣ Code Assignment: SQL Mission Implementation ⭐",
-          "time": "45:00",
-          "content": "## Objective\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\nBuild a small program demonstrating SQL Mission.\n\n---\n\n### Requirements\n- ✅ Functionality works\n- ✅ Edge cases handled\n- ✅ Clean code structure\n\n---\n\n## 🎯 Submission Checklist\n- [ ] Program Runs\n- [ ] No Errors\n- [ ] Correct Output\n- [ ] Code Formatted"
+          "type": "ai_review",
+          "title": "5️⃣ AI Review & Hints",
+          "time": "10:00",
+          "content": "Ask ChatGPT:\n`Explain Vector Databases using a library analogy.`\n\nPrompt 2:\n`Explain embeddings like I'm 12 years old.`"
         },
         {
           "id": "06",
-          "type": "ai_review",
-          "title": "6️⃣ AI Review & Hints",
-          "time": "10:00",
-          "content": "## 🤖 AI Review (Optional)\nInstead of giving the answer directly, ask your AI mentor for help.\n\nClick on one of the prompts below to get started in the IDE:\n\n> 💡 **Hint**\n> 🤖 **Explain My Mistake**\n> 🔍 **Review My Code**\n> ⚡ **Optimize My Code**\n\n*Note: The AI will only give hints to help you figure it out yourself.*"
-        },
-        {
-          "id": "07",
           "type": "quiz",
-          "title": "7️⃣ Knowledge Check Quiz",
-          "time": "10:00",
+          "title": "6️⃣ Knowledge Check Quiz",
+          "time": "15:00",
           "questions": [
             {
-              "q": "What does an AI Embedding represent?",
-              "options": [
-                "A compressed zip file of an image.",
-                "A mathematical vector (array of numbers) representing the semantic meaning of text.",
-                "A SQL injection attack vector.",
-                "A type of database index."
-              ],
+              "q": "What does a vector database store?",
+              "options": ["Images", "Embeddings", "Tables", "JSON"],
               "correctOption": 1,
-              "explanation": "Embeddings capture the underlying meaning of text. Texts with similar meanings will have vectors that are mathematically close to each other."
+              "explanation": "Vector databases store numerical representations (embeddings) of data."
             },
             {
-              "q": "Which Postgres extension enables storing and searching vector embeddings?",
-              "options": [
-                "pgcrypto",
-                "postgis",
-                "pgvector",
-                "pg_stat_statements"
-              ],
+              "q": "Which PostgreSQL extension enables vector search?",
+              "options": ["pgadmin", "postgres-ai", "pgvector", "vectorSQL"],
               "correctOption": 2,
-              "explanation": "pgvector adds a 'vector' data type and specialized indexes for nearest-neighbor similarity search."
+              "explanation": "pgvector is the standard open-source extension for vector search in Postgres."
             },
             {
-              "q": "What is Semantic Search?",
-              "options": [
-                "Searching for exact keyword matches using LIKE '%word%'.",
-                "Searching for data based on the mathematical proximity of their meanings (vectors).",
-                "Searching through source code syntax.",
-                "Alphabetical sorting."
-              ],
+              "q": "Semantic Search compares",
+              "options": ["Exact keywords", "Meanings of text", "Table names", "File sizes"],
               "correctOption": 1,
-              "explanation": "Semantic search understands context (e.g., 'dog' and 'puppy' are related) rather than relying on exact word matches."
+              "explanation": "Semantic search matches intent and meaning, not just exact keywords."
+            },
+            {
+              "q": "Which similarity metric is most common for text embeddings?",
+              "options": ["Manhattan Distance", "Cosine Similarity", "Binary Search", "Bubble Sort"],
+              "correctOption": 1,
+              "explanation": "Cosine similarity handles magnitude differences well and focuses on the angle between vectors."
+            },
+            {
+              "q": "Vector Databases are commonly used in",
+              "options": ["AI Search Systems", "Video Editing", "Excel Sheets", "Image Compression"],
+              "correctOption": 0,
+              "explanation": "They are the backbone of modern AI Retrieval-Augmented Generation (RAG) pipelines."
             }
           ]
         },
         {
-          "id": "08",
+          "id": "07",
           "type": "flashcard",
-          "title": "8️⃣ Spaced Repetition (Flashcards)",
+          "title": "7️⃣ Spaced Repetition (Flashcards)",
           "time": "05:00",
-          "content": "## 🧠 Concept Review\n\n> **Front:** Explain the core concept of SQL Mission.\n> \n> **Back:** It is the mechanism used to solve this specific class of problems.\n\n---\n\n> **Front:** What is the most common pitfall?\n> \n> **Back:** Forgetting to handle edge cases."
+          "content": "### Card 1\n**Front**: What is a Vector Database?\n**Back**: A database that stores and searches vector embeddings for semantic similarity.\n\n### Card 2\n**Front**: What is an Embedding?\n**Back**: A numerical vector representation of data generated by an AI model.\n\n### Card 3\n**Front**: Which PostgreSQL extension enables vector search?\n**Back**: pgvector\n\n### Card 4\n**Front**: Most common similarity metric for text?\n**Back**: Cosine Similarity\n\n### Card 5\n**Front**: Where are Vector Databases used?\n**Back**: RAG systems, Chatbots, Semantic Search, AI Assistants, Recommendation Engines."
+        },
+        {
+          "id": "08",
+          "type": "ai_summary",
+          "title": "8️⃣ AI Session Summary",
+          "time": "02:00",
+          "content": "Today's Summary\n✓ Learned Vector Databases\n✓ Understood Embeddings\n✓ Explored pgvector\n✓ Learned Semantic Search\n✓ Designed an AI Search Database\n\nTomorrow\nBuilding a Complete AI RAG Pipeline with PostgreSQL & Vector Search"
         },
         {
           "id": "09",
-          "type": "ai_summary",
-          "title": "9️⃣ AI Session Summary",
-          "time": "02:00",
-          "content": "## 🤖 Your Daily Wrap-up\n\n### Today you learned:\n- ✅ Core concepts of SQL Mission\n- ✅ Implementation strategies\n- ✅ Best practices\n\n### Recommendation:\nReview the official documentation before tomorrow's lesson."
-        },
-        {
-          "id": "10",
           "type": "reward",
-          "title": "🔟 Mission Complete 🏆",
+          "title": "9️⃣ Mission Complete 🏆",
           "time": "01:00",
-          "content": "## 🎉 Congratulations!\n\nYou have successfully finished the SQL Mission Mission.\n\n### Rewards Earned:\n- **+40 XP**\n- 🔥 **Streak +1**\n- 📊 **Progress Updated**\n\n### Mission Complete ✔\nHead back to the dashboard to claim your XP!"
+          "content": "## 🎉 Mission Complete\n\n**+300 XP**\n🏅 **Vector Database Explorer Badge**\n🔓 **Unlock Day 011 – Building AI Search with PostgreSQL, pgvector & RAG**"
         }
       ]
     },
     {
-      "id": "git_ai_mission",
+      "id": "linux_mission",
       "title": "Linux, Git & AI",
-      "subtitle": "File Permissions, Stash & Extraction",
-      "icon": "ai",
+      "subtitle": "File Permissions",
+      "icon": "git",
       "tasks": [
         {
           "id": "01",
           "type": "video",
           "title": "1️⃣ Watch Video",
-          "time": "1.5 hr",
+          "time": "20:00",
           "videos": [
             {
-              "title": "Linux File Permissions Explained - chmod & chown (NetworkChuck)",
-              "concept": "Linux file permissions (chmod), Git stash for temporarily saving uncommitted changes in Git, and techniques for extracting specific data from unstructured text from LLM.",
-              "youtubeId": "Hbd6_JV5pkE"
+              "title": "Linux File Permissions Explained — chmod & chown",
+              "concept": "Understanding Read, Write, Execute, and modifying permissions.",
+              "youtubeId": "SR0YXmdAz7s"
             }
           ]
         },
@@ -398,20 +433,36 @@
           "id": "02",
           "type": "doc",
           "title": "2️⃣ Official Documentation",
-          "time": "20:00",
-          "provider": "Git-SCM",
-          "content": "## Official Resources\n- [Git Stashing (Git-SCM)](https://git-scm.com/book/en/v2/Git-Tools-Stashing-and-Cleaning)\n\n---\n\n## Stashing and Cleaning\n\nOften, when you've been working on part of your project, things are in a messy state and you want to switch branches for a bit to work on something else.\nThe command `git stash` takes the dirty state of your working directory — that is, your modified tracked files and staged changes — and saves it on a stack of unfinished changes that you can reapply at any time (`git stash pop`)."
+          "time": "30:00",
+          "provider": "Linux Journey",
+          "content": "## 📖 Reading 1 — Understanding Linux File Permissions\nLinux protects every file and folder using a permission system.\n\nEach file has three types of users:\n- 👤 Owner\n- 👥 Group\n- 🌍 Others\n\nEach user can have three permissions:\n- **Read (r)** → View the file.\n- **Write (w)** → Modify the file.\n- **Execute (x)** → Run the file as a program.\n\nExample: `-rwxr-xr--`\n\n---\n\n## 📖 Reading 2 — Permission Representation\nPermissions can be written in **symbolic** or **numeric** form.\n\n### Symbolic\n```bash\nchmod u+x script.sh\n```\nMeaning: `u` → User (Owner), `+x` → Add Execute Permission\n\n### Numeric (Octal)\nRead=4, Write=2, Execute=1\n\n7 = rwx, 6 = rw-, 5 = r-x, 4 = r--\n\nExample:\n```bash\nchmod 755 script.sh\n```\nOwner → rwx, Group → r-x, Others → r-x\n\n---\n\n## 📖 Reading 3 — chmod Command\n`chmod` changes file permissions.\n\n```bash\nchmod +x app.py\n```\nMake a Python script executable.\n\n```bash\nchmod 644 notes.txt\n```\nOwner can read/write. Others can only read.\n\n---\n\n## 📖 Reading 4 — chown Command\n`chown` changes the ownership of a file.\n\nExample:\n```bash\nsudo chown sachin file.txt\n```\nChange owner.\n\n---\n\n## 📖 Reading 5 — Common Permission Values\n- 777: Everyone has full access (unsafe)\n- 755: Executable program or folder\n- 700: Private scripts\n- 644: Text files\n- 600: Sensitive files (API keys, passwords)\n\nProfessional developers avoid 777 because it creates security risks."
         },
         {
           "id": "03",
           "type": "questions",
           "title": "3️⃣ Practice Questions",
           "time": "30:00",
-          "content": "## 🎯 Objective: Chmod Permission Test & Git Stash",
+          "content": "## 🎯 Objective: Learn to manage Linux file permissions securely.",
           "tasks": [
             {
-              "name": "🚀 Action Plan",
-              "content": "1. Make a script file executable by applying `chmod +x` on the terminal.\n2. Put half-finished code in a repository, use `git stash` to clean the directory, check out in another branch, come back, and resume using `git stash pop`."
+              "name": "Problem 1",
+              "content": "Make a script executable using `chmod`."
+            },
+            {
+              "name": "Problem 2",
+              "content": "Change a file to permission 644."
+            },
+            {
+              "name": "Problem 3",
+              "content": "Change a file to permission 755."
+            },
+            {
+              "name": "Problem 4",
+              "content": "Change the owner of a file."
+            },
+            {
+              "name": "Problem 5",
+              "content": "Explain the difference between 755 and 777."
             }
           ]
         },
@@ -420,35 +471,22 @@
           "type": "questions",
           "title": "4️⃣ Mini Challenge",
           "time": "20:00",
-          "content": "## 🚀 Scenario: Linux, Git & AI\n\nYou are a Software Engineer tasked with solving a real-world problem using Linux, Git & AI.\n\nReview the options below and make your engineering decision.",
-          "tasks": [
-            {
-              "name": "Option A",
-              "content": "Approach A details..."
-            },
-            {
-              "name": "Option B",
-              "content": "Approach B details..."
-            },
-            {
-              "name": "📝 Final Decision",
-              "content": "Which approach is better and why?"
-            }
-          ]
+          "content": "## Secure Project Folder\n\nCreate a project folder with:\n- `main.py`\n- `config.json`\n- `secret.env`\n- `README.md`\n\nAssign secure permissions:\n- `main.py` → 755\n- `README.md` → 644\n- `config.json` → 600\n- `secret.env` → 600\n\nReward: **+30 XP**",
+          "tasks": []
         },
         {
           "id": "05",
           "type": "project",
-          "title": "5️⃣ Code Assignment: Linux, Git & AI Implementation ⭐",
+          "title": "5️⃣ Code Assignment: Linux Permission Manager",
           "time": "45:00",
-          "content": "## Objective\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\nBuild a small program demonstrating Linux, Git & AI.\n\n---\n\n### Requirements\n- ✅ Functionality works\n- ✅ Edge cases handled\n- ✅ Clean code structure\n\n---\n\n## 🎯 Submission Checklist\n- [ ] Program Runs\n- [ ] No Errors\n- [ ] Correct Output\n- [ ] Code Formatted"
+          "content": "## Linux Permission Manager\n\nCreate a Bash script: `permission_manager.sh`\n\nFeatures:\n1. Display Current Permissions\n2. Change File Permissions\n3. Change Owner\n4. Make File Executable\n5. Restore Default Permissions\n\nRequirements:\n- Use `ls -l`\n- Use `chmod`\n- Use `chown`\n- Validate user input\n\nReward: **+150 XP**"
         },
         {
           "id": "06",
           "type": "ai_review",
           "title": "6️⃣ AI Review & Hints",
           "time": "10:00",
-          "content": "## 🤖 AI Review (Optional)\nInstead of giving the answer directly, ask your AI mentor for help.\n\nClick on one of the prompts below to get started in the IDE:\n\n> 💡 **Hint**\n> 🤖 **Explain My Mistake**\n> 🔍 **Review My Code**\n> ⚡ **Optimize My Code**\n\n*Note: The AI will only give hints to help you figure it out yourself.*"
+          "content": "Ask ChatGPT:\n`Explain Linux file permissions using a school classroom analogy.`\n\nPrompt 2:\n`Explain the difference between chmod 644, 755 and 777 with practical examples.`"
         },
         {
           "id": "07",
@@ -457,15 +495,34 @@
           "time": "15:00",
           "questions": [
             {
-              "q": "What is the primary purpose of Linux, Git & AI?",
-              "options": [
-                "Option A",
-                "Option B",
-                "Option C",
-                "Option D"
-              ],
-              "correctOption": 0,
-              "explanation": "Option A is the correct core concept."
+              "q": "Which command changes file permissions?",
+              "options": ["ls", "pwd", "chmod", "cp"],
+              "correctOption": 2,
+              "explanation": "chmod (change mode) modifies permissions."
+            },
+            {
+              "q": "Which command changes the owner of a file?",
+              "options": ["chmod", "chown", "mkdir", "touch"],
+              "correctOption": 1,
+              "explanation": "chown (change owner) assigns a new owner."
+            },
+            {
+              "q": "What does permission 755 mean?",
+              "options": ["Everyone has full access", "Owner has full access, others can read and execute", "Only owner can read", "No one has access"],
+              "correctOption": 1,
+              "explanation": "7 (owner rwx) 5 (group r-x) 5 (others r-x)."
+            },
+            {
+              "q": "Which permission is generally unsafe?",
+              "options": ["644", "755", "700", "777"],
+              "correctOption": 3,
+              "explanation": "777 gives everyone read, write, and execute permissions."
+            },
+            {
+              "q": "What does x represent in Linux permissions?",
+              "options": ["Delete", "Execute", "Export", "Exit"],
+              "correctOption": 1,
+              "explanation": "x stands for eXecute."
             }
           ]
         },
@@ -474,43 +531,36 @@
           "type": "flashcard",
           "title": "8️⃣ Spaced Repetition (Flashcards)",
           "time": "05:00",
-          "content": "## 🧠 Concept Review\n\n> **Front:** Explain the core concept of Linux, Git & AI.\n> \n> **Back:** It is the mechanism used to solve this specific class of problems.\n\n---\n\n> **Front:** What is the most common pitfall?\n> \n> **Back:** Forgetting to handle edge cases."
+          "content": "### Card 1\n**Front**: What do r, w and x stand for?\n**Back**: Read, Write and Execute.\n\n### Card 2\n**Front**: Which command changes file permissions?\n**Back**: chmod\n\n### Card 3\n**Front**: Which command changes file ownership?\n**Back**: chown\n\n### Card 4\n**Front**: What does chmod 755 provide?\n**Back**: Owner: Read, Write, Execute | Group: Read, Execute | Others: Read, Execute\n\n### Card 5\n**Front**: Why should chmod 777 be avoided?\n**Back**: It gives everyone full access, creating major security risks."
         },
         {
           "id": "09",
           "type": "ai_summary",
           "title": "9️⃣ AI Session Summary",
           "time": "02:00",
-          "content": "## 🤖 Your Daily Wrap-up\n\n### Today you learned:\n- ✅ Core concepts of Linux, Git & AI\n- ✅ Implementation strategies\n- ✅ Best practices\n\n### Recommendation:\nReview the official documentation before tomorrow's lesson."
+          "content": "Today's Summary\n✓ Learned Linux Permission System\n✓ Understood Read, Write & Execute\n✓ Used chmod and chown\n✓ Explored Numeric & Symbolic Permissions\n✓ Built a Permission Management Script\n\nTomorrow\nLinux Users, Groups & Shell Automation"
         },
         {
           "id": "10",
           "type": "reward",
           "title": "🔟 Mission Complete 🏆",
           "time": "01:00",
-          "content": "## 🎉 Congratulations!\n\nYou have successfully finished the Linux, Git & AI Mission.\n\n### Rewards Earned:\n- **+40 XP**\n- 🔥 **Streak +1**\n- 📊 **Progress Updated**\n\n### Mission Complete ✔\nHead back to the dashboard to claim your XP!"
+          "content": "## 🎉 Mission Complete\n\n**+300 XP**\n🏅 **Linux Permissions Master Badge**\n🔓 **Unlock Day 011 – Linux Users, Groups & Shell Automation**"
         }
       ]
     },
     {
-      "id": "project_mission",
+      "id": "core_project_mission",
       "title": "Core Project",
-      "subtitle": "Text Analyzer & Extractor CLI",
+      "subtitle": "Python Package Manager",
       "icon": "project",
       "tasks": [
         {
           "id": "01",
-          "type": "doc",
-          "title": "1️⃣ Project Brief",
-          "time": "2 hr",
-          "content": "## 🎒 Project: Text Analyst & Information Extractor CLI\n\n### 📋 Requirements\n1. Create a multi-file script using Python's modular structure (`main.py` and text processing modules).\n2. Read a large text file and analyze word frequencies and statistics using Hash Maps (Dictionaries) / `defaultdict`.\n3. Designing an AI prompt that extracts key information (entities, dates, summary) from unstructured text and gives it in clean format.\n4. Do `git stash` to test your half-written code, and when finally completed commit it to Git (`git add .`, `git commit -m \"Day 010: Text Analyst Project completed\"`).",
-          "projectName": "Text Analyzer Project"
-        },
-        {
-          "id": "02",
-          "type": "workspace",
-          "title": "2️⃣ Workspace",
-          "time": "2 hr"
+          "type": "project",
+          "title": "🚀 Core Project — Python Package Manager",
+          "time": "120:00",
+          "content": "## 🎯 Objective\nBuild a **command-line Python Package Manager** that simulates a lightweight version of **pip**.\n\nThe project reinforces:\n- Python Modules & Imports\n- File Handling & JSON\n- Modular Code Design\n\n---\n\n## 📋 Requirements\n\n### Features\n1. **Install Package**: Add a package, save info into `packages.json`.\n2. **Remove Package**: Remove from json.\n3. **Search Package**: Output details of package if found.\n4. **List Installed Packages**\n5. **Package Details**: Show install date, version, deps.\n6. **Update Package**\n\n---\n\n## 📁 Workspace Structure\n```text\npython-package-manager/\n├── main.py\n├── package_manager.py\n├── database.py\n├── utils.py\n└── packages.json\n```\n\n---\n\n### ⭐ Bonus Features\n- Package Categories\n- Search Suggestions\n- Recently Installed\n- Installation History\n- Package Size\n- Colored CLI\n\n---\n\n### 🏆 Completion Reward\n* **+400 XP**\n* 🥇 **Python Package Manager Builder Badge**\n* 🔓 **Unlock Day 011 – Object-Oriented Programming (Classes & Objects)**"
         }
       ]
     }

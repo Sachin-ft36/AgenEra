@@ -114,7 +114,7 @@ export const SubmissionModal: React.FC<SubmissionModalProps> = ({
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              boxShadow: '0 0 30px rgba(16, 185, 129, 0.5)'
+              boxShadow: '0 1px 3px rgba(0,0,0,0.1)'
             }}>
               <Trophy size={32} color="#fff" />
             </div>
@@ -136,7 +136,7 @@ export const SubmissionModal: React.FC<SubmissionModalProps> = ({
               marginTop: '10px'
             }}>
               <div style={{ background: 'rgba(234, 179, 8, 0.1)', border: '1px solid rgba(234, 179, 8, 0.3)', borderRadius: '10px', padding: '12px' }}>
-                <div style={{ fontSize: '1.2rem', fontWeight: 800, color: '#eab308' }}>{xpReward}</div>
+                <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#eab308' }}>{xpReward}</div>
                 <div style={{ fontSize: '0.72rem', color: '#94a3b8', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px', marginTop: '2px' }}>
                   <Zap size={12} color="#eab308" /> XP Earned
                 </div>
@@ -167,7 +167,7 @@ export const SubmissionModal: React.FC<SubmissionModalProps> = ({
                 alignItems: 'center',
                 justifyContent: 'center',
                 gap: '8px',
-                boxShadow: '0 0 20px rgba(168, 85, 247, 0.4)'
+                boxShadow: '0 1px 3px rgba(0,0,0,0.1)'
               }}
             >
               Continue to Next Day <ArrowRight size={16} />

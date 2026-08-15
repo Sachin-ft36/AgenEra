@@ -6,6 +6,8 @@ const os = require('os');
 const pty = require('node-pty');
 const fs = require('fs');
 const path = require('path');
+const { spawn } = require('child_process');
+const sqlite3 = require('sqlite3').verbose();
 
 const app = express();
 app.use(cors());
@@ -118,6 +120,50 @@ app.post('/api/delete-file', (req, res) => {
   res.send({ success: true });
 });
 
+app.post('/api/create-folder', (req, res) => {
+  const { subjectId, foldername } = req.body;
+  if (!foldername) return res.status(400).send('Foldername required');
+  
+  const subjectDir = path.join(baseWorkspaceDir, subjectId || 'python');
+  const dirPath = path.join(subjectDir, foldername);
+  
+  if (!fs.existsSync(dirPath)) {
+    fs.mkdirSync(dirPath, { recursive: true });
+  }
+  res.send({ success: true, path: dirPath });
+});
+
+app.post('/api/run-query', (req, res) => {
+  const { subjectId, query, dbName = 'school.db' } = req.body;
+  if (!query) return res.status(400).send('Query required');
+
+  const subjectDir = path.join(baseWorkspaceDir, subjectId || 'python');
+  if (!fs.existsSync(subjectDir)) {
+    fs.mkdirSync(subjectDir, { recursive: true });
+  }
+
+  const dbPath = path.join(subjectDir, dbName);
+  const db = new sqlite3.Database(dbPath, (err) => {
+    if (err) return res.json({ error: err.message });
+  });
+
+  const isSelect = query.trim().toLowerCase().startsWith('select') || query.trim().toLowerCase().startsWith('pragma');
+  
+  if (isSelect) {
+    db.all(query, [], (err, rows) => {
+      db.close();
+      if (err) return res.json({ error: err.message });
+      res.json({ results: rows });
+    });
+  } else {
+    db.run(query, function(err) {
+      db.close();
+      if (err) return res.json({ error: err.message });
+      res.json({ results: [{ changes: this.changes, lastID: this.lastID }] });
+    });
+  }
+});
+
 app.post('/api/run-code', (req, res) => {
   const { subjectId, filename, code } = req.body;
   if (!filename) return res.status(400).send('Filename required');
@@ -132,15 +178,23 @@ app.post('/api/run-code', (req, res) => {
     fs.writeFileSync(filePath, code);
   }
 
-  let command = subjectId === 'javascript' || filename.endsWith('.js') ? 'node' : 'python';
+  let command = 'python';
+  if (subjectId === 'javascript' || filename.endsWith('.js')) command = 'node';
+  else if (filename.endsWith('.sh') || filename.endsWith('.bash')) command = 'bash';
   let args = [filePath];
 
   let output = '';
   let errorOutput = '';
 
-  const child = spawn(command, args, { cwd: subjectDir });
+  const child = spawn(command, args, { 
+    cwd: subjectDir,
+    env: { ...process.env, PYTHONIOENCODING: 'utf-8' }
+  });
+  let responded = false;
 
   const timeout = setTimeout(() => {
+    if (responded) return;
+    responded = true;
     child.kill();
     res.json({ output: output.trim(), error: 'Execution Timeout (exceeded 5 seconds)' });
   }, 5000);
@@ -150,6 +204,8 @@ app.post('/api/run-code', (req, res) => {
 
   child.on('close', (exitCode) => {
     clearTimeout(timeout);
+    if (responded) return;
+    responded = true;
     res.json({
       output: output.trim(),
       error: errorOutput.trim() || (exitCode !== 0 && !output ? `Process exited with code ${exitCode}` : null)
@@ -157,7 +213,6 @@ app.post('/api/run-code', (req, res) => {
   });
 });
 
-const { spawn } = require('child_process');
 
 app.post('/api/run-tests', (req, res) => {
   const { subjectId, filename, tests } = req.body;

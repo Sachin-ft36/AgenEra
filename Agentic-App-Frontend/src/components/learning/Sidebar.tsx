@@ -1,9 +1,9 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { 
   ChevronDown, ChevronRight, CheckCircle, Timer, Star, Play, BookOpen, 
   Database, BrainCircuit, GitBranch, Rocket, Layers, ClipboardList, Target, 
-  SquareTerminal, HelpCircle, FileText, Trophy, X, Award 
+  SquareTerminal, HelpCircle, FileText, Trophy, X, Award, Code, Bug, MessageSquare 
 } from 'lucide-react';
 import { useLearningStore } from '../../store/useLearningStore';
 
@@ -24,8 +24,16 @@ export const Sidebar: React.FC = () => {
     setActiveTaskId,
     isSidebarOpen,
     completedTasks,
-    xp
+    xp,
+    markDayCompleted
   } = useLearningStore();
+
+  // Automatically expand the active mission and close others when it changes
+  useEffect(() => {
+    if (activeMissionId) {
+      setOpenMissions({ [activeMissionId]: true });
+    }
+  }, [activeMissionId, setOpenMissions]);
 
   // Dynamic Real Metrics Calculation
   let totalTasks = 0;
@@ -46,6 +54,13 @@ export const Sidebar: React.FC = () => {
   const progressPercent = totalTasks > 0 ? Math.min(100, Math.round((completedCount / totalTasks) * 100)) : 0;
   const totalDayXp = dayData?.rewards?.xp || (totalTasks * 50) || 500;
   
+  // Auto-complete day when progress is 100%
+  useEffect(() => {
+    if (progressPercent === 100 && dayData?.id) {
+      markDayCompleted(dayData.id);
+    }
+  }, [progressPercent, dayData?.id, markDayCompleted]);
+
   // Calculate dynamic time spent string
   const totalMinutes = Math.max(25, completedCount * 24);
   const hours = Math.floor(totalMinutes / 60);
@@ -64,16 +79,23 @@ export const Sidebar: React.FC = () => {
           flexDirection: 'column', 
           gap: '10px',
           overflow: 'hidden',
-          transition: 'width 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease' 
+          transition: 'width 0.05s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.05s ease' 
         }}
       >
         {/* Missions List */}
-        <div style={{ flex: 1, background: '#12121a', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.03)', overflowY: 'auto', display: 'flex', flexDirection: 'column', width: '305px' }}>
+        <div style={{ flex: 1, background: '#000000', borderRadius: '12px', border: '1px solid #333', overflowY: 'auto', display: 'flex', flexDirection: 'column', width: '305px' }}>
         
         {dayData?.missions?.map((mission: any) => {
           const isOpen = openMissions[mission.id];
+          const isMissionComplete = mission.tasks?.length > 0 && mission.tasks.every((t: any) => {
+            const tKey = `${mission.id}_${t.id}`;
+            return completedTasks[t.id] || completedTasks[tKey];
+          });
+          
+          const iconColor = isMissionComplete ? "#34d399" : (isOpen ? "#d8b4fe" : "#a1a1aa");
+
           return (
-            <div key={mission.id} style={{ display: 'flex', flexDirection: 'column', borderBottom: '1px solid rgba(255,255,255,0.02)' }}>
+            <div key={mission.id} style={{ display: 'flex', flexDirection: 'column', borderBottom: '1px solid #222' }}>
               {/* Mission Header */}
               <div 
                 onClick={() => {
@@ -87,23 +109,86 @@ export const Sidebar: React.FC = () => {
                     }
                   }
                 }} 
-                style={{ padding: '14px 16px 12px 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', cursor: 'pointer' }}
+                style={{ 
+                  padding: '16px 18px', 
+                  display: 'flex', 
+                  alignItems: 'center', 
+                  justifyContent: 'space-between', 
+                  cursor: 'pointer',
+                  background: isMissionComplete ? 'linear-gradient(90deg, rgba(52, 211, 153, 0.08) 0%, transparent 100%)' : (isOpen ? 'linear-gradient(90deg, rgba(168, 85, 247, 0.08) 0%, transparent 100%)' : 'transparent'),
+                  borderLeft: isMissionComplete ? '3px solid #34d399' : (isOpen ? '3px solid #a855f7' : '3px solid transparent'),
+                  transition: 'all 0.2s ease',
+                  borderBottom: isOpen ? (isMissionComplete ? '1px solid rgba(52, 211, 153, 0.1)' : '1px solid rgba(168, 85, 247, 0.1)') : 'none'
+                }}
+                onMouseEnter={(e) => {
+                  if (!isOpen) {
+                    e.currentTarget.style.background = 'rgba(255, 255, 255, 0.02)';
+                    e.currentTarget.style.borderLeft = '3px solid rgba(255, 255, 255, 0.1)';
+                  }
+                }}
+                onMouseLeave={(e) => {
+                  if (!isOpen) {
+                    e.currentTarget.style.background = 'transparent';
+                    e.currentTarget.style.borderLeft = '3px solid transparent';
+                  }
+                }}
               >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                  {mission.icon === 'python' && (
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="20" height="20">
-                      <path fill="#3776AB" d="M63.76 6.36c-28.78 0-27.42 12.5-27.42 12.5l.02 12.82h28.16v4.02H32.22c-20.13 0-24.16 13.91-24.16 27.84s4.25 28.53 23.46 28.53h7.62v-13.4s-.12-15.65 15.42-15.65h28.24s13.43.08 13.43-13.06v-30.1C96.22 6.36 63.76 6.36 63.76 6.36zm-17.1 9.42c2.72 0 4.92 2.21 4.92 4.92 0 2.73-2.2 4.93-4.92 4.93s-4.92-2.2-4.92-4.93c0-2.71 2.2-4.92 4.92-4.92z"/>
-                      <path fill="#FFD43B" d="M64.24 121.64c28.78 0 27.42-12.5 27.42-12.5l-.02-12.82H63.48v-4.02h32.3c20.13 0 24.16-13.91 24.16-27.84s-4.25-28.53-23.46-28.53h-7.62v13.4s.12 15.65-15.42 15.65H45.2s-13.43-.08-13.43 13.06v30.1c0 13.5 32.47 13.5 32.47 13.5zm17.1-9.42c-2.72 0-4.92-2.21-4.92-4.92 0-2.73 2.2-4.93 4.92-4.93s4.92 2.2 4.92 4.93c0 2.71-2.2 4.92-4.92 4.92z"/>
-                    </svg>
-                  )}
-                  {mission.icon === 'dsa' && <Layers size={20} color="#a855f7" />}
-                  {mission.icon === 'database' && <Database size={20} color="#0ea5e9" />}
-                  {mission.icon === 'ai' && <BrainCircuit size={20} color="#10b981" />}
-                  {mission.icon === 'git' && <GitBranch size={20} color="#f97316" />}
-                  {mission.icon === 'project' && <Rocket size={20} color="#ec4899" />}
-                  <span style={{ fontWeight: 800, fontSize: '0.92rem', color: '#fff' }}>{mission.title}</span>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                  <div style={{ 
+                    width: '32px', height: '32px', borderRadius: '10px', 
+                    background: isMissionComplete ? 'rgba(52, 211, 153, 0.15)' : (isOpen ? 'rgba(168, 85, 247, 0.15)' : 'rgba(255, 255, 255, 0.05)'), 
+                    display: 'flex', alignItems: 'center', justifyContent: 'center',
+                    border: isMissionComplete ? '1px solid rgba(52, 211, 153, 0.3)' : (isOpen ? '1px solid rgba(168, 85, 247, 0.3)' : '1px solid rgba(255, 255, 255, 0.05)'),
+                    transition: 'all 0.3s ease',
+                    boxShadow: isMissionComplete ? '0 0 15px rgba(52, 211, 153, 0.2)' : (isOpen ? '0 0 15px rgba(168, 85, 247, 0.2)' : 'none')
+                  }}>
+                    {isMissionComplete ? (
+                      <CheckCircle size={16} color="#34d399" />
+                    ) : (
+                      <>
+                        {mission.icon === 'python' && (
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="16" height="16">
+                            <path fill="#3776AB" d="M63.76 6.36c-28.78 0-27.42 12.5-27.42 12.5l.02 12.82h28.16v4.02H32.22c-20.13 0-24.16 13.91-24.16 27.84s4.25 28.53 23.46 28.53h7.62v-13.4s-.12-15.65 15.42-15.65h28.24s13.43.08 13.43-13.06v-30.1C96.22 6.36 63.76 6.36 63.76 6.36zm-17.1 9.42c2.72 0 4.92 2.21 4.92 4.92 0 2.73-2.2 4.93-4.92 4.93s-4.92-2.2-4.92-4.93c0-2.71 2.2-4.92 4.92-4.92z"/>
+                            <path fill="#FFD43B" d="M64.24 121.64c28.78 0 27.42-12.5 27.42-12.5l-.02-12.82H63.48v-4.02h32.3c20.13 0 24.16-13.91 24.16-27.84s-4.25-28.53-23.46-28.53h-7.62v13.4s.12 15.65-15.42 15.65H45.2s-13.43-.08-13.43 13.06v30.1c0 13.5 32.47 13.5 32.47 13.5zm17.1-9.42c-2.72 0-4.92-2.21-4.92-4.92 0-2.73 2.2-4.93 4.92-4.93s4.92 2.2 4.92 4.93c0 2.71-2.2 4.92-4.92 4.92z"/>
+                          </svg>
+                        )}
+                        {mission.icon === 'dsa' && <Layers size={16} color={iconColor} />}
+                        {mission.icon === 'database' && <Database size={16} color={iconColor} />}
+                        {mission.icon === 'ai' && <BrainCircuit size={16} color={iconColor} />}
+                        {mission.icon === 'git' && <GitBranch size={16} color={iconColor} />}
+                        {mission.icon === 'project' && <Rocket size={16} color={iconColor} />}
+                        {mission.icon === 'shield' && <Target size={16} color={iconColor} />}
+                        {mission.icon === 'book' && <BookOpen size={16} color={iconColor} />}
+                        {mission.icon === 'code' && <Code size={16} color={iconColor} />}
+                        {mission.icon === 'bug' && <Bug size={16} color={iconColor} />}
+                        {(mission.icon === 'message' || mission.icon === 'message-square') && <MessageSquare size={16} color={iconColor} />}
+                        {!['python', 'dsa', 'database', 'ai', 'git', 'project', 'shield', 'book', 'code', 'bug', 'message', 'message-square'].includes(mission.icon) && <BookOpen size={16} color={iconColor} />}
+                      </>
+                    )}
+                  </div>
+                  <div style={{ display: 'flex', flexDirection: 'column' }}>
+                    <span style={{ 
+                      fontWeight: 800, 
+                      fontSize: '0.92rem', 
+                      color: isMissionComplete ? '#34d399' : (isOpen ? '#f8fafc' : '#e2e8f0'),
+                      letterSpacing: '-0.3px',
+                      transition: 'color 0.2s'
+                    }}>
+                      {mission.title.replace(/^[\s\.\-—:_0-9️⃣🔟1️⃣2️⃣3️⃣4️⃣5️⃣6️⃣7️⃣8️⃣9️⃣⭐🚀⚡🎯💡✨🔥🏆📌📚⚙️🛠️\u{1F300}-\u{1F9FF}\u{1F600}-\u{1F64F}\u{1F680}-\u{1F6FF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}]+/gu, '').trim()}
+                    </span>
+                    <span style={{ fontSize: '0.7rem', color: isOpen ? '#a855f7' : '#64748b', fontWeight: 600, marginTop: '2px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+                      {mission.title.match(/^(\d+)/) ? `Module ${mission.title.match(/^(\d+)/)[0].padStart(2, '0')}` : 'Module'}
+                    </span>
+                  </div>
                 </div>
-                {isOpen ? <ChevronDown size={16} color="#71717a" /> : <ChevronRight size={16} color="#71717a" />}
+                <div style={{ 
+                  width: '24px', height: '24px', borderRadius: '50%', 
+                  background: isOpen ? 'rgba(168, 85, 247, 0.1)' : 'transparent',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  transition: 'all 0.3s'
+                }}>
+                  {isOpen ? <ChevronDown size={14} color="#d8b4fe" /> : <ChevronRight size={14} color="#52525b" />}
+                </div>
               </div>
               
               {/* Mission Tasks */}
@@ -173,9 +258,9 @@ export const Sidebar: React.FC = () => {
                           flex: 1,
                           minHeight: '38px',
                           background: isActive 
-                            ? 'linear-gradient(135deg, rgba(168, 85, 247, 0.25) 0%, rgba(22, 22, 34, 0.95) 100%)' 
-                            : '#161622',
-                          border: isActive ? '1px solid #a855f7' : '1px solid rgba(255,255,255,0.05)',
+                            ? '#111111' 
+                            : '#0a0a0a',
+                          border: isActive ? '1px solid #a855f7' : '1px solid transparent',
                           borderRadius: '8px',
                           padding: '6px 10px',
                           display: 'flex',
@@ -186,8 +271,8 @@ export const Sidebar: React.FC = () => {
                           minWidth: 0,
                           position: 'relative'
                         }}
-                        onMouseEnter={(e) => { if (!isActive) e.currentTarget.style.background = '#1c1c2b'; }}
-                        onMouseLeave={(e) => { if (!isActive) e.currentTarget.style.background = '#161622'; }}
+                        onMouseEnter={(e) => { if (!isActive) e.currentTarget.style.background = '#111111'; }}
+                        onMouseLeave={(e) => { if (!isActive) e.currentTarget.style.background = '#0a0a0a'; }}
                       >
                         {/* Icon Box */}
                         <div style={{
@@ -229,9 +314,9 @@ export const Sidebar: React.FC = () => {
 
       {/* Compact Sleek Progress Card */}
       <div style={{ 
-        background: 'linear-gradient(180deg, #131622 0%, #0c0e18 100%)', 
+        background: '#000000', 
         borderRadius: '12px', 
-        border: '1px solid rgba(168, 85, 247, 0.25)', 
+        border: '1px solid #333', 
         padding: '12px 14px',
         boxShadow: '0 8px 24px rgba(0,0,0,0.3)',
         display: 'flex',
@@ -249,7 +334,6 @@ export const Sidebar: React.FC = () => {
             <span style={{ fontSize: '0.68rem', color: '#94a3b8', fontWeight: 600 }}>Overall Day Completion</span>
           </div>
           
-          {/* Radial Progress Circle (Compact 42px) */}
           <div style={{ 
             position: 'relative', 
             width: '42px', 
@@ -259,9 +343,9 @@ export const Sidebar: React.FC = () => {
             display: 'flex', 
             alignItems: 'center', 
             justifyContent: 'center',
-            boxShadow: '0 0 12px rgba(168, 85, 247, 0.25)'
+            boxShadow: 'none'
           }}>
-            <div style={{ width: '34px', height: '34px', borderRadius: '50%', background: '#0c0e18', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <div style={{ width: '34px', height: '34px', borderRadius: '50%', background: '#000000', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <span style={{ fontSize: '0.68rem', fontWeight: 800, color: '#fff' }}>{progressPercent}%</span>
             </div>
           </div>

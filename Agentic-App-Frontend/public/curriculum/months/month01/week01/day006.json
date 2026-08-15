@@ -26,39 +26,19 @@
           "type": "doc",
           "title": "2️⃣ Official Documentation",
           "time": "27:00",
-          "provider": "CodeDex Docs",
-          "content": "## Official Resources\n- [Python Functions (W3Schools)](https://www.w3schools.com/python/python_functions.asp)\n\n---\n\n# 📖 Reading 1 — What are Functions?\n\n**Estimated Time:** 5 mins\n\nA **function** is a reusable block of code that performs a specific task.\nInstead of writing the same code repeatedly, you define it once and call it whenever needed.\n\n### Syntax\n```python\ndef function_name():\n    # code\n```\n\n### Example\n```python\ndef greet():\n    print(\"Welcome to CodeDex!\")\n\ngreet()\n```\n\n### Output\n```text\nWelcome to CodeDex!\n```\n\n---\n\n# 📖 Reading 2 — Function Parameters & Arguments\n\n**Estimated Time:** 6 mins\n\nFunctions can accept input values called **parameters**.\n\n### Example\n```python\ndef greet(name):\n    print(\"Hello\", name)\n\ngreet(\"Sachin\")\n```\n\n### Output\n```text\nHello Sachin\n```\nYou can pass different values each time you call the function.\n\n---\n\n# 📖 Reading 3 — Return Values\n\n**Estimated Time:** 6 mins\n\nThe **return** keyword sends a value back from a function.\n\n### Example\n```python\ndef add(a, b):\n    return a + b\n\nresult = add(10, 20)\nprint(result)\n```\n\n### Output\n```text\n30\n```\nWithout `return`, the function only executes code and doesn't send a value back.\n\n---\n\n# 📖 Reading 4 — Local vs Global Variables\n\n**Estimated Time:** 5 mins\n\nVariables created inside a function are **local variables**.\n\n### Example\n```python\ndef demo():\n    x = 100\n    print(x)\n\ndemo()\n```\nOutside the function, `print(x)` will produce an error because `x` only exists inside `demo()`.\nGlobal variables are declared outside functions and can be accessed throughout the program.\n\n---\n\n# 📖 Reading 5 — Why Functions Matter\n\nFunctions improve code by making it:\n- Reusable\n- Cleaner\n- Easier to debug\n- Easier to maintain\n- Easier to test\n\nAlmost every large software project is built using hundreds or thousands of small functions."
+          "provider": "AgenEra Docs",
+          "content": "## Official Resources\n- [Python Functions (W3Schools)](https://www.w3schools.com/python/python_functions.asp)\n\n---\n\n# 📖 Reading 1 — What are Functions?\n\n**Estimated Time:** 5 mins\n\nA **function** is a reusable block of code that performs a specific task.\nInstead of writing the same code repeatedly, you define it once and call it whenever needed.\n\n### Syntax\n```python\ndef function_name():\n    # code\n```\n\n### Example\n```python\ndef greet():\n    print(\"Welcome to AgenEra!\")\n\ngreet()\n```\n\n### Output\n```text\nWelcome to AgenEra!\n```\n\n---\n\n# 📖 Reading 2 — Function Parameters & Arguments\n\n**Estimated Time:** 6 mins\n\nFunctions can accept input values called **parameters**.\n\n### Example\n```python\ndef greet(name):\n    print(\"Hello\", name)\n\ngreet(\"Sachin\")\n```\n\n### Output\n```text\nHello Sachin\n```\nYou can pass different values each time you call the function.\n\n---\n\n# 📖 Reading 3 — Return Values\n\n**Estimated Time:** 6 mins\n\nThe **return** keyword sends a value back from a function.\n\n### Example\n```python\ndef add(a, b):\n    return a + b\n\nresult = add(10, 20)\nprint(result)\n```\n\n### Output\n```text\n30\n```\nWithout `return`, the function only executes code and doesn't send a value back.\n\n---\n\n# 📖 Reading 4 — Local vs Global Variables\n\n**Estimated Time:** 5 mins\n\nVariables created inside a function are **local variables**.\n\n### Example\n```python\ndef demo():\n    x = 100\n    print(x)\n\ndemo()\n```\nOutside the function, `print(x)` will produce an error because `x` only exists inside `demo()`.\nGlobal variables are declared outside functions and can be accessed throughout the program.\n\n---\n\n# 📖 Reading 5 — Why Functions Matter\n\nFunctions improve code by making it:\n- Reusable\n- Cleaner\n- Easier to debug\n- Easier to maintain\n- Easier to test\n\nAlmost every large software project is built using hundreds or thousands of small functions."
         },
         {
           "id": "03",
           "type": "questions",
           "title": "3️⃣ Practice Questions",
           "time": "30:00",
-          "content": "## 💻 Practice Questions — Learn to Create & Call Reusable Functions",
+          "content": "Test your Error Handling knowledge.",
           "tasks": [
             {
-              "name": "Problem 1: Basic Greeting Function",
-              "content": "Create a function named `greet()` that prints `Welcome to CodeDex!`.\n\n```python\ndef greet():\n    print(\"Welcome to CodeDex!\")\n\ngreet()\n```"
-            },
-            {
-              "name": "Problem 2: Square a Number",
-              "content": "Create a function `square(number)` that returns the square of a number.\n\n```python\ndef square(number):\n    return number ** 2\n\nprint(square(5)) # Expected Output: 25\n```"
-            },
-            {
-              "name": "Problem 3: Check Even Number",
-              "content": "Create a function `is_even(number)`. Return `True` if the number is even, otherwise return `False`.\n\n```python\ndef is_even(number):\n    return number % 2 == 0\n\nprint(is_even(4)) # True\nprint(is_even(7)) # False\n```"
-            },
-            {
-              "name": "Problem 4: Largest of Two Numbers",
-              "content": "Create a function `largest(a, b)`. Return the larger value.\n\n```python\ndef largest(a, b):\n    return a if a > b else b\n\nprint(largest(12, 25)) # Expected Output: 25\n```"
-            },
-            {
-              "name": "Problem 5: Factorial Using Loop",
-              "content": "Create a function `factorial(n)` using a loop.\n\n```python\ndef factorial(n):\n    result = 1\n    for i in range(1, n + 1):\n        result *= i\n    return result\n\nprint(factorial(5)) # Expected Output: 120\n```"
-            },
-            {
-              "name": "Problem 6: Four-Operation Calculator",
-              "content": "Create a function `calculator(a, b, operation)` supporting `+`, `-`, `*`, `/`.\n\n```python\ndef calculator(a, b, operation):\n    if operation == '+': return a + b\n    elif operation == '-': return a - b\n    elif operation == '*': return a * b\n    elif operation == '/': return a / b if b != 0 else \"Error\"\n\nprint(calculator(10, 5, '*')) # Expected Output: 50\n```"
+              "name": "Question 1",
+              "content": "Which block of code always executes regardless of whether an exception occurred or not?\n\n**Solution:**\n`finally`"
             }
           ]
         },
@@ -67,11 +47,11 @@
           "type": "questions",
           "title": "4️⃣ Mini Challenge",
           "time": "20:00",
-          "content": "## 🎯 Student Grade Calculator\n\nCreate a function `calculate_grade(marks)` based on the following rules:\n- 90+ → A\n- 80-89 → B\n- 70-79 → C\n- 60-69 → D\n- Below 60 → F\n\nCall the function for multiple students.",
+          "content": "## 🚀 Scenario: File Uploading\nYou are processing an uploaded file, but the file might be corrupt.",
           "tasks": [
             {
-              "name": "Grade Calculator Implementation",
-              "content": "```python\ndef calculate_grade(marks):\n    if marks >= 90: return 'A'\n    elif marks >= 80: return 'B'\n    elif marks >= 70: return 'C'\n    elif marks >= 60: return 'D'\n    else: return 'F'\n\nstudents = {'Sachin': 92, 'Rahul': 78, 'Priya': 85, 'Amit': 54}\nfor name, score in students.items():\n    print(f\"{name}: Marks={score}, Grade={calculate_grade(score)}\")\n```"
+              "name": "Decision: Error Handling",
+              "content": "### Option A: Bare Except\n`except:`\n\n### Option B: Specific Except\n`except FileNotFoundError:`\n\n---\n**📝 Final Decision:** Which is better practice?\n\n**Solution:**\n**Option B**. Using a bare `except:` is dangerous because it hides ALL errors, even unrelated ones (like a syntax error or a keyboard interrupt). Always catch specific errors."
             }
           ]
         },
@@ -80,7 +60,13 @@
           "type": "project",
           "title": "5️⃣ Code Assignment: Employee Salary Calculator ⭐",
           "time": "45:00",
-          "content": "## 🚀 Employee Salary Calculator (`salary_calculator.py`)\n\n### Features Required:\n1. Add Employee Name\n2. Enter Monthly Salary\n3. Calculate Annual Salary (`salary * 12`)\n4. Calculate Bonus (10%)\n5. Display Employee Report\n6. Exit\n\n### Requirements:\n- ✅ Use at least **6 custom functions**\n- ✅ Use `return`\n- ✅ Use parameters\n- ✅ Keep each function focused on one task\n\n### Bonus:\n- ⭐ Tax Calculation\n- ⭐ Salary Grade\n- ⭐ Multiple Employees\n- ⭐ Save Report to File"
+          "content": "## Objective\nRobust API Fetcher.\n\n---\n\n### Problem Statement\nWrite a `try/except` block that attempts to divide `10 / 0`. Catch the `ZeroDivisionError` and print a friendly error message instead of crashing.",
+          "tasks": [
+            {
+              "name": "Implementation Steps",
+              "content": "1. `try:`\n2. `result = 10 / 0`\n3. `except ZeroDivisionError:`\n4. `print(\"Cannot divide by zero!\")`"
+            }
+          ]
         },
         {
           "id": "06",
@@ -97,31 +83,56 @@
           "questions": [
             {
               "q": "Which keyword defines a function?",
-              "options": ["function", "define", "def", "func"],
+              "options": [
+                "function",
+                "define",
+                "def",
+                "func"
+              ],
               "correctOption": 2,
               "explanation": "In Python, `def` (short for define) is used to declare a function."
             },
             {
               "q": "Which keyword sends a value back?",
-              "options": ["print", "output", "return", "break"],
+              "options": [
+                "print",
+                "output",
+                "return",
+                "break"
+              ],
               "correctOption": 2,
               "explanation": "The `return` statement sends a computed value back to the caller."
             },
             {
               "q": "Variables created inside a function are called:",
-              "options": ["Global", "Static", "Local", "Public"],
+              "options": [
+                "Global",
+                "Static",
+                "Local",
+                "Public"
+              ],
               "correctOption": 2,
               "explanation": "Variables defined inside a function body have local scope."
             },
             {
               "q": "Why are functions useful?",
-              "options": ["Increase code repetition", "Reuse code", "Slow down programs", "Replace variables"],
+              "options": [
+                "Increase code repetition",
+                "Reuse code",
+                "Slow down programs",
+                "Replace variables"
+              ],
               "correctOption": 1,
               "explanation": "Functions allow code reuse and prevent writing repetitive logic."
             },
             {
               "q": "What happens if a function has no return statement?",
-              "options": ["Error", "Returns None", "Returns 0", "Returns False"],
+              "options": [
+                "Error",
+                "Returns None",
+                "Returns 0",
+                "Returns False"
+              ],
               "correctOption": 1,
               "explanation": "Python functions implicitly return `None` if no `return` statement is executed."
             }
@@ -174,7 +185,7 @@
           "type": "doc",
           "title": "2️⃣ Official Documentation",
           "time": "31:00",
-          "provider": "CodeDex DSA",
+          "provider": "AgenEra DSA",
           "content": "## Official Resources\n- [LeetCode 242 - Valid Anagram](https://leetcode.com/problems/valid-anagram/)\n- [Python Dictionary get() Method (W3Schools)](https://www.w3schools.com/python/ref_dictionary_get.asp)\n\n---\n\n# 📖 Reading 1 — Problem Statement\n\n**Estimated Time:** 5 mins\n\nGiven two strings `s` and `t`, return `True` if `t` is an anagram of `s`, and `False` otherwise.\n\n### Example\n```text\nInput: s = \"anagram\", t = \"nagaram\"\nOutput: True\n```\n\n---\n\n# 📖 Reading 2 — What is an Anagram?\n\n**Estimated Time:** 5 mins\n\nTwo strings are **anagrams** if:\n- They contain exactly the same characters.\n- Every character appears the same number of times.\n- Order does **not** matter.\n\n### Examples\n- `listen` → `silent` ✅\n- `evil` → `vile` ✅\n- `cat` → `act` ✅\n\n### Not Anagrams\n- `rat` → `car` ❌\n- `hello` → `world` ❌\n\n---\n\n# 📖 Reading 3 — Brute Force Approach\n\n**Estimated Time:** 5 mins\n\nSort both strings and compare them.\n\n```python\ns = \"listen\"\nt = \"silent\"\nprint(sorted(s) == sorted(t))\n```\n- **Time Complexity:** `O(n log n)`\n- **Space Complexity:** `O(n)`\n\nThis works, but sorting is slower than necessary.\n\n---\n\n# 📖 Reading 4 — Optimal Hash Map Approach\n\n**Estimated Time:** 8 mins\n\nCount the frequency of every character in both strings. If the frequency maps are identical, the strings are anagrams.\n\n```python\ncount = {}\nfor ch in s:\n    count[ch] = count.get(ch, 0) + 1\nfor ch in t:\n    count[ch] = count.get(ch, 0) - 1\nfor value in count.values():\n    if value != 0:\n        return False\nreturn True\n```\n- **Time Complexity:** `O(n)`\n- **Space Complexity:** `O(1)` (fixed 26 lowercase English letters)\n\n---\n\n# 📖 Reading 5 — Interview Tips\n\nWhenever a problem mentions:\n- ✅ Character Frequency\n- ✅ Letter Count\n- ✅ Word Matching\n- ✅ Duplicate Characters\n\nThink about **Hash Map (Dictionary)**! Hash Maps are the fastest way to count occurrences of elements."
         },
         {
@@ -182,31 +193,11 @@
           "type": "questions",
           "title": "3️⃣ Practice Questions",
           "time": "40:00",
-          "content": "## 💻 Practice Questions — Character Frequency Counting",
+          "content": "Test your Pointers knowledge.",
           "tasks": [
             {
-              "name": "Problem 1: Anagram Test (listen vs silent)",
-              "content": "Determine whether `listen` and `silent` are anagrams.\n\n**Expected Output:** `True`"
-            },
-            {
-              "name": "Problem 2: Anagram Test (rat vs car)",
-              "content": "Check if `rat` and `car` are anagrams.\n\n**Expected Output:** `False`"
-            },
-            {
-              "name": "Problem 3: Anagram Test (evil vs vile)",
-              "content": "Check if `evil` and `vile` are anagrams.\n\n**Expected Output:** `True`"
-            },
-            {
-              "name": "Problem 4: Complexity Analysis",
-              "content": "Predict the Time & Space Complexity of the Hash Map frequency counting solution.\n\n**Answer:** Time Complexity `O(N)`, Space Complexity `O(1)`."
-            },
-            {
-              "name": "Problem 5: Dictionary vs Nested Loops",
-              "content": "Why is a Dictionary better than nested loops for this problem?\n\n**Answer:** Dictionaries provide `O(1)` average lookup, reducing total runtime from `O(N²)` to `O(N)`."
-            },
-            {
-              "name": "Problem 6: Hash Map Anagram Logic without sorted()",
-              "content": "Write Python logic to check anagrams without using `sorted()`.\n\n```python\ndef is_anagram(s, t):\n    if len(s) != len(t): return False\n    count = {}\n    for c in s: count[c] = count.get(c, 0) + 1\n    for c in t:\n        if c not in count or count[c] == 0: return False\n        count[c] -= 1\n    return True\n```"
+              "name": "Question 1",
+              "content": "If a cycle exists, will the fast and slow pointers eventually meet?\n\n**Solution:**\nYes. The fast pointer will lap the slow pointer inside the cycle."
             }
           ]
         },
@@ -215,11 +206,11 @@
           "type": "questions",
           "title": "4️⃣ Mini Challenge",
           "time": "20:00",
-          "content": "## 🎯 Username Validator (Group Anagrams)\n\nGiven a list of usernames `[\"listen\", \"silent\", \"python\", \"typhon\", \"hello\"]`, group together all usernames that are anagrams.\n\n### Expected Output:\n- **Group 1:** `listen`, `silent`\n- **Group 2:** `python`, `typhon`\n- **Group 3:** `hello`",
+          "content": "## 🚀 Scenario: Finding the Middle\nYou need to find the exact middle node of a Linked List in one pass.",
           "tasks": [
             {
-              "name": "Group Anagrams Solution",
-              "content": "```python\nfrom collections import defaultdict\n\ndef group_anagrams(words):\n    anagram_map = defaultdict(list)\n    for word in words:\n        key = ''.join(sorted(word))\n        anagram_map[key].append(word)\n    return list(anagram_map.values())\n\nusernames = [\"listen\", \"silent\", \"python\", \"typhon\", \"hello\"]\nprint(group_anagrams(usernames))\n```"
+              "name": "Decision: Strategy",
+              "content": "### Option A: Two Passes\nCount all nodes, divide by 2, then loop again to that index.\n\n### Option B: Fast/Slow Pointers\nMove fast by 2, slow by 1. When fast reaches the end, slow is at the middle.\n\n---\n**📝 Final Decision:** Which is more elegant and efficient?\n\n**Solution:**\n**Option B**. It requires only a single pass through the list, saving time."
             }
           ]
         },
@@ -228,7 +219,13 @@
           "type": "project",
           "title": "5️⃣ Code Assignment: Anagram Checker Tool ⭐",
           "time": "45:00",
-          "content": "## 🚀 Anagram Checker Tool (`anagram_checker.py`)\n\n### Features Required:\n1. Enter First Word\n2. Enter Second Word\n3. Check Anagram\n4. Display Character Frequency\n5. Compare Word Lengths\n6. Exit\n\n### Requirements:\n- ✅ Use Dictionary (Hash Map)\n- ✅ Use Functions\n- ✅ Use Loops\n- ✅ Display a clean report\n\n### Bonus:\n- ⭐ Ignore Uppercase/Lowercase\n- ⭐ Ignore Spaces\n- ⭐ Ignore Punctuation\n- ⭐ Multiple Word Comparison"
+          "content": "## Objective\nCycle Detection.\n\n---\n\n### Problem Statement\nImplement the Floyd's Tortoise and Hare algorithm to detect a cycle in a linked list. (Write the conceptual `while` loop).",
+          "tasks": [
+            {
+              "name": "Implementation Steps",
+              "content": "1. `slow = head`, `fast = head`\n2. `while fast and fast.next:`\n3. `slow = slow.next`\n4. `fast = fast.next.next`\n5. If `slow == fast`, return True."
+            }
+          ]
         },
         {
           "id": "06",
@@ -245,31 +242,56 @@
           "questions": [
             {
               "q": "Which LeetCode problem is Valid Anagram?",
-              "options": ["121", "217", "242", "704"],
+              "options": [
+                "121",
+                "217",
+                "242",
+                "704"
+              ],
               "correctOption": 2,
               "explanation": "LeetCode 242 is the classic Valid Anagram problem."
             },
             {
               "q": "Which data structure gives the optimal O(N) solution?",
-              "options": ["Stack", "Queue", "Dictionary (Hash Map)", "Linked List"],
+              "options": [
+                "Stack",
+                "Queue",
+                "Dictionary (Hash Map)",
+                "Linked List"
+              ],
               "correctOption": 2,
               "explanation": "Dictionary (Hash Map) allows O(1) frequency count updates."
             },
             {
               "q": "What is the optimal Time Complexity?",
-              "options": ["O(n²)", "O(log n)", "O(n)", "O(n log n)"],
+              "options": [
+                "O(n²)",
+                "O(log n)",
+                "O(n)",
+                "O(n log n)"
+              ],
               "correctOption": 2,
               "explanation": "Frequency counting passes through strings once in O(n) time."
             },
             {
               "q": "What does the Hash Map store in this problem?",
-              "options": ["Character Frequencies", "Indexes Only", "Sorted Characters", "ASCII Values"],
+              "options": [
+                "Character Frequencies",
+                "Indexes Only",
+                "Sorted Characters",
+                "ASCII Values"
+              ],
               "correctOption": 0,
               "explanation": "The key is the character, and the value is its occurrence count."
             },
             {
               "q": "If two strings have different lengths, they are:",
-              "options": ["Always Anagrams", "Cannot Be Anagrams", "Depends on Sorting", "Depends on ASCII"],
+              "options": [
+                "Always Anagrams",
+                "Cannot Be Anagrams",
+                "Depends on Sorting",
+                "Depends on ASCII"
+              ],
               "correctOption": 1,
               "explanation": "Anagrams must have identical character counts and thus identical lengths."
             }
@@ -330,31 +352,11 @@
           "type": "questions",
           "title": "3️⃣ Practice Questions",
           "time": "20:00",
-          "content": "## 💻 Practice Questions — Database Index Optimization",
+          "content": "Test your advanced SQL knowledge.",
           "tasks": [
             {
-              "name": "Problem 1: Query Benefit Analysis",
-              "content": "Which query benefits the most from an index?\n```sql\nSELECT * FROM students WHERE student_id = 105;\n```"
-            },
-            {
-              "name": "Problem 2: Create Email Index",
-              "content": "Write SQL to create an index on the `email` column of `users` table.\n```sql\nCREATE INDEX idx_user_email ON users(email);\n```"
-            },
-            {
-              "name": "Problem 3: Drop Index Syntax",
-              "content": "Write SQL to remove the index named `idx_email`.\n```sql\nDROP INDEX idx_email;\n```"
-            },
-            {
-              "name": "Problem 4: Accelerated Operations",
-              "content": "Name three SQL clauses that become faster using indexes.\n**Answer:** `WHERE`, `JOIN`, `ORDER BY`."
-            },
-            {
-              "name": "Problem 5: Index Drawback",
-              "content": "Why shouldn't every column have an index?\n**Answer:** Indexes consume extra disk space and slow down write operations (`INSERT`, `UPDATE`, `DELETE`)."
-            },
-            {
-              "name": "Problem 6: Query Performance Predictor",
-              "content": "Predict which query is faster:\n`SELECT * FROM students WHERE student_id = 500;`\nTable A (No Index) vs Table B (Indexed `student_id`).\n**Answer:** Table B with index is significantly faster (`O(log N)` B-Tree search vs `O(N)` full table scan)."
+              "name": "Question 1",
+              "content": "A `LEFT JOIN` returns all rows from which table?\n\n**Solution:**\nThe left table (the one specified before the JOIN keyword)."
             }
           ]
         },
@@ -363,11 +365,11 @@
           "type": "questions",
           "title": "4️⃣ Mini Challenge",
           "time": "20:00",
-          "content": "## 🎯 Database Performance Optimizer\n\nA `users` table contains **1,000,000 records**. Decide which columns should be indexed:\n- `user_id` (PRIMARY KEY - Auto-indexed)\n- `email` ✅ (Frequent login lookup)\n- `username` ✅ (Frequent search lookup)\n- `password` ❌ (Never searched directly)\n- `created_at` ❌/✅ (Only if sorting by date)\n- `phone_number` ✅ (Unique lookup)",
+          "content": "## 🚀 Scenario: Missing Data\nYou are joining a `products` table with a `reviews` table.",
           "tasks": [
             {
-              "name": "Optimization Report",
-              "content": "```sql\n-- Indexing high selectivity & frequently searched columns\nCREATE UNIQUE INDEX idx_users_email ON users(email);\nCREATE UNIQUE INDEX idx_users_username ON users(username);\nCREATE INDEX idx_users_phone ON users(phone_number);\n```"
+              "name": "Decision: Join Type",
+              "content": "### Option A: INNER JOIN\n\n### Option B: LEFT JOIN\n\n---\n**📝 Final Decision:** If you want to show ALL products on the page, even those with zero reviews, which join do you use?\n\n**Solution:**\n**Option B**. An INNER JOIN would completely hide products that have no reviews. A LEFT JOIN ensures all products stay in the result set."
             }
           ]
         },
@@ -376,7 +378,13 @@
           "type": "project",
           "title": "5️⃣ Code Assignment: Student Database Optimization ⭐",
           "time": "45:00",
-          "content": "## 🚀 Student Database Optimization (`database_indexes.sql`)\n\n### Tasks Required:\n1. Create `students` table\n2. Insert sample records\n3. Create Index on `student_id`\n4. Create Index on `email`\n5. Search student using `WHERE`\n6. Compare indexed vs non-indexed query\n7. Remove an index using `DROP INDEX`\n8. Display optimized schema\n\n### Requirements:\n- ✅ Use `CREATE INDEX`\n- ✅ Use `DROP INDEX`\n- ✅ Use `WHERE` queries\n- ✅ Comment each optimization"
+          "content": "## Objective\nOrphaned Records Finder (LEFT JOIN).\n\n---\n\n### Problem Statement\nFind all users who have NEVER placed an order. Use a `LEFT JOIN` and check where `orders.id IS NULL`.",
+          "tasks": [
+            {
+              "name": "Implementation Steps",
+              "content": "1. `SELECT users.name FROM users`\n2. `LEFT JOIN orders ON users.id = orders.user_id`\n3. `WHERE orders.id IS NULL`"
+            }
+          ]
         },
         {
           "id": "06",
@@ -393,31 +401,54 @@
           "questions": [
             {
               "q": "What is the main purpose of an index?",
-              "options": ["Store Data", "Speed Up Searches", "Delete Records", "Create Tables"],
+              "options": [
+                "Store Data",
+                "Speed Up Searches",
+                "Delete Records",
+                "Create Tables"
+              ],
               "correctOption": 1,
               "explanation": "Indexes speed up data retrieval by avoiding full table scans."
             },
             {
               "q": "Which SQL command creates an index?",
-              "options": ["CREATE TABLE", "CREATE INDEX", "ALTER TABLE", "INSERT"],
+              "options": [
+                "CREATE TABLE",
+                "CREATE INDEX",
+                "ALTER TABLE",
+                "INSERT"
+              ],
               "correctOption": 1,
               "explanation": "`CREATE INDEX` is the standard SQL DDL command."
             },
             {
               "q": "Which operation becomes slightly slower because of indexes?",
-              "options": ["SELECT", "INSERT", "WHERE", "JOIN"],
+              "options": [
+                "SELECT",
+                "INSERT",
+                "WHERE",
+                "JOIN"
+              ],
               "correctOption": 1,
               "explanation": "Every `INSERT` requires updating both the main table and the B-Tree index."
             },
             {
               "q": "Which SQL clause benefits greatly from indexes?",
-              "options": ["WHERE", "VALUES", "INTO", "AS"],
+              "options": [
+                "WHERE",
+                "VALUES",
+                "INTO",
+                "AS"
+              ],
               "correctOption": 0,
               "explanation": "`WHERE` clauses use indexes to instantly filter matching rows."
             },
             {
               "q": "Should every database column have an index?",
-              "options": ["Yes", "No"],
+              "options": [
+                "Yes",
+                "No"
+              ],
               "correctOption": 1,
               "explanation": "No, indexing every column wastes storage and severely degrades write performance."
             }
@@ -478,31 +509,11 @@
           "type": "questions",
           "title": "3️⃣ Practice Questions",
           "time": "30:00",
-          "content": "## 💻 Practice Questions — Search & Filter Output",
+          "content": "Test your Prompting knowledge.",
           "tasks": [
             {
-              "name": "Problem 1: Search Python in notes.txt",
-              "content": "```bash\ngrep \"Python\" notes.txt\n```"
-            },
-            {
-              "name": "Problem 2: Line Numbers in Log Search",
-              "content": "```bash\ngrep -n \"ERROR\" server.log\n```"
-            },
-            {
-              "name": "Problem 3: Filter Python Files with Pipe",
-              "content": "```bash\nls | grep \".py\"\n```"
-            },
-            {
-              "name": "Problem 4: Find Running Python Processes",
-              "content": "```bash\nps -ef | grep python\n```"
-            },
-            {
-              "name": "Problem 5: Count Failed Logins",
-              "content": "```bash\ngrep -c \"Failed\" login.log\n```"
-            },
-            {
-              "name": "Problem 6: Predict Command Output",
-              "content": "Predict the output of `ls | grep \".txt\"`.\n**Answer:** Displays only filenames ending in `.txt` from current directory."
+              "name": "Question 1",
+              "content": "What is it called when you provide examples in a prompt to teach the AI a specific output format?\n\n**Solution:**\nFew-Shot Prompting."
             }
           ]
         },
@@ -511,11 +522,11 @@
           "type": "questions",
           "title": "4️⃣ Mini Challenge",
           "time": "20:00",
-          "content": "## 🎯 Log File Analyzer (`server.log`)\n\nPerform the following tasks:\n1. Find all `ERROR` messages: `grep \"ERROR\" server.log`\n2. Count `ERROR` entries: `grep -c \"ERROR\" server.log`\n3. Find `WARNING` entries: `grep \"WARNING\" server.log`\n4. Display line numbers: `grep -n \"ERROR\" server.log`\n5. Show `ERROR` lines containing \"Database\": `grep \"ERROR\" server.log | grep \"Database\"`",
+          "content": "## 🚀 Scenario: JSON Extraction\nYou want the AI to read an email and extract the name and phone number as a strict JSON object.",
           "tasks": [
             {
-              "name": "Log Analyzer Commands",
-              "content": "```bash\ngrep \"ERROR\" server.log\ngrep -c \"ERROR\" server.log\ngrep \"WARNING\" server.log\ngrep -n \"ERROR\" server.log\ngrep \"ERROR\" server.log | grep \"Database\"\n```"
+              "name": "Decision: AI Output Formatting",
+              "content": "### Option A: \"Extract name and phone number in JSON.\"\n\n### Option B: Provide a Few-Shot example showing the exact JSON format you expect.\n\n---\n**📝 Final Decision:** Which guarantees a higher success rate?\n\n**Solution:**\n**Option B**. Providing an actual example (Few-Shot) is the most reliable way to force an LLM to follow strict formatting rules."
             }
           ]
         },
@@ -524,7 +535,13 @@
           "type": "project",
           "title": "5️⃣ Code Assignment: Linux Log Investigation ⭐",
           "time": "45:00",
-          "content": "## 🚀 Linux Log Investigation (`logs.txt`, `commands.md`)\n\n### Tasks Required:\n1. Search ERROR using `grep`\n2. Search WARNING\n3. Count ERROR messages\n4. Search ignoring case (`grep -i`)\n5. Show line numbers (`grep -n`)\n6. Filter `.py` files using pipe (`|`)\n7. Find running Python process (`ps -ef | grep python`)\n8. Document every command used in `commands.md`\n\n### Bonus:\n- ⭐ Use `grep -r`\n- ⭐ Use `grep -v`\n- ⭐ Combine three commands using pipes\n- ⭐ Count matching results using `wc`"
+          "content": "## Objective\nSentiment Analysis Engine (Few-Shot).\n\n---\n\n### Problem Statement\nWrite an AI prompt that classifies tweet sentiment. Provide exactly 2 examples of a positive tweet and 2 examples of a negative tweet before asking the AI to classify a new one.",
+          "tasks": [
+            {
+              "name": "Implementation Steps",
+              "content": "1. \"Classify the sentiment of the last tweet.\"\n2. \"Tweet: I love this! -> Positive\"\n3. \"Tweet: This is terrible. -> Negative\"\n4. \"Tweet: [New Tweet] ->\""
+            }
+          ]
         },
         {
           "id": "06",
@@ -541,31 +558,56 @@
           "questions": [
             {
               "q": "What does `grep` do?",
-              "options": ["Delete files", "Search text", "Create folders", "Rename files"],
+              "options": [
+                "Delete files",
+                "Search text",
+                "Create folders",
+                "Rename files"
+              ],
               "correctOption": 1,
               "explanation": "`grep` stands for Global Regular Expression Print, used to search text patterns."
             },
             {
               "q": "Which symbol represents a pipe?",
-              "options": ["&", ">", "|", "%"],
+              "options": [
+                "&",
+                ">",
+                "|",
+                "%"
+              ],
               "correctOption": 2,
               "explanation": "The vertical bar `|` is the Linux pipe operator."
             },
             {
               "q": "Which command shows only Python files?",
-              "options": ["ls | grep \".py\"", "mkdir .py", "cd .py", "pwd"],
+              "options": [
+                "ls | grep \".py\"",
+                "mkdir .py",
+                "cd .py",
+                "pwd"
+              ],
               "correctOption": 0,
               "explanation": "`ls` lists files and `grep \".py\"` filters only files containing `.py`."
             },
             {
               "q": "Which option ignores uppercase/lowercase?",
-              "options": ["-r", "-c", "-i", "-v"],
+              "options": [
+                "-r",
+                "-c",
+                "-i",
+                "-v"
+              ],
               "correctOption": 2,
               "explanation": "The `-i` flag performs case-insensitive matching."
             },
             {
               "q": "What is the purpose of a pipe?",
-              "options": ["Delete output", "Connect commands together", "Compress files", "Copy files"],
+              "options": [
+                "Delete output",
+                "Connect commands together",
+                "Compress files",
+                "Copy files"
+              ],
               "correctOption": 1,
               "explanation": "A pipe connects the stdout of one process to the stdin of another."
             }

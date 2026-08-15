@@ -34,11 +34,11 @@
           "type": "questions",
           "title": "3️⃣ Practice Questions",
           "time": "30:00",
-          "content": "## 🎯 Objective: Python Loops Challenge",
+          "content": "Test your knowledge on Python Conditionals.",
           "tasks": [
             {
-              "name": "📝 The Challenge",
-              "content": "**Problem: Dictionary Mapping & Retrieval**\n\nGiven a list of student names and their scores, create a dictionary that maps names to scores. Then, query the dictionary to find a specific student's score.\n\n---\n\n### Setup Script\n```python\ndef get_student_score(students_data, query_name):\n    score_map = {}\n    # Populate dictionary from students_data\n    \n    # Return the score or 'Not Found'\n    return score_map.get(query_name, \"Not Found\")\n\n# Test the function\nprint(get_student_score([(\"Alice\", 85), (\"Bob\", 92)], \"Bob\"))\n```\n\n---\n\n### Constraints\n- **Time Complexity:** Retrieval must be O(1) average time complexity."
+              "name": "Question 1",
+              "content": "What keyword is used to check multiple conditions sequentially after an initial `if` statement?\n\n**Solution:**\n`elif`"
             }
           ]
         },
@@ -47,19 +47,11 @@
           "type": "questions",
           "title": "4️⃣ Mini Challenge",
           "time": "20:00",
-          "content": "## 🚀 Scenario: Python Foundation\n\nYou are a Software Engineer tasked with solving a real-world problem using Python Foundation.\n\nReview the options below and make your engineering decision.",
+          "content": "## 🚀 Scenario: Number Validation\nYou need to ensure a user's input is an even number before proceeding.",
           "tasks": [
             {
-              "name": "Option A",
-              "content": "Approach A details..."
-            },
-            {
-              "name": "Option B",
-              "content": "Approach B details..."
-            },
-            {
-              "name": "📝 Final Decision",
-              "content": "Which approach is better and why?"
+              "name": "Decision: Modulo Operator",
+              "content": "### Option A: Modulo\n`if num % 2 == 0:`\n\n### Option B: Division\n`if num / 2 == int(num / 2):`\n\n---\n**📝 Final Decision:** Which is the better way to check for even numbers?\n\n**Solution:**\n**Option A** is the standard, efficient way. Modulo directly returns the remainder of division."
             }
           ]
         },
@@ -68,7 +60,13 @@
           "type": "project",
           "title": "5️⃣ Code Assignment: Python Foundation Implementation ⭐",
           "time": "45:00",
-          "content": "## Objective\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\nBuild a small program demonstrating Python Foundation.\n\n---\n\n### Requirements\n- ✅ Functionality works\n- ✅ Edge cases handled\n- ✅ Clean code structure\n\n---\n\n## 🎯 Submission Checklist\n- [ ] Program Runs\n- [ ] No Errors\n- [ ] Correct Output\n- [ ] Code Formatted"
+          "content": "## Objective\nBuild a Password Strength Checker.\n\n---\n\n### Problem Statement\nWrite a Python script that takes a password as input. Use `if/elif/else` statements to check if it's longer than 8 characters and contains a number. Print 'Strong', 'Medium', or 'Weak'.",
+          "tasks": [
+            {
+              "name": "Implementation Steps",
+              "content": "1. `pwd = input()`\n2. `has_number = any(char.isdigit() for char in pwd)`\n3. Use `if len(pwd) > 8 and has_number:` print 'Strong'."
+            }
+          ]
         },
         {
           "id": "06",
@@ -151,11 +149,11 @@
           "type": "questions",
           "title": "3️⃣ Practice Questions",
           "time": "30:00",
-          "content": "## 🎯 Objective: Manual Sliding Window (Max Sum)",
+          "content": "Test your understanding of Binary Search.",
           "tasks": [
             {
-              "name": "📝 The Challenge",
-              "content": "**Problem: Valid Anagram (LeetCode 242)**\n\nGiven two strings `s` and `t`, return `true` if `t` is an anagram of `s`, and `false` otherwise.\n\n---\n\n### Setup Script\n```python\nclass Solution:\n    def isAnagram(self, s: str, t: str) -> bool:\n        # Write your code here\n        pass\n```\n\n---\n\n### Example 1\n> **Input:** `s = \"anagram\", t = \"nagaram\"`\n> \n> **Output:** `true`\n\n### Example 2\n> **Input:** `s = \"rat\", t = \"car\"`\n> \n> **Output:** `false`\n\n### Constraints\n- `1 <= s.length, t.length <= 5 * 10^4`\n- `s` and `t` consist of lowercase English letters."
+              "name": "Question 1",
+              "content": "What is the time complexity of Binary Search on a sorted array?\n\n**Solution:**\n`O(log N)`"
             }
           ]
         },
@@ -164,19 +162,11 @@
           "type": "questions",
           "title": "4️⃣ Mini Challenge",
           "time": "20:00",
-          "content": "## 🚀 Scenario: DSA Mission\n\nYou are a Software Engineer tasked with solving a real-world problem using DSA Mission.\n\nReview the options below and make your engineering decision.",
+          "content": "## 🚀 Scenario: Unsorted Data\nYou are given an UNSORTED list of 10,000 numbers and need to find if '42' exists.",
           "tasks": [
             {
-              "name": "Option A",
-              "content": "Approach A details..."
-            },
-            {
-              "name": "Option B",
-              "content": "Approach B details..."
-            },
-            {
-              "name": "📝 Final Decision",
-              "content": "Which approach is better and why?"
+              "name": "Decision: Search Strategy",
+              "content": "### Option A: Binary Search\nUse Binary search directly.\n\n### Option B: Linear Search\nLoop from start to end.\n\n---\n**📝 Final Decision:** Which approach MUST you use?\n\n**Solution:**\n**Option B**.\nBinary Search only works on SORTED arrays. If it's unsorted, you must use Linear Search (or sort it first, which takes `O(N log N)`)."
             }
           ]
         },
@@ -185,7 +175,13 @@
           "type": "project",
           "title": "5️⃣ Code Assignment: DSA Mission Implementation ⭐",
           "time": "45:00",
-          "content": "## Objective\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\nBuild a small program demonstrating DSA Mission.\n\n---\n\n### Requirements\n- ✅ Functionality works\n- ✅ Edge cases handled\n- ✅ Clean code structure\n\n---\n\n## 🎯 Submission Checklist\n- [ ] Program Runs\n- [ ] No Errors\n- [ ] Correct Output\n- [ ] Code Formatted"
+          "content": "## Objective\nSimulate Binary Search on a sorted list.\n\n---\n\n### Problem Statement\nGiven a sorted array `arr = [2, 5, 8, 12, 16, 23, 38, 56, 72, 91]`, write a `while` loop that finds the index of `23` using Binary Search.",
+          "tasks": [
+            {
+              "name": "Implementation Steps",
+              "content": "1. `left = 0`, `right = len(arr) - 1`\n2. `while left <= right:`\n3. `mid = (left + right) // 2`\n4. Compare `arr[mid]` with `target`."
+            }
+          ]
         },
         {
           "id": "06",
@@ -278,11 +274,11 @@
           "type": "questions",
           "title": "3️⃣ Practice Questions",
           "time": "20:00",
-          "content": "## 🎯 Objective: SQLBolt Lesson 3 & 4 (Filtering/Sorting)",
+          "content": "Test your SQL ordering skills.",
           "tasks": [
             {
-              "name": "📝 Problem Challenge",
-              "content": "**Problem: Data Manipulation**\n\nCreate a table in your local database, insert details of 5 friends, update one friend's age, and delete one record.\n\n---\n\n### Setup Script\n```sql\nCREATE TABLE Friends (id SERIAL PRIMARY KEY, name VARCHAR(50), age INT);\n```"
+              "name": "Question 1",
+              "content": "By default, does `ORDER BY` sort in ascending or descending order?\n\n**Solution:**\nAscending (`ASC`)"
             }
           ]
         },
@@ -291,19 +287,11 @@
           "type": "questions",
           "title": "4️⃣ Mini Challenge",
           "time": "20:00",
-          "content": "## 🚀 Scenario: SQL Mission\n\nYou are a Software Engineer tasked with solving a real-world problem using SQL Mission.\n\nReview the options below and make your engineering decision.",
+          "content": "## 🚀 Scenario: Pagination\nYou want to display players 11 to 20 on the second page of a leaderboard.",
           "tasks": [
             {
-              "name": "Option A",
-              "content": "Approach A details..."
-            },
-            {
-              "name": "Option B",
-              "content": "Approach B details..."
-            },
-            {
-              "name": "📝 Final Decision",
-              "content": "Which approach is better and why?"
+              "name": "Decision: Pagination Clause",
+              "content": "### Option A: LIMIT 10 OFFSET 10\n\n### Option B: LIMIT 10, 20\n\n---\n**📝 Final Decision:** Which standard SQL clause skips the first 10 rows?\n\n**Solution:**\n**Option A**. `OFFSET 10` skips the first 10 rows, and `LIMIT 10` takes the next 10."
             }
           ]
         },
@@ -312,7 +300,13 @@
           "type": "project",
           "title": "5️⃣ Code Assignment: SQL Mission Implementation ⭐",
           "time": "45:00",
-          "content": "## Objective\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\nBuild a small program demonstrating SQL Mission.\n\n---\n\n### Requirements\n- ✅ Functionality works\n- ✅ Edge cases handled\n- ✅ Clean code structure\n\n---\n\n## 🎯 Submission Checklist\n- [ ] Program Runs\n- [ ] No Errors\n- [ ] Correct Output\n- [ ] Code Formatted"
+          "content": "## Objective\nBuild a Leaderboard using ORDER BY and LIMIT.\n\n---\n\n### Problem Statement\nAssume a `players` table with columns `name` and `score`. Write a query to fetch the top 5 players with the highest scores.",
+          "tasks": [
+            {
+              "name": "Implementation Steps",
+              "content": "1. `SELECT name, score FROM players`\n2. `ORDER BY score DESC`\n3. `LIMIT 5`"
+            }
+          ]
         },
         {
           "id": "06",
@@ -417,11 +411,11 @@
           "type": "questions",
           "title": "3️⃣ Practice Questions",
           "time": "30:00",
-          "content": "## 🎯 Objective: Chain of Thought Refactoring",
+          "content": "Test your Git knowledge.",
           "tasks": [
             {
-              "name": "🚀 Action Plan",
-              "content": "Rewrite the basic math prompt on ChatGPT in Chain of Thought style: *\"Solve this math problem. Before giving the final answer, write down your step-by-step calculation logic.\"*"
+              "name": "Question 1",
+              "content": "Which command adds all modified files in the current directory to the staging area?\n\n**Solution:**\n`git add .`"
             }
           ]
         },
@@ -430,19 +424,11 @@
           "type": "questions",
           "title": "4️⃣ Mini Challenge",
           "time": "20:00",
-          "content": "## 🚀 Scenario: AI Foundations\n\nYou are a Software Engineer tasked with solving a real-world problem using AI Foundations.\n\nReview the options below and make your engineering decision.",
+          "content": "## 🚀 Scenario: Oops, a typo!\nYou made a commit but realized you made a typo in the commit message.",
           "tasks": [
             {
-              "name": "Option A",
-              "content": "Approach A details..."
-            },
-            {
-              "name": "Option B",
-              "content": "Approach B details..."
-            },
-            {
-              "name": "📝 Final Decision",
-              "content": "Which approach is better and why?"
+              "name": "Decision: Git Amend",
+              "content": "### Option A: `git commit --amend`\n\n### Option B: Delete the repo and start over\n\n---\n**📝 Final Decision:** How do you fix the last commit message?\n\n**Solution:**\n**Option A**. The `--amend` flag lets you edit the most recent commit message without creating a new one."
             }
           ]
         },
@@ -451,7 +437,13 @@
           "type": "project",
           "title": "5️⃣ Code Assignment: AI Foundations Implementation ⭐",
           "time": "45:00",
-          "content": "## Objective\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\nBuild a small program demonstrating AI Foundations.\n\n---\n\n### Requirements\n- ✅ Functionality works\n- ✅ Edge cases handled\n- ✅ Clean code structure\n\n---\n\n## 🎯 Submission Checklist\n- [ ] Program Runs\n- [ ] No Errors\n- [ ] Correct Output\n- [ ] Code Formatted"
+          "content": "## Objective\nTrack Version History.\n\n---\n\n### Problem Statement\nInitialize a git repository in a directory. Add a file, make a commit, then use `git log` to view the commit history.",
+          "tasks": [
+            {
+              "name": "Implementation Steps",
+              "content": "1. `git init`\n2. `git add .`\n3. `git commit -m \"Initial commit\"`\n4. `git log`"
+            }
+          ]
         },
         {
           "id": "06",
@@ -520,7 +512,14 @@
             "description": "Build a professional Command Line Task Manager that combines Dictionaries, Lists, Loops, Functions, SQL thinking, and AI Prompt Engineering.",
             "time": "2 hr",
             "xp": "+350 XP",
-            "concepts": ["Dictionaries", "Lists", "Loops", "Functions", "SQL Thinking", "AI Prompt Engineering"],
+            "concepts": [
+              "Dictionaries",
+              "Lists",
+              "Loops",
+              "Functions",
+              "SQL Thinking",
+              "AI Prompt Engineering"
+            ],
             "requirements": [
               "Add Task: Store task with title, category, priority, and completed status",
               "View Tasks: Format and print all tasks in memory",
@@ -547,12 +546,48 @@
           "projectName": "AI Smart Task Manager (CLI)",
           "starterCode": "",
           "tests": [
-            { "name": "Test 1: Add Task & Store in Memory", "input": "1\nLearn Python\nStudy\nHigh\n6\n", "expected": "Stored Successfully", "status": "Pending", "color": "#eab308" },
-            { "name": "Test 2: Search Existing Task", "input": "1\nLearn Python\nStudy\nHigh\n3\nLearn Python\n6\n", "expected": "Task Found", "status": "Pending", "color": "#eab308" },
-            { "name": "Test 3: Search Invalid Task", "input": "3\nNonExistent\n6\n", "expected": "Task Not Found", "status": "Pending", "color": "#eab308" },
-            { "name": "Test 4: Delete Task", "input": "1\nTemp Task\nMisc\nLow\n4\nTemp Task\n6\n", "expected": "Deleted Successfully", "status": "Pending", "color": "#eab308" },
-            { "name": "Test 5: Mark Completed", "input": "1\nDo Homework\nStudy\nHigh\n5\nDo Homework\n6\n", "expected": "Completed Successfully", "status": "Pending", "color": "#eab308" },
-            { "name": "Test 6: Summary Dashboard Calculation", "input": "6\n", "expected": "Completion %", "status": "Pending", "color": "#eab308" }
+            {
+              "name": "Test 1: Add Task & Store in Memory",
+              "input": "1\nLearn Python\nStudy\nHigh\n6\n",
+              "expected": "Stored Successfully",
+              "status": "Pending",
+              "color": "#eab308"
+            },
+            {
+              "name": "Test 2: Search Existing Task",
+              "input": "1\nLearn Python\nStudy\nHigh\n3\nLearn Python\n6\n",
+              "expected": "Task Found",
+              "status": "Pending",
+              "color": "#eab308"
+            },
+            {
+              "name": "Test 3: Search Invalid Task",
+              "input": "3\nNonExistent\n6\n",
+              "expected": "Task Not Found",
+              "status": "Pending",
+              "color": "#eab308"
+            },
+            {
+              "name": "Test 4: Delete Task",
+              "input": "1\nTemp Task\nMisc\nLow\n4\nTemp Task\n6\n",
+              "expected": "Deleted Successfully",
+              "status": "Pending",
+              "color": "#eab308"
+            },
+            {
+              "name": "Test 5: Mark Completed",
+              "input": "1\nDo Homework\nStudy\nHigh\n5\nDo Homework\n6\n",
+              "expected": "Completed Successfully",
+              "status": "Pending",
+              "color": "#eab308"
+            },
+            {
+              "name": "Test 6: Summary Dashboard Calculation",
+              "input": "6\n",
+              "expected": "Completion %",
+              "status": "Pending",
+              "color": "#eab308"
+            }
           ],
           "content": "# 💻 2. Workspace\n\n## 📂 Project Structure\n```text\nworkspace/\n│\n├── main.py\n└── README.md\n```\n\n### 📄 main.py Functions to Implement\n- `show_menu()`\n- `add_task(title, category, priority)`\n- `view_tasks()`\n- `search_task(title)`\n- `delete_task(title)`\n- `complete_task(title)`\n\n---\n\n## 🧪 Built-in Test Cases\n- **Test 1:** Add Task ➔ `Stored Successfully`\n- **Test 2:** Search Existing Task ➔ `Task Found`\n- **Test 3:** Search Invalid Task ➔ `Task Not Found`\n- **Test 4:** Delete Task ➔ `Deleted Successfully`\n- **Test 5:** Complete Task ➔ `Completed Successfully`\n- **Test 6:** Summary Dashboard ➔ `Total, Completed, Pending, Completion %`"
         }

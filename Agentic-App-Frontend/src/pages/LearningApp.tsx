@@ -9,6 +9,7 @@ import { Header } from '../components/learning/Header';
 import { Sidebar } from '../components/learning/Sidebar';
 import { ContentArea } from '../components/learning/ContentArea';
 import { IDE } from '../components/learning/IDE';
+import { SQLWorkspace } from '../components/learning/workspaces/SQLWorkspace';
 import { ProjectSidebar } from '../components/learning/ProjectSidebar';
 import { ProjectBriefView } from '../components/learning/ProjectBriefView';
 import { WorkspaceSwitcher } from '../components/learning/workspaces/WorkspaceSwitcher';
@@ -33,6 +34,8 @@ const LearningApp = () => {
   const aiPanelOpen = true;
 
   useEffect(() => {
+    localStorage.setItem('last_active_day', dayId);
+
     const fetchData = async () => {
       setLoading(true);
       setErrorMsg(null);
@@ -48,17 +51,28 @@ const LearningApp = () => {
           if (!targetMission) {
              targetMission = newDayData.missions[0];
           }
-          setActiveMissionId(targetMission.id);
-          setActiveTaskId(targetMission.tasks?.[0]?.id);
-          setOpenMissions({ [targetMission.id]: true });
+          const store = useLearningStore.getState();
+          const savedMissionId = store.activeMissionId;
+          const savedTaskId = store.activeTaskId;
+          
+          let foundMission = false;
+          if (savedMissionId && savedTaskId) {
+            const m = newDayData.missions.find((m: any) => m.id === savedMissionId);
+            if (m && m.tasks?.some((t: any) => t.id === savedTaskId)) {
+              foundMission = true;
+            }
+          }
+          
+          if (!foundMission) {
+            setActiveMissionId(targetMission.id);
+            setActiveTaskId(targetMission.tasks?.[0]?.id);
+            setOpenMissions({ [targetMission.id]: true });
+          } else {
+            setOpenMissions({ [savedMissionId as string]: true });
+          }
         }
 
-        if (newExercises && (newExercises as any).starterCode) {
-          setFiles([{ name: 'main.py', code: (newExercises as any).starterCode }]);
-        } else {
-          setFiles([{ name: 'main.py', code: "# Write your code here" }]);
-        }
-        setActiveFileIndex(0);
+        // Removed hard reset of setFiles so that previous day's files persist in the workspace.
 
       } catch (error: any) {
         console.error("Failed to load curriculum references", error);
@@ -73,19 +87,19 @@ const LearningApp = () => {
   }, [dayId, subjectId]);
 
   if (loading) {
-    return <div style={{ display: 'flex', height: '100%', alignItems: 'center', justifyContent: 'center', color: '#fff', background: '#0b0f19' }}>Resolving References...</div>;
+    return <div style={{ display: 'flex', height: '100%', alignItems: 'center', justifyContent: 'center', color: '#fff', background: '#000000' }}>Resolving References...</div>;
   }
   
   if (errorMsg) {
-    return <div style={{ display: 'flex', height: '100%', alignItems: 'center', justifyContent: 'center', color: '#ef4444', whiteSpace: 'pre-wrap', background: '#0b0f19' }}>ERROR: {errorMsg}</div>;
+    return <div style={{ display: 'flex', height: '100%', alignItems: 'center', justifyContent: 'center', color: '#ef4444', whiteSpace: 'pre-wrap', background: '#000000' }}>ERROR: {errorMsg}</div>;
   }
 
   if (!dayData || !dayData.missions?.length) {
-    return <div style={{ display: 'flex', height: '100%', alignItems: 'center', justifyContent: 'center', color: '#fff', background: '#0b0f19' }}>No content available for {subjectId.toUpperCase()} on {dayId.replace('day', 'Day ')}.</div>;
+    return <div style={{ display: 'flex', height: '100%', alignItems: 'center', justifyContent: 'center', color: '#fff', background: '#000000' }}>No content available for {subjectId.toUpperCase()} on {dayId.replace('day', 'Day ')}.</div>;
   }
 
   return (
-    <div style={{ height: '100%', display: 'flex', flexDirection: 'column', background: '#0b0f19', color: '#e4e4e7', fontFamily: 'Inter, sans-serif', overflow: 'hidden', position: 'relative' }}>
+    <div style={{ height: '100%', display: 'flex', flexDirection: 'column', background: '#000000', color: '#e4e4e7', fontFamily: 'Inter, sans-serif', overflow: 'hidden', position: 'relative' }}>
 
       {/* Top Header */}
       {isHeaderVisible ? (
@@ -100,7 +114,7 @@ const LearningApp = () => {
       )}
 
         {/* Main Content Area */}
-        <div style={{ display: 'flex', flex: 1, overflow: 'hidden', padding: '10px', gap: '10px', background: '#0b0f19' }}>
+        <div style={{ display: 'flex', flex: 1, overflow: 'hidden', padding: '10px', gap: '10px', background: '#000000' }}>
 
           {/* LEFT COLUMN: MISSIONS SIDEBAR */}
           <Sidebar />
@@ -113,8 +127,22 @@ const LearningApp = () => {
                 {/* MIDDLE COLUMN: PROJECT DETAILS */}
                 <ProjectSidebar />
 
-                {/* RIGHT COLUMN: CODE EDITOR */}
-                <IDE />
+                {/* RIGHT COLUMN: CODE EDITOR OR SQL STUDIO */}
+                {(() => {
+                  const dayIdParam = dayData?.id || (typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('day') : '') || 'day003';
+                  let activeDayKey = dayIdParam.toLowerCase().replace(/[^a-z0-9]/g, '');
+                  const dayMatch = activeDayKey.match(/^day(\d+)$/);
+                  if (dayMatch) {
+                    activeDayKey = `day${dayMatch[1].padStart(3, '0')}`;
+                  }
+                  
+                  if (activeDayKey === 'day006') {
+                    // Render SQL Studio for SQL based projects
+                    return <SQLWorkspace />;
+                  }
+                  
+                  return <IDE />;
+                })()}
               </>
             )
           ) : (

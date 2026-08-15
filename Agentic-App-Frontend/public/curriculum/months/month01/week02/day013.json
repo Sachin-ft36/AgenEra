@@ -1,22 +1,22 @@
 {
   "id": "Day-013",
-  "title": "Day 013: Exceptions, Valid Palindrome & AI Debugging",
+  "title": "Day 013: Error Handling & Complex Operations",
   "missions": [
     {
       "id": "python_mission",
       "title": "Python Foundation",
-      "subtitle": "Exception Handling",
+      "subtitle": "Try/Except Blocks",
       "icon": "python",
       "tasks": [
         {
           "id": "01",
           "type": "video",
           "title": "1️⃣ Watch Video",
-          "time": "1.5 hr",
+          "time": "11:00",
           "videos": [
             {
-              "title": "Python Tutorial: Try/Except Blocks - Error Handling (Corey Schafer)",
-              "concept": "Handle runtime errors (try, except, else, finally), and seek clean application crash prevention.",
+              "title": "Python Try/Except Blocks – Error Handling",
+              "concept": "Handling errors gracefully using try, except, else, and finally.",
               "youtubeId": "NIWwJbo-9_8"
             }
           ]
@@ -25,20 +25,36 @@
           "id": "02",
           "type": "doc",
           "title": "2️⃣ Official Documentation",
-          "time": "30:00",
-          "provider": "Python.org",
-          "content": "## Official Resources\n- [Python Errors and Exceptions (Python.org)](https://docs.python.org/3/tutorial/errors.html)\n\n---\n\n## Exceptions\n\nEven if a statement or expression is syntactically correct, it may cause an error when an attempt is made to execute it. Errors detected during execution are called *exceptions*.\n\n### Handling Exceptions\nIt is possible to write programs that handle selected exceptions.\n\n```python\nwhile True:\n    try:\n        x = int(input(\"Please enter a number: \"))\n        break\n    except ValueError:\n        print(\"Oops!  That was no valid number.  Try again...\")\n```"
+          "time": "45:00",
+          "provider": "Official Docs",
+          "content": "## 📖 Reading 1 — What is an Exception?\n**Estimated Time:** 5 mins\n\nAn **exception** is an error that occurs while a program is running. If not handled, it immediately stops the program.\n\nExample:\n```python\nprint(10 / 0)\n# Output: ZeroDivisionError: division by zero\n```\nInstead of crashing, Python allows us to handle such errors gracefully using `try` and `except`.\n\n---\n\n## 📖 Reading 2 — The `try` and `except` Blocks\n**Estimated Time:** 15 mins\n\nThe `try` block contains code that may generate an exception.\nThe `except` block catches exceptions and prevents the program from crashing.\n\nExample:\n```python\ntry:\n    number = int(input(\"Enter a number: \"))\n    print(100 / number)\nexcept:\n    print(\"Something went wrong.\")\n```\n\n---\n\n## 📖 Reading 3 — Catching Specific Exceptions\n**Estimated Time:** 8 mins\n\nIt is better to catch only the expected exception.\n\n```python\ntry:\n    print(10 / 0)\nexcept ZeroDivisionError:\n    print(\"Cannot divide by zero.\")\n```\nBenefits:\n- Easier debugging\n- Better error messages\n- Cleaner code\n\n---\n\n## 📖 Reading 4 — The `else` and `finally` Blocks\n**Estimated Time:** 14 mins\n\nThe `else` block runs **only if no exception occurs**.\n```python\ntry:\n    number = int(input())\nexcept ValueError:\n    print(\"Invalid input\")\nelse:\n    print(\"Input accepted.\")\n```\n\n`finally` always executes whether an exception occurs or not.\n```python\ntry:\n    file = open(\"data.txt\")\nexcept FileNotFoundError:\n    print(\"File not found.\")\nfinally:\n    print(\"Closing resources.\")\n```\n\n---\n\n## 📖 Reading 5 — Raising Exceptions\n**Estimated Time:** 8 mins\n\nYou can intentionally raise an exception.\n```python\nage = -5\nif age < 0:\n    raise ValueError(\"Age cannot be negative.\")\n```\nUseful for validating user input."
         },
         {
           "id": "03",
           "type": "questions",
           "title": "3️⃣ Practice Questions",
           "time": "30:00",
-          "content": "## 🎯 Objective: Safe Division Calculator",
+          "content": "## 🎯 Objective: Handle errors effectively in Python.",
           "tasks": [
             {
-              "name": "🚀 Action Plan",
-              "content": "**Problem: Exception Handling**\n\nWrite a division script that takes two inputs from the user. Use `try/except` blocks to gracefully catch `ZeroDivisionError` and `ValueError`.\n\n---\n\n### Setup Script\n```python\ndef safe_divide():\n    # Add your try/except logic here\n    a = int(input(\"Enter numerator: \"))\n    b = int(input(\"Enter denominator: \"))\n    print(f\"Result: {a / b}\")\n\nsafe_divide()\n```\n\n---\n\n### Expected Behavior\n- If the user enters a letter instead of a number, print: `\"Invalid input! Please enter numbers.\"`\n- If the user tries to divide by zero, print: `\"Cannot divide by zero!\"`"
+              "name": "Problem 1",
+              "content": "Handle `ZeroDivisionError`."
+            },
+            {
+              "name": "Problem 2",
+              "content": "Handle `ValueError`."
+            },
+            {
+              "name": "Problem 3",
+              "content": "Write a program using `try`, `except`, `else`, and `finally`."
+            },
+            {
+              "name": "Problem 4",
+              "content": "Read a file safely using exception handling."
+            },
+            {
+              "name": "Problem 5",
+              "content": "Raise a custom exception if age is negative."
             }
           ]
         },
@@ -47,35 +63,22 @@
           "type": "questions",
           "title": "4️⃣ Mini Challenge",
           "time": "20:00",
-          "content": "## 🚀 Scenario: Python Foundation\n\nYou are a Software Engineer tasked with solving a real-world problem using Python Foundation.\n\nReview the options below and make your engineering decision.",
-          "tasks": [
-            {
-              "name": "Option A",
-              "content": "Approach A details..."
-            },
-            {
-              "name": "Option B",
-              "content": "Approach B details..."
-            },
-            {
-              "name": "📝 Final Decision",
-              "content": "Which approach is better and why?"
-            }
-          ]
+          "content": "## Safe Calculator\n\nFeatures:\n- Addition, Subtraction, Multiplication, Division\n- Handle invalid input\n- Prevent division by zero\n- Continue running until user exits\n\nReward: **+30 XP**",
+          "tasks": []
         },
         {
           "id": "05",
           "type": "project",
-          "title": "5️⃣ Code Assignment: Python Foundation Implementation ⭐",
+          "title": "5️⃣ Code Assignment: Secure Banking System",
           "time": "45:00",
-          "content": "## Objective\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\nBuild a small program demonstrating Python Foundation.\n\n---\n\n### Requirements\n- ✅ Functionality works\n- ✅ Edge cases handled\n- ✅ Clean code structure\n\n---\n\n## 🎯 Submission Checklist\n- [ ] Program Runs\n- [ ] No Errors\n- [ ] Correct Output\n- [ ] Code Formatted"
+          "content": "## Secure Banking System\n\nProject Structure:\n```text\nsecure-bank/\n├── main.py\n├── account.py\n├── transaction.py\n└── README.md\n```\n\nFeatures:\n- Create Account, Deposit Money, Withdraw Money\n- Handle invalid input & custom exceptions\n- Use `finally` for cleanup\n\nReward: **+120 XP**"
         },
         {
           "id": "06",
           "type": "ai_review",
           "title": "6️⃣ AI Review & Hints",
           "time": "10:00",
-          "content": "## 🤖 AI Review (Optional)\nInstead of giving the answer directly, ask your AI mentor for help.\n\nClick on one of the prompts below to get started in the IDE:\n\n> 💡 **Hint**\n> 🤖 **Explain My Mistake**\n> 🔍 **Review My Code**\n> ⚡ **Optimize My Code**\n\n*Note: The AI will only give hints to help you figure it out yourself.*"
+          "content": "Ask ChatGPT:\n`Explain try, except, else, and finally using a bank ATM analogy.`\n\nPrompt 2:\n`Explain the difference between ValueError, TypeError, IndexError, KeyError, and FileNotFoundError.`"
         },
         {
           "id": "07",
@@ -84,15 +87,34 @@
           "time": "15:00",
           "questions": [
             {
-              "q": "What is the primary purpose of Python Foundation?",
-              "options": [
-                "Option A",
-                "Option B",
-                "Option C",
-                "Option D"
-              ],
-              "correctOption": 0,
-              "explanation": "Option A is the correct core concept."
+              "q": "Which keyword catches exceptions?",
+              "options": ["catch", "except", "error", "handle"],
+              "correctOption": 1,
+              "explanation": "Python uses the 'except' keyword to catch exceptions."
+            },
+            {
+              "q": "Which block always executes?",
+              "options": ["try", "except", "finally", "else"],
+              "correctOption": 2,
+              "explanation": "The 'finally' block runs regardless of whether an exception was raised or not."
+            },
+            {
+              "q": "Which block runs only if no exception occurs?",
+              "options": ["except", "finally", "else", "raise"],
+              "correctOption": 2,
+              "explanation": "The 'else' block executes if the try block succeeds without errors."
+            },
+            {
+              "q": "Which keyword is used to intentionally generate an exception?",
+              "options": ["throw", "raise", "except", "return"],
+              "correctOption": 1,
+              "explanation": "Python uses 'raise' to throw an exception manually."
+            },
+            {
+              "q": "Which exception occurs when converting 'abc' to an integer?",
+              "options": ["TypeError", "ValueError", "IndexError", "KeyError"],
+              "correctOption": 1,
+              "explanation": "int('abc') results in a ValueError because 'abc' is not a valid base-10 number."
             }
           ]
         },
@@ -101,40 +123,40 @@
           "type": "flashcard",
           "title": "8️⃣ Spaced Repetition (Flashcards)",
           "time": "05:00",
-          "content": "## 🧠 Concept Review\n\n> **Front:** Explain the core concept of Python Foundation.\n> \n> **Back:** It is the mechanism used to solve this specific class of problems.\n\n---\n\n> **Front:** What is the most common pitfall?\n> \n> **Back:** Forgetting to handle edge cases."
+          "content": "### Card 1\n**Front**: What is an exception?\n**Back**: An error that occurs during program execution.\n\n### Card 2\n**Front**: Which block catches exceptions?\n**Back**: `except`\n\n### Card 3\n**Front**: Which block always executes?\n**Back**: `finally`\n\n### Card 4\n**Front**: Which keyword creates a custom exception?\n**Back**: `raise`\n\n### Card 5\n**Front**: Why should you catch specific exceptions?\n**Back**: It provides clearer error handling, easier debugging, and avoids hiding unexpected bugs."
         },
         {
           "id": "09",
           "type": "ai_summary",
           "title": "9️⃣ AI Session Summary",
           "time": "02:00",
-          "content": "## 🤖 Your Daily Wrap-up\n\n### Today you learned:\n- ✅ Core concepts of Python Foundation\n- ✅ Implementation strategies\n- ✅ Best practices\n\n### Recommendation:\nReview the official documentation before tomorrow's lesson."
+          "content": "Today's Summary\n✓ Learned Python exception handling\n✓ Used try and except blocks\n✓ Handled specific exceptions\n✓ Understood else and finally\n✓ Raised custom exceptions\n\nTomorrow\nObject-Oriented Programming (Classes, Objects & Methods)"
         },
         {
           "id": "10",
           "type": "reward",
           "title": "🔟 Mission Complete 🏆",
           "time": "01:00",
-          "content": "## 🎉 Congratulations!\n\nYou have successfully finished the Python Foundation Mission.\n\n### Rewards Earned:\n- **+40 XP**\n- 🔥 **Streak +1**\n- 📊 **Progress Updated**\n\n### Mission Complete ✔\nHead back to the dashboard to claim your XP!"
+          "content": "## 🎉 Mission Complete\n\n**+300 XP**\n🏅 **Python Error Handling Master**\n🔓 **Unlock Day 014 – Object-Oriented Programming (Classes & Objects)**"
         }
       ]
     },
     {
       "id": "dsa_mission",
       "title": "DSA Mission",
-      "subtitle": "LC 125 - Valid Palindrome",
+      "subtitle": "Valid Palindrome",
       "icon": "dsa",
       "tasks": [
         {
           "id": "01",
           "type": "video",
           "title": "1️⃣ Watch Video",
-          "time": "1.5 hr",
+          "time": "10:00",
           "videos": [
             {
-              "title": "Valid Palindrome - LeetCode 125 - Python (NeetCode)",
-              "concept": "To compare the alphanumeric characters of the string using two-pointer technique and achieve O(1) space complexity.",
-              "youtubeId": "jJXJ16kKDSm"
+              "title": "Valid Palindrome - Leetcode 125",
+              "concept": "Applying Two Pointers to solve the Valid Palindrome problem efficiently.",
+              "youtubeId": "jJXJ16kPFWg"
             }
           ]
         },
@@ -142,20 +164,32 @@
           "id": "02",
           "type": "doc",
           "title": "2️⃣ Official Documentation",
-          "time": "30:00",
-          "provider": "W3Schools",
-          "content": "## Official Resources\n- [Python String Methods (W3Schools)](https://www.w3schools.com/python/python_ref_string.asp)\n\n---\n\n## Helpful String Methods\n\nWhen dealing with string parsing problems like Valid Palindrome, these methods are crucial:\n- `isalnum()`: Returns True if all characters in the string are alphanumeric (either alphabets or numbers).\n- `lower()`: Converts a string into lower case."
+          "time": "45:00",
+          "provider": "LeetCode",
+          "content": "## 📖 Reading 1 — What is a Palindrome?\n**Estimated Time:** 5 mins\n\nA **palindrome** is a string that reads the same forward and backward after removing all non-alphanumeric characters and ignoring letter case.\n\nExample: `\"madam\"` (Palindrome ✅)\nExample: `\"A man, a plan, a canal: Panama\"` -> `amanaplanacanalpanama` (Palindrome ✅)\n\n---\n\n## 📖 Reading 2 — Why Use Two Pointers?\n**Estimated Time:** 8 mins\n\nInstead of reversing the string or using nested loops, place:\n- Left pointer at the beginning\n- Right pointer at the end\nCompare both characters, and if they match, move inward.\n\nTime Complexity: O(n)\nSpace Complexity: O(1)\n\n---\n\n## 📖 Reading 3 — Ignoring Non-Alphanumeric Characters\n**Estimated Time:** 8 mins\n\nSkip characters like: `. , ! @ # $ % space`\nPython provides: `char.isalnum()`\n\nExample: `\"A man, a plan!\"` becomes `\"amanaplan\"`.\n\n---\n\n## 📖 Reading 4 — Case-Insensitive Comparison\n**Estimated Time:** 6 mins\n\nBefore comparing characters, use `char.lower()`.\nExample: `A` -> `a`\n\n---\n\n## 📖 Reading 5 — Two Pointer Algorithm\n**Estimated Time:** 8 mins\n\nPseudo-code:\n```python\nleft = 0\nright = len(s) - 1\nwhile left < right:\n    skip non-alphanumeric\n    compare\n    move inward\n```\nEfficient and interview-friendly."
         },
         {
           "id": "03",
           "type": "questions",
           "title": "3️⃣ Practice Questions",
-          "time": "45:00",
-          "content": "## 🎯 Objective: Valid Palindrome",
+          "time": "30:00",
+          "content": "## 🎯 Objective: Identify palindromes handling edge cases.",
           "tasks": [
             {
-              "name": "🚀 Action Plan",
-              "content": "**Problem: Linked List Cycle (LeetCode 141)**\n\nGiven `head`, the head of a linked list, determine if the linked list has a cycle in it.\n\nThere is a cycle in a linked list if there is some node in the list that can be reached again by continuously following the `next` pointer. Internally, `pos` is used to denote the index of the node that tail's `next` pointer is connected to. Note that `pos` is not passed as a parameter.\n\nReturn `true` if there is a cycle in the linked list. Otherwise, return `false`.\n\n---\n\n### Setup Script\n```python\n# Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, x):\n#         self.val = x\n#         self.next = None\nclass Solution:\n    def hasCycle(self, head: Optional[ListNode]) -> bool:\n        # Write your code here\n        pass\n```\n\n---\n\n### Example 1\n> **Input:** `head = [3,2,0,-4], pos = 1`\n> \n> **Output:** `true`\n> \n> **Explanation:** There is a cycle in the linked list, where the tail connects to the 1st node (0-indexed).\n\n### Constraints\n- The number of the nodes in the list is in the range `[0, 10^4]`."
+              "name": "Problem 1",
+              "content": "Check whether `\"madam\"` is a palindrome."
+            },
+            {
+              "name": "Problem 2",
+              "content": "Ignore punctuation and verify `\"A man, a plan, a canal: Panama\"`."
+            },
+            {
+              "name": "Problem 3",
+              "content": "Check if `\"race a car\"` is a palindrome."
+            },
+            {
+              "name": "Problem 4",
+              "content": "Explain why `isalnum()` is required."
             }
           ]
         },
@@ -164,35 +198,22 @@
           "type": "questions",
           "title": "4️⃣ Mini Challenge",
           "time": "20:00",
-          "content": "## 🚀 Scenario: DSA Mission\n\nYou are a Software Engineer tasked with solving a real-world problem using DSA Mission.\n\nReview the options below and make your engineering decision.",
-          "tasks": [
-            {
-              "name": "Option A",
-              "content": "Approach A details..."
-            },
-            {
-              "name": "Option B",
-              "content": "Approach B details..."
-            },
-            {
-              "name": "📝 Final Decision",
-              "content": "Which approach is better and why?"
-            }
-          ]
+          "content": "## Smart Palindrome Checker\n\nFeatures:\n- User input\n- Ignore spaces, punctuation, case\n- Display cleaned string\n- Return True or False\n\nReward: **+30 XP**",
+          "tasks": []
         },
         {
           "id": "05",
           "type": "project",
-          "title": "5️⃣ Code Assignment: DSA Mission Implementation ⭐",
+          "title": "5️⃣ Code Assignment: Palindrome Utility Toolkit",
           "time": "45:00",
-          "content": "## Objective\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\nBuild a small program demonstrating DSA Mission.\n\n---\n\n### Requirements\n- ✅ Functionality works\n- ✅ Edge cases handled\n- ✅ Clean code structure\n\n---\n\n## 🎯 Submission Checklist\n- [ ] Program Runs\n- [ ] No Errors\n- [ ] Correct Output\n- [ ] Code Formatted"
+          "content": "## Palindrome Utility Toolkit\n\nProject Structure:\n```text\npalindrome-toolkit/\n├── main.py\n├── palindrome.py\n└── utils.py\n```\n\nFeatures:\n- Basic Palindrome Check\n- Sentence Palindrome\n- Number Palindrome\n- Ignore Symbols & Case\n\nReward: **+120 XP**"
         },
         {
           "id": "06",
           "type": "ai_review",
           "title": "6️⃣ AI Review & Hints",
           "time": "10:00",
-          "content": "## 🤖 AI Review (Optional)\nInstead of giving the answer directly, ask your AI mentor for help.\n\nClick on one of the prompts below to get started in the IDE:\n\n> 💡 **Hint**\n> 🤖 **Explain My Mistake**\n> 🔍 **Review My Code**\n> ⚡ **Optimize My Code**\n\n*Note: The AI will only give hints to help you figure it out yourself.*"
+          "content": "Ask ChatGPT:\n`Explain the Valid Palindrome problem using two people walking toward each other from opposite ends of a hallway.`\n\nPrompt 2:\n`Compare the reverse-string approach with the Two Pointer approach for palindrome checking.`"
         },
         {
           "id": "07",
@@ -201,15 +222,34 @@
           "time": "15:00",
           "questions": [
             {
-              "q": "What is the primary purpose of DSA Mission?",
-              "options": [
-                "Option A",
-                "Option B",
-                "Option C",
-                "Option D"
-              ],
-              "correctOption": 0,
-              "explanation": "Option A is the correct core concept."
+              "q": "Which algorithmic pattern is commonly used for Valid Palindrome?",
+              "options": ["Binary Search", "Two Pointers", "BFS", "DFS"],
+              "correctOption": 1,
+              "explanation": "We use a left and right pointer moving towards the center."
+            },
+            {
+              "q": "Which Python method checks whether a character is alphanumeric?",
+              "options": ["isdigit()", "isalpha()", "isalnum()", "isnumeric()"],
+              "correctOption": 2,
+              "explanation": "isalnum() returns True if characters are alphabetical or numeric."
+            },
+            {
+              "q": "Which method converts characters to lowercase?",
+              "options": ["upper()", "capitalize()", "lower()", "title()"],
+              "correctOption": 2,
+              "explanation": "lower() standardizes the string to avoid case mismatch."
+            },
+            {
+              "q": "Typical time complexity?",
+              "options": ["O(n²)", "O(log n)", "O(n)", "O(1)"],
+              "correctOption": 2,
+              "explanation": "We process each character at most once."
+            },
+            {
+              "q": "Typical space complexity?",
+              "options": ["O(n)", "O(log n)", "O(1)", "O(n²)"],
+              "correctOption": 2,
+              "explanation": "O(1) if we use pointers without creating a new cleaned string."
             }
           ]
         },
@@ -218,157 +258,40 @@
           "type": "flashcard",
           "title": "8️⃣ Spaced Repetition (Flashcards)",
           "time": "05:00",
-          "content": "## 🧠 Concept Review\n\n> **Front:** Explain the core concept of DSA Mission.\n> \n> **Back:** It is the mechanism used to solve this specific class of problems.\n\n---\n\n> **Front:** What is the most common pitfall?\n> \n> **Back:** Forgetting to handle edge cases."
+          "content": "### Card 1\n**Front**: What is a palindrome?\n**Back**: A sequence that reads the same forward and backward.\n\n### Card 2\n**Front**: Which technique solves Valid Palindrome efficiently?\n**Back**: Two Pointer Technique\n\n### Card 3\n**Front**: Which Python method ignores punctuation?\n**Back**: `isalnum()`\n\n### Card 4\n**Front**: Which method makes comparison case-insensitive?\n**Back**: `lower()`\n\n### Card 5\n**Front**: Time complexity of the Two Pointer solution?\n**Back**: `O(n)`"
         },
         {
           "id": "09",
           "type": "ai_summary",
           "title": "9️⃣ AI Session Summary",
           "time": "02:00",
-          "content": "## 🤖 Your Daily Wrap-up\n\n### Today you learned:\n- ✅ Core concepts of DSA Mission\n- ✅ Implementation strategies\n- ✅ Best practices\n\n### Recommendation:\nReview the official documentation before tomorrow's lesson."
+          "content": "Today's Summary\n✓ Learned the Valid Palindrome problem\n✓ Applied the Two Pointer Technique to strings\n✓ Ignored punctuation and letter case\n✓ Used isalnum() and lower()\n\nTomorrow\nLongest Substring Without Repeating Characters (Sliding Window Technique)"
         },
         {
           "id": "10",
           "type": "reward",
           "title": "🔟 Mission Complete 🏆",
           "time": "01:00",
-          "content": "## 🎉 Congratulations!\n\nYou have successfully finished the DSA Mission Mission.\n\n### Rewards Earned:\n- **+40 XP**\n- 🔥 **Streak +1**\n- 📊 **Progress Updated**\n\n### Mission Complete ✔\nHead back to the dashboard to claim your XP!"
+          "content": "## 🎉 Mission Complete\n\n**+300 XP**\n🏅 **Palindrome Solver Badge**\n🔓 **Unlock Day 014 – Sliding Window: Longest Substring Without Repeating Characters**"
         }
       ]
     },
     {
       "id": "sql_mission",
       "title": "SQL Mission",
-      "subtitle": "SQL Practice Queries",
+      "subtitle": "Complex Queries & Analytics",
       "icon": "database",
       "tasks": [
         {
           "id": "01",
           "type": "video",
           "title": "1️⃣ Watch Video",
-          "time": "45 min",
-          "videos": [
-            {
-              "title": "SQL Practice Exercises & Complex Queries (Programming with Mosh)",
-              "concept": "Running mixed practice queries on the concepts you have studied till now (SELECT, WHERE, GROUP BY, JOINs).",
-              "youtubeId": "7S_tz1z_5vk"
-            }
-          ]
-        },
-        {
-          "id": "02",
-          "type": "doc",
-          "title": "2️⃣ Official Documentation",
-          "time": "20:00",
-          "provider": "W3Schools",
-          "content": "## Official Resources\n- [SQL Tutorial Summary (W3Schools)](https://www.w3schools.com/sql/sql_intro.asp)\n\n---\n\n## The Big Picture\n\nCombining clauses makes SQL incredibly powerful. The general execution order is:\n1. `FROM` & `JOIN`\n2. `WHERE`\n3. `GROUP BY`\n4. `HAVING`\n5. `SELECT`\n6. `ORDER BY`\n7. `LIMIT`"
-        },
-        {
-          "id": "03",
-          "type": "questions",
-          "title": "3️⃣ Practice Questions",
-          "time": "20:00",
-          "content": "## 🎯 Objective: SQLBolt Lessons Review",
-          "tasks": [
-            {
-              "name": "🚀 Action Plan",
-              "content": "**Problem: Interactive SQL Refresher**\n\nPractice your complex query writing muscles by clearing random interactive tests.\n\n---\n\n> 💡 **Action Item:** Complete any 3 random lessons on SQLBolt and ensure you use aggregate functions like `COUNT` or `SUM`."
-            }
-          ]
-        },
-        {
-          "id": "04",
-          "type": "questions",
-          "title": "4️⃣ Mini Challenge",
-          "time": "20:00",
-          "content": "## 🚀 Scenario: SQL Mission\n\nYou are a Software Engineer tasked with solving a real-world problem using SQL Mission.\n\nReview the options below and make your engineering decision.",
-          "tasks": [
-            {
-              "name": "Option A",
-              "content": "Approach A details..."
-            },
-            {
-              "name": "Option B",
-              "content": "Approach B details..."
-            },
-            {
-              "name": "📝 Final Decision",
-              "content": "Which approach is better and why?"
-            }
-          ]
-        },
-        {
-          "id": "05",
-          "type": "project",
-          "title": "5️⃣ Code Assignment: SQL Mission Implementation ⭐",
           "time": "45:00",
-          "content": "## Objective\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\nBuild a small program demonstrating SQL Mission.\n\n---\n\n### Requirements\n- ✅ Functionality works\n- ✅ Edge cases handled\n- ✅ Clean code structure\n\n---\n\n## 🎯 Submission Checklist\n- [ ] Program Runs\n- [ ] No Errors\n- [ ] Correct Output\n- [ ] Code Formatted"
-        },
-        {
-          "id": "06",
-          "type": "ai_review",
-          "title": "6️⃣ AI Review & Hints",
-          "time": "10:00",
-          "content": "## 🤖 AI Review (Optional)\nInstead of giving the answer directly, ask your AI mentor for help.\n\nClick on one of the prompts below to get started in the IDE:\n\n> 💡 **Hint**\n> 🤖 **Explain My Mistake**\n> 🔍 **Review My Code**\n> ⚡ **Optimize My Code**\n\n*Note: The AI will only give hints to help you figure it out yourself.*"
-        },
-        {
-          "id": "07",
-          "type": "quiz",
-          "title": "7️⃣ Knowledge Check Quiz",
-          "time": "15:00",
-          "questions": [
-            {
-              "q": "What is the primary purpose of SQL Mission?",
-              "options": [
-                "Option A",
-                "Option B",
-                "Option C",
-                "Option D"
-              ],
-              "correctOption": 0,
-              "explanation": "Option A is the correct core concept."
-            }
-          ]
-        },
-        {
-          "id": "08",
-          "type": "flashcard",
-          "title": "8️⃣ Spaced Repetition (Flashcards)",
-          "time": "05:00",
-          "content": "## 🧠 Concept Review\n\n> **Front:** Explain the core concept of SQL Mission.\n> \n> **Back:** It is the mechanism used to solve this specific class of problems.\n\n---\n\n> **Front:** What is the most common pitfall?\n> \n> **Back:** Forgetting to handle edge cases."
-        },
-        {
-          "id": "09",
-          "type": "ai_summary",
-          "title": "9️⃣ AI Session Summary",
-          "time": "02:00",
-          "content": "## 🤖 Your Daily Wrap-up\n\n### Today you learned:\n- ✅ Core concepts of SQL Mission\n- ✅ Implementation strategies\n- ✅ Best practices\n\n### Recommendation:\nReview the official documentation before tomorrow's lesson."
-        },
-        {
-          "id": "10",
-          "type": "reward",
-          "title": "🔟 Mission Complete 🏆",
-          "time": "01:00",
-          "content": "## 🎉 Congratulations!\n\nYou have successfully finished the SQL Mission Mission.\n\n### Rewards Earned:\n- **+40 XP**\n- 🔥 **Streak +1**\n- 📊 **Progress Updated**\n\n### Mission Complete ✔\nHead back to the dashboard to claim your XP!"
-        }
-      ]
-    },
-    {
-      "id": "git_ai_mission",
-      "title": "Linux, Git & AI",
-      "subtitle": "Env Variables, GitIgnore & AI Debugging",
-      "icon": "ai",
-      "tasks": [
-        {
-          "id": "01",
-          "type": "video",
-          "title": "1️⃣ Watch Video",
-          "time": "1.5 hr",
           "videos": [
             {
-              "title": "Linux Environment Variables Tutorial (NetworkChuck)",
-              "concept": "In Linux, setting environment variables (export, printenv), preventing sensitive/unwanted files from being tracked with .gitignore files, and debugging buggy code with AI.",
-              "youtubeId": "5i-kTg0Ah9s"
+              "title": "SQL Practice for Beginners | Practice Complex SQL Queries",
+              "concept": "Mastering GROUP BY, HAVING, CASE, and Subqueries.",
+              "youtubeId": "nYmoQ4r0DVw"
             }
           ]
         },
@@ -376,20 +299,32 @@
           "id": "02",
           "type": "doc",
           "title": "2️⃣ Official Documentation",
-          "time": "20:00",
-          "provider": "Git-SCM",
-          "content": "## Official Resources\n- [Git Ignoring Files (Git-SCM)](https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository#_ignoring)\n\n---\n\n## Ignoring Files\n\nOften, you'll have a class of files that you don't want Git to automatically add or even show you as being untracked.\nThese are typically automatically generated files like log files, compiled code, or sensitive configuration files like `.env` containing API keys.\n\nYou can create a file named `.gitignore` listing the patterns to match them."
+          "time": "45:00",
+          "provider": "PostgreSQL",
+          "content": "## 📖 Reading 1 — Complex SELECT Statements\n**Estimated Time:** 8 mins\n\nA complex query often combines filtering, sorting, grouping, and aggregation.\n\nExample:\n```sql\nSELECT department,\n       COUNT(*) AS employees,\n       AVG(salary) AS average_salary\nFROM employees\nWHERE salary > 50000\nGROUP BY department\nORDER BY average_salary DESC;\n```\n\n---\n\n## 📖 Reading 2 — CASE Statements\n**Estimated Time:** 8 mins\n\n`CASE` works like an if-else statement in SQL.\n\nExample:\n```sql\nSELECT name, salary,\nCASE\n    WHEN salary >= 100000 THEN 'High'\n    WHEN salary >= 50000 THEN 'Medium'\n    ELSE 'Low'\nEND AS salary_level\nFROM employees;\n```\n\n---\n\n## 📖 Reading 3 — GROUP BY & HAVING\n**Estimated Time:** 8 mins\n\nGROUP BY creates groups. HAVING filters groups.\n\nExample:\n```sql\nSELECT department, COUNT(*)\nFROM employees\nGROUP BY department\nHAVING COUNT(*) > 5;\n```\nDifference: `WHERE` filters rows before grouping. `HAVING` filters after grouping.\n\n---\n\n## 📖 Reading 4 — Subqueries\n**Estimated Time:** 8 mins\n\nA subquery is a query inside another query.\n\nExample:\n```sql\nSELECT name FROM employees\nWHERE salary > (\n  SELECT AVG(salary) FROM employees\n);\n```\n\n---\n\n## 📖 Reading 5 — Aggregate Functions\n**Estimated Time:** 7 mins\n\nImportant functions: `COUNT()`, `SUM()`, `AVG()`, `MAX()`, `MIN()`."
         },
         {
           "id": "03",
           "type": "questions",
           "title": "3️⃣ Practice Questions",
           "time": "30:00",
-          "content": "## 🎯 Objective: GitIgnore Setup & AI Bug Fixing",
+          "content": "## 🎯 Objective: Master advanced querying techniques.",
           "tasks": [
             {
-              "name": "🚀 Action Plan",
-              "content": "**Problem: Ignored Files & Broken Code Prompting**\n\nExclude environment variables from version control and debug code via LLM.\n\n---\n\n### Tasks\n1. Create a `.gitignore` file in your project.\n2. Add `.env` and `build/` to it.\n3. **AI Task:** Feed an intentionally broken Python snippet to an LLM and prompt it to only respond with the fixed code, no explanations."
+              "name": "Problem 1",
+              "content": "Find employees earning above the average salary."
+            },
+            {
+              "name": "Problem 2",
+              "content": "Display departments having more than five employees."
+            },
+            {
+              "name": "Problem 3",
+              "content": "Categorize salaries using `CASE`."
+            },
+            {
+              "name": "Problem 4",
+              "content": "Explain the difference between `WHERE` and `HAVING`."
             }
           ]
         },
@@ -398,35 +333,22 @@
           "type": "questions",
           "title": "4️⃣ Mini Challenge",
           "time": "20:00",
-          "content": "## 🚀 Scenario: Linux, Git & AI\n\nYou are a Software Engineer tasked with solving a real-world problem using Linux, Git & AI.\n\nReview the options below and make your engineering decision.",
-          "tasks": [
-            {
-              "name": "Option A",
-              "content": "Approach A details..."
-            },
-            {
-              "name": "Option B",
-              "content": "Approach B details..."
-            },
-            {
-              "name": "📝 Final Decision",
-              "content": "Which approach is better and why?"
-            }
-          ]
+          "content": "## Company Analytics Dashboard\n\nTasks:\n- Highest salary per department\n- Average salary\n- Total employees\n- Departments with >5 employees\n- Employee salary category\n\nReward: **+30 XP**",
+          "tasks": []
         },
         {
           "id": "05",
           "type": "project",
-          "title": "5️⃣ Code Assignment: Linux, Git & AI Implementation ⭐",
+          "title": "5️⃣ Code Assignment: SQL Reporting Suite",
           "time": "45:00",
-          "content": "## Objective\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\nBuild a small program demonstrating Linux, Git & AI.\n\n---\n\n### Requirements\n- ✅ Functionality works\n- ✅ Edge cases handled\n- ✅ Clean code structure\n\n---\n\n## 🎯 Submission Checklist\n- [ ] Program Runs\n- [ ] No Errors\n- [ ] Correct Output\n- [ ] Code Formatted"
+          "content": "## SQL Reporting Suite\n\nProject Structure:\n```text\nsql-reporting-suite/\n├── schema.sql\n├── sample_data.sql\n└── reports.sql\n```\n\nFeatures:\n- Employee Report\n- Department Summary\n- Salary Analytics\n- CASE Reports\n\nRequirements:\n✅ Aggregate Functions & CASE\n✅ GROUP BY & HAVING\n✅ Subqueries\n\nReward: **+120 XP**"
         },
         {
           "id": "06",
           "type": "ai_review",
           "title": "6️⃣ AI Review & Hints",
           "time": "10:00",
-          "content": "## 🤖 AI Review (Optional)\nInstead of giving the answer directly, ask your AI mentor for help.\n\nClick on one of the prompts below to get started in the IDE:\n\n> 💡 **Hint**\n> 🤖 **Explain My Mistake**\n> 🔍 **Review My Code**\n> ⚡ **Optimize My Code**\n\n*Note: The AI will only give hints to help you figure it out yourself.*"
+          "content": "Ask ChatGPT:\n`Explain GROUP BY and HAVING using a classroom example.`\n\nPrompt 2:\n`Explain CASE statements with real-world business examples.`"
         },
         {
           "id": "07",
@@ -435,15 +357,34 @@
           "time": "15:00",
           "questions": [
             {
-              "q": "What is the primary purpose of Linux, Git & AI?",
-              "options": [
-                "Option A",
-                "Option B",
-                "Option C",
-                "Option D"
-              ],
-              "correctOption": 0,
-              "explanation": "Option A is the correct core concept."
+              "q": "Which clause filters grouped data?",
+              "options": ["WHERE", "HAVING", "ORDER BY", "LIMIT"],
+              "correctOption": 1,
+              "explanation": "HAVING operates on grouped records returned by GROUP BY."
+            },
+            {
+              "q": "Which SQL keyword works like an if-else statement?",
+              "options": ["SWITCH", "CASE", "WHEN", "IF"],
+              "correctOption": 1,
+              "explanation": "CASE WHEN ... THEN ... ELSE ... END"
+            },
+            {
+              "q": "Which function returns the average value?",
+              "options": ["COUNT", "SUM", "AVG", "MAX"],
+              "correctOption": 2,
+              "explanation": "AVG() calculates the mean."
+            },
+            {
+              "q": "What is a subquery?",
+              "options": ["A deleted query", "A query inside another query", "A temporary table", "A database index"],
+              "correctOption": 1,
+              "explanation": "It's a nested query."
+            },
+            {
+              "q": "Which clause sorts query results?",
+              "options": ["GROUP BY", "ORDER BY", "HAVING", "DISTINCT"],
+              "correctOption": 1,
+              "explanation": "ORDER BY sorts the result set."
             }
           ]
         },
@@ -452,43 +393,160 @@
           "type": "flashcard",
           "title": "8️⃣ Spaced Repetition (Flashcards)",
           "time": "05:00",
-          "content": "## 🧠 Concept Review\n\n> **Front:** Explain the core concept of Linux, Git & AI.\n> \n> **Back:** It is the mechanism used to solve this specific class of problems.\n\n---\n\n> **Front:** What is the most common pitfall?\n> \n> **Back:** Forgetting to handle edge cases."
+          "content": "### Card 1\n**Front**: Difference between WHERE and HAVING?\n**Back**: WHERE filters rows before grouping. HAVING filters groups after GROUP BY.\n\n### Card 2\n**Front**: Which keyword is SQL's if-else?\n**Back**: `CASE`\n\n### Card 3\n**Front**: What is a subquery?\n**Back**: A query written inside another SQL query.\n\n### Card 4\n**Front**: Which function calculates averages?\n**Back**: `AVG()`\n\n### Card 5\n**Front**: Which clause sorts records?\n**Back**: `ORDER BY`"
         },
         {
           "id": "09",
           "type": "ai_summary",
           "title": "9️⃣ AI Session Summary",
           "time": "02:00",
-          "content": "## 🤖 Your Daily Wrap-up\n\n### Today you learned:\n- ✅ Core concepts of Linux, Git & AI\n- ✅ Implementation strategies\n- ✅ Best practices\n\n### Recommendation:\nReview the official documentation before tomorrow's lesson."
+          "content": "Today's Summary\n✓ Practiced complex SQL queries\n✓ Used GROUP BY and HAVING\n✓ Learned CASE statements\n✓ Solved subquery problems\n✓ Built SQL analytical reports\n\nTomorrow\nAdvanced Window Functions, Common Table Expressions (CTEs) & SQL Optimization"
         },
         {
           "id": "10",
           "type": "reward",
           "title": "🔟 Mission Complete 🏆",
           "time": "01:00",
-          "content": "## 🎉 Congratulations!\n\nYou have successfully finished the Linux, Git & AI Mission.\n\n### Rewards Earned:\n- **+40 XP**\n- 🔥 **Streak +1**\n- 📊 **Progress Updated**\n\n### Mission Complete ✔\nHead back to the dashboard to claim your XP!"
+          "content": "## 🎉 Mission Complete\n\n**+300 XP**\n🏅 **SQL Analytics Badge**\n🔓 **Unlock Day 014 – Window Functions, CTEs & SQL Query Optimization**"
         }
       ]
     },
     {
-      "id": "project_mission",
-      "title": "Core Project",
-      "subtitle": "Safe File Parser & AI Debugger CLI",
-      "icon": "project",
+      "id": "linux_mission",
+      "title": "Linux, Git & AI",
+      "subtitle": "Environment Variables",
+      "icon": "git",
       "tasks": [
         {
           "id": "01",
-          "type": "doc",
-          "title": "1️⃣ Project Brief",
-          "time": "2 hr",
-          "content": "## 🎒 Project: Safe File Parser & AI Debugger CLI\n\n### 📋 Requirements\n1. Combine Python file handling and exception handling (`try-except`) to create a robust file parser that gracefully handles missing files (`FileNotFoundError`) or corrupt JSON formats.\n2. Search for palindromes or specific text sequences in the parsed text data using the two-pointer algorithm.\n3. If any error occurs, apply custom logic and send the error traceback to the LLM/AI API and generate automated debugging suggestion on the console.\n4. Commit your code to Git (`git add .`, `git commit -m \"Day 013: Safe File Parser Project completed\"`).",
-          "projectName": "Safe File Parser Project"
+          "type": "video",
+          "title": "1️⃣ Watch Video",
+          "time": "18:00",
+          "videos": [
+            {
+              "title": "How to Set Environment Variables in Linux",
+              "concept": "Understanding env, export, PATH, and .bashrc for configuring your shell.",
+              "youtubeId": "4L7r-Y_OSyE"
+            }
+          ]
         },
         {
           "id": "02",
-          "type": "workspace",
-          "title": "2️⃣ Workspace",
-          "time": "2 hr"
+          "type": "doc",
+          "title": "2️⃣ Official Documentation",
+          "time": "45:00",
+          "provider": "GNU Bash Manual",
+          "content": "## 📖 Reading 1 — What are Environment Variables?\n**Estimated Time:** 5 mins\n\nEnvironment Variables are named values stored by the operating system that programs and shells use while running.\n\nExample: `echo $HOME` (Output: `/home/sachin`)\n\nOther common variables: `USER`, `PATH`, `PWD`, `SHELL`.\n\n---\n\n## 📖 Reading 2 — Shell Variables vs Environment Variables\n**Estimated Time:** 8 mins\n\n### Shell Variable\nOnly exists in the current shell.\n`name=\"Sachin\"`\n\n### Environment Variable\nVisible to child processes and programs.\n`export NAME=\"Sachin\"`\n\n---\n\n## 📖 Reading 3 — Viewing Environment Variables\n**Estimated Time:** 8 mins\n\nDisplay all environment variables:\n`env` or `printenv`\n\nDisplay one variable:\n`echo $PATH`\n\n---\n\n## 📖 Reading 4 — Creating Variables\n**Estimated Time:** 8 mins\n\nCreate a local variable: `course=\"Linux\"`\nExport it: `export course`\nor directly: `export course=\"Linux\"`\n\n---\n\n## 📖 Reading 5 — Understanding PATH\n**Estimated Time:** 10 mins\n\n`PATH` tells Linux where to search for executable programs.\nWhen you type `python`, Linux searches every directory inside `PATH` until it finds the executable.\n\n---\n\n## 📖 Reading 6 — Permanently Setting Variables\n**Estimated Time:** 8 mins\n\nTemporary variables disappear after closing the terminal.\nTo make them permanent for Bash, edit `~/.bashrc`:\n```bash\nexport MY_PROJECT=\"/home/sachin/projects\"\n```\nReload: `source ~/.bashrc`"
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "3️⃣ Practice Questions",
+          "time": "30:00",
+          "content": "## 🎯 Objective: Manage local and global shell variables.",
+          "tasks": [
+            {
+              "name": "Problem 1",
+              "content": "Display all environment variables."
+            },
+            {
+              "name": "Problem 2",
+              "content": "Display your HOME directory."
+            },
+            {
+              "name": "Problem 3",
+              "content": "Create an environment variable named `COURSE`."
+            },
+            {
+              "name": "Problem 4",
+              "content": "Add a custom folder to your PATH."
+            },
+            {
+              "name": "Problem 5",
+              "content": "Make an environment variable permanent."
+            }
+          ]
+        },
+        {
+          "id": "04",
+          "type": "questions",
+          "title": "4️⃣ Mini Challenge",
+          "time": "20:00",
+          "content": "## Environment Variable Manager\n\nCreate a Bash script that:\n- Displays all environment variables.\n- Searches for a specific variable.\n- Creates a new variable & exports it.\n\nReward: **+30 XP**",
+          "tasks": []
+        },
+        {
+          "id": "05",
+          "type": "project",
+          "title": "5️⃣ Code Assignment: Linux Environment Inspector",
+          "time": "45:00",
+          "content": "## Linux Environment Inspector\n\nProject Structure:\n```text\nenvironment-inspector/\n├── main.py\n├── env_reader.py\n└── path_manager.py\n```\n\nFeatures:\n- Display Environment Variables\n- Search Variables\n- Add New Variables\n- PATH Inspector\n\nRequirements:\n✅ Use Python `os.environ`\n✅ Modular Code\n\nReward: **+120 XP**"
+        },
+        {
+          "id": "06",
+          "type": "ai_review",
+          "title": "6️⃣ AI Review & Hints",
+          "time": "10:00",
+          "content": "Ask ChatGPT:\n`Explain environment variables using a house address analogy.`\n\nPrompt 2:\n`Explain PATH, HOME and USER variables using real-world examples.`"
+        },
+        {
+          "id": "07",
+          "type": "quiz",
+          "title": "7️⃣ Knowledge Check Quiz",
+          "time": "15:00",
+          "questions": [
+            {
+              "q": "Which command displays all environment variables?",
+              "options": ["pwd", "env", "ls", "whoami"],
+              "correctOption": 1,
+              "explanation": "env outputs a list of all exported environment variables."
+            },
+            {
+              "q": "Which command exports a variable?",
+              "options": ["set", "export", "env", "chmod"],
+              "correctOption": 1,
+              "explanation": "export makes the variable available to child processes."
+            },
+            {
+              "q": "Which variable stores executable search paths?",
+              "options": ["HOME", "PATH", "USER", "PWD"],
+              "correctOption": 1,
+              "explanation": "PATH is a colon-separated list of directories to search."
+            },
+            {
+              "q": "Which file commonly stores permanent Bash environment variables?",
+              "options": ["/etc/passwd", "~/.bashrc", ".gitignore", "config.sys"],
+              "correctOption": 1,
+              "explanation": "~/.bashrc is sourced every time an interactive bash shell is launched."
+            },
+            {
+              "q": "Which Python module is commonly used to access environment variables?",
+              "options": ["sys", "json", "os", "pathlib"],
+              "correctOption": 2,
+              "explanation": "os.environ or os.getenv() is used to fetch env vars."
+            }
+          ]
+        },
+        {
+          "id": "08",
+          "type": "flashcard",
+          "title": "8️⃣ Spaced Repetition (Flashcards)",
+          "time": "05:00",
+          "content": "### Card 1\n**Front**: What command displays all environment variables?\n**Back**: `env`\n\n### Card 2\n**Front**: Which command exports a variable?\n**Back**: `export`\n\n### Card 3\n**Front**: What does PATH store?\n**Back**: Directories where Linux searches for executable programs.\n\n### Card 4\n**Front**: Which file is commonly used for permanent Bash variables?\n**Back**: `~/.bashrc`\n\n### Card 5\n**Front**: Which Python module reads environment variables?\n**Back**: `os`"
+        },
+        {
+          "id": "09",
+          "type": "ai_summary",
+          "title": "9️⃣ AI Session Summary",
+          "time": "02:00",
+          "content": "Today's Summary\n✓ Learned Environment Variables\n✓ Understood Shell vs Environment Variables\n✓ Used env, printenv and export\n✓ Modified the PATH variable\n✓ Created permanent variables using .bashrc\n\nTomorrow\nLinux Processes, Process Management & Background Jobs"
+        },
+        {
+          "id": "10",
+          "type": "reward",
+          "title": "🔟 Mission Complete 🏆",
+          "time": "01:00",
+          "content": "## 🎉 Mission Complete\n\n**+300 XP**\n🏅 **Linux Environment Variables Badge**\n🔓 **Unlock Day 014 – Linux Processes, Background Jobs & Process Management**"
         }
       ]
     }

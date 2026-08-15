@@ -1,0 +1,48 @@
+# Day 2 Master UI Overhaul
+
+- `[ ]` Architecture: Update Documentation.tsx to handle component registry
+- `[ ]` Mission 01
+  - `[x]` `01_1`: ValueTypeOperationResultBlock
+  - `[x]` `01_2`: BaselinePredictionExperiment
+  - `[x]` `01_3`: ExpressionAnatomyHoverBlock
+- `[ ]` Mission 02 (Mostly Done)
+  - `[ ]` `02_1`: VideoLessonCard
+  - `[x]` `02_2`: FourCoreTypesBlock (completed previously, but needs verification for 22 != "22")
+  - `[x]` `02_3`: TypeInspectorLab
+  - `[x]` `02_4`: TypeDetectiveLab
+- `[ ]` Mission 03
+  - `[ ]` `03_1`: ArithmeticToolkit
+  - `[ ]` `03_2`: PredictCalculatorLab
+  - `[ ]` `03_3`: ModuloVisualizer
+  - `[ ]` `03_4`: BreakItOperatorInvestigation
+- `[ ]` Mission 04
+  - `[ ]` `04_1`: AnimatedExpressionTrace
+  - `[ ]` `04_2`: ParenthesesComparison
+  - `[ ]` `04_3`: PredictExpressionWorkspace
+  - `[ ]` `04_4`: VerticalExecutionTrace
+- `[ ]` Mission 05
+  - `[ ]` `05_1`: ComparisonMachine
+  - `[ ]` `05_2`: BooleanPredictionLab
+  - `[ ]` `05_3`: BreakItEquality
+  - `[ ]` `05_4`: BooleanDataPipeline
+- `[ ]` Mission 06
+  - `[ ]` `06_1`: InputBoundaryVisualizer
+  - `[ ]` `06_2`: PredictConversionLab
+  - `[ ]` `06_3`: ConversionFailureTerminal
+  - `[ ]` `06_4`: SafeNumericInputTabs
+- `[ ]` Mission 07
+  - `[ ]` `07_1`: DiagnoseMismatch
+  - `[ ]` `07_2`: DebuggerWorkspace
+  - `[ ]` `07_3`: FixRetestSplit
+  - `[ ]` `07_4`: CircularDebuggingChecklist
+- `[ ]` Mission 08
+  - `[ ]` `08_1`: CheckoutTerminal
+  - `[ ]` `08_2`: ProjectTestMatrix
+  - `[ ]` `08_3`: ProjectVisualTrace
+  - `[ ]` `08_4`: DefinitionOfDoneChecklist
+- `[ ]` Mission 09
+  - `[ ]` `09_2`: InterviewSimulationLab
+  - `[ ]` `09_3`: MasteryPrediction
+  - `[ ]` `09_4`: MasteryDebugging
+  - `[ ]` `09_5`: AIEngineeringBridge
+  - `[ ]` `09_6`: MasteryGate

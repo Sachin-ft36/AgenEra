@@ -1,0 +1,1 @@
+import sqlite3; conn = sqlite3.connect('company.db'); cursor = conn.cursor(); [print('Results:\n', '\n'.join(map(str, cursor.execute(q).fetchall()))) for q in open('query.sql').read().split(';') if q.strip().upper().startswith('SELECT')]

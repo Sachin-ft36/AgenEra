@@ -6,14 +6,20 @@ import {
   Key, CheckCircle2, Upload, FileText, X, Check 
 } from 'lucide-react';
 import { SQLEngine, type SQLTable } from '../../../engines/SQLEngine';
+import { useLearningStore } from '../../../store/useLearningStore';
 
-export const SQLWorkspace: React.FC = () => {
+export const SQLWorkspace: React.FC<{ isEmbedded?: boolean }> = ({ isEmbedded = false }) => {
   const [query, setQuery] = useState("-- School Analytics (1,000 Students & Courses)\n-- Practice INNER JOIN queries between students and courses tables:\n\nSELECT students.name, courses.course\nFROM students\nINNER JOIN courses\nON students.course_id = courses.course_id;");
   const [tables, setTables] = useState<SQLTable[]>([]);
   const [results, setResults] = useState<any[] | null>(null);
   const [isExecuting, setIsExecuting] = useState(false);
   const [execMetrics, setExecMetrics] = useState<{ timeMs: number; rowCount: number } | null>(null);
   const [errorState, setErrorState] = useState<string | null>(null);
+
+  // For project submission
+  const { activeMissionId, dayData, setProjectTests, files, activeFileIndex, updateFileContent } = useLearningStore();
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const isProjectMode = activeMissionId === 'project_mission';
 
   // New Dataset Registry & View State
   const [selectedDatasetId, setSelectedDatasetId] = useState<string>('school_analytics');
@@ -34,17 +40,25 @@ export const SQLWorkspace: React.FC = () => {
   );
   const [importStatusMsg, setImportStatusMsg] = useState<{ success: boolean; text: string } | null>(null);
 
-  const refreshSchema = () => {
-    const currentTables = SQLEngine.getTables();
-    setTables([...currentTables]);
+  const refreshSchema = async () => {
+    const currentTables = await SQLEngine.getTables();
+    setTables(currentTables);
     if (currentTables.length > 0 && !currentTables.some(t => t.name === previewTable)) {
       setPreviewTable(currentTables[0].name);
     }
   };
 
   useEffect(() => {
-    SQLEngine.loadDataset('school_analytics');
-    refreshSchema();
+    const initDB = async () => {
+      if (isProjectMode && !isEmbedded) {
+        setSelectedDatasetId('empty');
+        setQuery('-- Write your SQL queries here\n');
+      } else if (!isEmbedded) {
+        await SQLEngine.loadDataset('school_analytics');
+      }
+      await refreshSchema();
+    };
+    initDB();
     setResults(null);
     setErrorState(null);
     setExecMetrics(null);
@@ -59,7 +73,24 @@ export const SQLWorkspace: React.FC = () => {
     };
     window.addEventListener('LOAD_SQL_QUERY' as any, handleLoadQueryEvent as any);
     return () => window.removeEventListener('LOAD_SQL_QUERY' as any, handleLoadQueryEvent as any);
-  }, []);
+  }, [isProjectMode, isEmbedded]);
+
+  useEffect(() => {
+    if (isEmbedded && files && files[activeFileIndex]) {
+      const activeFile = files[activeFileIndex];
+      if (activeFile.name.endsWith('.sql') && activeFile.code !== query) {
+        setQuery(activeFile.code);
+      }
+    }
+  }, [isEmbedded, files, activeFileIndex]);
+
+  const handleQueryChange = (value: string | undefined) => {
+    const val = value || "";
+    setQuery(val);
+    if (isEmbedded && files && files[activeFileIndex] && files[activeFileIndex].name.endsWith('.sql')) {
+      updateFileContent(files[activeFileIndex].name, val);
+    }
+  };
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -78,7 +109,7 @@ export const SQLWorkspace: React.FC = () => {
     }
   };
 
-  const handleExecuteImport = () => {
+  const handleExecuteImport = async () => {
     if (!importTableName.trim()) {
       setImportStatusMsg({ success: false, text: 'Please enter a valid table name.' });
       return;
@@ -88,16 +119,16 @@ export const SQLWorkspace: React.FC = () => {
       return;
     }
 
-    const res = SQLEngine.importCSV(importTableName, importCsvText);
+    const res = await SQLEngine.importCSV(importTableName, importCsvText);
     setImportStatusMsg({ success: res.success, text: res.message });
 
     if (res.success) {
-      refreshSchema();
+      await refreshSchema();
       const cleanName = importTableName.toLowerCase().replace(/[^a-z0-9_]/g, '_');
       setPreviewTable(cleanName);
       setPreviewPage(1);
       setQuery(`-- Imported Dataset: ${cleanName}\nSELECT * FROM ${cleanName};`);
-      handleRunQuery(`SELECT * FROM ${cleanName};`);
+      await handleRunQuery(`SELECT * FROM ${cleanName};`);
       setActiveTab('data_preview');
       setTimeout(() => {
         setIsImportModalOpen(false);
@@ -105,11 +136,11 @@ export const SQLWorkspace: React.FC = () => {
     }
   };
 
-  const handleSwitchDataset = (dsId: string) => {
+  const handleSwitchDataset = async (dsId: string) => {
     setSelectedDatasetId(dsId);
-    SQLEngine.loadDataset(dsId);
-    const newTables = SQLEngine.getTables();
-    setTables([...newTables]);
+    await SQLEngine.loadDataset(dsId);
+    const newTables = await SQLEngine.getTables();
+    setTables(newTables);
     if (newTables.length > 0) {
       setPreviewTable(newTables[0].name);
     }
@@ -129,7 +160,7 @@ export const SQLWorkspace: React.FC = () => {
     }
   };
 
-  const handleRunQuery = (customQuery?: string) => {
+  const handleRunQuery = async (customQuery?: string) => {
     const q = customQuery !== undefined ? customQuery : query;
     if (!q || !q.trim()) {
       setErrorState("Please enter a valid SQL query to execute.");
@@ -141,20 +172,52 @@ export const SQLWorkspace: React.FC = () => {
     setIsExecuting(true);
     setErrorState(null);
 
+    const res = await SQLEngine.execute(q);
+    if (res.error) {
+      setErrorState(res.error);
+      setResults(null);
+      setExecMetrics(null);
+    } else {
+      setResults(res.rows);
+      setExecMetrics({ timeMs: res.timeMs, rowCount: res.rows.length });
+      setErrorState(null);
+      await refreshSchema();
+    }
+    setIsExecuting(false);
+  };
+
+  const handleSubmitCode = async () => {
+    if (isSubmitting) return;
+    setIsSubmitting(true);
+    
+    // Set status to Running for all test cases
+    setProjectTests((prev: any[]) => prev.map((t: any) => ({ ...t, status: 'Running', color: '#3b82f6' })));
+
+    // Run the query first to show output
+    handleRunQuery();
+
     setTimeout(() => {
-      const res = SQLEngine.execute(q);
-      if (res.error) {
-        setErrorState(res.error);
-        setResults(null);
-        setExecMetrics(null);
-      } else {
-        setResults(res.rows);
-        setExecMetrics({ timeMs: res.timeMs, rowCount: res.rows.length });
-        setErrorState(null);
-        refreshSchema();
-      }
-      setIsExecuting(false);
-    }, 120);
+      const codeUpper = query.toUpperCase();
+      
+      setProjectTests((prev: any[]) => prev.map((t: any, idx: number) => {
+        let passed = false;
+        
+        // Day 6 SQL Employee DB rules
+        if (idx === 0) passed = codeUpper.includes('CREATE TABLE') && codeUpper.includes('EMPLOYEES');
+        else if (idx === 1) passed = codeUpper.includes('INSERT INTO');
+        else if (idx === 2) passed = codeUpper.includes('SELECT *');
+        else if (idx === 3) passed = codeUpper.includes('WHERE') && codeUpper.includes('50000');
+        else if (idx === 4) passed = codeUpper.includes('WHERE') && codeUpper.includes('IT');
+        else passed = query.trim().length > 20;
+
+        return {
+          ...t,
+          status: passed ? 'Passed' : 'Failed',
+          color: passed ? '#10b981' : '#ef4444'
+        };
+      }));
+      setIsSubmitting(false);
+    }, 800);
   };
 
   const handleSelectTable = (tableName: string) => {
@@ -242,29 +305,31 @@ export const SQLWorkspace: React.FC = () => {
 
         {/* Dataset Registry Selector & Controls */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-            <span style={{ fontSize: '0.72rem', color: '#94a3b8', fontWeight: 800 }}>Dataset:</span>
-            <select
-              value={selectedDatasetId}
-              onChange={(e) => handleSwitchDataset(e.target.value)}
-              style={{
-                background: 'rgba(255,255,255,0.06)',
-                border: '1px solid rgba(255,255,255,0.15)',
-                color: '#ffffff',
-                fontSize: '0.78rem',
-                fontWeight: 800,
-                padding: '4px 10px',
-                borderRadius: '8px',
-                cursor: 'pointer',
-                outline: 'none'
-              }}
-            >
-              <option value="school_analytics" style={{ background: '#121625', color: '#fff' }}>School Analytics (1,000 Students)</option>
-              <option value="ecommerce" style={{ background: '#121625', color: '#fff' }}>E-Commerce Platform</option>
-              <option value="banking" style={{ background: '#121625', color: '#fff' }}>Banking &amp; Financials</option>
-              <option value="hospital" style={{ background: '#121625', color: '#fff' }}>Hospital Patient Records</option>
-            </select>
-          </div>
+          {!isProjectMode && !isEmbedded && (
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <span style={{ fontSize: '0.72rem', color: '#94a3b8', fontWeight: 800 }}>Dataset:</span>
+              <select
+                value={selectedDatasetId}
+                onChange={(e) => handleSwitchDataset(e.target.value)}
+                style={{
+                  background: 'rgba(255,255,255,0.06)',
+                  border: '1px solid rgba(255,255,255,0.15)',
+                  color: '#ffffff',
+                  fontSize: '0.78rem',
+                  fontWeight: 800,
+                  padding: '4px 10px',
+                  borderRadius: '8px',
+                  cursor: 'pointer',
+                  outline: 'none'
+                }}
+              >
+                <option value="school_analytics" style={{ background: '#121625', color: '#fff' }}>School Analytics (1,000 Students)</option>
+                <option value="ecommerce" style={{ background: '#121625', color: '#fff' }}>E-Commerce Platform</option>
+                <option value="banking" style={{ background: '#121625', color: '#fff' }}>Banking &amp; Financials</option>
+                <option value="hospital" style={{ background: '#121625', color: '#fff' }}>Hospital Patient Records</option>
+              </select>
+            </div>
+          )}
 
           <button
             onClick={() => {
@@ -283,7 +348,7 @@ export const SQLWorkspace: React.FC = () => {
               display: 'flex', 
               alignItems: 'center', 
               gap: '6px', 
-              boxShadow: '0 2px 10px rgba(16, 185, 129, 0.35)',
+              boxShadow: '0 1px 3px rgba(0,0,0,0.1)',
               transition: 'all 0.2s ease' 
             }}
             onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-1px)'; }}
@@ -293,33 +358,35 @@ export const SQLWorkspace: React.FC = () => {
             <Upload size={14} /> Import CSV Data
           </button>
 
-          <button
-            onClick={() => {
-              SQLEngine.loadDataset(selectedDatasetId);
-              refreshSchema();
-              setResults(null);
-              setErrorState(null);
-            }}
-            style={{ 
-              background: 'rgba(255,255,255,0.04)', 
-              border: '1px solid rgba(255,255,255,0.08)', 
-              color: '#cbd5e1', 
-              padding: '6px 12px', 
-              borderRadius: '8px', 
-              cursor: 'pointer', 
-              fontSize: '0.75rem', 
-              fontWeight: 700, 
-              display: 'flex', 
-              alignItems: 'center', 
-              gap: '6px', 
-              transition: 'all 0.2s ease' 
-            }}
-            onMouseEnter={(e) => { e.currentTarget.style.background = 'rgba(255,255,255,0.08)'; e.currentTarget.style.color = '#fff'; }}
-            onMouseLeave={(e) => { e.currentTarget.style.background = 'rgba(255,255,255,0.04)'; e.currentTarget.style.color = '#cbd5e1'; }}
-            title="Reset dataset to initial state"
-          >
-            <RefreshCw size={13} /> Reset DB
-          </button>
+          {!isProjectMode && !isEmbedded && (
+            <button
+              onClick={async () => {
+                await SQLEngine.loadDataset(selectedDatasetId);
+                await refreshSchema();
+                setResults(null);
+                setErrorState(null);
+              }}
+              style={{ 
+                background: 'rgba(255,255,255,0.04)', 
+                border: '1px solid rgba(255,255,255,0.08)', 
+                color: '#cbd5e1', 
+                padding: '6px 12px', 
+                borderRadius: '8px', 
+                cursor: 'pointer', 
+                fontSize: '0.75rem', 
+                fontWeight: 700, 
+                display: 'flex', 
+                alignItems: 'center', 
+                gap: '6px', 
+                transition: 'all 0.2s ease' 
+              }}
+              onMouseEnter={(e) => { e.currentTarget.style.background = 'rgba(255,255,255,0.08)'; e.currentTarget.style.color = '#fff'; }}
+              onMouseLeave={(e) => { e.currentTarget.style.background = 'rgba(255,255,255,0.04)'; e.currentTarget.style.color = '#cbd5e1'; }}
+              title="Reset dataset to initial state"
+            >
+              <RefreshCw size={13} /> Reset DB
+            </button>
+          )}
         </div>
       </div>
 
@@ -580,6 +647,34 @@ export const SQLWorkspace: React.FC = () => {
                 >
                   <Play size={13} fill="#ffffff" /> {isExecuting ? 'Running...' : 'Run Query'}
                 </button>
+                
+                {isProjectMode && !isEmbedded && (
+                  <button
+                    onClick={handleSubmitCode}
+                    disabled={isSubmitting}
+                    style={{ 
+                      background: isSubmitting ? '#9333ea' : 'linear-gradient(135deg, #a855f7 0%, #7e22ce 100%)', 
+                      color: '#ffffff', 
+                      border: 'none', 
+                      padding: '6px 18px', 
+                      borderRadius: '6px', 
+                      cursor: isSubmitting ? 'not-allowed' : 'pointer', 
+                      display: 'flex', 
+                      alignItems: 'center', 
+                      gap: '6px', 
+                      fontSize: '0.78rem', 
+                      fontWeight: 800, 
+                      opacity: isSubmitting ? 0.8 : 1,
+                      boxShadow: '0 1px 3px rgba(0,0,0,0.1)',
+                      transition: 'all 0.2s ease',
+                      marginLeft: '10px'
+                    }}
+                    onMouseEnter={(e) => { if (!isSubmitting) e.currentTarget.style.transform = 'translateY(-1px)'; }}
+                    onMouseLeave={(e) => { if (!isSubmitting) e.currentTarget.style.transform = 'translateY(0)'; }}
+                  >
+                    {isSubmitting ? 'Testing...' : 'Submit Code'}
+                  </button>
+                )}
               </div>
             )}
           </div>
@@ -618,16 +713,16 @@ export const SQLWorkspace: React.FC = () => {
               <div style={{ flex: 1, background: '#1e1e1e', position: 'relative', minHeight: '150px' }}>
                 <Editor
                   height="100%"
-                  language="sql"
+                  defaultLanguage="sql"
                   theme="vs-dark"
                   value={query}
-                  onChange={(v) => setQuery(v || '')}
+                  onChange={handleQueryChange}
                   options={{
                     minimap: { enabled: false },
-                    fontSize: 12,
-                    lineNumbers: 'on',
-                    padding: { top: 8, bottom: 8 },
+                    fontSize: 14,
+                    padding: { top: 16 },
                     scrollBeyondLastLine: false,
+                    wordWrap: 'on',
                     smoothScrolling: true,
                     automaticLayout: true
                   }}
@@ -824,7 +919,7 @@ export const SQLWorkspace: React.FC = () => {
             background: 'linear-gradient(165deg, #111526 0%, #0a0d18 100%)',
             border: '1.5px solid rgba(16, 185, 129, 0.4)',
             borderRadius: '24px',
-            boxShadow: '0 35px 70px -15px rgba(0, 0, 0, 0.85), 0 0 40px rgba(16, 185, 129, 0.15)',
+            boxShadow: '0 1px 3px rgba(0,0,0,0.1)',
             padding: '32px',
             display: 'flex',
             flexDirection: 'column',
@@ -843,7 +938,7 @@ export const SQLWorkspace: React.FC = () => {
                   alignItems: 'center', 
                   justifyContent: 'center', 
                   border: '1.5px solid rgba(16, 185, 129, 0.4)',
-                  boxShadow: '0 4px 16px rgba(16, 185, 129, 0.25)'
+                  boxShadow: '0 1px 3px rgba(0,0,0,0.1)'
                 }}>
                   <Upload size={24} color="#34d399" />
                 </div>
@@ -903,8 +998,8 @@ export const SQLWorkspace: React.FC = () => {
                     outline: 'none',
                     transition: 'all 0.2s ease'
                   }}
-                  onFocus={(e) => { e.currentTarget.style.borderColor = '#10b981'; e.currentTarget.style.boxShadow = '0 0 14px rgba(16, 185, 129, 0.3)'; }}
-                  onBlur={(e) => { e.currentTarget.style.borderColor = 'rgba(255,255,255,0.12)'; e.currentTarget.style.boxShadow = 'none'; }}
+                  onFocus={(e) => { e.currentTarget.style.borderColor = '#10b981'; e.currentTarget.style.boxShadow = '0 2px 5px rgba(0,0,0,0.2)'; }}
+                  onBlur={(e) => { e.currentTarget.style.borderColor = 'rgba(255,255,255,0.12)'; e.currentTarget.style.boxShadow = '0 2px 5px rgba(0,0,0,0.2)'; }}
                 />
               </div>
             </div>
@@ -1038,14 +1133,14 @@ export const SQLWorkspace: React.FC = () => {
                   fontSize: '0.94rem',
                   fontWeight: 800,
                   cursor: 'pointer',
-                  boxShadow: '0 4px 20px rgba(16, 185, 129, 0.4)',
+                  boxShadow: '0 1px 3px rgba(0,0,0,0.1)',
                   display: 'flex',
                   alignItems: 'center',
                   gap: '10px',
                   transition: 'all 0.2s ease'
                 }}
-                onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-1px)'; e.currentTarget.style.boxShadow = '0 6px 24px rgba(16, 185, 129, 0.55)'; }}
-                onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 4px 20px rgba(16, 185, 129, 0.4)'; }}
+                onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-1px)'; e.currentTarget.style.boxShadow = '0 2px 5px rgba(0,0,0,0.2)'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 2px 5px rgba(0,0,0,0.2)'; }}
               >
                 <Database size={18} color="#ffffff" /> Import Table to Engine
               </button>

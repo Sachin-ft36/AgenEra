@@ -34,11 +34,11 @@
           "type": "questions",
           "title": "3️⃣ Practice Questions",
           "time": "30:00",
-          "content": "## 🎯 Objective: Conditional Statements",
+          "content": "Test your function knowledge.",
           "tasks": [
             {
-              "name": "📝 The Challenge",
-              "content": "**Problem: Control Flow - FizzBuzz**\n\nPrint numbers from 1 to N. \n- But for multiples of 3, print **\"Fizz\"** instead of the number.\n- For multiples of 5, print **\"Buzz\"**.\n- For numbers which are multiples of both 3 and 5, print **\"FizzBuzz\"**.\n\n---\n\n### Setup Script\n```python\ndef fizzbuzz(n):\n    for i in range(1, n + 1):\n        # Add if/elif/else logic here\n        pass\n\nfizzbuzz(15)\n```\n\n---\n\n### Example 1\n> **Input:** `n = 3`\n> \n> **Output:** `[\"1\",\"2\",\"Fizz\"]`\n\n> 💡 **Pro Tip:** Order of conditions matters! Check for multiples of 15 (both 3 and 5) first."
+              "name": "Question 1",
+              "content": "What keyword is used to return a value from a function in Python?\n\n**Solution:**\n`return`"
             }
           ]
         },
@@ -47,19 +47,11 @@
           "type": "questions",
           "title": "4️⃣ Mini Challenge",
           "time": "20:00",
-          "content": "## 🚀 Scenario: Python Foundation\n\nYou are a Software Engineer tasked with solving a real-world problem using Python Foundation.\n\nReview the options below and make your engineering decision.",
+          "content": "## 🚀 Scenario: Variable Scope\nYou define `x = 10` inside a function and try to print it outside the function.",
           "tasks": [
             {
-              "name": "Option A",
-              "content": "Approach A details..."
-            },
-            {
-              "name": "Option B",
-              "content": "Approach B details..."
-            },
-            {
-              "name": "📝 Final Decision",
-              "content": "Which approach is better and why?"
+              "name": "Decision: Local vs Global",
+              "content": "### Option A: It prints 10\n\n### Option B: It throws a NameError\n\n---\n**📝 Final Decision:** What happens and why?\n\n**Solution:**\n**Option B**. Variables created inside a function have *local scope*. They are destroyed when the function finishes running and cannot be accessed from the global scope."
             }
           ]
         },
@@ -68,7 +60,13 @@
           "type": "project",
           "title": "5️⃣ Code Assignment: Python Foundation Implementation ⭐",
           "time": "45:00",
-          "content": "## Objective\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\nBuild a small program demonstrating Python Foundation.\n\n---\n\n### Requirements\n- ✅ Functionality works\n- ✅ Edge cases handled\n- ✅ Clean code structure\n\n---\n\n## 🎯 Submission Checklist\n- [ ] Program Runs\n- [ ] No Errors\n- [ ] Correct Output\n- [ ] Code Formatted"
+          "content": "## Objective\nBuild a Math Utility Library using Functions.\n\n---\n\n### Problem Statement\nDefine three functions: `add(a,b)`, `subtract(a,b)`, and `multiply(a,b)`. Call them and print the results.",
+          "tasks": [
+            {
+              "name": "Implementation Steps",
+              "content": "1. Use `def add(a, b): return a + b`\n2. Do the same for subtract and multiply.\n3. `print(add(5, 3))`"
+            }
+          ]
         },
         {
           "id": "06",
@@ -151,11 +149,11 @@
           "type": "questions",
           "title": "3️⃣ Practice Questions",
           "time": "30:00",
-          "content": "## 🎯 Objective: Memory Visualization Check",
+          "content": "Test your Sliding Window knowledge.",
           "tasks": [
             {
-              "name": "📝 The Challenge",
-              "content": "**Problem: Valid Palindrome (LeetCode 125)**\n\nA phrase is a palindrome if, after converting all uppercase letters into lowercase letters and removing all non-alphanumeric characters, it reads the same forward and backward. Alphanumeric characters include letters and numbers.\n\nGiven a string `s`, return `true` if it is a palindrome, or `false` otherwise.\n\n---\n\n### Setup Script\n```python\nclass Solution:\n    def isPalindrome(self, s: str) -> bool:\n        # Write your code here\n        pass\n```\n\n---\n\n### Example 1\n> **Input:** `s = \"A man, a plan, a canal: Panama\"`\n> \n> **Output:** `true`\n> \n> **Explanation:** \"amanaplanacanalpanama\" is a palindrome.\n\n### Constraints\n- `1 <= s.length <= 2 * 10^5`\n- `s` consists only of printable ASCII characters."
+              "name": "Question 1",
+              "content": "Why is Sliding Window faster than nested loops for finding continuous subarrays?\n\n**Solution:**\nIt prevents recalculating the overlap. You simply add the new element and subtract the trailing element, running in `O(N)` instead of `O(N^2)`."
             }
           ]
         },
@@ -164,19 +162,11 @@
           "type": "questions",
           "title": "4️⃣ Mini Challenge",
           "time": "20:00",
-          "content": "## 🚀 Scenario: DSA Mission\n\nYou are a Software Engineer tasked with solving a real-world problem using DSA Mission.\n\nReview the options below and make your engineering decision.",
+          "content": "## 🚀 Scenario: Array Window\nYou need to find the sum of all sub-arrays of size 3.",
           "tasks": [
             {
-              "name": "Option A",
-              "content": "Approach A details..."
-            },
-            {
-              "name": "Option B",
-              "content": "Approach B details..."
-            },
-            {
-              "name": "📝 Final Decision",
-              "content": "Which approach is better and why?"
+              "name": "Decision: Strategy",
+              "content": "### Option A: Nested Loops\nIterate `i` from 0 to N-3, and an inner loop `j` from `i` to `i+3`.\n\n### Option B: Sliding Window\nMaintain a window sum and slide it by 1 each time.\n\n---\n**📝 Final Decision:** Which is better for large arrays?\n\n**Solution:**\n**Option B**. Sliding Window avoids redundant calculations."
             }
           ]
         },
@@ -185,7 +175,13 @@
           "type": "project",
           "title": "5️⃣ Code Assignment: DSA Mission Implementation ⭐",
           "time": "45:00",
-          "content": "## Objective\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\nBuild a small program demonstrating DSA Mission.\n\n---\n\n### Requirements\n- ✅ Functionality works\n- ✅ Edge cases handled\n- ✅ Clean code structure\n\n---\n\n## 🎯 Submission Checklist\n- [ ] Program Runs\n- [ ] No Errors\n- [ ] Correct Output\n- [ ] Code Formatted"
+          "content": "## Objective\nMax Revenue Calculator (Sliding Window Intro).\n\n---\n\n### Problem Statement\nGiven an array of daily revenues `[100, 200, 300, 400, 500]`, find the maximum revenue possible over 3 consecutive days.",
+          "tasks": [
+            {
+              "name": "Implementation Steps",
+              "content": "1. Calculate the sum of the first 3 days.\n2. Iterate through the array starting from day 4.\n3. In each step, add the new day's revenue and subtract the oldest day's revenue.\n4. Keep track of the maximum sum seen so far."
+            }
+          ]
         },
         {
           "id": "06",
@@ -273,11 +269,11 @@
           "type": "questions",
           "title": "3️⃣ Practice Questions",
           "time": "20:00",
-          "content": "## 🎯 Objective: Multi-table Queries",
+          "content": "Test your SQL aggregation skills.",
           "tasks": [
             {
-              "name": "📝 Problem Challenge",
-              "content": "**Problem: Connecting the Dots**\n\nComplete Lessons 6 & 7 on [SQLBolt](https://sqlbolt.com/) to master Multi-table queries with JOINs."
+              "name": "Question 1",
+              "content": "Which aggregate function is used to count the number of rows in a group?\n\n**Solution:**\n`COUNT()`"
             }
           ]
         },
@@ -286,19 +282,11 @@
           "type": "questions",
           "title": "4️⃣ Mini Challenge",
           "time": "20:00",
-          "content": "## 🚀 Scenario: SQL Mission\n\nYou are a Software Engineer tasked with solving a real-world problem using SQL Mission.\n\nReview the options below and make your engineering decision.",
+          "content": "## 🚀 Scenario: Filtering Aggregations\nYou grouped sales by category but only want to see categories with revenue > $10,000.",
           "tasks": [
             {
-              "name": "Option A",
-              "content": "Approach A details..."
-            },
-            {
-              "name": "Option B",
-              "content": "Approach B details..."
-            },
-            {
-              "name": "📝 Final Decision",
-              "content": "Which approach is better and why?"
+              "name": "Decision: Filtering Groups",
+              "content": "### Option A: WHERE sum(amount) > 10000\n\n### Option B: HAVING sum(amount) > 10000\n\n---\n**📝 Final Decision:** Which clause do you use?\n\n**Solution:**\n**Option B**. The `WHERE` clause filters rows *before* aggregation. The `HAVING` clause filters groups *after* aggregation."
             }
           ]
         },
@@ -307,7 +295,13 @@
           "type": "project",
           "title": "5️⃣ Code Assignment: SQL Mission Implementation ⭐",
           "time": "45:00",
-          "content": "## Objective\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\nBuild a small program demonstrating SQL Mission.\n\n---\n\n### Requirements\n- ✅ Functionality works\n- ✅ Edge cases handled\n- ✅ Clean code structure\n\n---\n\n## 🎯 Submission Checklist\n- [ ] Program Runs\n- [ ] No Errors\n- [ ] Correct Output\n- [ ] Code Formatted"
+          "content": "## Objective\nSales Analytics Report using GROUP BY.\n\n---\n\n### Problem Statement\nAssume a `sales` table with `product_category` and `amount`. Write a query to find the total revenue for each category.",
+          "tasks": [
+            {
+              "name": "Implementation Steps",
+              "content": "1. `SELECT product_category, SUM(amount)`\n2. `FROM sales`\n3. `GROUP BY product_category`"
+            }
+          ]
         },
         {
           "id": "06",
@@ -529,11 +523,11 @@
           "type": "questions",
           "title": "3️⃣ Practice Questions",
           "time": "30:00",
-          "content": "## 🎯 Objective: Persona Constraint Test",
+          "content": "Test your Prompt Engineering skills.",
           "tasks": [
             {
-              "name": "🚀 Action Plan",
-              "content": "Set a system prompt on ChatGPT/Claude: *\"You are a medieval knight. Answer everything strictly in old English.\"* and test the behavior by passing the user message."
+              "name": "Question 1",
+              "content": "What is the difference between a System Message and a User Message in an LLM API?\n\n**Solution:**\nA System Message sets the behavior/personality of the AI. The User Message is the specific prompt or query from the human."
             }
           ]
         },
@@ -542,19 +536,11 @@
           "type": "questions",
           "title": "4️⃣ Mini Challenge",
           "time": "20:00",
-          "content": "## 🚀 Scenario: AI Foundations\n\nYou are a Software Engineer tasked with solving a real-world problem using AI Foundations.\n\nReview the options below and make your engineering decision.",
+          "content": "## 🚀 Scenario: Preventing Hallucinations\nYour AI keeps inventing fake company policies when answering questions.",
           "tasks": [
             {
-              "name": "Option A",
-              "content": "Approach A details..."
-            },
-            {
-              "name": "Option B",
-              "content": "Approach B details..."
-            },
-            {
-              "name": "📝 Final Decision",
-              "content": "Which approach is better and why?"
+              "name": "Decision: Constraints",
+              "content": "### Option A: Add \"Do not hallucinate\" to the prompt.\n\n### Option B: Add \"If you don't know the answer, say 'I don't know'\" to the prompt.\n\n---\n**📝 Final Decision:** Which is more effective?\n\n**Solution:**\n**Option B**. Explicitly giving the AI a fallback behavior ('I don't know') is much more effective than vaguely telling it not to lie."
             }
           ]
         },
@@ -563,7 +549,13 @@
           "type": "project",
           "title": "5️⃣ Code Assignment: AI Foundations Implementation ⭐",
           "time": "45:00",
-          "content": "## Objective\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\nBuild a small program demonstrating AI Foundations.\n\n---\n\n### Requirements\n- ✅ Functionality works\n- ✅ Edge cases handled\n- ✅ Clean code structure\n\n---\n\n## 🎯 Submission Checklist\n- [ ] Program Runs\n- [ ] No Errors\n- [ ] Correct Output\n- [ ] Code Formatted"
+          "content": "## Objective\nAutomated Email Responder (Prompt Engineering).\n\n---\n\n### Problem Statement\nDraft a System Prompt for an AI that acts as a polite Customer Support agent dealing with angry customers.",
+          "tasks": [
+            {
+              "name": "Implementation Steps",
+              "content": "1. Define the role clearly (\"You are a polite support agent...\").\n2. Set constraints (\"Never argue back, always apologize...\").\n3. Set the output format (\"Start with Hello [Name]\")."
+            }
+          ]
         },
         {
           "id": "06",
@@ -633,7 +625,14 @@
             "description": "Build an interactive command-line RPG adventure game using nested if-else logic, branching story paths, inventory tracking, and player health mechanics.",
             "time": "2 hr",
             "xp": "+300 XP",
-            "concepts": ["Variables", "If-Else", "Nested Conditionals", "Booleans", "Input", "Game Loops"],
+            "concepts": [
+              "Variables",
+              "If-Else",
+              "Nested Conditionals",
+              "Booleans",
+              "Input",
+              "Game Loops"
+            ],
             "requirements": [
               "Character Setup: Input player name & choose character class (Warrior / Mage / Rogue)",
               "Branching Story: Present interactive choices at key story locations (Forest, Cave, Castle)",

@@ -9,7 +9,7 @@ export const RoadmapLockModal: React.FC = () => {
 
   return (
     <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.6)', backdropFilter: 'blur(8px)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000 }}>
-      <div style={{ background: '#0a0a0f', border: '1px solid rgba(168, 85, 247, 0.2)', borderRadius: '16px', padding: '0', width: '380px', maxWidth: '90%', textAlign: 'center', boxShadow: '0 20px 40px rgba(0,0,0,0.6), 0 0 40px rgba(168, 85, 247, 0.1) inset', position: 'relative', overflow: 'hidden' }}>
+      <div style={{ background: '#0a0a0f', border: '1px solid rgba(168, 85, 247, 0.2)', borderRadius: '16px', padding: '0', width: '380px', maxWidth: '90%', textAlign: 'center', boxShadow: '0 1px 3px rgba(0,0,0,0.1)', position: 'relative', overflow: 'hidden' }}>
         
         {/* Close Button */}
         <div 
@@ -31,7 +31,7 @@ export const RoadmapLockModal: React.FC = () => {
             {/* Outer Dashed Ring */}
             <div style={{ position: 'absolute', width: '100%', height: '100%', border: '1px dashed rgba(168,85,247,0.3)', borderRadius: '50%', animation: 'spin 10s linear infinite' }}></div>
             {/* Solid Purple Circle */}
-            <div style={{ width: '70px', height: '70px', borderRadius: '50%', background: 'linear-gradient(135deg, #d8b4fe 0%, #a855f7 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 0 20px rgba(168,85,247,0.4)' }}>
+            <div style={{ width: '70px', height: '70px', borderRadius: '50%', background: 'linear-gradient(135deg, #d8b4fe 0%, #a855f7 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 1px 3px rgba(0,0,0,0.1)' }}>
               <Lock size={32} color="#fff" strokeWidth={2.5} />
             </div>
             {/* Decorative Sparkles */}

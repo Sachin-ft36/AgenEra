@@ -6,6 +6,8 @@ import {
   BookOpen, Target
 } from 'lucide-react';
 import { useLearningStore } from '../../store/useLearningStore';
+import { Documentation } from './Documentation';
+
 
 interface InputField {
   name: string;
@@ -30,7 +32,7 @@ interface CodeHint {
   text: string;
 }
 
-interface ProjectSpec {
+export interface ProjectSpec {
   title: string;
   subjectName: string;
   badgeLabel: string;
@@ -65,10 +67,10 @@ interface ProjectSpec {
   completionBadges: string[];
 }
 
-const DAY_PROJECT_SPECS: Record<string, ProjectSpec> = {
+export const DAY_PROJECT_SPECS: Record<string, ProjectSpec> = {
   // Day 001: CLI Calculator MVP (Friend Explains)
   'day001': {
-    title: 'Build Your First Calculator App',
+    title: 'Command-Line Calculator App',
     subjectName: 'Python Programming',
     badgeLabel: '🐍 PYTHON 3.11 BEGINNER PROJECT',
     techStack: 'Python 3.11 (Variables • Input • If-Else)',
@@ -145,12 +147,12 @@ const DAY_PROJECT_SPECS: Record<string, ProjectSpec> = {
     completionBadges: ['🏅 First Calculator Builder', '🎖 Python Variables Explorer', 'If-Else Learner']
   },
 
-  // Day 002: Smart Student Grade Calculator (CLI) (Friend Explains)
+  // Day 002: Mini Checkout System (Friend Explains)
   'day002': {
-    title: 'Build Your First Report Card Generator',
+    title: 'Mini Checkout System',
     subjectName: 'Python Programming',
     badgeLabel: '🐍 PYTHON 3.11 BEGINNER PROJECT',
-    techStack: 'Python 3.11 (Variables • Math • Conditionals)',
+    techStack: 'Python 3.11 (Variables • Math • Floats)',
     projectType: 'Beginner Terminal Application',
     badgeBg: 'rgba(16, 185, 129, 0.18)',
     badgeBorder: 'rgba(16, 185, 129, 0.35)',
@@ -158,73 +160,70 @@ const DAY_PROJECT_SPECS: Record<string, ProjectSpec> = {
     difficulty: 'Beginner Friendly',
     time: '45 Minutes',
     xp: '+300 XP',
-    missionBrief: 'Welcome to Day 2! Imagine your school teacher asks you to generate a student report card. Instead of calculating totals and grades by hand on paper, today you will write a short Python program that does all the math automatically and prints a neat report card!',
-    scenario: 'Think of your own school or college mark sheet. You enter a student name, roll number, and 5 subject marks. Your program adds up the total score out of 500, finds the percentage, checks if the student passed, and assigns a letter grade (A+, A, B, C, D, or F)!',
-    description: 'Input student name, roll number, and 5 subject marks, calculate total marks out of 500, percentage, assign grades, and display an ASCII report card.',
+    missionBrief: 'Welcome to Day 2! Today you will build a realistic Mini Checkout System. It takes an item price and quantity, calculates the subtotal, adds a 5% tax, and prints a neat receipt!',
+    scenario: 'You work for a tiny coffee shop. The cashier needs a fast tool where they type in the price of a coffee and the quantity. Your program calculates the total amount to charge the customer.',
+    description: 'Input item price and quantity, convert them from strings to numbers, calculate the subtotal and tax, and display a formatted receipt.',
     learningObjectives: [
-      'Store Student Name & Marks in Variables',
-      'Calculate Total Marks (+)',
-      'Find Percentage & Average (/)',
-      'Check Grades using If-Elif-Else (>= 90% = A+)',
-      'Format a clean ASCII Report Card'
+      'Store Item Price & Quantity in Variables',
+      'Convert text input using float() and int()',
+      'Calculate Subtotal (price * quantity)',
+      'Calculate Tax and Final Total (+, *)',
+      'Format a clean ASCII Receipt'
     ],
-    skillsUnlocked: ['Grade Logic', 'Percentage Math', 'Report Formatting', 'Threshold Checking'],
+    skillsUnlocked: ['Type Conversion', 'Math Operators', 'Receipt Formatting', 'Expressions'],
     nextProject: 'Day 003 — AI Smart Task Manager',
-    expectedLOC: '35 - 60 Lines',
+    expectedLOC: '15 - 30 Lines',
     expectedFunctions: 'Beginner Code / Step-by-Step Logic',
     inputFormat: [
-      { name: 'Student Name', type: 'text (str)', description: 'Name of student (e.g. Sachin Singh)' },
-      { name: 'Roll Number', type: 'text / number', description: 'Student ID or roll number (e.g. 101)' },
-      { name: 'Subject Marks (5 subjects)', type: 'number (float)', description: 'Marks for Python, DSA, SQL, Linux, and AI out of 100' }
+      { name: 'Item Price', type: 'number (float)', description: 'Price of the item (e.g. 4.50)' },
+      { name: 'Quantity', type: 'number (int)', description: 'How many items (e.g. 3)' }
     ],
     outputFormat: [
-      { name: 'Total Score', type: 'number (float)', description: 'Sum of 5 subject marks out of 500' },
-      { name: 'Percentage', type: 'number (float)', description: 'Overall percentage rounded to 2 decimals (.2f)' },
-      { name: 'Grade & Result', type: 'text (str)', description: 'Grade: A+, A, B, C, D, F | Status: PASS or FAIL' }
+      { name: 'Subtotal', type: 'number (float)', description: 'Price multiplied by quantity' },
+      { name: 'Tax', type: 'number (float)', description: '5% of the subtotal' },
+      { name: 'Final Total', type: 'number (float)', description: 'Subtotal plus tax' }
     ],
-    dataModelCode: `student_name = "Sachin Singh"\nroll_number = "101"\ntotal_marks = python_marks + dsa_marks + sql_marks + linux_marks + ai_marks\npercentage = (total_marks / 500.0) * 100`,
+    dataModelCode: `price = float(input("Enter price: "))\nquantity = int(input("Enter quantity: "))\nsubtotal = price * quantity\ntax = subtotal * 0.05\ntotal = subtotal + tax`,
     requirements: [
-      'Take student name and roll number as input',
-      'Take marks for 5 subjects (out of 100 each)',
-      'Add up total marks out of 500',
-      'Calculate percentage and average score',
-      'Assign Grade: A+ (>=90%), A (>=80%), B (>=70%), C (>=60%), D (>=50%), F (<50%)',
-      'Check PASS status (if percentage >= 50%) or FAIL status',
-      'Print a clean formatted Report Card box'
+      'Take item price as a float input',
+      'Take quantity as an integer input',
+      'Calculate the subtotal (price * quantity)',
+      'Calculate a 5% tax (subtotal * 0.05)',
+      'Calculate the final total (subtotal + tax)',
+      'Print a clean formatted Receipt box showing all values'
     ],
-    dataProps: ['student_name (str)', 'roll_number (str)', 'python (float)', 'dsa (float)', 'sql (float)', 'linux (float)', 'ai (float)', 'total (float)', 'percentage (float)', 'grade (str)'],
+    dataProps: ['price (float)', 'quantity (int)', 'subtotal (float)', 'tax (float)', 'total (float)'],
     constraints: [
-      'Marks should be between 0 and 100.',
-      'Total marks calculated out of 500.',
-      'Passing percentage is 50.0% or higher.',
-      'Format percentage using .2f.'
+      'Convert price using float() and quantity using int().',
+      'Tax rate is exactly 5% (0.05).',
+      'Format the final total nicely.'
     ],
-    exampleDashboard: `====================================\nSTUDENT REPORT CARD\n====================================\nName: Sachin Singh | Roll: 101\nTotal: 451 / 500 | Percentage: 90.20 %\nGrade: A+ | Status: PASS\n====================================`,
+    exampleDashboard: `====================================\nCOFFEE SHOP RECEIPT\n====================================\nPrice: $4.50 | Qty: 3\nSubtotal: $13.50\nTax (5%): $0.675\n------------------------------------\nTOTAL: $14.175\n====================================`,
     example1: {
-      title: 'Example 1: Student Passing Report',
-      input: 'Sachin Singh\n101\n95\n88\n91\n84\n93',
-      output: '====================================\nSTUDENT REPORT CARD\n====================================\nName: Sachin Singh | Roll: 101\nTotal: 451 / 500 | Percentage: 90.20 %\nGrade: A+ | Status: PASS\n===================================='
+      title: 'Example 1: Standard Checkout',
+      input: '4.50\n3',
+      output: '====================================\nCOFFEE SHOP RECEIPT\n====================================\nPrice: $4.50 | Qty: 3\nSubtotal: $13.50\nTax (5%): $0.675\n------------------------------------\nTOTAL: $14.175\n===================================='
     },
     example2: {
-      title: 'Example 2: Student Failing Report',
-      input: 'Rahul\n102\n40\n45\n38\n42\n40',
-      output: '====================================\nSTUDENT REPORT CARD\n====================================\nName: Rahul | Roll: 102\nTotal: 205 / 500 | Percentage: 41.00 %\nGrade: F | Status: FAIL\n===================================='
+      title: 'Example 2: Single Expensive Item',
+      input: '120.00\n1',
+      output: '====================================\nCOFFEE SHOP RECEIPT\n====================================\nPrice: $120.0 | Qty: 1\nSubtotal: $120.0\nTax (5%): $6.0\n------------------------------------\nTOTAL: $126.0\n===================================='
     },
     bonusChallenges: [
-      { title: 'Check 0-100 Mark Validation', xp: '+20 XP' },
-      { title: 'Add Merit Scholarship Flag', xp: '+20 XP' }
+      { title: 'Format output to exactly 2 decimal places using f-strings', xp: '+20 XP' },
+      { title: 'Add a discount code feature', xp: '+30 XP' }
     ],
     codeHints: [
-      { title: 'Hint 1: Total Sum', text: 'Add up marks for all 5 subjects.', code: 'total = python_marks + dsa_marks + sql_marks + linux_marks + ai_marks' },
-      { title: 'Hint 2: Percentage Formula', text: 'Divide total by 500 and multiply by 100.', code: 'percentage = (total / 500.0) * 100' },
-      { title: 'Hint 3: Grade Cutoffs', text: 'Use if-elif-else starting from the highest grade (90%).', code: 'if percentage >= 90:\n    grade = "A+"\nelif percentage >= 80:\n    grade = "A"' }
+      { title: 'Hint 1: Type Conversion', text: 'Remember that input() always returns a string. You MUST convert it.', code: 'price = float(input("Price: "))' },
+      { title: 'Hint 2: Tax Calculation', text: 'To calculate 5%, multiply by 0.05.', code: 'tax = subtotal * 0.05' },
+      { title: 'Hint 3: Final Total', text: 'Add the subtotal and the calculated tax together.', code: 'total = subtotal + tax' }
     ],
     realWorldUsage: [
-      'School Report Card Systems',
-      'Exam Result Websites',
-      'Performance Scorecards'
+      'Cash Register Systems',
+      'E-commerce Checkout Carts',
+      'Invoice Generators'
     ],
-    completionBadges: ['🏅 Report Card Maker', '🎖 Math & Logic Learner', 'Grade System Builder']
+    completionBadges: ['🏅 Checkout Builder', '🎖 Math & Logic Learner', 'Type Converter']
   },
 
   // Day 003: AI Smart Task Manager (CLI) (Friend Explains - Matching User Prompt!)
@@ -311,7 +310,7 @@ const DAY_PROJECT_SPECS: Record<string, ProjectSpec> = {
 
   // Day 004: Logic Text Adventure Game (Friend Explains)
   'day004': {
-    title: 'Build Your First Text Adventure RPG',
+    title: 'Interactive Text Adventure Game',
     subjectName: 'Python Programming',
     badgeLabel: '🐍 PYTHON 3.11 BEGINNER PROJECT',
     techStack: 'Python 3.11 (Conditionals • Lists • State)',
@@ -389,7 +388,7 @@ const DAY_PROJECT_SPECS: Record<string, ProjectSpec> = {
 
   // Day 005: CLI Number Analyzer (Friend Explains)
   'day005': {
-    title: 'Build Your First Number Analyzer Tool',
+    title: 'Advanced Number Analyzer',
     subjectName: 'Python Programming',
     badgeLabel: '🐍 PYTHON 3.11 BEGINNER PROJECT',
     techStack: 'Python 3.11 (Lists • Numbers • Math)',
@@ -465,7 +464,7 @@ const DAY_PROJECT_SPECS: Record<string, ProjectSpec> = {
 
   // Day 006: SQL Employee Search Console (Friend Explains)
   'day006': {
-    title: 'Build Your First SQL Database Table',
+    title: 'SQL Employee Database System',
     subjectName: 'SQL Database',
     badgeLabel: '🗄️ SQL DATABASE BEGINNER PROJECT',
     techStack: 'SQL (CREATE TABLE • INSERT INTO • SELECT • WHERE)',
@@ -537,15 +536,225 @@ const DAY_PROJECT_SPECS: Record<string, ProjectSpec> = {
       'Store Inventory Records'
     ],
     completionBadges: ['🏅 SQL Table Builder', '🎖 Database Query Explorer', 'Relational Data Learner']
+  },
+
+  // Day 007: Weekly Mastery Project
+  'day007': {
+    title: 'Bank Account Manager (OOP)',
+    subjectName: 'Python Programming',
+    badgeLabel: '🐍 PYTHON OOP BEGINNER PROJECT',
+    techStack: 'Python 3.11 (Classes • Objects • Methods)',
+    projectType: 'Beginner OOP Application',
+    badgeBg: 'rgba(16, 185, 129, 0.18)',
+    badgeBorder: 'rgba(16, 185, 129, 0.35)',
+    badgeColor: '#34d399',
+    difficulty: 'Intermediate',
+    time: '2 Hours',
+    xp: '+400 XP',
+    missionBrief: 'Welcome to Day 7! Today you will combine everything you learned this week to build a realistic Bank Account Manager using Object-Oriented Programming (OOP).',
+    scenario: 'You will create a `BankAccount` class that tracks a user\'s balance, allows them to deposit and withdraw money securely, and prevents them from overdrawing their account!',
+    description: 'Build a `BankAccount` class with `deposit()`, `withdraw()`, and `check_balance()` methods. Add validation to prevent negative deposits and overdrafts.',
+    learningObjectives: [
+      'Create a Python Class',
+      'Define __init__ constructor',
+      'Write Instance Methods',
+      'Manage Object State (balance)',
+      'Add validation logic (If-Else)'
+    ],
+    skillsUnlocked: ['OOP Concepts', 'Class Design', 'State Management'],
+    nextProject: 'Day 008 — Developer Operations Toolkit',
+    expectedLOC: '50 - 80 Lines',
+    expectedFunctions: 'Class & Methods',
+    inputFormat: [
+      { name: 'Deposit Amount', type: 'number (float)', description: 'Amount to add to balance' },
+      { name: 'Withdraw Amount', type: 'number (float)', description: 'Amount to deduct from balance' }
+    ],
+    outputFormat: [
+      { name: 'Transaction Status', type: 'text (str)', description: 'Success or Error message' },
+      { name: 'Current Balance', type: 'number (float)', description: 'Updated account balance' }
+    ],
+    dataModelCode: `class BankAccount:\n    def __init__(self, owner, balance=0):\n        self.owner = owner\n        self.balance = balance`,
+    requirements: [
+      'Create `BankAccount` class with `owner` and `balance`',
+      'Implement `deposit(amount)` that adds to balance',
+      'Implement `withdraw(amount)` that subtracts from balance',
+      'Prevent withdrawal if amount > balance',
+      'Print clean status messages for all transactions'
+    ],
+    dataProps: ['owner (str)', 'balance (float)'],
+    constraints: [
+      'Balance cannot drop below 0.',
+      'Deposit amounts must be positive.'
+    ],
+    exampleDashboard: `==============================\nBANK ACCOUNT MANAGER\n==============================\nOwner: Alex | Balance: $500.00`,
+    example1: {
+      title: 'Example 1: Successful Deposit',
+      input: 'account.deposit(200)',
+      output: 'Deposited $200. New balance: $700.'
+    },
+    example2: {
+      title: 'Example 2: Overdraft Error',
+      input: 'account.withdraw(1000)',
+      output: 'Error: Insufficient funds!'
+    },
+    bonusChallenges: [
+      { title: 'Add Transaction History List', xp: '+50 XP' }
+    ],
+    codeHints: [
+      { title: 'Hint 1: Self Keyword', text: 'Always use `self` to access the class variables.', code: 'self.balance += amount' }
+    ],
+    realWorldUsage: ['Banking Apps', 'E-commerce Wallets', 'Game Inventories'],
+    completionBadges: ['🏅 OOP Architect', '🎖 Python Mastery']
+  },
+
+  // Day 008: Developer Operations Toolkit
+  'day008': {
+    title: 'Student Performance & Ranking Analytics System',
+    subjectName: 'Full Stack Integration',
+    badgeLabel: '🏆 CORE PROJECT — DAY 008',
+    techStack: 'Python • DSA HashMaps • SQL Window Fns • Linux cURL',
+    projectType: 'Intermediate Integration',
+    badgeBg: 'rgba(234, 179, 8, 0.18)',
+    badgeBorder: 'rgba(234, 179, 8, 0.35)',
+    badgeColor: '#facc15',
+    difficulty: 'Medium',
+    time: '2 - 2.5 Hours',
+    xp: '+450 XP',
+    missionBrief: 'Combine Python Functions, Scope, DSA HashMaps, and JSON persistence into a single realistic student analytics system. Advanced integration includes SQL Window Functions and cURL.',
+    scenario: 'You are building the core backend for a school ranking system. You will need to use a HashMap to store students for O(1) lookups, Python functions with global scopes to track operations, and manual Python logic to handle rank ties. As an advanced bonus, write the equivalent logic in SQL and test via cURL.',
+    description: 'Build a CLI-based Student Performance & Ranking Analytics System using Python (LEGB), DSA (Hash Tables), and JSON. Advanced: SQL (Window Functions) and Linux (cURL).',
+    learningObjectives: [
+      'Manage Python Variable Scope (LEGB)',
+      'Implement Hash Map Data Structures for O(1) lookups',
+      'Handle Rank Ties manually with Python logic',
+      'Advanced: Write SQL Window Functions and Execute cURL APIs'
+    ],
+    skillsUnlocked: ['Scope Management', 'O(1) Data Retrieval', 'Manual Tie Handling'],
+    nextProject: 'Day 009 — Advanced Developer Challenge',
+    expectedLOC: '150 - 200 Lines',
+    expectedFunctions: 'add_student(), generate_leaderboard(), save_data() etc.',
+    inputFormat: [
+      { name: 'Menu Options', type: 'integer (int)', description: 'Choices from 1 to 10' },
+      { name: 'Student Data', type: 'mixed', description: 'Roll number (int), name (str), marks (int)' }
+    ],
+    outputFormat: [
+      { name: 'Student Leaderboard', type: 'text', description: 'Formatted ranked list handling ties' },
+      { name: 'Class Statistics', type: 'text', description: 'Average, Highest, Lowest and pass/fail counts' }
+    ],
+    dataModelCode: `students = {\n    101: {"name": "Sachin", "marks": 95},\n    102: {"name": "Amit", "marks": 88}\n}\noperation_count = 0`,
+    requirements: [
+      'Use global variable to track operation count',
+      'Use Dictionary (HashMap) as primary student store',
+      'Implement CRUD operations with dictionary lookups (O(1))',
+      'Handle ties manually in Leaderboard logic',
+      'Prevent duplicate roll numbers and validate marks (0-100)',
+      'Persist data using students.json'
+    ],
+    dataProps: ['students (dict)', 'operation_count (int)', 'roll_no (int)', 'marks (int)'],
+    constraints: [
+      'Do not use linear lists for primary student lookups.',
+      'Data must be saved and loaded from students.json.',
+      'Python logic must handle ranking ties manually.'
+    ],
+    exampleDashboard: `========================================\n     STUDENT PERFORMANCE SYSTEM\n========================================\n1. Add Student\n2. View All Students\n3. Search Student\n4. Update Marks\n5. Delete Student\n6. Generate Leaderboard\n7. Show Top Performer\n8. Show Statistics\n9. Export Data\n10. Exit\n\nEnter your choice: `,
+    example1: {
+      title: 'Example 1: Hash Map Lookup',
+      input: '3 (Search Student) -> 101',
+      output: 'Found: {"name": "Sachin", "marks": 95}'
+    },
+    example2: {
+      title: 'Example 2: Python Manual Rank Logic',
+      input: '6 (Generate Leaderboard)',
+      output: 'RANK:\nSachin   95   Rank 1\nRiya     95   Rank 1\nAmit     88   Rank 3\nAnkit    80   Rank 4'
+    },
+    bonusChallenges: [
+      { title: '⭐ Advanced: SQL Window Functions (ranking.sql)', xp: '+50 XP' },
+      { title: '⭐ Advanced: API Testing (cURL GET/POST)', xp: '+40 XP' },
+      { title: 'Subject-wise Ranking & Top 3', xp: '+30 XP' }
+    ],
+    codeHints: [
+      { title: 'Hint 1: Python Manual Rank', text: 'To handle ties in Python, compare current marks with previous marks in a sorted list.', code: 'if current_marks == prev_marks:\n    rank = prev_rank' },
+      { title: 'Hint 2: Hash Map Lookup', text: 'Check if a key exists in a dictionary instead of looping through a list.', code: 'if roll_no in students:\n    # O(1) lookup!' },
+      { title: 'Hint 3: SQL Ranking (Bonus)', text: 'Use RANK() vs DENSE_RANK() in SQL to let the database handle ties.', code: 'SELECT name, marks, RANK() OVER(ORDER BY marks DESC) as rank FROM students;' }
+    ],
+    realWorldUsage: ['University Grading Systems', 'Leaderboards', 'API Development', 'Database Analytics'],
+    completionBadges: ['🏅 Full Stack Analyst', '🎖 Data Structure Expert']
+  },
+
+  // Day 009: Four-Module Developer Challenge
+  'day009': {
+    title: 'Four-Module Developer Challenge',
+    subjectName: 'Full Stack Integration',
+    badgeLabel: '🚀 4-MODULE DEV CHALLENGE',
+    techStack: 'Python • DSA • SQL • Git',
+    projectType: 'Intermediate Challenge',
+    badgeBg: 'rgba(234, 179, 8, 0.18)',
+    badgeBorder: 'rgba(234, 179, 8, 0.35)',
+    badgeColor: '#facc15',
+    difficulty: 'Intermediate',
+    time: '2 Hours',
+    xp: '+200 XP',
+    missionBrief: 'Build four small real-world developer tools demonstrating Python Slicing, DSA Two Sum, SQL JSON, and Git Workflow.',
+    scenario: 'Instead of building one large app, today you will build four targeted micro-tools that prove your mastery of today\'s core concepts.',
+    description: 'Build 4 modules: Log Parser (Python Slicing), Two Sum Finder (DSA), Config Manager (SQL JSON), and Version Control simulator (Git).',
+    learningObjectives: [
+      'Extract data using Python Slicing',
+      'Solve Two Sum efficiently with Hash Maps',
+      'Store and query JSON/JSONB in SQL',
+      'Simulate a Git Merge/Rebase workflow'
+    ],
+    skillsUnlocked: ['Algorithm Optimization', 'JSON Data Handling', 'Advanced String Parsing'],
+    nextProject: 'Day 010 — Mega Project',
+    expectedLOC: '100 - 150 Lines',
+    expectedFunctions: '4 Tool Scripts',
+    inputFormat: [
+      { name: 'Log String', type: 'text (str)', description: 'Raw server log text for slicing' },
+      { name: 'Number Array', type: 'list (int)', description: 'Array of integers for Two Sum' }
+    ],
+    outputFormat: [
+      { name: 'Parsed Data', type: 'text (str)', description: 'Extracted timestamps and errors' },
+      { name: 'Indices', type: 'list (int)', description: 'Indices of the two numbers that add up to target' }
+    ],
+    dataModelCode: `# 1. Slicer\n# 2. Two Sum\n# 3. SQL JSON\n# 4. Git Simulator`,
+    requirements: [
+      'Python: Use slicing to extract timestamp and error code from a log.',
+      'DSA: Implement Two Sum using a Hash Map (O(N) time).',
+      'SQL: Write queries to insert and read JSON data.',
+      'Git: Explain the difference between merge and rebase.'
+    ],
+    dataProps: ['log_line (str)', 'nums (list)', 'target (int)', 'json_config (dict)'],
+    constraints: [
+      'Two Sum MUST be O(N) complexity.',
+      'Python module must use list/string slicing.'
+    ],
+    exampleDashboard: `==============================\nDEV CHALLENGE\n==============================\nReady for input...`,
+    example1: {
+      title: 'Example 1: Python Slicing',
+      input: 'log = "[2026-08-09 10:00:00] ERROR 404"',
+      output: 'Timestamp: 2026-08-09 10:00:00\nStatus: ERROR'
+    },
+    example2: {
+      title: 'Example 2: Two Sum',
+      input: 'nums = [2, 7, 11, 15], target = 9',
+      output: 'Indices: [0, 1]'
+    },
+    bonusChallenges: [
+      { title: 'Add Error Handling', xp: '+20 XP' }
+    ],
+    codeHints: [
+      { title: 'Hint 1: Two Sum Map', text: 'Store the difference (target - num) in a hash map as you iterate.', code: 'seen = {}' }
+    ],
+    realWorldUsage: ['Log Analysis', 'Algorithm Interviews', 'NoSQL Data Storage'],
+    completionBadges: ['🏅 Challenge Champion', '🎖 Algorithm Optimizer']
   }
 };
 
 export const ProjectBriefView: React.FC = () => {
   const [searchParams] = useSearchParams();
   const subjectId = searchParams.get('subject') || 'python';
-  const dayIdParam = searchParams.get('day') || 'day003';
-
   const { dayData, activeMissionId, setActiveTaskId, projectTests } = useLearningStore();
+
+  const dayIdParam = dayData?.id || searchParams.get('day') || 'day003';
   const [openHintIndex, setOpenHintIndex] = useState<number | null>(null);
 
   const activeMission = dayData?.missions?.find((m: any) => m.id === activeMissionId);
@@ -553,7 +762,11 @@ export const ProjectBriefView: React.FC = () => {
   const task02 = activeMission?.tasks?.find((t: any) => t.id === '02');
   const details = task01?.projectDetails || {};
 
-  const activeDayKey = dayIdParam.toLowerCase().replace(/[^a-z0-9]/g, '');
+  let activeDayKey = dayIdParam.toLowerCase().replace(/[^a-z0-9]/g, '');
+  const dayMatch = activeDayKey.match(/^day(\d+)$/);
+  if (dayMatch) {
+    activeDayKey = `day${dayMatch[1].padStart(3, '0')}`;
+  }
   const titleLower = (details.title || task01?.projectName || activeMission?.subtitle || "").toLowerCase();
 
   let spec: ProjectSpec;
@@ -562,9 +775,9 @@ export const ProjectBriefView: React.FC = () => {
     spec = DAY_PROJECT_SPECS[activeDayKey];
   } else if (titleLower.includes('task')) {
     spec = DAY_PROJECT_SPECS['day003'];
-  } else if (titleLower.includes('calculator') && !titleLower.includes('grade')) {
+  } else if (titleLower.includes('calculator') && !titleLower.includes('checkout')) {
     spec = DAY_PROJECT_SPECS['day001'];
-  } else if (titleLower.includes('grade') || titleLower.includes('student')) {
+  } else if (titleLower.includes('checkout') || titleLower.includes('receipt') || titleLower.includes('student') || titleLower.includes('grade')) {
     spec = DAY_PROJECT_SPECS['day002'];
   } else if (titleLower.includes('adventure') || titleLower.includes('game')) {
     spec = DAY_PROJECT_SPECS['day004'];
@@ -639,6 +852,7 @@ export const ProjectBriefView: React.FC = () => {
 
   const passedTestsCount = projectTests?.filter(t => t.status === 'Passed')?.length || 0;
   const totalTestsCount = dynamicTests.length || 6;
+  const progressPercent = Math.round((passedTestsCount / (projectTests?.length || 1)) * 100) || 0;
 
   return (
     <div style={{
@@ -727,17 +941,17 @@ export const ProjectBriefView: React.FC = () => {
               display: 'inline-flex',
               alignItems: 'center',
               gap: '10px',
-              boxShadow: '0 8px 25px rgba(16, 185, 129, 0.4)',
+              boxShadow: '0 1px 3px rgba(0,0,0,0.1)',
               transition: 'all 0.2s cubic-bezier(0.4, 0, 0.2, 1)'
             }}
             onMouseEnter={(e) => {
               e.currentTarget.style.transform = 'translateY(-2px) scale(1.03)';
-              e.currentTarget.style.boxShadow = '0 12px 30px rgba(16, 185, 129, 0.55)';
+              e.currentTarget.style.boxShadow = '0 2px 5px rgba(0,0,0,0.2)';
               e.currentTarget.style.borderColor = '#6ee7b7';
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.transform = 'translateY(0) scale(1)';
-              e.currentTarget.style.boxShadow = '0 8px 25px rgba(16, 185, 129, 0.4)';
+              e.currentTarget.style.boxShadow = '0 2px 5px rgba(0,0,0,0.2)';
               e.currentTarget.style.borderColor = 'rgba(52, 211, 153, 0.5)';
             }}
           >
@@ -1244,7 +1458,7 @@ export const ProjectBriefView: React.FC = () => {
             justifyContent: 'center',
             gap: '8px',
             cursor: 'pointer',
-            boxShadow: '0 0 30px rgba(168, 85, 247, 0.4)',
+            boxShadow: '0 1px 3px rgba(0,0,0,0.1)',
             transition: 'all 0.2s ease',
             marginTop: 'auto'
           }}

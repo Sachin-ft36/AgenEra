@@ -47,7 +47,7 @@ export const LinuxWorkspace: React.FC = () => {
     term.write(`\r\n${getPromptString(LinuxEngine.getCwd())}`);
   };
 
-  const processCommand = (term: Terminal, commandText: string) => {
+  const processCommand = async (term: Terminal, commandText: string) => {
     const trimmed = commandText.trim();
     if (trimmed) {
       historyRef.current.unshift(trimmed);
@@ -61,7 +61,7 @@ export const LinuxWorkspace: React.FC = () => {
         }
       }
 
-      const res = LinuxEngine.executeCommand(trimmed);
+      const res = await LinuxEngine.executeCommand(trimmed);
       if (res.shouldClear) {
         term.clear();
       } else if (res.output) {
@@ -93,7 +93,7 @@ export const LinuxWorkspace: React.FC = () => {
       fitAddonRef.current = fitAddon;
 
       // Welcome Banner
-      term.writeln('\x1b[1;32mWelcome to CodeDex Ubuntu Linux Sandbox (Bash 5.2)\x1b[0m');
+      term.writeln('\x1b[1;32mWelcome to AgenEra Ubuntu Linux Sandbox (Bash 5.2)\x1b[0m');
       term.writeln('\x1b[90mType Linux commands below, press Tab to autocomplete, or click items in the sidebar.\x1b[0m');
       term.write(getPromptString(LinuxEngine.getCwd()));
 

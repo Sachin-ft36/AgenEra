@@ -4,18 +4,35 @@ import LearningApp from './pages/LearningApp';
 import AdminPanel from './pages/AdminPanel';
 import NotesPage from './pages/NotesPage';
 import RoadmapPage from './pages/RoadmapPage';
+import PublicRoadmapPage from './pages/PublicRoadmapPage';
 import DashboardPage from './pages/DashboardPage';
 import Header from './components/Header';
 import Sidebar from './components/Sidebar';
 import { useRoadmapStore } from './store/useRoadmapStore';
+import LoginPage from './pages/LoginPage';
+import SubscriptionPage from './pages/SubscriptionPage';
 import './index.css';
+
+// The layout for authenticated users (includes Header and Sidebar)
+const AuthenticatedLayout = ({ children, isSidebarOpen, setIsSidebarOpen }: any) => {
+  return (
+    <div className="app-container" style={{ display: 'flex', flexDirection: 'column' }}>
+      <Header isSidebarOpen={isSidebarOpen} setIsSidebarOpen={setIsSidebarOpen} />
+      <div style={{ display: 'flex', flex: 1, position: 'relative', overflow: 'hidden' }}>
+        <Sidebar isSidebarOpen={isSidebarOpen} setIsSidebarOpen={setIsSidebarOpen} />
+        <div className="main-area" style={{ flex: 1, position: 'relative', overflow: 'hidden', height: '100%' }}>
+          {children}
+        </div>
+      </div>
+    </div>
+  );
+};
 
 function App() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const { startDate, setStartDate } = useRoadmapStore();
 
   useEffect(() => {
-    // If no start date exists, set it to right now (ISO string)
     if (!startDate) {
       setStartDate(new Date().toISOString());
     }
@@ -23,11 +40,13 @@ function App() {
 
   return (
     <BrowserRouter>
-      <div className="app-container" style={{ display: 'flex', flexDirection: 'column' }}>
-        <Header isSidebarOpen={isSidebarOpen} setIsSidebarOpen={setIsSidebarOpen} />
-        <div style={{ display: 'flex', flex: 1, position: 'relative', overflow: 'hidden' }}>
-          <Sidebar isSidebarOpen={isSidebarOpen} setIsSidebarOpen={setIsSidebarOpen} />
-          <div className="main-area" style={{ flex: 1, position: 'relative', overflow: 'hidden', height: '100%' }}>
+      <Routes>
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/pricing" element={<SubscriptionPage />} />
+        <Route path="/public-roadmap" element={<PublicRoadmapPage />} />
+        
+        <Route path="/*" element={
+          <AuthenticatedLayout isSidebarOpen={isSidebarOpen} setIsSidebarOpen={setIsSidebarOpen}>
             <Routes>
               <Route path="/" element={<DashboardPage />} />
               <Route path="/learning" element={<LearningApp />} />
@@ -35,9 +54,9 @@ function App() {
               <Route path="/roadmap" element={<RoadmapPage />} />
               <Route path="/admin" element={<AdminPanel />} />
             </Routes>
-          </div>
-        </div>
-      </div>
+          </AuthenticatedLayout>
+        } />
+      </Routes>
     </BrowserRouter>
   );
 }

@@ -1,23 +1,23 @@
 {
   "id": "Day-011",
-  "title": "Day 011: File Handling, LC Top K Frequent & LEFT JOIN",
+  "title": "Day 011: Data Persistence & Advanced Algorithms",
   "missions": [
     {
       "id": "python_mission",
       "title": "Python Foundation",
-      "subtitle": "File Handling & Context Managers",
+      "subtitle": "File Objects & I/O",
       "icon": "python",
       "tasks": [
         {
           "id": "01",
           "type": "video",
           "title": "1️⃣ Watch Video",
-          "time": "1.5 hr",
+          "time": "20:00",
           "videos": [
             {
-              "title": "Python Tutorial: File Objects (Corey Schafer)",
-              "concept": "Open files (open()), read/write modes (r, w, a), and close file streams safely using context manager.",
-              "youtubeId": "daefaLgNkw0"
+              "title": "Python Tutorial: File Objects - Reading and Writing to Files",
+              "concept": "Understanding File Handling, Context Managers, and File Modes.",
+              "youtubeId": "Uh2ebFW8OYM"
             }
           ]
         },
@@ -25,20 +25,40 @@
           "id": "02",
           "type": "doc",
           "title": "2️⃣ Official Documentation",
-          "time": "30:00",
-          "provider": "W3Schools",
-          "content": "## Official Resources\n- [Python File Open & Methods (W3Schools)](https://www.w3schools.com/python/python_file_handling.asp)\n\n---\n\n## Python File Handling\n\nThe key function for working with files in Python is the `open()` function.\n\nThe `open()` function takes two parameters; filename, and mode.\nThere are four different methods (modes) for opening a file:\n- `\"r\"` - Read - Default value.\n- `\"a\"` - Append - Opens a file for appending, creates the file if it does not exist.\n- `\"w\"` - Write - Opens a file for writing, creates the file if it does not exist.\n\n### The `with` context manager\nIt is good practice to use the `with` keyword when dealing with file objects. This has the advantage that the file is properly closed after its suite finishes.\n\n```python\nwith open('workfile.txt', 'w') as f:\n    f.write('This is a test\\n')\n```"
+          "time": "45:00",
+          "provider": "Official Docs",
+          "content": "## 📖 Reading 1 — What are File Objects?\n**Estimated Time:** 5 mins\n\nA **file object** is a Python object that allows your program to interact with files stored on your computer.\n\nInstead of keeping data only in memory, files let you **save information permanently**.\n\nExample:\n```python\nfile = open(\"notes.txt\")\n```\nPython creates a file object through which you can read or write data.\n\n---\n\n## 📖 Reading 2 — Opening Files\n**Estimated Time:** 8 mins\n\nThe built-in `open()` function is used to open files.\n\n### Read Mode\n```python\nfile = open(\"notes.txt\",\"r\")\n```\n### Write Mode\n```python\nfile = open(\"notes.txt\",\"w\")\n```\n### Append Mode\n```python\nfile = open(\"notes.txt\",\"a\")\n```\n### Exclusive Create\n```python\nfile = open(\"notes.txt\",\"x\")\n```\n\n---\n\n## 📖 Reading 3 — Reading Files\n**Estimated Time:** 8 mins\n\nPython provides multiple methods.\n\nRead entire file:\n```python\nfile.read()\n```\nRead one line:\n```python\nfile.readline()\n```\nRead all lines:\n```python\nfile.readlines()\n```\nLoop through file:\n```python\nfor line in file:\n    print(line)\n```\n\n---\n\n## 📖 Reading 4 — Writing Files\n**Estimated Time:** 8 mins\n\nWriting replaces file contents.\n```python\nwith open(\"notes.txt\",\"w\") as file:\n    file.write(\"Hello World\")\n```\nAppending keeps previous content.\n```python\nwith open(\"notes.txt\",\"a\") as file:\n    file.write(\"\\nPython\")\n```\n\n---\n\n## 📖 Reading 5 — Context Managers (`with`)\n**Estimated Time:** 7 mins\n\nThe safest way to work with files is using `with`.\n\nExample:\n```python\nwith open(\"notes.txt\",\"r\") as file:\n    print(file.read())\n```\nAdvantages:\n- Automatically closes files\n- Prevents memory leaks\n- Cleaner code\n- Recommended by Python\n\n---\n\n## 📖 Reading 6 — File Cursor\n**Estimated Time:** 7 mins\n\nEvery file has a cursor.\n\nMove cursor:\n```python\nfile.seek(0)\n```\nCurrent position:\n```python\nfile.tell()\n```\nUseful for rereading files and random access.\n\n---\n\n## 📖 Reading 7 — Best Practices\nProfessional developers:\n- Always use `with`\n- Handle exceptions\n- Close files automatically\n- Never hardcode file paths\n- Use UTF-8 encoding\n- Validate file existence\n- Separate reading and writing logic"
         },
         {
           "id": "03",
           "type": "questions",
           "title": "3️⃣ Practice Questions",
           "time": "30:00",
-          "content": "## 🎯 Objective: File Read/Write Operations",
+          "content": "## 🎯 Objective: Learn file reading and writing.",
           "tasks": [
             {
-              "name": "🚀 Action Plan",
-              "content": "**Problem: File I/O Operations**\n\nWrite a Python script that reads a text file line-by-line and prints the content to the terminal.\n\n---\n\n### Setup Script\n```python\ndef read_and_print_file(filepath: str) -> None:\n    # Write your file handling logic here using 'with open(...)'\n    pass\n\n# Test the function\nread_and_print_file(\"sample.txt\")\n```\n\n---\n\n> 💡 **Pro Tip:** Always use the `with` statement when opening files in Python to ensure they are properly closed automatically!"
+              "name": "Problem 1",
+              "content": "Read a text file."
+            },
+            {
+              "name": "Problem 2",
+              "content": "Write your name into a file."
+            },
+            {
+              "name": "Problem 3",
+              "content": "Append a new line."
+            },
+            {
+              "name": "Problem 4",
+              "content": "Count total lines."
+            },
+            {
+              "name": "Problem 5",
+              "content": "Print only the first line."
+            },
+            {
+              "name": "Problem 6",
+              "content": "Copy one file into another."
             }
           ]
         },
@@ -47,35 +67,22 @@
           "type": "questions",
           "title": "4️⃣ Mini Challenge",
           "time": "20:00",
-          "content": "## 🚀 Scenario: Python Foundation\n\nYou are a Software Engineer tasked with solving a real-world problem using Python Foundation.\n\nReview the options below and make your engineering decision.",
-          "tasks": [
-            {
-              "name": "Option A",
-              "content": "Approach A details..."
-            },
-            {
-              "name": "Option B",
-              "content": "Approach B details..."
-            },
-            {
-              "name": "📝 Final Decision",
-              "content": "Which approach is better and why?"
-            }
-          ]
+          "content": "## Personal Notes Manager\n\nCreate a notes application.\n\nFeatures:\n* Add Note\n* View Notes\n* Delete Notes\n* Append Notes\n* Save Automatically\n\nReward: **+30 XP**",
+          "tasks": []
         },
         {
           "id": "05",
           "type": "project",
-          "title": "5️⃣ Code Assignment: Python Foundation Implementation ⭐",
+          "title": "5️⃣ Code Assignment: Student Record File Manager",
           "time": "45:00",
-          "content": "## Objective\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\nBuild a small program demonstrating Python Foundation.\n\n---\n\n### Requirements\n- ✅ Functionality works\n- ✅ Edge cases handled\n- ✅ Clean code structure\n\n---\n\n## 🎯 Submission Checklist\n- [ ] Program Runs\n- [ ] No Errors\n- [ ] Correct Output\n- [ ] Code Formatted"
+          "content": "## Student Record File Manager\n\nProject Structure:\n```text\nstudent-record-manager/\n├── main.py\n├── students.txt\n├── backup.txt\n└── README.md\n```\n\nFeatures:\n1. Add Student\n2. View Students\n3. Search Student\n4. Delete Student\n5. Backup Records\n6. Count Students\n7. Exit\n\nRequirements:\n✅ Use `with`\n✅ File Handling\n✅ Functions\n✅ Exception Handling\n✅ Clean CLI\n\nReward: **+120 XP**"
         },
         {
           "id": "06",
           "type": "ai_review",
           "title": "6️⃣ AI Review & Hints",
           "time": "10:00",
-          "content": "## 🤖 AI Review (Optional)\nInstead of giving the answer directly, ask your AI mentor for help.\n\nClick on one of the prompts below to get started in the IDE:\n\n> 💡 **Hint**\n> 🤖 **Explain My Mistake**\n> 🔍 **Review My Code**\n> ⚡ **Optimize My Code**\n\n*Note: The AI will only give hints to help you figure it out yourself.*"
+          "content": "Ask ChatGPT:\n`Explain Python file handling using a notebook analogy.`\n\nPrompt 2:\n`Explain file modes (r, w, a, x) with examples.`"
         },
         {
           "id": "07",
@@ -84,15 +91,34 @@
           "time": "15:00",
           "questions": [
             {
-              "q": "What is the primary purpose of Python Foundation?",
-              "options": [
-                "Option A",
-                "Option B",
-                "Option C",
-                "Option D"
-              ],
-              "correctOption": 0,
-              "explanation": "Option A is the correct core concept."
+              "q": "Which function opens a file?",
+              "options": ["file()", "read()", "open()", "create()"],
+              "correctOption": 2,
+              "explanation": "The open() function is used to open files in Python."
+            },
+            {
+              "q": "Which mode appends data?",
+              "options": ["r", "a", "w", "x"],
+              "correctOption": 1,
+              "explanation": "Mode 'a' stands for append."
+            },
+            {
+              "q": "Which statement automatically closes files?",
+              "options": ["open()", "with", "close()", "seek()"],
+              "correctOption": 1,
+              "explanation": "The 'with' statement creates a context manager that automatically closes the file when the block is exited."
+            },
+            {
+              "q": "Which method reads the entire file?",
+              "options": ["readline()", "read()", "lines()", "tell()"],
+              "correctOption": 1,
+              "explanation": "read() reads the entire file content into a single string."
+            },
+            {
+              "q": "Which function moves the cursor?",
+              "options": ["tell()", "seek()", "move()", "jump()"],
+              "correctOption": 1,
+              "explanation": "seek() moves the file cursor to a specific byte position."
             }
           ]
         },
@@ -101,39 +127,39 @@
           "type": "flashcard",
           "title": "8️⃣ Spaced Repetition (Flashcards)",
           "time": "05:00",
-          "content": "## 🧠 Concept Review\n\n> **Front:** Explain the core concept of Python Foundation.\n> \n> **Back:** It is the mechanism used to solve this specific class of problems.\n\n---\n\n> **Front:** What is the most common pitfall?\n> \n> **Back:** Forgetting to handle edge cases."
+          "content": "### Card 1\n**Front**: Function used to open a file?\n**Back**: `open()`\n\n### Card 2\n**Front**: Mode used to append data?\n**Back**: `a`\n\n### Card 3\n**Front**: Safest way to open files?\n**Back**: `with open(...)`\n\n### Card 4\n**Front**: Function that moves the file cursor?\n**Back**: `seek()`\n\n### Card 5\n**Front**: Function that returns cursor position?\n**Back**: `tell()`"
         },
         {
           "id": "09",
           "type": "ai_summary",
           "title": "9️⃣ AI Session Summary",
           "time": "02:00",
-          "content": "## 🤖 Your Daily Wrap-up\n\n### Today you learned:\n- ✅ Core concepts of Python Foundation\n- ✅ Implementation strategies\n- ✅ Best practices\n\n### Recommendation:\nReview the official documentation before tomorrow's lesson."
+          "content": "Today's Summary\n✓ Learned Python File Objects\n✓ Opened & Closed Files\n✓ Read and Wrote Data\n✓ Used Context Managers\n✓ Built Student Record Manager\n\nWeak Areas\n• File Cursor\n• Exception Handling\n\nTomorrow\nWorking with CSV, JSON & Advanced File Processing"
         },
         {
           "id": "10",
           "type": "reward",
           "title": "🔟 Mission Complete 🏆",
           "time": "01:00",
-          "content": "## 🎉 Congratulations!\n\nYou have successfully finished the Python Foundation Mission.\n\n### Rewards Earned:\n- **+40 XP**\n- 🔥 **Streak +1**\n- 📊 **Progress Updated**\n\n### Mission Complete ✔\nHead back to the dashboard to claim your XP!"
+          "content": "## 🎉 Mission Complete\n\n**+300 XP**\n🏅 **File Handling Master Badge**\n🔓 **Unlock Day 012 – CSV, JSON & Advanced Data Storage**"
         }
       ]
     },
     {
       "id": "dsa_mission",
       "title": "DSA Mission",
-      "subtitle": "LC 347 - Top K Frequent Elements",
+      "subtitle": "Top K Frequent Elements",
       "icon": "dsa",
       "tasks": [
         {
           "id": "01",
           "type": "video",
           "title": "1️⃣ Watch Video",
-          "time": "1.5 hr",
+          "time": "13:00",
           "videos": [
             {
-              "title": "Top K Frequent Elements - LeetCode 347 - Python (NeetCode)",
-              "concept": "Find top K frequent elements in O(N) or O(N log K) time by building frequency map and using Bucket Sort or Heaps.",
+              "title": "Top K Frequent Elements - Leetcode 347 - Python",
+              "concept": "Using HashMaps and Bucket Sort to find frequent elements.",
               "youtubeId": "YPTqKIgVk-k"
             }
           ]
@@ -142,20 +168,36 @@
           "id": "02",
           "type": "doc",
           "title": "2️⃣ Official Documentation",
-          "time": "30:00",
-          "provider": "Python.org",
-          "content": "## Official Resources\n- [Python heapq Module (Python.org)](https://docs.python.org/3/library/heapq.html)\n\n---\n\n## The Heap Queue algorithm\n\nThis module provides an implementation of the heap queue algorithm, also known as the priority queue algorithm.\n\nHeaps are binary trees for which every parent node has a value less than or equal to any of its children (min-heap). They are extremely useful for solving problems that require finding the 'top K' elements, achieving **O(N log K)** time complexity instead of O(N log N) with standard sorting."
+          "time": "45:00",
+          "provider": "LeetCode",
+          "content": "## 📖 Reading 1 — What is Top K Frequent Elements?\n**Estimated Time:** 5 mins\n\nThe **Top K Frequent Elements** problem asks you to find the **K numbers that appear most frequently** in an array.\n\nExample:\n`nums = [1,1,1,2,2,3], k = 2`\nOutput:\n`[1,2]`\n\nExplanation:\n- Number 1 appears 3 times.\n- Number 2 appears 2 times.\n- Number 3 appears 1 time.\nThe two most frequent numbers are 1 and 2.\n\n---\n\n## 📖 Reading 2 — Frequency Map\n**Estimated Time:** 8 mins\n\nThe first step is counting the occurrences of every number.\n\nExample:\n`nums = [1,1,2,3,3,3]`\n\nFrequency Map:\n```python\n{\n    1: 2,\n    2: 1,\n    3: 3\n}\n```\nPython Dictionary (HashMap) is the best data structure for this task because it allows O(1) average-time lookups and updates.\n\n---\n\n## 📖 Reading 3 — Bucket Sort Approach\n**Estimated Time:** 10 mins\n\nInstead of sorting all frequencies, Bucket Sort groups numbers by their frequency.\n\nExample:\n```text\nFrequency 1 → [2]\nFrequency 2 → [1]\nFrequency 3 → [3]\n```\nStart from the highest frequency bucket and collect elements until **K** items are found.\n\nAdvantages:\n- Faster than sorting.\n- Linear time in most cases.\n- Preferred interview solution.\n\n---\n\n## 📖 Reading 4 — Heap Approach\n**Estimated Time:** 8 mins\n\nA **Heap (Priority Queue)** can also solve this problem.\n\nSteps:\n1. Count frequencies.\n2. Push values into a heap.\n3. Keep only the top **K** elements.\n\nThis approach is useful when **K is much smaller than N**.\n\n---\n\n## 📖 Reading 5 — Complexity Analysis\n### Bucket Sort\nTime  → O(n)\nSpace → O(n)\n\n### Heap\nTime  → O(n log k)\nSpace → O(n)\n\nBucket Sort is usually the faster solution for this problem.\n\n---\n\n## 📖 Reading 6 — Real-World Applications\nFinding the most frequent items is useful in:\n- 📈 Trending Hashtags\n- 🎵 Most Played Songs\n- 🛒 Best Selling Products\n- 🌐 Website Analytics"
         },
         {
           "id": "03",
           "type": "questions",
           "title": "3️⃣ Practice Questions",
-          "time": "45:00",
-          "content": "## 🎯 Objective: Top K Frequent Elements",
+          "time": "30:00",
+          "content": "## 🎯 Objective: Learn how to identify the most frequent elements using HashMaps and Bucket Sort.",
           "tasks": [
             {
-              "name": "🚀 Action Plan",
-              "content": "**Problem: Top K Frequent Elements**\n\nGiven an integer array `nums` and an integer `k`, return the `k` most frequent elements. You may return the answer in any order.\n\n**Example 1:**\nInput: `nums = [1,1,1,2,2,3], k = 2`\nOutput: `[1,2]`\n\n**Example 2:**\nInput: `nums = [1], k = 1`\nOutput: `[1]`"
+              "name": "Problem 1",
+              "content": "Find the top 2 frequent numbers in `[1,1,2,2,2,3]`."
+            },
+            {
+              "name": "Problem 2",
+              "content": "Find the top 1 frequent element in `[4,4,4,5,6]`."
+            },
+            {
+              "name": "Problem 3",
+              "content": "Create a frequency map for `[5,5,1,2,2,3]`."
+            },
+            {
+              "name": "Problem 4",
+              "content": "Return the Top 3 frequent words in a paragraph."
+            },
+            {
+              "name": "Problem 5",
+              "content": "Compare Bucket Sort and Heap approaches."
             }
           ]
         },
@@ -164,35 +206,22 @@
           "type": "questions",
           "title": "4️⃣ Mini Challenge",
           "time": "20:00",
-          "content": "## 🚀 Scenario: DSA Mission\n\nYou are a Software Engineer tasked with solving a real-world problem using DSA Mission.\n\nReview the options below and make your engineering decision.",
-          "tasks": [
-            {
-              "name": "Option A",
-              "content": "Approach A details..."
-            },
-            {
-              "name": "Option B",
-              "content": "Approach B details..."
-            },
-            {
-              "name": "📝 Final Decision",
-              "content": "Which approach is better and why?"
-            }
-          ]
+          "content": "## Trending Products Analyzer\n\nGiven a list of purchased products, find the **Top 5** most purchased products.\n\nExample:\n`Laptop, Mouse, Laptop, Keyboard, Mouse, Laptop`\n\nOutput:\n```text\n1. Laptop\n2. Mouse\n3. Keyboard\n```\n\nReward: **+30 XP**",
+          "tasks": []
         },
         {
           "id": "05",
           "type": "project",
-          "title": "5️⃣ Code Assignment: DSA Mission Implementation ⭐",
+          "title": "5️⃣ Code Assignment: Top K Frequency Analyzer",
           "time": "45:00",
-          "content": "## Objective\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\nBuild a small program demonstrating DSA Mission.\n\n---\n\n### Requirements\n- ✅ Functionality works\n- ✅ Edge cases handled\n- ✅ Clean code structure\n\n---\n\n## 🎯 Submission Checklist\n- [ ] Program Runs\n- [ ] No Errors\n- [ ] Correct Output\n- [ ] Code Formatted"
+          "content": "## Top K Frequency Analyzer\n\nProject Structure:\n```text\ntop-k-frequency/\n├── main.py\n├── analyzer.py\n├── utils.py\n├── sample_data.json\n└── README.md\n```\n\nFeatures:\n- Load Numbers\n- Count Frequency\n- Display Frequency Map\n- Top K Frequent Elements\n- Top K Frequent Words\n- Compare Heap vs Bucket Sort\n\nRequirements:\n✅ Use HashMap\n✅ Use Functions\n✅ Clean Code\n✅ Complexity Comments\n\nReward: **+120 XP**"
         },
         {
           "id": "06",
           "type": "ai_review",
           "title": "6️⃣ AI Review & Hints",
           "time": "10:00",
-          "content": "## 🤖 AI Review (Optional)\nInstead of giving the answer directly, ask your AI mentor for help.\n\nClick on one of the prompts below to get started in the IDE:\n\n> 💡 **Hint**\n> 🤖 **Explain My Mistake**\n> 🔍 **Review My Code**\n> ⚡ **Optimize My Code**\n\n*Note: The AI will only give hints to help you figure it out yourself.*"
+          "content": "Ask ChatGPT:\n`Explain Bucket Sort and Heap solutions with examples.`\n\nPrompt 2:\n`Create a harder version of the Top K Frequent Elements problem without giving the solution.`"
         },
         {
           "id": "07",
@@ -201,15 +230,34 @@
           "time": "15:00",
           "questions": [
             {
-              "q": "What is the primary purpose of DSA Mission?",
-              "options": [
-                "Option A",
-                "Option B",
-                "Option C",
-                "Option D"
-              ],
-              "correctOption": 0,
-              "explanation": "Option A is the correct core concept."
+              "q": "Which data structure is used to count frequencies?",
+              "options": ["Queue", "HashMap", "Stack", "Linked List"],
+              "correctOption": 1,
+              "explanation": "HashMaps allow O(1) tracking of counts."
+            },
+            {
+              "q": "Which algorithm is highlighted in the NeetCode solution?",
+              "options": ["Merge Sort", "Quick Sort", "Bucket Sort", "Binary Search"],
+              "correctOption": 2,
+              "explanation": "Bucket sort where the index represents frequency provides an O(N) solution."
+            },
+            {
+              "q": "What is the average time complexity of the Bucket Sort solution?",
+              "options": ["O(n²)", "O(log n)", "O(n)", "O(n log n)"],
+              "correctOption": 2,
+              "explanation": "Bucket sort executes in O(N) time."
+            },
+            {
+              "q": "Which alternative data structure can also solve this problem?",
+              "options": ["Queue", "Heap", "Linked List", "Trie"],
+              "correctOption": 1,
+              "explanation": "A Min-Heap of size K can be used to track the top K elements."
+            },
+            {
+              "q": "What does K represent?",
+              "options": ["Number of arrays", "Number of most frequent elements to return", "Number of duplicates", "Number of buckets"],
+              "correctOption": 1,
+              "explanation": "K is the number of top elements we want."
             }
           ]
         },
@@ -218,39 +266,39 @@
           "type": "flashcard",
           "title": "8️⃣ Spaced Repetition (Flashcards)",
           "time": "05:00",
-          "content": "## 🧠 Concept Review\n\n> **Front:** Explain the core concept of DSA Mission.\n> \n> **Back:** It is the mechanism used to solve this specific class of problems.\n\n---\n\n> **Front:** What is the most common pitfall?\n> \n> **Back:** Forgetting to handle edge cases."
+          "content": "### Card 1\n**Front**: What is the first step in solving Top K Frequent Elements?\n**Back**: Build a Frequency Map using a HashMap.\n\n### Card 2\n**Front**: Which algorithm gives O(n) time for this problem?\n**Back**: Bucket Sort\n\n### Card 3\n**Front**: Alternative approach besides Bucket Sort?\n**Back**: Heap (Priority Queue)\n\n### Card 4\n**Front**: Real-world use of Top K Frequent Elements?\n**Back**: Trending hashtags, best-selling products, music charts.\n\n### Card 5\n**Front**: Why is Bucket Sort array size limited to N+1?\n**Back**: Because the maximum possible frequency of any element in an array of size N is N."
         },
         {
           "id": "09",
           "type": "ai_summary",
           "title": "9️⃣ AI Session Summary",
           "time": "02:00",
-          "content": "## 🤖 Your Daily Wrap-up\n\n### Today you learned:\n- ✅ Core concepts of DSA Mission\n- ✅ Implementation strategies\n- ✅ Best practices\n\n### Recommendation:\nReview the official documentation before tomorrow's lesson."
+          "content": "Today's Summary\n✓ Learned Frequency Maps\n✓ Solved Top K Frequent Elements\n✓ Understood Bucket Sort\n✓ Compared Heap vs Bucket Sort\n✓ Built Frequency Analyzer\n\nTomorrow\nAdvanced Heap Problems & Priority Queues"
         },
         {
           "id": "10",
           "type": "reward",
           "title": "🔟 Mission Complete 🏆",
           "time": "01:00",
-          "content": "## 🎉 Congratulations!\n\nYou have successfully finished the DSA Mission Mission.\n\n### Rewards Earned:\n- **+40 XP**\n- 🔥 **Streak +1**\n- 📊 **Progress Updated**\n\n### Mission Complete ✔\nHead back to the dashboard to claim your XP!"
+          "content": "## 🎉 Mission Complete\n\n**+300 XP**\n🏅 **Frequency Analysis Master Badge**\n🔓 **Unlock Day 012 – Heaps & Priority Queues**"
         }
       ]
     },
     {
       "id": "sql_mission",
       "title": "SQL Mission",
-      "subtitle": "Text-to-SQL & Agentic Function Calling",
+      "subtitle": "AI SQL Agents (LangGraph)",
       "icon": "database",
       "tasks": [
         {
           "id": "01",
           "type": "video",
           "title": "1️⃣ Watch Video",
-          "time": "45 min",
+          "time": "20:00",
           "videos": [
             {
-              "title": "LangGraph - SQL Agent - Let an LLM interact with your SQL Database",
-              "concept": "Train an AI Agent to convert standard English questions into SQL (Text-to-SQL), fetch data from the database, and return a formulated answer to the user.",
+              "title": "LangGraph – SQL Agent – Let an LLM interact with your SQL Database",
+              "concept": "Building AI Agents that query SQL databases.",
               "youtubeId": "yRicPGSGuZE"
             }
           ]
@@ -259,159 +307,32 @@
           "id": "02",
           "type": "doc",
           "title": "2️⃣ Official Documentation",
-          "time": "20:00",
-          "provider": "W3Schools",
-          "content": "## Official Resources\n- [LangChain SQL Database Agent](https://python.langchain.com/docs/use_cases/sql/)\n\n---\n\n## Agentic SQL (Text-to-SQL)\nModern AI applications often connect LLMs directly to databases. Tools like LangChain allow the LLM to inspect the database schema, translate a user's natural language question into a valid SQL query, execute it safely, and summarize the result."
-        },
-        {
-          "id": "03",
-          "type": "questions",
-          "title": "3️⃣ Practice Questions",
-          "time": "20:00",
-          "content": "## 🎯 Objective: SQLBolt Lesson on LEFT JOIN",
-          "tasks": [
-            {
-              "name": "📝 Problem Challenge",
-              "content": "**Problem: AI Agents & Databases**\n\nUsing Python and LangChain, set up a small SQL Agent and instruct it to query your PostgreSQL database using natural language."
-            }
-          ]
-        },
-        {
-          "id": "04",
-          "type": "questions",
-          "title": "4️⃣ Mini Challenge",
-          "time": "20:00",
-          "content": "## 🚀 Scenario: SQL Mission\n\nYou are a Software Engineer tasked with solving a real-world problem using SQL Mission.\n\nReview the options below and make your engineering decision.",
-          "tasks": [
-            {
-              "name": "Option A",
-              "content": "Approach A details..."
-            },
-            {
-              "name": "Option B",
-              "content": "Approach B details..."
-            },
-            {
-              "name": "📝 Final Decision",
-              "content": "Which approach is better and why?"
-            }
-          ]
-        },
-        {
-          "id": "05",
-          "type": "project",
-          "title": "5️⃣ Code Assignment: SQL Mission Implementation ⭐",
           "time": "45:00",
-          "content": "## Objective\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\nBuild a small program demonstrating SQL Mission.\n\n---\n\n### Requirements\n- ✅ Functionality works\n- ✅ Edge cases handled\n- ✅ Clean code structure\n\n---\n\n## 🎯 Submission Checklist\n- [ ] Program Runs\n- [ ] No Errors\n- [ ] Correct Output\n- [ ] Code Formatted"
-        },
-        {
-          "id": "06",
-          "type": "ai_review",
-          "title": "6️⃣ AI Review & Hints",
-          "time": "10:00",
-          "content": "## 🤖 AI Review (Optional)\nInstead of giving the answer directly, ask your AI mentor for help.\n\nClick on one of the prompts below to get started in the IDE:\n\n> 💡 **Hint**\n> 🤖 **Explain My Mistake**\n> 🔍 **Review My Code**\n> ⚡ **Optimize My Code**\n\n*Note: The AI will only give hints to help you figure it out yourself.*"
-        },
-        {
-          "id": "07",
-          "type": "quiz",
-          "title": "7️⃣ Knowledge Check Quiz",
-          "time": "10:00",
-          "questions": [
-            {
-              "q": "What is Text-to-SQL in the context of AI?",
-              "options": [
-                "Converting SQL code into a text file.",
-                "Using an LLM to generate SQL queries from natural language questions.",
-                "A new data type in PostgreSQL.",
-                "Translating databases to different languages."
-              ],
-              "correctOption": 1,
-              "explanation": "Text-to-SQL allows non-technical users to ask questions like 'How many sales did we make yesterday?' and the AI writes and executes the SQL."
-            },
-            {
-              "q": "Why must you be extremely careful when giving an LLM access to your database?",
-              "options": [
-                "The LLM might delete itself.",
-                "The LLM could potentially generate destructive queries (like DROP TABLE) or access unauthorized PII data.",
-                "The LLM will consume too much storage.",
-                "The database will run out of connections."
-              ],
-              "correctOption": 1,
-              "explanation": "Security is paramount. SQL Agents should be given restricted, read-only permissions to prevent catastrophic data loss or leaks."
-            },
-            {
-              "q": "What is the typical workflow of a SQL Agent?",
-              "options": [
-                "Read Schema -> Write Query -> Execute Query -> Formulate Answer",
-                "Execute Query -> Read Schema -> Formulate Answer -> Write Query",
-                "Formulate Answer -> Write Query -> Read Schema -> Execute Query",
-                "Read Schema -> Formulate Answer -> Execute Query -> Write Query"
-              ],
-              "correctOption": 0,
-              "explanation": "The Agent first understands the schema, generates the SQL, executes it against the DB, and finally interprets the result for the user."
-            }
-          ]
-        },
-        {
-          "id": "08",
-          "type": "flashcard",
-          "title": "8️⃣ Spaced Repetition (Flashcards)",
-          "time": "05:00",
-          "content": "## 🧠 Concept Review\n\n> **Front:** Explain the core concept of SQL Mission.\n> \n> **Back:** It is the mechanism used to solve this specific class of problems.\n\n---\n\n> **Front:** What is the most common pitfall?\n> \n> **Back:** Forgetting to handle edge cases."
-        },
-        {
-          "id": "09",
-          "type": "ai_summary",
-          "title": "9️⃣ AI Session Summary",
-          "time": "02:00",
-          "content": "## 🤖 Your Daily Wrap-up\n\n### Today you learned:\n- ✅ Core concepts of SQL Mission\n- ✅ Implementation strategies\n- ✅ Best practices\n\n### Recommendation:\nReview the official documentation before tomorrow's lesson."
-        },
-        {
-          "id": "10",
-          "type": "reward",
-          "title": "🔟 Mission Complete 🏆",
-          "time": "01:00",
-          "content": "## 🎉 Congratulations!\n\nYou have successfully finished the SQL Mission Mission.\n\n### Rewards Earned:\n- **+40 XP**\n- 🔥 **Streak +1**\n- 📊 **Progress Updated**\n\n### Mission Complete ✔\nHead back to the dashboard to claim your XP!"
-        }
-      ]
-    },
-    {
-      "id": "git_ai_mission",
-      "title": "Linux, Git & AI",
-      "subtitle": "Chown, Cherry-Pick & AI Summarization",
-      "icon": "ai",
-      "tasks": [
-        {
-          "id": "01",
-          "type": "video",
-          "title": "1️⃣ Watch Video",
-          "time": "1.5 hr",
-          "videos": [
-            {
-              "title": "Linux File Ownership & Permissions - chown (NetworkChuck)",
-              "concept": "Changing Linux file ownership (chown), git cherry-picking a specific git commit to another branch, and techniques for summarizing large text from LLM.",
-              "youtubeId": "Hbd6_JV5pkE"
-            }
-          ]
-        },
-        {
-          "id": "02",
-          "type": "doc",
-          "title": "2️⃣ Official Documentation",
-          "time": "20:00",
-          "provider": "Git-SCM",
-          "content": "## Official Resources\n- [Git Cherry-Pick (Git-SCM)](https://git-scm.com/docs/git-cherry-pick)\n\n---\n\n## Git Cherry-Pick\n\n`git cherry-pick` is a powerful command that enables arbitrary Git commits to be picked by reference and appended to the current working HEAD. \nThis means you can pull a specific bug fix or feature from one branch and apply it to another without merging the whole branch.\n\n```bash\ngit cherry-pick <commit-hash>\n```"
+          "provider": "LangChain",
+          "content": "## 📖 Reading 1 — What is an AI SQL Agent?\n**Estimated Time:** 6 mins\n\nAn **AI SQL Agent** is an intelligent assistant that converts **natural language questions** into SQL queries and retrieves results automatically.\n\nExample:\n`User:` \"Show the top 10 customers by total purchases.\"\nThe AI Agent converts it into SQL and executes it safely.\n\n---\n\n## 📖 Reading 2 — How LangGraph Works\n**Estimated Time:** 8 mins\n\nLangGraph organizes AI workflows into connected nodes.\n\nTypical flow:\n```text\nUser Question\n        ↓\nLLM Understands Intent\n        ↓\nGenerate SQL Query\n        ↓\nValidate Query\n        ↓\nExecute on Database\n        ↓\nReturn Answer\n```\nThis modular workflow improves reliability and debugging.\n\n---\n\n## 📖 Reading 3 — Connecting an LLM to SQL\n**Estimated Time:** 8 mins\n\nThe AI Agent needs:\n- A Language Model (GPT, Gemini, Claude)\n- Database Connection\n- SQL Toolkit\n- Query Executor\n\n---\n\n## 📖 Reading 4 — Query Safety\n**Estimated Time:** 8 mins\n\nNever execute AI-generated SQL directly without validation.\n\nBest practices:\n- Allow only SELECT by default.\n- Block DROP, DELETE, TRUNCATE.\n- Validate table names.\n- Limit returned rows.\n- Log all executed queries.\n\n---\n\n## 📖 Reading 5 — LangGraph Components\n**Estimated Time:** 8 mins\n\nA typical SQL Agent consists of:\n- Input Node\n- Prompt Node\n- SQL Generator\n- Validator\n- Database Tool\n- Result Formatter\n- Final Response\n\n---\n\n## 📖 Reading 6 — Real-World Applications\nAI SQL Agents are widely used in:\n- 📊 Business Intelligence Dashboards\n- 🏦 Banking Analytics\n- 🛒 E-commerce Reports\n- 🤖 AI Chatbots"
         },
         {
           "id": "03",
           "type": "questions",
           "title": "3️⃣ Practice Questions",
           "time": "30:00",
-          "content": "## 🎯 Objective: Chown Practice & Git Cherry-Pick",
+          "content": "## 🎯 Objective: Understand how LLMs interact with SQL databases.",
           "tasks": [
             {
-              "name": "🚀 Action Plan",
-              "content": "**Problem: Git & Linux Advanced Basics**\n\nPerform file ownership changes and specific commit picking.\n\n---\n\n### Tasks\n1. Use the `chown` command in the terminal to change the owner of a file (Note: requires `sudo` privileges).\n2. Apply a specific commit from another branch to your current branch using `git cherry-pick <commit-hash>`.\n\n---\n\n> 💡 **Pro Tip:** Cherry-picking is extremely useful when you need to hotfix a bug in production using a commit that was already made in a development branch."
+              "name": "Problem 1",
+              "content": "Explain how an AI SQL Agent converts English into SQL."
+            },
+            {
+              "name": "Problem 2",
+              "content": "Why should AI-generated SQL be validated?"
+            },
+            {
+              "name": "Problem 3",
+              "content": "Design a simple LangGraph workflow for querying a student database."
+            },
+            {
+              "name": "Problem 4",
+              "content": "List the components required to build an AI SQL Agent."
             }
           ]
         },
@@ -420,35 +341,22 @@
           "type": "questions",
           "title": "4️⃣ Mini Challenge",
           "time": "20:00",
-          "content": "## 🚀 Scenario: Linux, Git & AI\n\nYou are a Software Engineer tasked with solving a real-world problem using Linux, Git & AI.\n\nReview the options below and make your engineering decision.",
-          "tasks": [
-            {
-              "name": "Option A",
-              "content": "Approach A details..."
-            },
-            {
-              "name": "Option B",
-              "content": "Approach B details..."
-            },
-            {
-              "name": "📝 Final Decision",
-              "content": "Which approach is better and why?"
-            }
-          ]
+          "content": "## AI Database Assistant Design\n\nDesign an AI assistant for a university database.\nThe assistant should answer questions such as:\n- Show all students with GPA above 8.5.\n- List the top 5 courses by enrollment.\n- Find students who haven't paid fees.\n\nExplain the workflow from user question to SQL execution.\n\nReward: **+30 XP**",
+          "tasks": []
         },
         {
           "id": "05",
           "type": "project",
-          "title": "5️⃣ Code Assignment: Linux, Git & AI Implementation ⭐",
+          "title": "5️⃣ Code Assignment: Build an AI SQL Agent Architecture",
           "time": "45:00",
-          "content": "## Objective\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\nBuild a small program demonstrating Linux, Git & AI.\n\n---\n\n### Requirements\n- ✅ Functionality works\n- ✅ Edge cases handled\n- ✅ Clean code structure\n\n---\n\n## 🎯 Submission Checklist\n- [ ] Program Runs\n- [ ] No Errors\n- [ ] Correct Output\n- [ ] Code Formatted"
+          "content": "## Build an AI SQL Agent Architecture\n\nProject Structure:\n```text\nai-sql-agent/\n├── main.py\n├── prompts.py\n├── database.py\n├── sql_agent.py\n├── validator.py\n└── README.md\n```\n\nFeatures:\n- Connect to PostgreSQL\n- Accept natural language queries\n- Generate SQL using an LLM\n- Validate generated SQL\n- Execute safe queries\n\nRequirements:\n✅ Modular architecture\n✅ Input validation\n✅ SQL safety checks\n\nReward: **+150 XP**"
         },
         {
           "id": "06",
           "type": "ai_review",
           "title": "6️⃣ AI Review & Hints",
           "time": "10:00",
-          "content": "## 🤖 AI Review (Optional)\nInstead of giving the answer directly, ask your AI mentor for help.\n\nClick on one of the prompts below to get started in the IDE:\n\n> 💡 **Hint**\n> 🤖 **Explain My Mistake**\n> 🔍 **Review My Code**\n> ⚡ **Optimize My Code**\n\n*Note: The AI will only give hints to help you figure it out yourself.*"
+          "content": "Ask ChatGPT:\n`Explain AI SQL Agents using a restaurant waiter analogy.`\n\nPrompt 2:\n`Explain why SQL validation is necessary before execution.`"
         },
         {
           "id": "07",
@@ -457,15 +365,34 @@
           "time": "15:00",
           "questions": [
             {
-              "q": "What is the primary purpose of Linux, Git & AI?",
-              "options": [
-                "Option A",
-                "Option B",
-                "Option C",
-                "Option D"
-              ],
+              "q": "What is the primary purpose of an AI SQL Agent?",
+              "options": ["Store files", "Convert natural language into SQL", "Compile Python code", "Manage Git repositories"],
+              "correctOption": 1,
+              "explanation": "It translates plain English into SQL queries."
+            },
+            {
+              "q": "Which framework is used in this lesson?",
+              "options": ["Flask", "Django", "LangGraph", "FastAPI"],
+              "correctOption": 2,
+              "explanation": "LangGraph is designed for creating cyclic graphs and robust LLM workflows."
+            },
+            {
+              "q": "Why is SQL validation important?",
+              "options": ["Makes SQL shorter", "Prevents unsafe queries", "Speeds up Python", "Compresses databases"],
+              "correctOption": 1,
+              "explanation": "We never want the LLM to execute destructive commands like DROP TABLE."
+            },
+            {
+              "q": "Which database is commonly used with LangGraph SQL Agents?",
+              "options": ["PostgreSQL", "MongoDB", "Redis", "SQLite only"],
               "correctOption": 0,
-              "explanation": "Option A is the correct core concept."
+              "explanation": "Postgres is standard, especially when paired with pgvector."
+            },
+            {
+              "q": "What is the first step in an AI SQL workflow?",
+              "options": ["Execute SQL", "User asks a question", "Return results", "Save logs"],
+              "correctOption": 1,
+              "explanation": "The workflow begins when the user asks a natural language question."
             }
           ]
         },
@@ -474,43 +401,133 @@
           "type": "flashcard",
           "title": "8️⃣ Spaced Repetition (Flashcards)",
           "time": "05:00",
-          "content": "## 🧠 Concept Review\n\n> **Front:** Explain the core concept of Linux, Git & AI.\n> \n> **Back:** It is the mechanism used to solve this specific class of problems.\n\n---\n\n> **Front:** What is the most common pitfall?\n> \n> **Back:** Forgetting to handle edge cases."
+          "content": "### Card 1\n**Front**: What is an AI SQL Agent?\n**Back**: An AI system that converts natural language into SQL queries and executes them safely.\n\n### Card 2\n**Front**: Which framework is used to build the workflow?\n**Back**: LangGraph\n\n### Card 3\n**Front**: Why validate AI-generated SQL?\n**Back**: To prevent unsafe or destructive database operations.\n\n### Card 4\n**Front**: What language does the user normally write?\n**Back**: Natural language (English).\n\n### Card 5\n**Front**: What does the AI Agent finally return?\n**Back**: Database results in a human-readable format."
         },
         {
           "id": "09",
           "type": "ai_summary",
           "title": "9️⃣ AI Session Summary",
           "time": "02:00",
-          "content": "## 🤖 Your Daily Wrap-up\n\n### Today you learned:\n- ✅ Core concepts of Linux, Git & AI\n- ✅ Implementation strategies\n- ✅ Best practices\n\n### Recommendation:\nReview the official documentation before tomorrow's lesson."
+          "content": "Today's Summary\n✓ Learned AI SQL Agents\n✓ Understood LangGraph workflows\n✓ Connected LLMs with SQL\n✓ Learned SQL validation\n✓ Designed an AI database assistant\n\nTomorrow\nBuilding a Complete AI Chatbot with PostgreSQL, LangGraph & RAG"
         },
         {
           "id": "10",
           "type": "reward",
           "title": "🔟 Mission Complete 🏆",
           "time": "01:00",
-          "content": "## 🎉 Congratulations!\n\nYou have successfully finished the Linux, Git & AI Mission.\n\n### Rewards Earned:\n- **+40 XP**\n- 🔥 **Streak +1**\n- 📊 **Progress Updated**\n\n### Mission Complete ✔\nHead back to the dashboard to claim your XP!"
+          "content": "## 🎉 Mission Complete\n\n**+300 XP**\n🏅 **AI SQL Agent Builder Badge**\n🔓 **Unlock Day 012 – Building Production-Ready AI Database Assistants**"
         }
       ]
     },
     {
-      "id": "project_mission",
+      "id": "linux_mission",
+      "title": "Linux, Git & AI",
+      "subtitle": "Permissions & Ownership",
+      "icon": "git",
+      "tasks": [
+        {
+          "id": "01",
+          "type": "video",
+          "title": "1️⃣ Watch Video",
+          "time": "18:00",
+          "videos": [
+            {
+              "title": "Linux File Permissions and Ownership Explained",
+              "concept": "Deep dive into User, Group, Others (UGO) permissions.",
+              "youtubeId": "k1yzI7c6Fzk"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "type": "doc",
+          "title": "2️⃣ Official Documentation",
+          "time": "30:00",
+          "provider": "Linuxize",
+          "content": "## 📖 Reading 1 — File Ownership\nIn Linux, every file and directory is assigned an owner and a group.\n\n- **Owner**: The user who created the file.\n- **Group**: A group of users that share the same permissions.\n\nUse `ls -l` to see owner and group details.\n\n---\n\n## 📖 Reading 2 — Read, Write, Execute (RWX)\nPermissions determine what users can do with a file:\n- **Read (r)**: View file contents. (Value: 4)\n- **Write (w)**: Edit or delete the file. (Value: 2)\n- **Execute (x)**: Run the file as a program. (Value: 1)\n\n---\n\n## 📖 Reading 3 — Using `chmod`\nThe `chmod` command changes permissions.\n\nNumeric mode:\n`chmod 755 script.sh`\n(Owner gets 7: rwx, Group gets 5: r-x, Others get 5: r-x)\n\nSymbolic mode:\n`chmod u+x script.sh` (Add execute permission for the user)\n`chmod o-w file.txt` (Remove write permission for others)\n\n---\n\n## 📖 Reading 4 — Using `chown`\nThe `chown` command changes the owner and group of a file.\n\nChange owner:\n`sudo chown john document.txt`\n\nChange owner and group:\n`sudo chown john:developers document.txt`\n\n---\n\n## 📖 Reading 5 — Recursive Permissions (`-R`)\nSometimes you need to change permissions for an entire directory and all files inside it.\n\nExample:\n`sudo chmod -R 755 /var/www/html`\n`sudo chown -R john:developers /var/www/html`\n\n---\n\n## 📖 Reading 6 — Common Permission Mistakes\n- **chmod 777**: Never use this on a web server or sensitive files. It gives everyone full read, write, and execute permissions.\n- **Executing scripts without +x**: If you try to run a bash script and get \"Permission denied\", you need to run `chmod +x script.sh`."
+        },
+        {
+          "id": "03",
+          "type": "questions",
+          "title": "3️⃣ Practice Questions",
+          "time": "30:00",
+          "content": "## 🎯 Objective: Manage file permissions safely.",
+          "tasks": [
+            {
+              "name": "Problem 1",
+              "content": "Explain what chmod 644 does."
+            },
+            {
+              "name": "Problem 2",
+              "content": "How do you give execute permission to the owner only?"
+            },
+            {
+              "name": "Problem 3",
+              "content": "Change the ownership of `project/` recursively to user `admin`."
+            }
+          ]
+        },
+        {
+          "id": "04",
+          "type": "project",
+          "title": "4️⃣ Code Assignment: Secure Project Setup",
+          "time": "45:00",
+          "content": "## Secure Project Setup\n\nCreate a directory structure for a web app and set appropriate permissions.\n\nTasks:\n1. Create `/app` folder.\n2. Create `config.yml` (Only owner can read/write).\n3. Create `run.sh` (Executable by owner and group).\n4. Create `public/` (Readable by everyone).\n5. Use `chmod` and `chown` to set these correctly.\n\nReward: **+100 XP**"
+        },
+        {
+          "id": "05",
+          "type": "ai_review",
+          "title": "5️⃣ AI Review & Hints",
+          "time": "10:00",
+          "content": "Ask ChatGPT:\n`Why is chmod -R 777 considered dangerous?`"
+        },
+        {
+          "id": "06",
+          "type": "quiz",
+          "title": "6️⃣ Knowledge Check Quiz",
+          "time": "15:00",
+          "questions": [
+            {
+              "q": "What does chmod 700 do?",
+              "options": ["Everyone can read, write, execute", "Owner has full permissions, others have none", "Read-only for everyone", "Executables only"],
+              "correctOption": 1,
+              "explanation": "7 (rwx for owner), 0 (nothing for group), 0 (nothing for others)."
+            },
+            {
+              "q": "Which flag is used for recursive permission changes?",
+              "options": ["-r", "-R", "--all", "-d"],
+              "correctOption": 1,
+              "explanation": "Capital -R stands for recursive."
+            },
+            {
+              "q": "What is the numeric value for Read and Write (but no execute)?",
+              "options": ["5", "7", "6", "4"],
+              "correctOption": 2,
+              "explanation": "Read (4) + Write (2) = 6."
+            }
+          ]
+        },
+        {
+          "id": "07",
+          "type": "reward",
+          "title": "7️⃣ Mission Complete 🏆",
+          "time": "01:00",
+          "content": "## 🎉 Mission Complete\n\n**+300 XP**\n🏅 **Permissions & Ownership Badge**\n🔓 **Unlock Day 012 – Linux Users & Groups**"
+        }
+      ]
+    },
+    {
+      "id": "core_project_mission",
       "title": "Core Project",
-      "subtitle": "Log Reader & AI Summarizer CLI",
+      "subtitle": "AI SQL Database Assistant",
       "icon": "project",
       "tasks": [
         {
           "id": "01",
-          "type": "doc",
-          "title": "1️⃣ Project Brief",
-          "time": "2 hr",
-          "content": "## 🎒 Project: Log Reader & AI Summarizer CLI\n\n### 📋 Requirements\n1. Read a large log file (e.g. `system.log`) using Python file handling (`open()`, `read()`).\n2. Extracting frequent errors or log patterns using hash maps and string operations (by applying Top K frequency style).\n3. Send a chunk of log data to the AI API and prompt: *\"Summarize these server error logs and highlight critical security warnings.\"*\n4. Commit your code by tracking it on Git (`git add .`, `git commit -m \"Day 011: Log Reader Project completed\"`).",
-          "projectName": "Log Reader Project"
-        },
-        {
-          "id": "02",
-          "type": "workspace",
-          "title": "2️⃣ Workspace",
-          "time": "2 hr"
+          "type": "project",
+          "title": "🚀 Core Project — AI SQL Database Assistant",
+          "time": "120:00",
+          "content": "## 🎯 Objective\nBuild an **AI-powered SQL Database Assistant** (CLI) that accepts natural language questions, generates SQL queries, validates them, executes safe queries on PostgreSQL, and displays results in a user-friendly format.\n\nThis project combines:\n- Python Modules\n- PostgreSQL Integration\n- File Handling & JSON\n- AI Prompts & LangGraph Workflow\n\n---\n\n## 🛠 Features\n1. **Connect Database**\n2. **Ask Questions** (NL to SQL)\n3. **Execute Query** (Safely)\n4. **Query History** (Saved to JSON)\n5. **SQL Validation** (Block DROP, DELETE, etc.)\n6. **Export Results** (CSV, JSON)\n\n---\n\n## 📁 Workspace\n```text\nai-sql-assistant/\n├── main.py\n├── database.py\n├── sql_engine.py\n├── validator.py\n├── ai_agent.py\n├── history.py\n├── exporter.py\n├── config.json\n└── history.json\n```\n\n---\n\n### 🏆 Completion Reward\n* **+500 XP**\n* 🏅 **AI SQL Assistant Builder Badge**\n* 🔓 **Unlock Day 012 Core Project – Building AI-Powered Database Applications**"
         }
       ]
     }

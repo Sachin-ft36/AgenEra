@@ -27,8 +27,8 @@ if (linuxMission) {
     tasks: [
       { name: "Problem 1", content: "Which command prints your current directory?" },
       { name: "Problem 2", content: "Which command lists all files?" },
-      { name: "Problem 3", content: "Create a folder named\n\n```text\nCodeDex\n```" },
-      { name: "Problem 4", content: "Move inside\n\n```text\nCodeDex\n```" },
+      { name: "Problem 3", content: "Create a folder named\n\n```text\nAgenEra\n```" },
+      { name: "Problem 4", content: "Move inside\n\n```text\nAgenEra\n```" },
       { name: "Problem 5", content: "Create an empty file named\n\n```text\nnotes.txt\n```" },
       { name: "Problem 6", content: "Return back one directory." },
       { name: "Problem 7", content: "Predict Output\n\n```bash\nmkdir Python\n\ncd Python\n\npwd\n```\n\nWhat will the last command display?" },

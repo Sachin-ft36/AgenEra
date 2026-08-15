@@ -1,0 +1,16 @@
+[
+  {
+    "id": "01",
+    "type": "doc",
+    "title": "1\ufe0f\u20e3 Project Brief",
+    "time": "2 hr",
+    "content": "# \ud83d\ude80 Core Project \u2014 Day 006: Smart Employee Management System\n\n**Difficulty:** \ud83d\udfe2 Beginner+\n**Estimated Time:** 2 Hours\n**XP Reward:** +300 XP\n\n---\n\n# \ud83c\udfaf 1. Project Brief\n\n## \ud83d\udccc Objective\nBuild a command-line **Employee Management System** that uses reusable **functions** to manage employee records.\nInstead of writing one huge monolithic program, every task must be handled by a separate, modular function.\n\n---\n\n## \ud83e\udde0 Real World Scenario\nImagine you're building a small HR system.\nThe HR manager should be able to:\n- Add employees\n- View employees\n- Search employees\n- Update salaries\n- Calculate annual salaries & bonuses\n- Delete employees\n- Display statistics\n\nEverything should be handled through modular, reusable functions.\n\n---\n\n## \ud83d\udcc2 Project Structure\n```text\nemployee-management/\n\u251c\u2500\u2500 main.py\n\u2514\u2500\u2500 README.md\n```\n\n---\n\n# \ud83d\udccc Requirements & Menu\n\n```text\n========= Employee Management ========="
+  },
+  {
+    "id": "02",
+    "type": "workspace",
+    "title": "2\ufe0f\u20e3 Workspace",
+    "time": "2 hr",
+    "projectName": "Smart Employee Management System"
+  }
+]

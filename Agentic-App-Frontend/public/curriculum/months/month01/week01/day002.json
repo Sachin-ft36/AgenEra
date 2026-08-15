@@ -1,592 +1,1533 @@
 {
   "id": "Day-002",
-  "title": "Day 002: Collections, Pointers & First API Call",
+  "title": "Day 002: Python Values, Types, Operators & Expressions",
+  "description": "A full beginner-first second day that deepens Day 1 without jumping ahead. The learner progresses from values and types to operators, expressions, comparisons, conversion, evidence-first debugging and a real Mini Checkout System. DSA remains deferred until Month 2.",
+  "version": "Day-002-FINAL-v5-Expression-Visual",
+  "status": "FINAL",
   "missions": [
     {
-      "id": "python_mission",
-      "title": "Python Foundation",
-      "subtitle": "Lists, Tuples & Sets",
-      "icon": "python",
+      "id": "m_01",
+      "title": "01 🧠 Reconnect With Day 1",
+      "subtitle": "Turn the Day 1 mental model into prediction.",
+      "icon": "brain",
       "tasks": [
         {
-          "id": "01",
-          "type": "video",
-          "title": "1️⃣ Watch Video",
-          "time": "1.5 hr",
-          "videos": [
-            {
-              "title": "Python Tutorial for Beginners 4: Lists, Tuples, and Sets (Corey Schafer)",
-              "concept": "Storing data at one place, understanding the difference between mutable (List) vs immutable (Tuple).",
-              "youtubeId": "W8KRzm-HUcc"
-            }
-          ]
-        },
-        {
-          "id": "02",
+          "id": "01_1",
           "type": "doc",
-          "title": "2️⃣ Official Documentation",
-          "time": "30:00",
-          "provider": "W3Schools",
-          "content": "## Official Resources\n- [Python Lists (W3Schools)](https://www.w3schools.com/python/python_lists.asp)\n- [Python Tuples (W3Schools)](https://www.w3schools.com/python/python_tuples.asp)\n\n---\n\n## Python Lists\n\nLists are used to store multiple items in a single variable.\nLists are created using square brackets: `thislist = [\"apple\", \"banana\", \"cherry\"]`\n\n- **Mutable:** You can change, add, and remove items in a list after it has been created.\n- **Ordered:** The items have a defined order, and that order will not change.\n- **Allow Duplicates:** Lists can have items with the same value.\n\n### List Methods\n- `append(item)`: Adds an item to the end of the list.\n- `insert(index, item)`: Adds an item at a specific index.\n- `remove(item)`: Removes the first item with the specified value.\n- `pop(index)`: Removes the element at the specified position.\n\n---\n\n## Python Tuples\n\nTuples are used to store multiple items in a single variable.\nTuples are written with round brackets: `thistuple = (\"apple\", \"banana\", \"cherry\")`\n\n- **Immutable (Unchangeable):** You cannot change, add, or remove items after the tuple has been created.\n- **Ordered:** The items have a defined order.\n- **Allow Duplicates:** Tuples can have items with the same value.\n\nSince tuples are unchangeable, they are slightly faster than lists and protect data from accidental modification.\n\n---\n\n## Python Sets\n\nSets are used to store multiple items in a single variable.\nSets are written with curly brackets: `thisset = {\"apple\", \"banana\", \"cherry\"}`\n\n- **Unordered:** Set items can appear in a different order every time you use them, and cannot be referred to by index or key.\n- **Unchangeable:** Set items are unchangeable, but you can add new items or remove existing ones.\n- **No Duplicates Allowed:** Sets cannot have two items with the same value."
-        },
-        {
-          "id": "03",
-          "type": "questions",
-          "title": "3️⃣ Practice Questions",
-          "time": "30:00",
-          "content": "## 🎯 Objective: Basic List Operations\n\nIn this task, you will learn how to manipulate a Python list using various built-in methods. You will read commands and execute them step-by-step.",
-          "tasks": [
-            {
-              "name": "📝 The Challenge",
-              "content": "**Problem: Basic List Operations**\n\nConsider a list (`my_list = []`). You must perform operations based on user commands:\n\n*   **`insert i e`**: Insert integer `e` at position `i`.\n*   **`print`**: Print the current state of the list.\n*   **`remove e`**: Delete the *first occurrence* of integer `e`.\n*   **`append e`**: Insert integer `e` at the end of the list.\n*   **`sort`**: Sort the list in ascending order.\n*   **`pop`**: Pop the last element from the list.\n*   **`reverse`**: Reverse the order of the list.\n\n---\n\n### Setup Script\n```python\nif __name__ == '__main__':\n    N = int(input())\n    my_list = []\n    for _ in range(N):\n        command = input().split()\n        # Handle command[0] (the operation) and its arguments\n```\n\n---\n\n### Example 1\n> **Input:**\n> `4`\n> `append 1`\n> `append 2`\n> `insert 1 3`\n> `print`\n> \n> **Output:**\n> `[1, 3, 2]`"
-            }
-          ]
-        },
-        {
-          "id": "04",
-          "type": "questions",
-          "title": "4️⃣ Mini Challenge",
-          "time": "20:00",
-          "content": "## 🚀 Scenario: Python Foundation\n\nYou are a Software Engineer tasked with solving a real-world problem using Python Foundation.\n\nReview the options below and make your engineering decision.",
-          "tasks": [
-            {
-              "name": "Option A",
-              "content": "Approach A details..."
-            },
-            {
-              "name": "Option B",
-              "content": "Approach B details..."
-            },
-            {
-              "name": "📝 Final Decision",
-              "content": "Which approach is better and why?"
-            }
-          ]
-        },
-        {
-          "id": "05",
-          "type": "project",
-          "title": "5️⃣ Code Assignment: Python Foundation Implementation ⭐",
-          "time": "45:00",
-          "content": "## Objective\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\nBuild a small program demonstrating Python Foundation.\n\n---\n\n### Requirements\n- ✅ Functionality works\n- ✅ Edge cases handled\n- ✅ Clean code structure\n\n---\n\n## 🎯 Submission Checklist\n- [ ] Program Runs\n- [ ] No Errors\n- [ ] Correct Output\n- [ ] Code Formatted"
-        },
-        {
-          "id": "06",
-          "type": "ai_review",
-          "title": "6️⃣ AI Review & Hints",
-          "time": "10:00",
-          "content": "## 🤖 AI Review (Optional)\nInstead of giving the answer directly, ask your AI mentor for help.\n\nClick on one of the prompts below to get started in the IDE:\n\n> 💡 **Hint**\n> 🤖 **Explain My Mistake**\n> 🔍 **Review My Code**\n> ⚡ **Optimize My Code**\n\n*Note: The AI will only give hints to help you figure it out yourself.*"
-        },
-        {
-          "id": "07",
-          "type": "quiz",
-          "title": "7️⃣ Knowledge Check Quiz",
+          "title": "1️⃣ Value → Type → Operation → Result",
           "time": "15:00",
-          "questions": [
-            {
-              "q": "What is the primary difference between a List and a Tuple in Python?",
-              "options": [
-                "Lists are faster than Tuples.",
-                "Lists use parentheses (), Tuples use square brackets [].",
-                "Lists are mutable (changeable), Tuples are immutable (unchangeable).",
-                "Lists can store multiple data types, Tuples can only store strings."
-              ],
-              "correctOption": 2,
-              "explanation": "Once a tuple is created, its elements cannot be changed, added, or removed, whereas lists allow dynamic modification."
-            },
-            {
-              "q": "Which Python collection does NOT allow duplicate members?",
-              "options": [
-                "List",
-                "Tuple",
-                "Dictionary",
-                "Set"
-              ],
-              "correctOption": 3,
-              "explanation": "Sets are collections of unique elements. If you try to add a duplicate item to a set, it simply ignores it."
-            }
-          ]
-        },
-        {
-          "id": "08",
-          "type": "flashcard",
-          "title": "8️⃣ Spaced Repetition (Flashcards)",
-          "time": "05:00",
-          "content": "## 🧠 Concept Review\n\n> **Front:** Explain the core concept of Python Foundation.\n> \n> **Back:** It is the mechanism used to solve this specific class of problems.\n\n---\n\n> **Front:** What is the most common pitfall?\n> \n> **Back:** Forgetting to handle edge cases."
-        },
-        {
-          "id": "09",
-          "type": "ai_summary",
-          "title": "9️⃣ AI Session Summary",
-          "time": "02:00",
-          "content": "## 🤖 Your Daily Wrap-up\n\n### Today you learned:\n- ✅ Core concepts of Python Foundation\n- ✅ Implementation strategies\n- ✅ Best practices\n\n### Recommendation:\nReview the official documentation before tomorrow's lesson."
-        },
-        {
-          "id": "10",
-          "type": "reward",
-          "title": "🔟 Mission Complete 🏆",
-          "time": "01:00",
-          "content": "## 🎉 Congratulations!\n\nYou have successfully finished the Python Foundation Mission.\n\n### Rewards Earned:\n- **+40 XP**\n- 🔥 **Streak +1**\n- 📊 **Progress Updated**\n\n### Mission Complete ✔\nHead back to the dashboard to claim your XP!"
-        }
-      ]
-    },
-    {
-      "id": "dsa_mission",
-      "title": "DSA Mission",
-      "subtitle": "Two Pointers Concept - Lists",
-      "icon": "dsa",
-      "tasks": [
-        {
-          "id": "01",
-          "type": "video",
-          "title": "1️⃣ Watch Video",
-          "time": "1.5 hr",
-          "videos": [
-            {
-              "title": "Two Pointers Pattern Introduction (NeetCode)",
-              "concept": "By moving pointers from different places in memory, you can solve the code in O(n) without nested loops.",
-              "youtubeId": "On03HWe2tZM"
-            }
-          ]
-        },
-        {
-          "id": "02",
-          "type": "doc",
-          "title": "2️⃣ Official Documentation",
-          "time": "20:00",
-          "provider": "GeeksforGeeks",
-          "content": "## Official Resources\n- [Two Pointers Technique (GeeksforGeeks)](https://www.geeksforgeeks.org/two-pointers-technique/)\n\n---\n\n## Two Pointers Technique\n\n> **Note:** Ignore any code using `while` or `def` in the docs/videos for now. Just focus on the theory of a left pointer and a right pointer moving towards each other.\n\nThe **Two Pointers** technique is a simple and effective strategy for optimizing solutions to problems involving arrays or strings.\n\nAs the name suggests, it involves using two pointers (usually integer variables representing indices) that iterate through the data structure.\n\n### Why use Two Pointers?\nMany problems can be solved with nested loops (brute-force), taking **O(n²)** time. Two Pointers often reduce this to **O(n)** time by iterating through the structure only once or twice, while maintaining **O(1)** constant space complexity since you only store two integers.\n\n### Common Scenarios\n1. **Collision / Opposite Ends:** One pointer starts at the beginning (index `0`) and the other at the end (index `n-1`). They move towards each other until they meet. Ideal for reversing strings, checking palindromes, or finding pairs in sorted arrays.\n2. **Sliding / Same Direction:** Both pointers start at the beginning. One moves faster or jumps ahead based on certain conditions (often used for removing duplicates or finding subarrays). We will explore this more in the \"Sliding Window\" technique later."
-        },
-        {
-          "id": "03",
-          "type": "questions",
-          "title": "3️⃣ Practice Questions",
-          "time": "30:00",
-          "content": "## 🎯 Objective: List Element Swap (Manual)\n\nBefore we dive into loops, let's manually execute the core logic of the **Two Pointers** technique by swapping the outer boundaries of an array.",
-          "tasks": [
-            {
-              "name": "📝 The Challenge",
-              "content": "**Problem: Contains Duplicate (LeetCode 217)**\n\nGiven an integer array `nums`, return `true` if any value appears at least twice in the array, and return `false` if every element is distinct.\n\n---\n\n### Setup Script\n```python\nclass Solution:\n    def containsDuplicate(self, nums: list[int]) -> bool:\n        # Write your code here\n        pass\n```\n\n---\n\n### Example 1\n> **Input:** `nums = [1,2,3,1]`\n> \n> **Output:** `true`\n\n### Example 2\n> **Input:** `nums = [1,2,3,4]`\n> \n> **Output:** `false`\n\n### Constraints\n- `1 <= nums.length <= 10^5`\n- `-10^9 <= nums[i] <= 10^9`"
-            }
-          ]
-        },
-        {
-          "id": "04",
-          "type": "questions",
-          "title": "4️⃣ Mini Challenge",
-          "time": "20:00",
-          "content": "## 🚀 Scenario: DSA Mission\n\nYou are a Software Engineer tasked with solving a real-world problem using DSA Mission.\n\nReview the options below and make your engineering decision.",
-          "tasks": [
-            {
-              "name": "Option A",
-              "content": "Approach A details..."
-            },
-            {
-              "name": "Option B",
-              "content": "Approach B details..."
-            },
-            {
-              "name": "📝 Final Decision",
-              "content": "Which approach is better and why?"
-            }
-          ]
-        },
-        {
-          "id": "05",
-          "type": "project",
-          "title": "5️⃣ Code Assignment: DSA Mission Implementation ⭐",
-          "time": "45:00",
-          "content": "## Objective\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\nBuild a small program demonstrating DSA Mission.\n\n---\n\n### Requirements\n- ✅ Functionality works\n- ✅ Edge cases handled\n- ✅ Clean code structure\n\n---\n\n## 🎯 Submission Checklist\n- [ ] Program Runs\n- [ ] No Errors\n- [ ] Correct Output\n- [ ] Code Formatted"
-        },
-        {
-          "id": "06",
-          "type": "ai_review",
-          "title": "6️⃣ AI Review & Hints",
-          "time": "10:00",
-          "content": "## 🤖 AI Review (Optional)\nInstead of giving the answer directly, ask your AI mentor for help.\n\nClick on one of the prompts below to get started in the IDE:\n\n> 💡 **Hint**\n> 🤖 **Explain My Mistake**\n> 🔍 **Review My Code**\n> ⚡ **Optimize My Code**\n\n*Note: The AI will only give hints to help you figure it out yourself.*"
-        },
-        {
-          "id": "07",
-          "type": "quiz",
-          "title": "7️⃣ Knowledge Check Quiz",
-          "time": "15:00",
-          "questions": [
-            {
-              "q": "What is the typical Time Complexity of a standard Two Pointer algorithm iterating through a single array?",
-              "options": [
-                "O(1)",
-                "O(log n)",
-                "O(n)",
-                "O(n²)"
-              ],
-              "correctOption": 2,
-              "explanation": "Because the pointers typically scan the array at most once (linear time), the time complexity is **O(n)**."
-            },
-            {
-              "q": "What is the Space Complexity of the Two Pointer approach?",
-              "options": [
-                "O(n)",
-                "O(1)",
-                "O(n²)",
-                "O(log n)"
-              ],
-              "correctOption": 1,
-              "explanation": "Since it only uses two integer variables for tracking indices regardless of data size, it requires constant **O(1)** Space Complexity."
-            }
-          ]
-        },
-        {
-          "id": "08",
-          "type": "flashcard",
-          "title": "8️⃣ Spaced Repetition (Flashcards)",
-          "time": "05:00",
-          "content": "## 🧠 Concept Review\n\n> **Front:** Explain the core concept of DSA Mission.\n> \n> **Back:** It is the mechanism used to solve this specific class of problems.\n\n---\n\n> **Front:** What is the most common pitfall?\n> \n> **Back:** Forgetting to handle edge cases."
-        },
-        {
-          "id": "09",
-          "type": "ai_summary",
-          "title": "9️⃣ AI Session Summary",
-          "time": "02:00",
-          "content": "## 🤖 Your Daily Wrap-up\n\n### Today you learned:\n- ✅ Core concepts of DSA Mission\n- ✅ Implementation strategies\n- ✅ Best practices\n\n### Recommendation:\nReview the official documentation before tomorrow's lesson."
-        },
-        {
-          "id": "10",
-          "type": "reward",
-          "title": "🔟 Mission Complete 🏆",
-          "time": "01:00",
-          "content": "## 🎉 Congratulations!\n\nYou have successfully finished the DSA Mission Mission.\n\n### Rewards Earned:\n- **+40 XP**\n- 🔥 **Streak +1**\n- 📊 **Progress Updated**\n\n### Mission Complete ✔\nHead back to the dashboard to claim your XP!"
-        }
-      ]
-    },
-    {
-      "id": "sql_mission",
-      "title": "SQL Mission",
-      "subtitle": "Fetching Data (SELECT Queries)",
-      "icon": "database",
-      "tasks": [
-        {
-          "id": "01",
-          "type": "video",
-          "title": "1️⃣ Watch Video",
-          "time": "45 min",
-          "videos": [
-            {
-              "title": "SELECT Queries (Socratica)",
-              "concept": "Learn how to fetch data from a table, select specific columns, and filter or sort data.",
-              "youtubeId": "fZQI7nBu32M"
-            },
-            {
-              "title": "More SELECT Queries (Socratica)",
-              "concept": "Advanced data retrieval techniques.",
-              "youtubeId": "YufocuHbYZo"
-            }
-          ]
-        },
-        {
-          "id": "02",
-          "type": "doc",
-          "title": "2️⃣ Official Documentation",
-          "time": "20:00",
-          "provider": "W3Schools",
-          "content": "## Official Resources\n- [SQL SELECT Statement](https://www.w3schools.com/sql/sql_select.asp)\n\n---\n\n## The SELECT Statement\nThe `SELECT` statement is used to select data from a database. The data returned is stored in a result table, called the result-set. You can select specific columns or use `*` to select all columns."
-        },
-        {
-          "id": "03",
-          "type": "questions",
-          "title": "3️⃣ Practice Questions",
-          "time": "20:00",
-          "content": "## 🎯 Objective: SQLBolt Interactive Lesson 1 & 2\n\nGet hands-on with real databases directly in your browser!",
-          "tasks": [
-            {
-              "name": "📝 Problem Challenge",
-              "content": "**Problem: Basic Querying**\n\nNavigate to [SQLBolt](https://sqlbolt.com/) and complete Lessons 1 to 3 to practice basic SELECT queries.\n\n---\n\n> 💡 **Pro Tip:** Always specify exactly the columns you need (e.g. `SELECT name, email`) instead of `SELECT *` to reduce database load in production."
-            }
-          ]
-        },
-        {
-          "id": "04",
-          "type": "questions",
-          "title": "4️⃣ Mini Challenge",
-          "time": "20:00",
-          "content": "## 🚀 Scenario: SQL Mission\n\nYou are a Software Engineer tasked with solving a real-world problem using SQL Mission.\n\nReview the options below and make your engineering decision.",
-          "tasks": [
-            {
-              "name": "Option A",
-              "content": "Approach A details..."
-            },
-            {
-              "name": "Option B",
-              "content": "Approach B details..."
-            },
-            {
-              "name": "📝 Final Decision",
-              "content": "Which approach is better and why?"
-            }
-          ]
-        },
-        {
-          "id": "05",
-          "type": "project",
-          "title": "5️⃣ Code Assignment: SQL Mission Implementation ⭐",
-          "time": "45:00",
-          "content": "## Objective\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\nBuild a small program demonstrating SQL Mission.\n\n---\n\n### Requirements\n- ✅ Functionality works\n- ✅ Edge cases handled\n- ✅ Clean code structure\n\n---\n\n## 🎯 Submission Checklist\n- [ ] Program Runs\n- [ ] No Errors\n- [ ] Correct Output\n- [ ] Code Formatted"
-        },
-        {
-          "id": "06",
-          "type": "ai_review",
-          "title": "6️⃣ AI Review & Hints",
-          "time": "10:00",
-          "content": "## 🤖 AI Review (Optional)\nInstead of giving the answer directly, ask your AI mentor for help.\n\nClick on one of the prompts below to get started in the IDE:\n\n> 💡 **Hint**\n> 🤖 **Explain My Mistake**\n> 🔍 **Review My Code**\n> ⚡ **Optimize My Code**\n\n*Note: The AI will only give hints to help you figure it out yourself.*"
-        },
-        {
-          "id": "07",
-          "type": "quiz",
-          "title": "7️⃣ Knowledge Check Quiz",
-          "time": "10:00",
-          "questions": [
-            {
-              "q": "Which SQL statement is used to extract data from a database?",
-              "options": [
-                "GET",
-                "OPEN",
-                "SELECT",
-                "EXTRACT"
-              ],
-              "correctOption": 2,
-              "explanation": "The SELECT statement is the fundamental command for querying and retrieving data."
-            },
-            {
-              "q": "How do you select all columns from a table named 'Persons'?",
-              "options": [
-                "SELECT [all] FROM Persons",
-                "SELECT * FROM Persons",
-                "SELECT Persons",
-                "EXTRACT * FROM Persons"
-              ],
-              "correctOption": 1,
-              "explanation": "The asterisk (*) acts as a wildcard to select all available columns in the table."
-            },
-            {
-              "q": "If you only want unique values in a column, which keyword should you add?",
-              "options": [
-                "DISTINCT",
-                "UNIQUE",
-                "DIFFERENT",
-                "FILTER"
-              ],
-              "correctOption": 0,
-              "explanation": "SELECT DISTINCT removes duplicate rows from the result set."
-            }
-          ]
-        },
-        {
-          "id": "08",
-          "type": "flashcard",
-          "title": "8️⃣ Spaced Repetition (Flashcards)",
-          "time": "05:00",
-          "content": "## 🧠 Concept Review\n\n> **Front:** Explain the core concept of SQL Mission.\n> \n> **Back:** It is the mechanism used to solve this specific class of problems.\n\n---\n\n> **Front:** What is the most common pitfall?\n> \n> **Back:** Forgetting to handle edge cases."
-        },
-        {
-          "id": "09",
-          "type": "ai_summary",
-          "title": "9️⃣ AI Session Summary",
-          "time": "02:00",
-          "content": "## 🤖 Your Daily Wrap-up\n\n### Today you learned:\n- ✅ Core concepts of SQL Mission\n- ✅ Implementation strategies\n- ✅ Best practices\n\n### Recommendation:\nReview the official documentation before tomorrow's lesson."
-        },
-        {
-          "id": "10",
-          "type": "reward",
-          "title": "🔟 Mission Complete 🏆",
-          "time": "01:00",
-          "content": "## 🎉 Congratulations!\n\nYou have successfully finished the SQL Mission Mission.\n\n### Rewards Earned:\n- **+40 XP**\n- 🔥 **Streak +1**\n- 📊 **Progress Updated**\n\n### Mission Complete ✔\nHead back to the dashboard to claim your XP!"
-        }
-      ]
-    },
-    {
-      "id": "ai_mission",
-      "title": "AI Foundations",
-      "subtitle": "API Setup & Security",
-      "icon": "ai",
-      "tasks": [
-        {
-          "id": "01",
-          "type": "video",
-          "title": "1️⃣ Watch Video",
-          "time": "1.5 hr",
-          "videos": [
-            {
-              "title": "Create a Python GPT Chatbot - In Under 4 Minutes (Tech With Tim)",
-              "concept": "Install OpenAI library, set API key, and get response by sending prompt to AI directly from Python.",
-              "youtubeId": "q5HiD5PNuck"
-            }
-          ]
-        },
-        {
-          "id": "02",
-          "type": "doc",
-          "title": "2️⃣ Official Documentation",
-          "time": "30:00",
-          "provider": "OpenAI / PyPI",
-          "content": "## Official Resources\n- [OpenAI Developer Quickstart](https://platform.openai.com/docs/quickstart)\n- [python-dotenv library (PyPI)](https://pypi.org/project/python-dotenv/)\n\n---\n\n## API Keys & Security (.env)\n\nAn API (Application Programming Interface) allows your code to communicate with another software system. To access premium AI models like GPT-4 or Claude, you need an **API Key**.\n\nAn API Key is like a password. If someone gets your key, they can make requests on your behalf and run up your billing statement. **Therefore, you must never hardcode your API key in your main Python script.**\n\n### The `.env` File Solution\nA `.env` (environment) file is a simple text file used to store sensitive configuration variables.\n\n1. Create a file named exactly `.env` in your project folder.\n2. Add your key: `OPENAI_API_KEY=\"sk-your-secret-key-here\"`\n\n### Using `python-dotenv`\nThe `python-dotenv` library allows Python to read the `.env` file and load its contents securely into your script.\n\n```python\nimport os\nfrom dotenv import load_dotenv\n\n# Load variables from .env\nload_dotenv()\n\n# Securely retrieve the key\napi_key = os.getenv(\"OPENAI_API_KEY\")\nprint(\"API Key loaded securely!\")\n```\n\n### The `.gitignore` File\nIf you are using Git and GitHub, you must ensure your `.env` file is never uploaded to the internet.\nCreate a file named `.gitignore` and simply type `.env` inside it. Git will now pretend the `.env` file doesn't exist, keeping your secrets safe locally."
-        },
-        {
-          "id": "03",
-          "type": "questions",
-          "title": "3️⃣ Practice Questions",
-          "time": "30:00",
-          "content": "## 🔐 Objective: Secure Environment Setup\n\nSecurity is paramount in AI development. In this task, you will secure your API credentials locally to prevent them from leaking onto the public internet.",
-          "tasks": [
-            {
-              "name": "🛠️ Step-by-Step Action Plan",
-              "content": "1. **Get Credentials**: Create a free developer account on an AI platform (OpenAI, Groq, or Gemini free tier) and generate a new **API Key**.\n2. **The Vault**: Create a new file in your project folder named exactly `.env`.\n3. **Store the Key**: Inside the `.env` file, save your key using this exact format:\n   ```text\n   API_KEY=\"your-super-secret-key-goes-here\"\n   ```\n4. **The Guard**: Create another file named `.gitignore`. \n5. **Block the Leak**: Inside `.gitignore`, simply type `.env`. This tells Git/GitHub to pretend the `.env` file doesn't exist, guaranteeing your keys are never uploaded!\n\n> **Caution:** Never, ever commit your `.env` file to a public repository. Bots scan GitHub 24/7 to steal exposed API keys."
-            }
-          ]
-        },
-        {
-          "id": "04",
-          "type": "questions",
-          "title": "4️⃣ Mini Challenge",
-          "time": "20:00",
-          "content": "## 🚀 Scenario: AI Foundations\n\nYou are a Software Engineer tasked with solving a real-world problem using AI Foundations.\n\nReview the options below and make your engineering decision.",
-          "tasks": [
-            {
-              "name": "Option A",
-              "content": "Approach A details..."
-            },
-            {
-              "name": "Option B",
-              "content": "Approach B details..."
-            },
-            {
-              "name": "📝 Final Decision",
-              "content": "Which approach is better and why?"
-            }
-          ]
-        },
-        {
-          "id": "05",
-          "type": "project",
-          "title": "5️⃣ Code Assignment: AI Foundations Implementation ⭐",
-          "time": "45:00",
-          "content": "## Objective\nApply everything learned in this mission.\n\n---\n\n### Problem Statement\nBuild a small program demonstrating AI Foundations.\n\n---\n\n### Requirements\n- ✅ Functionality works\n- ✅ Edge cases handled\n- ✅ Clean code structure\n\n---\n\n## 🎯 Submission Checklist\n- [ ] Program Runs\n- [ ] No Errors\n- [ ] Correct Output\n- [ ] Code Formatted"
-        },
-        {
-          "id": "06",
-          "type": "ai_review",
-          "title": "6️⃣ AI Review & Hints",
-          "time": "10:00",
-          "content": "## 🤖 AI Review (Optional)\nInstead of giving the answer directly, ask your AI mentor for help.\n\nClick on one of the prompts below to get started in the IDE:\n\n> 💡 **Hint**\n> 🤖 **Explain My Mistake**\n> 🔍 **Review My Code**\n> ⚡ **Optimize My Code**\n\n*Note: The AI will only give hints to help you figure it out yourself.*"
-        },
-        {
-          "id": "07",
-          "type": "quiz",
-          "title": "7️⃣ Knowledge Check Quiz",
-          "time": "15:00",
-          "questions": [
-            {
-              "q": "Why should you NEVER hardcode your API key directly in your Python file?",
-              "options": [
-                "It makes the script run slower.",
-                "The Python interpreter will throw an error.",
-                "If pushed to GitHub, bots can steal it and run up massive bills.",
-                "API providers don't allow string variables."
-              ],
-              "correctOption": 2,
-              "explanation": "Hardcoding API keys is a major security risk. Bots constantly scan public repos for exposed keys to exploit them for free resources."
-            },
-            {
-              "q": "What is the purpose of the `.gitignore` file when working with API keys?",
-              "options": [
-                "It hides files from the local operating system.",
-                "It encrypts the .env file.",
-                "To prevent files like .env from being uploaded to Git repositories.",
-                "It generates a secure API key."
-              ],
-              "correctOption": 2,
-              "explanation": "A `.gitignore` file prevents sensitive files like `.env` from being accidentally committed and pushed to a remote repository."
-            }
-          ]
-        },
-        {
-          "id": "08",
-          "type": "flashcard",
-          "title": "8️⃣ Spaced Repetition (Flashcards)",
-          "time": "05:00",
-          "content": "## 🧠 Concept Review\n\n> **Front:** Explain the core concept of AI Foundations.\n> \n> **Back:** It is the mechanism used to solve this specific class of problems.\n\n---\n\n> **Front:** What is the most common pitfall?\n> \n> **Back:** Forgetting to handle edge cases."
-        },
-        {
-          "id": "09",
-          "type": "ai_summary",
-          "title": "9️⃣ AI Session Summary",
-          "time": "02:00",
-          "content": "## 🤖 Your Daily Wrap-up\n\n### Today you learned:\n- ✅ Core concepts of AI Foundations\n- ✅ Implementation strategies\n- ✅ Best practices\n\n### Recommendation:\nReview the official documentation before tomorrow's lesson."
-        },
-        {
-          "id": "10",
-          "type": "reward",
-          "title": "🔟 Mission Complete 🏆",
-          "time": "01:00",
-          "content": "## 🎉 Congratulations!\n\nYou have successfully finished the AI Foundations Mission.\n\n### Rewards Earned:\n- **+40 XP**\n- 🔥 **Streak +1**\n- 📊 **Progress Updated**\n\n### Mission Complete ✔\nHead back to the dashboard to claim your XP!"
-        }
-      ]
-    },
-    {
-      "id": "project_mission",
-      "title": "Core Project",
-      "subtitle": "Smart Student Grade Calculator (CLI)",
-      "icon": "project",
-      "tasks": [
-        {
-          "id": "01",
-          "type": "doc",
-          "title": "1️⃣ Project Brief",
-          "time": "45 min",
-          "projectName": "Smart Student Grade Calculator (CLI)",
-          "projectDetails": {
-            "title": "Smart Student Grade Calculator (CLI)",
-            "difficulty": "Beginner",
-            "description": "Build a professional Command Line Student Grade Calculator using Python basics. The application should take student details and 5 subject marks, calculate total, percentage, average, assign grades, and display a formatted report card.",
-            "time": "45 min",
-            "xp": "+300 XP",
-            "concepts": ["Variables", "Data Types", "User Input", "Type Casting", "Arithmetic Operators", "Comparison Operators", "If / Elif / Else", "Formatting"],
-            "requirements": [
-              "Input Student Name and Roll Number",
-              "Input 5 Subject Marks (Python, DSA, SQL, Linux, AI)",
-              "Calculate Total Marks out of 500",
-              "Calculate Percentage & Average (2 decimal places)",
-              "Assign Grade (A+, A, B, C, D, F) based on percentage",
-              "Display PASS / FAIL & Performance Message",
-              "Print Professional Formatted Report Card"
+          "content": "## Start From Yesterday\n\nDay 1 taught:\n\n```text\nname\n ↓ refers to\nobject / value\n ↓ has\ntype\n```\n\nToday add one layer:\n\n```text\nVALUE\n ↓\nTYPE\n ↓\nOPERATION\n ↓\nRESULT\n```\n\nExample:\n\n```python\nage = 22\nnext_age = age + 1\n```\n\nBefore running, ask:\n\n1. What values are involved?\n2. What are their types?\n3. What operation is happening?\n4. What result do I predict?\n\nThis continues the engineering loop:\n\n**Predict → Run → Compare → Explain.**",
+          "diagram": {
+            "type": "pipeline",
+            "title": "Day 1 → Day 2",
+            "nodes": [
+              "Name",
+              "Value",
+              "Type",
+              "Operation",
+              "Result"
             ],
-            "bonus": [
-              "⭐ Validate marks (0–100)",
-              "⭐ Show Highest & Lowest Subject Marks",
-              "⭐ Distinction Badge (90%+)",
-              "⭐ Scholarship Eligibility (85%+)",
-              "⭐ Percentage rounded to 2 decimal places"
+            "edges": "→"
+          }
+        },
+        {
+          "id": "01_2",
+          "type": "questions",
+          "title": "2️⃣ Baseline Prediction",
+          "time": "12:00",
+          "content": "## Predict Before Running\n\n```python\nage = 22\nnext_age = age + 1\n```\n\nPredict:\n\n```text\nage\ntype(age)\nnext_age\ntype(next_age)\n```\n\nThen run and compare.",
+          "diagram": {
+            "type": "prediction_loop",
+            "title": "Prediction Loop",
+            "nodes": [
+              "Read",
+              "Predict",
+              "Run",
+              "Compare",
+              "Update"
             ],
-            "expectedOutput": "========================================\n        STUDENT REPORT CARD\n========================================\nStudent Name : Sachin Singh\nRoll Number  : 101\n\nPython        : 95\nDSA           : 88\nSQL           : 91\nLinux         : 84\nAI            : 93\n----------------------------------------\nTotal Marks   : 451 / 500\nPercentage    : 90.20 %\nAverage       : 90.20\nGrade         : A+\nResult        : PASS\nPerformance   : Excellent 🌟\n========================================"
+            "edges": "→"
           },
-          "content": "# 🚀 1. Project Brief\n\n## 🎓 Smart Student Grade Calculator (CLI)\n\n**Difficulty:** 🟢 Beginner  \n**Estimated Time:** 45 Minutes  \n**XP Reward:** ⭐ +300 XP\n\n---\n\n# 🎯 Project Objective\n\nBuild a professional **Command Line Student Grade Calculator** using Python basics.\n\nThe application should take student details and marks as input, calculate results, assign grades, and display a clean report card.\n\nThis project reinforces all Day 2 concepts through a real-world application.\n\n---\n\n# 📚 Concepts Used\n- ✅ Variables & Data Types\n- ✅ User Input (`input()`)\n- ✅ Type Casting (`int()`, `float()`)\n- ✅ Arithmetic Operators (`+`, `/`, `*`)\n- ✅ Comparison Operators (`>=`, `<`)\n- ✅ Conditional Logic (`if / elif / else`)\n- ✅ Formatted Output\n\n---\n\n# 📊 Grade Calculation Rules\n\n| Percentage | Grade |\n| --- | --- |\n| 90–100% | A+ |\n| 80–89% | A |\n| 70–79% | B |\n| 60–69% | C |\n| 50–59% | D |\n| Below 50% | F (FAIL) |\n\n---\n\n# 📋 Expected Output\n\n```text\n========================================\n        STUDENT REPORT CARD\n========================================\n\nStudent Name : Sachin Singh\nRoll Number  : 101\n\nPython        : 95\nDSA           : 88\nSQL           : 91\nLinux         : 84\nAI            : 93\n\n----------------------------------------\nTotal Marks   : 451 / 500\nPercentage    : 90.20 %\nAverage       : 90.20\nGrade         : A+\nResult        : PASS\nPerformance   : Excellent 🌟\n========================================\n```\n\n---\n\n# 🌍 Real-World Usage\nThis project introduces the same logical flow used in **School Management Systems, College Result Portals, and Examination Software**."
+          "interaction": {
+            "mode": "task_native",
+            "show_response_box": false,
+            "show_understanding_check": false
+          },
+          "questions": [
+            {
+              "name": "Type",
+              "content": "What type do you predict `age` has?\n\n<!-- [AI_INPUT_BOX_TRIGGER] Remove this line and the line below if you do not want an input box here -->\nExplain it in your own words."
+            },
+            {
+              "name": "Result",
+              "content": "What value do you predict `next_age` has?\n\n<!-- [AI_INPUT_BOX_TRIGGER] Remove this line and the line below if you do not want an input box here -->\nExplain it in your own words."
+            }
+          ]
         },
         {
-          "id": "02",
-          "type": "workspace",
-          "title": "2️⃣ Workspace",
-          "time": "45 min",
-          "projectName": "Smart Student Grade Calculator (CLI)",
-          "starterCode": "",
-          "tests": [
-            { "name": "Test 1: Student Name & Roll Input", "input": "Sachin Singh\n101\n95\n88\n91\n84\n93\n", "expected": "Sachin Singh", "status": "Pending", "color": "#eab308" },
-            { "name": "Test 2: Total Marks Calculation", "input": "Sachin Singh\n101\n95\n88\n91\n84\n93\n", "expected": "451", "status": "Pending", "color": "#eab308" },
-            { "name": "Test 3: Percentage Calculation", "input": "Sachin Singh\n101\n95\n88\n91\n84\n93\n", "expected": "90.20", "status": "Pending", "color": "#eab308" },
-            { "name": "Test 4: Grade A+ Assignment", "input": "Sachin Singh\n101\n95\n88\n91\n84\n93\n", "expected": "A+", "status": "Pending", "color": "#eab308" },
-            { "name": "Test 5: Result PASS Output", "input": "Sachin Singh\n101\n95\n88\n91\n84\n93\n", "expected": "PASS", "status": "Pending", "color": "#eab308" },
-            { "name": "Test 6: Formatted Report Card", "input": "Sachin Singh\n101\n95\n88\n91\n84\n93\n", "expected": "STUDENT REPORT CARD", "status": "Pending", "color": "#eab308" }
-          ],
-          "content": "# 💻 2. Workspace\n\n## 📂 Project Structure\n```text\nworkspace/\n│\n├── main.py\n├── grade.py\n├── report.py\n├── utils.py\n└── README.md\n```\n\n### 📄 Steps to Implement\n1. Take Student Name & Roll Number\n2. Take 5 Subject Marks (`float(input())`)\n3. Calculate Total Marks (`out of 500`)\n4. Calculate Percentage & Average (`.2f`)\n5. Assign Grade (`A+, A, B, C, D, F`)\n6. Output PASS / FAIL & Performance Message\n7. Format and print report card"
+          "id": "01_3",
+          "type": "doc",
+          "title": "3️⃣ What Is an Expression?",
+          "time": "12:00",
+          "content": "## What Is an Expression?\n\n### Start With One Simple Idea\n\nAn **expression** is a piece of Python code that Python can evaluate to produce a value.\n\nInstead of memorizing that sentence, ask one question whenever you see Python code:\n\n> **What value can Python get from this code?**\n\n### A Real-World Example\n\nThink about a normal calculation:\n\n```text\n₹80 × 3\n  ↓\n₹240\n```\n\nThe calculation uses values and an operation, and it produces a new value. Python expressions work the same way.\n\n### Your First Expression\n\n```python\nage = 22\nnext_age = age + 1\n```\n\nThe expression here is:\n\n```python\nage + 1\n```\n\nBefore Python runs it, predict what value it should produce.\n\n### Expression Anatomy\n\n```text\nage       +       1\n │         │       │\noperand  operator  operand\n        \\         /\n         \\       /\n        EXPRESSION\n```\n\n`age` and `1` are the operands. `+` is the operator. Together they form an expression.\n\n### Watch Python Evaluate It\n\nSuppose:\n\n```python\nage = 22\n```\n\nPython can resolve the name first:\n\n```text\nage\n ↓\n22\n```\n\nThen the expression becomes:\n\n```text\n22 + 1\n ↓\n23\n```\n\nSo the complete mental model is:\n\n```text\nEXPRESSION\n   ↓\nPYTHON EVALUATES IT\n   ↓\nRESULT / VALUE\n```\n\n### Another Kind of Expression\n\nExpressions do not have to produce numbers.\n\n```python\n10 > 5\n```\n\nPython evaluates the comparison:\n\n```text\n10 > 5\n  ↓\nTrue\n```\n\nThe result is a Boolean value.\n\n### Expression Inside a Larger Instruction\n\nConsider:\n\n```python\nprint(age + 1)\n```\n\nThe expression is still:\n\n```python\nage + 1\n```\n\nPython evaluates it first:\n\n```text\nage + 1\n   ↓\n   23\n```\n\nThen `print()` displays the resulting value:\n\n```text\n23\n```\n\n### The Engineering Habit\n\nDo not treat an expression as magic. Read it, predict it, run it, compare the result, and explain what happened.\n\n```text\nREAD\n ↓\nPREDICT\n ↓\nRUN\n ↓\nTRACE\n ↓\nCOMPARE\n ↓\nEXPLAIN\n```",
+          "diagram": {
+            "type": "trace",
+            "title": "Expression Runtime — Watch Python Evaluate",
+            "nodes": [
+              "Operands",
+              "Operator",
+              "Expression",
+              "Resolve Values",
+              "Evaluate",
+              "Result"
+            ],
+            "edges": "→",
+            "render_mode": "live_execution",
+            "visual_story": {
+              "goal": "Teach a complete beginner what an expression is by showing real code being evaluated, not by displaying a decorative flowchart.",
+              "example": {
+                "setup_code": "age = 22",
+                "expression": "age + 1",
+                "resolved_expression": "22 + 1",
+                "result": "23"
+              },
+              "stages": [
+                {
+                  "id": "definition",
+                  "label": "WHAT IS AN EXPRESSION?",
+                  "visual": "Beginner definition card: code Python can evaluate to produce a value."
+                },
+                {
+                  "id": "analogy",
+                  "label": "REAL WORLD",
+                  "visual": "₹80 × 3 transforms into ₹240 before introducing Python syntax."
+                },
+                {
+                  "id": "editor",
+                  "label": "PYTHON EDITOR",
+                  "visual": "Show realistic Python editor with age = 22 and next_age = age + 1."
+                },
+                {
+                  "id": "anatomy",
+                  "label": "BREAK IT APART",
+                  "visual": "Highlight age, +, and 1 individually and label them operand, operator, operand."
+                },
+                {
+                  "id": "resolve",
+                  "label": "RESOLVE VALUES",
+                  "visual": "Animate age → 22 inside the expression."
+                },
+                {
+                  "id": "evaluate",
+                  "label": "EVALUATE",
+                  "visual": "Animate 22 + 1 → 23 as a real execution trace."
+                },
+                {
+                  "id": "terminal",
+                  "label": "PYTHON TERMINAL",
+                  "visual": "Type and execute print(age + 1), then reveal 23 as terminal output."
+                },
+                {
+                  "id": "comparison",
+                  "label": "ANOTHER EXPRESSION",
+                  "visual": "Show 10 > 5 → True to demonstrate expressions can produce Boolean values."
+                },
+                {
+                  "id": "instruction",
+                  "label": "EXPRESSION INSIDE CODE",
+                  "visual": "Show print(age + 1), highlight only age + 1 as the expression, evaluate it, then display the output."
+                },
+                {
+                  "id": "prediction",
+                  "label": "PREDICT BEFORE RUNNING",
+                  "visual": "Let learner predict the result before the runtime trace reveals it."
+                }
+              ],
+              "animation_rules": [
+                "Highlight the exact code token currently being evaluated.",
+                "Resolve variables into their current values before evaluating the operation.",
+                "Reveal the result only after the evaluation step.",
+                "Use terminal typing and execution timing to create a real coding-session feeling.",
+                "Every animation must communicate a computational action; no decorative motion."
+              ],
+              "desktop_layout": "Explanation on left, realistic code/editor and runtime trace in center, terminal/result on right when space allows.",
+              "mobile_layout": "Stack definition, real code, anatomy, execution trace, terminal output and prediction vertically without shrinking code below readable size."
+            }
+          }
         }
-      ]
+      ],
+      "diagram": {
+        "type": "pipeline",
+        "title": "Day 2 Mental Model",
+        "nodes": [
+          "Value",
+          "Type",
+          "Expression",
+          "Evaluation",
+          "Result"
+        ],
+        "edges": "→"
+      }
+    },
+    {
+      "id": "m_02",
+      "title": "02 🔬 Python Type Laboratory",
+      "subtitle": "Make int, float, str and bool predictable.",
+      "icon": "code",
+      "tasks": [
+        {
+          "id": "02_1",
+          "type": "video",
+          "title": "1️⃣ Watch & Code Along: Integers and Floats",
+          "time": "12:00",
+          "content": "## Targeted Video\n\nUse the verified Corey Schafer lesson as a companion.\n\nFocus on integers, floats, arithmetic and numeric comparison.\n\nPause, type examples yourself, predict, then run.\n\nThis is a targeted resource, not a multi-hour course.",
+          "diagram": {
+            "type": "video_runtime",
+            "title": "Watch → Type → Predict → Run",
+            "nodes": [
+              "Watch",
+              "Pause",
+              "Type",
+              "Predict",
+              "Run"
+            ],
+            "edges": "→"
+          },
+          "interaction": {
+            "mode": "task_native",
+            "show_response_box": false,
+            "show_understanding_check": false
+          },
+          "video": {
+            "provider": "youtube",
+            "url": "https://www.youtube.com/watch?v=khKv-8q7YmY",
+            "embed_url": "https://www.youtube.com/embed/khKv-8q7YmY",
+            "title": "Python Tutorial for Beginners 3: Integers and Floats - Working with Numeric Data",
+            "channel": "Corey Schafer",
+            "duration": "11:55",
+            "verified": true
+          }
+        },
+        {
+          "id": "02_2",
+          "type": "doc",
+          "title": "2️⃣ Four Core Types",
+          "time": "18:00",
+          "content": "## Four Types You Should Recognize\n\n| Value | Type | Meaning |\n|---|---|---|\n| `22` | `int` | whole number |\n| `22.5` | `float` | decimal number |\n| `\"22\"` | `str` | text |\n| `True` | `bool` | truth value |\n\nCompare:\n\n```python\nage = 22\nage_text = \"22\"\n```\n\nHumans may connect them, but Python sees different types.\n\n```text\n22   → int\n\"22\" → str\n```\n\nBoolean values are:\n\n```python\nTrue\nFalse\n```\n\nEngineering habit:\n\n> What type does Python see?",
+          "diagram": {
+            "type": "comparison",
+            "title": "Value → Type",
+            "nodes": [
+              "22 → int",
+              "22.0 → float",
+              "\"22\" → str",
+              "True → bool"
+            ],
+            "edges": "→"
+          }
+        },
+        {
+          "id": "02_3",
+          "type": "project",
+          "title": "3️⃣ Type Inspector Lab",
+          "time": "20:00",
+          "content": "## Build a Tiny Type Inspector\n\nCreate:\n\n```python\nvalue_a = 22\nvalue_b = 22.5\nvalue_c = \"22\"\nvalue_d = True\n```\n\nPrint each value and its type.\n\nThen change `22` to `\"22\"` and run again.\n\n### Definition of Done\n\nYou can predict a type before running and verify it with `type()`. ",
+          "diagram": {
+            "type": "runtime_trace",
+            "title": "Type Inspector",
+            "nodes": [
+              "Value",
+              "Predict",
+              "type()",
+              "Runtime Type",
+              "Compare"
+            ],
+            "edges": "→"
+          }
+        },
+        {
+          "id": "02_4",
+          "type": "questions",
+          "title": "4️⃣ Type Detective",
+          "time": "12:00",
+          "content": "## Predict the Type\n\nPredict first:\n\n```python\n17\n17.0\n\"17\"\nFalse\n3 + 4\n3 / 2\n```\n\nThen verify each with Python.",
+          "diagram": {
+            "type": "prediction_loop",
+            "title": "Type Detective",
+            "nodes": [
+              "Value",
+              "Predict",
+              "Run",
+              "Inspect",
+              "Explain"
+            ],
+            "edges": "→"
+          },
+          "interaction": {
+            "mode": "task_native",
+            "show_response_box": false,
+            "show_understanding_check": false
+          },
+          "questions": [
+            {
+              "name": "Integer",
+              "content": "What type is `17`?\n\n<!-- [AI_INPUT_BOX_TRIGGER] Remove this line and the line below if you do not want an input box here -->\nExplain it in your own words."
+            },
+            {
+              "name": "Float",
+              "content": "What type is `17.0`?\n\n<!-- [AI_INPUT_BOX_TRIGGER] Remove this line and the line below if you do not want an input box here -->\nExplain it in your own words."
+            },
+            {
+              "name": "Division",
+              "content": "What type does `3 / 2` produce in Python 3?\n\n<!-- [AI_INPUT_BOX_TRIGGER] Remove this line and the line below if you do not want an input box here -->\nExplain it in your own words."
+            },
+            {
+              "name": "String",
+              "content": "What type is `\"17\"`?\n\n<!-- [AI_INPUT_BOX_TRIGGER] Remove this line and the line below if you do not want an input box here -->\nExplain it in your own words."
+            }
+          ]
+        }
+      ],
+      "diagram": {
+        "type": "comparison",
+        "title": "Type Laboratory",
+        "nodes": [
+          "int",
+          "float",
+          "str",
+          "bool"
+        ],
+        "edges": "recognize → inspect → compare"
+      }
+    },
+    {
+      "id": "m_03",
+      "title": "03 ➕ Arithmetic Operators",
+      "subtitle": "Learn what each operator asks Python to do.",
+      "icon": "calculator",
+      "tasks": [
+        {
+          "id": "03_1",
+          "type": "doc",
+          "title": "1️⃣ The Arithmetic Toolkit",
+          "time": "20:00",
+          "content": "## Seven Operators\n\n```text\n+   addition\n-   subtraction\n*   multiplication\n/   ordinary division\n//  floor division\n%   remainder\n**  exponentiation\n```\n\nWith `a = 10` and `b = 3`:\n\n```text\n10 + 3   → 13\n10 - 3   → 7\n10 * 3   → 30\n10 / 3   → 3.333...\n10 // 3  → 3\n10 % 3   → 1\n10 ** 3  → 1000\n```\n\nLearn the job of each operator, not just its symbol.",
+          "diagram": {
+            "type": "comparison",
+            "title": "Arithmetic Operator Map",
+            "nodes": [
+              "+",
+              "-",
+              "*",
+              "/",
+              "//",
+              "%",
+              "**"
+            ],
+            "edges": "operator → evaluation → result"
+          }
+        },
+        {
+          "id": "03_2",
+          "type": "questions",
+          "title": "2️⃣ Predict the Calculator",
+          "time": "15:00",
+          "content": "## No Calculator Yet\n\nPredict:\n\n```python\nprint(17 % 5)\nprint(17 // 5)\nprint(2 ** 4)\nprint(10 / 4)\nprint(10 // 4)\n```\n\nThen run and compare.",
+          "diagram": {
+            "type": "prediction_loop",
+            "title": "Arithmetic Prediction",
+            "nodes": [
+              "Expression",
+              "Predict",
+              "Run",
+              "Compare"
+            ],
+            "edges": "→"
+          },
+          "interaction": {
+            "mode": "task_native",
+            "show_response_box": false,
+            "show_understanding_check": false
+          },
+          "questions": [
+            {
+              "name": "Modulo",
+              "content": "What does `17 % 5` produce?\n\n<!-- [AI_INPUT_BOX_TRIGGER] Remove this line and the line below if you do not want an input box here -->\nExplain it in your own words."
+            },
+            {
+              "name": "Floor",
+              "content": "What does `17 // 5` produce?\n\n<!-- [AI_INPUT_BOX_TRIGGER] Remove this line and the line below if you do not want an input box here -->\nExplain it in your own words."
+            },
+            {
+              "name": "Power",
+              "content": "What does `2 ** 4` produce?\n\n<!-- [AI_INPUT_BOX_TRIGGER] Remove this line and the line below if you do not want an input box here -->\nExplain it in your own words."
+            },
+            {
+              "name": "Division",
+              "content": "What does `10 / 4` produce?\n\n<!-- [AI_INPUT_BOX_TRIGGER] Remove this line and the line below if you do not want an input box here -->\nExplain it in your own words."
+            }
+          ]
+        },
+        {
+          "id": "03_3",
+          "type": "doc",
+          "title": "3️⃣ `/` vs `//` vs `%`",
+          "time": "12:00",
+          "content": "## Same Numbers, Different Questions\n\nFor 17 items and groups of 5:\n\n```text\n17 / 5  → 3.4\n17 // 5 → 3\n17 % 5  → 2\n```\n\nVisualize:\n\n```text\n17 items\n├── 5\n├── 5\n├── 5\n└── 2 left over\n```\n\n`/` gives ordinary division.\n\n`//` gives whole-group division.\n\n`%` gives the remainder.",
+          "diagram": {
+            "type": "three_stage",
+            "title": "17 ÷ 5",
+            "nodes": [
+              "Ordinary Division → 3.4",
+              "Whole Groups → 3",
+              "Remainder → 2"
+            ],
+            "edges": "same values → different question"
+          }
+        },
+        {
+          "id": "03_4",
+          "type": "questions",
+          "title": "4️⃣ Break-It: Operator Meaning",
+          "time": "12:00",
+          "content": "## Investigate\n\nRun:\n\n```python\nprint(10 / 3)\nprint(10 // 3)\nprint(10 % 3)\n```\n\nCompare the three outputs.",
+          "diagram": {
+            "type": "debug_loop",
+            "title": "Arithmetic Investigation",
+            "nodes": [
+              "Predict",
+              "Run",
+              "Inspect",
+              "Compare",
+              "Explain"
+            ],
+            "edges": "→"
+          },
+          "interaction": {
+            "mode": "task_native",
+            "show_response_box": false,
+            "show_understanding_check": false
+          },
+          "questions": [
+            {
+              "name": "Meaning",
+              "content": "Why are `/`, `//`, and `%` different operations even though they use the same two numbers?\n\n<!-- [AI_INPUT_BOX_TRIGGER] Remove this line and the line below if you do not want an input box here -->\nExplain it in your own words."
+            }
+          ]
+        }
+      ],
+      "diagram": {
+        "type": "comparison",
+        "title": "Arithmetic Decision Map",
+        "nodes": [
+          "Decimal Quotient",
+          "Whole Groups",
+          "Remainder",
+          "Power"
+        ],
+        "edges": "choose operator → result"
+      }
+    },
+    {
+      "id": "m_04",
+      "title": "04 🧩 Expressions & Evaluation",
+      "subtitle": "Read Python expressions instead of treating them as magic.",
+      "icon": "layers",
+      "tasks": [
+        {
+          "id": "04_1",
+          "type": "doc",
+          "title": "1️⃣ Expression Anatomy",
+          "time": "18:00",
+          "content": "## Break a Line Into Pieces\n\n```python\ntotal = price * quantity\n```\n\nThink:\n\n```text\nname\n ↓\ntotal\n\nexpression\n ↓\nprice * quantity\n\nexpression contains\n ↓\noperands + operator\n```\n\nPython evaluates the expression and binds the result to `total`.\n\nUseful debugging question:\n\n> What exact expression produced this value?",
+          "diagram": {
+            "type": "trace",
+            "title": "Expression Anatomy",
+            "nodes": [
+              "Operands",
+              "Operator",
+              "Expression",
+              "Evaluation",
+              "Result",
+              "Name"
+            ],
+            "edges": "→"
+          }
+        },
+        {
+          "id": "04_2",
+          "type": "doc",
+          "title": "2️⃣ Parentheses Change Evaluation",
+          "time": "15:00",
+          "content": "Compare:\n\n```python\na = 2 + 3 * 4\nb = (2 + 3) * 4\n```\n\nFirst:\n\n```text\n3 * 4 → 12\n2 + 12 → 14\n```\n\nSecond:\n\n```text\n2 + 3 → 5\n5 * 4 → 20\n```\n\nWhen grouping matters, make it explicit and test your prediction.",
+          "diagram": {
+            "type": "comparison",
+            "title": "Expression Grouping",
+            "nodes": [
+              "2 + 3 * 4 → 14",
+              "(2 + 3) * 4 → 20"
+            ],
+            "edges": "different grouping → different result"
+          }
+        },
+        {
+          "id": "04_3",
+          "type": "questions",
+          "title": "3️⃣ Predict the Expression",
+          "time": "15:00",
+          "content": "## Predict Before Running\n\n```python\na = 2 + 3 * 4\nb = (2 + 3) * 4\nc = 20 - 6 / 2\nd = (20 - 6) / 2\n```\n\nPredict first, then run and trace the order.",
+          "diagram": {
+            "type": "prediction_loop",
+            "title": "Expression Evaluation",
+            "nodes": [
+              "Read",
+              "Predict",
+              "Run",
+              "Trace",
+              "Compare"
+            ],
+            "edges": "→"
+          },
+          "interaction": {
+            "mode": "task_native",
+            "show_response_box": false,
+            "show_understanding_check": false
+          },
+          "questions": [
+            {
+              "name": "A",
+              "content": "What do you predict `2 + 3 * 4` evaluates to?\n\n<!-- [AI_INPUT_BOX_TRIGGER] Remove this line and the line below if you do not want an input box here -->\nExplain it in your own words."
+            },
+            {
+              "name": "B",
+              "content": "What do you predict `(2 + 3) * 4` evaluates to?\n\n<!-- [AI_INPUT_BOX_TRIGGER] Remove this line and the line below if you do not want an input box here -->\nExplain it in your own words."
+            },
+            {
+              "name": "C",
+              "content": "What do you predict `20 - 6 / 2` evaluates to?\n\n<!-- [AI_INPUT_BOX_TRIGGER] Remove this line and the line below if you do not want an input box here -->\nExplain it in your own words."
+            }
+          ]
+        },
+        {
+          "id": "04_4",
+          "type": "questions",
+          "title": "4️⃣ Trace One Evaluation",
+          "time": "10:00",
+          "content": "## Trace It\n\n```python\nresult = 2 + 3 * 4\n```\n\nTrace it from the original expression to the final value.",
+          "diagram": {
+            "type": "trace",
+            "title": "Expression Trace",
+            "nodes": [
+              "Original",
+              "First Operation",
+              "Intermediate",
+              "Final Operation",
+              "Result"
+            ],
+            "edges": "→"
+          },
+          "interaction": {
+            "mode": "task_native",
+            "show_response_box": false,
+            "show_understanding_check": false
+          },
+          "questions": [
+            {
+              "name": "Trace",
+              "content": "Trace `2 + 3 * 4` from the original expression to its final result.\n\n<!-- [AI_INPUT_BOX_TRIGGER] Remove this line and the line below if you do not want an input box here -->\nExplain it in your own words."
+            }
+          ]
+        }
+      ],
+      "diagram": {
+        "type": "trace",
+        "title": "How Python Evaluates",
+        "nodes": [
+          "Values",
+          "Operators",
+          "Grouping",
+          "Intermediate Result",
+          "Final Result"
+        ],
+        "edges": "→"
+      }
+    },
+    {
+      "id": "m_05",
+      "title": "05 ⚖️ Comparison Operators & Booleans",
+      "subtitle": "Turn values into True/False results before learning decisions.",
+      "icon": "scale",
+      "tasks": [
+        {
+          "id": "05_1",
+          "type": "doc",
+          "title": "1️⃣ Comparisons Produce Boolean Values",
+          "time": "18:00",
+          "content": "## Comparing Values\n\nGiven:\n\n```python\nage = 22\n```\n\ntry:\n\n```python\nage == 22\nage != 18\nage > 18\nage < 30\nage >= 18\nage <= 22\n```\n\nEach comparison produces `True` or `False`.\n\nCritical distinction:\n\n```python\nage = 22\n```\n\nassigns/binds.\n\n```python\nage == 22\n```\n\ncompares.",
+          "diagram": {
+            "type": "comparison",
+            "title": "Assignment vs Comparison",
+            "nodes": [
+              "=",
+              "Assignment",
+              "==",
+              "Comparison",
+              "True / False"
+            ],
+            "edges": "symbol → purpose → result"
+          }
+        },
+        {
+          "id": "05_2",
+          "type": "questions",
+          "title": "2️⃣ Comparison Prediction Lab",
+          "time": "15:00",
+          "content": "## Predict True or False\n\n```python\nage = 22\nscore = 80\n```\n\nPredict:\n\n```python\nage == 22\nage > 30\nscore >= 80\nscore != 100\nage <= 20\n```\n\nThen run and compare.",
+          "diagram": {
+            "type": "prediction_loop",
+            "title": "Boolean Prediction",
+            "nodes": [
+              "Values",
+              "Comparison",
+              "Predict",
+              "Run",
+              "Compare"
+            ],
+            "edges": "→"
+          },
+          "interaction": {
+            "mode": "task_native",
+            "show_response_box": false,
+            "show_understanding_check": false
+          },
+          "questions": [
+            {
+              "name": "Equality",
+              "content": "What does `age == 22` produce when `age = 22`?\n\n<!-- [AI_INPUT_BOX_TRIGGER] Remove this line and the line below if you do not want an input box here -->\nExplain it in your own words."
+            },
+            {
+              "name": "Greater",
+              "content": "What does `age > 30` produce when `age = 22`?\n\n<!-- [AI_INPUT_BOX_TRIGGER] Remove this line and the line below if you do not want an input box here -->\nExplain it in your own words."
+            },
+            {
+              "name": "Greater Equal",
+              "content": "What does `score >= 80` produce when `score = 80`?\n\n<!-- [AI_INPUT_BOX_TRIGGER] Remove this line and the line below if you do not want an input box here -->\nExplain it in your own words."
+            }
+          ]
+        },
+        {
+          "id": "05_3",
+          "type": "questions",
+          "title": "3️⃣ Break-It: `=` vs `==`",
+          "time": "12:00",
+          "content": "## Two Similar Symbols, Different Jobs\n\nRun small examples with:\n\n```python\nage = 22\n```\n\nand:\n\n```python\nage == 22\n```\n\nLearn the jobs:\n\n```text\n=  → assign/bind\n== → compare\n```",
+          "diagram": {
+            "type": "comparison",
+            "title": "Two Symbols, Two Jobs",
+            "nodes": [
+              "=",
+              "Assignment",
+              "==",
+              "Comparison",
+              "Boolean"
+            ],
+            "edges": "→"
+          },
+          "interaction": {
+            "mode": "task_native",
+            "show_response_box": false,
+            "show_understanding_check": false
+          },
+          "questions": [
+            {
+              "name": "Difference",
+              "content": "What is the practical difference between `=` and `==` in Python?\n\n<!-- [AI_INPUT_BOX_TRIGGER] Remove this line and the line below if you do not want an input box here -->\nExplain it in your own words."
+            }
+          ]
+        },
+        {
+          "id": "05_4",
+          "type": "doc",
+          "title": "4️⃣ Boolean Values as Data",
+          "time": "10:00",
+          "content": "## A Comparison Can Be Stored\n\n```python\nage = 22\nis_adult = age >= 18\n```\n\nFlow:\n\n```text\nage = 22\n   ↓\nage >= 18\n   ↓\nTrue\n   ↓\nis_adult\n```\n\nLater, conditions will use Boolean values to decide what a program does.\n\nToday master:\n\n**comparison → Boolean value**.",
+          "diagram": {
+            "type": "pipeline",
+            "title": "Comparison Result",
+            "nodes": [
+              "Values",
+              "Comparison",
+              "True / False",
+              "Name"
+            ],
+            "edges": "→"
+          }
+        }
+      ],
+      "diagram": {
+        "type": "pipeline",
+        "title": "Values Become Decisions",
+        "nodes": [
+          "Left Value",
+          "Comparison Operator",
+          "Right Value",
+          "Boolean Result"
+        ],
+        "edges": "→"
+      }
+    },
+    {
+      "id": "m_06",
+      "title": "06 🔄 Type Conversion Laboratory",
+      "subtitle": "Understand the input boundary and deliberate conversion.",
+      "icon": "refresh",
+      "tasks": [
+        {
+          "id": "06_1",
+          "type": "doc",
+          "title": "1️⃣ Conversion Is a Deliberate Change",
+          "time": "18:00",
+          "content": "## From Text to Number\n\nIf the user types `22`:\n\n```text\nuser types 22\n     ↓\ninput()\n     ↓\n\"22\"\n     ↓\nstr\n```\n\nIf we need arithmetic:\n\n```python\nage = int(input(\"Age: \"))\n```\n\nthen:\n\n```text\n22\n ↓\n\"22\"\n ↓ int()\n22\n ↓\nint\n```\n\nCommon conversions:\n\n```python\nint(\"22\")\nfloat(\"22.5\")\nstr(22)\n```\n\nConversion succeeds when the source value can be interpreted as the requested type.",
+          "diagram": {
+            "type": "transformation",
+            "title": "Type Conversion",
+            "nodes": [
+              "Input Text",
+              "Conversion",
+              "New Value",
+              "New Type"
+            ],
+            "edges": "→"
+          }
+        },
+        {
+          "id": "06_2",
+          "type": "questions",
+          "title": "2️⃣ Predict the Conversion",
+          "time": "15:00",
+          "content": "## Predict Before Running\n\nPredict:\n\n```python\nint(\"42\")\nfloat(\"42\")\nstr(42)\n```\n\nThen test:\n\n```python\nint(\"42.5\")\n```\n\nObserve the failure and inspect why.",
+          "diagram": {
+            "type": "prediction_loop",
+            "title": "Conversion Prediction",
+            "nodes": [
+              "Source",
+              "Predict",
+              "Convert",
+              "Run",
+              "Inspect"
+            ],
+            "edges": "→"
+          },
+          "interaction": {
+            "mode": "task_native",
+            "show_response_box": false,
+            "show_understanding_check": false
+          },
+          "questions": [
+            {
+              "name": "int",
+              "content": "What value does `int(\"42\")` produce?\n\n<!-- [AI_INPUT_BOX_TRIGGER] Remove this line and the line below if you do not want an input box here -->\nExplain it in your own words."
+            },
+            {
+              "name": "float",
+              "content": "What type does `float(\"42\")` produce?\n\n<!-- [AI_INPUT_BOX_TRIGGER] Remove this line and the line below if you do not want an input box here -->\nExplain it in your own words."
+            },
+            {
+              "name": "Failure",
+              "content": "Why do you expect `int(\"42.5\")` to fail?\n\n<!-- [AI_INPUT_BOX_TRIGGER] Remove this line and the line below if you do not want an input box here -->\nExplain it in your own words."
+            }
+          ]
+        },
+        {
+          "id": "06_3",
+          "type": "questions",
+          "title": "3️⃣ 🧨 Break-It: Conversion Failure",
+          "time": "15:00",
+          "content": "## Give Python Bad Numeric Text\n\nRun:\n\n```python\nage = int(input(\"Age: \"))\n```\n\nTry:\n\n```text\n22\n```\n\nand:\n\n```text\ntwenty two\n```\n\nObserve:\n\n```text\ninput received\n→ conversion requested\n→ success OR failure\n```",
+          "diagram": {
+            "type": "debug_loop",
+            "title": "Conversion Debugging",
+            "nodes": [
+              "Input",
+              "Inspect",
+              "Convert",
+              "Success / Failure",
+              "Diagnose"
+            ],
+            "edges": "→"
+          },
+          "interaction": {
+            "mode": "task_native",
+            "show_response_box": false,
+            "show_understanding_check": false
+          },
+          "questions": [
+            {
+              "name": "Diagnosis",
+              "content": "Why can `int(\"twenty two\")` not produce an integer?\n\n<!-- [AI_INPUT_BOX_TRIGGER] Remove this line and the line below if you do not want an input box here -->\nExplain it in your own words."
+            }
+          ]
+        },
+        {
+          "id": "06_4",
+          "type": "project",
+          "title": "4️⃣ Safe Numeric Input Experiment",
+          "time": "20:00",
+          "content": "## Build a Small Experiment\n\n```python\nage_text = input(\"Age: \")\nage = int(age_text)\n\nprint(age)\nprint(type(age))\n```\n\nTest:\n\n```text\n22\n0\n100\ntwenty two\n```\n\nDo not add exception handling yet.\n\n### Definition of Done\n\nYou can explain:\n\n```text\nExternal text\n→ conversion\n→ typed Python value\n→ program\n```",
+          "diagram": {
+            "type": "boundary",
+            "title": "Input Boundary",
+            "nodes": [
+              "User Text",
+              "Conversion Boundary",
+              "Typed Value",
+              "Program"
+            ],
+            "edges": "→"
+          }
+        }
+      ],
+      "diagram": {
+        "type": "boundary",
+        "title": "The Input Boundary",
+        "nodes": [
+          "User",
+          "Text",
+          "Conversion",
+          "Typed Value",
+          "Program"
+        ],
+        "edges": "→"
+      }
+    },
+    {
+      "id": "m_07",
+      "title": "07 🧨 Evidence-First Debugging Lab",
+      "subtitle": "Stop guessing. Inspect values, types and operations.",
+      "icon": "bug",
+      "tasks": [
+        {
+          "id": "07_1",
+          "type": "doc",
+          "title": "1️⃣ Diagnose Before Changing Code",
+          "time": "15:00",
+          "content": "## A Calculation Can Fail at the Type Boundary\n\n```python\nprice = input(\"Price: \")\nquantity = 2\ntotal = price + quantity\n```\n\nBefore changing code, inspect:\n\n```text\nprice\ntype(price)\nquantity\ntype(quantity)\noperator\nactual result\n```\n\nEngineer question:\n\n> What values and types actually reached this operation?",
+          "diagram": {
+            "type": "debug_loop",
+            "title": "Evidence-First Debugging",
+            "nodes": [
+              "Unexpected Result",
+              "Inspect Value",
+              "Inspect Type",
+              "Inspect Operation",
+              "Hypothesis",
+              "Test"
+            ],
+            "edges": "→"
+          }
+        },
+        {
+          "id": "07_2",
+          "type": "questions",
+          "title": "2️⃣ Debug the String/Number Boundary",
+          "time": "20:00",
+          "content": "## Debug This\n\n```python\nprice = input(\"Price: \")\nquantity = 2\ntotal = price + quantity\nprint(total)\n```\n\nRun with `10`.\n\nInspect the values, types and operator before fixing it.",
+          "interaction": {
+            "mode": "task_native",
+            "show_response_box": false,
+            "show_understanding_check": false
+          },
+          "questions": [
+            {
+              "name": "Diagnosis",
+              "content": "What is the first fact you would inspect to understand why `price + quantity` fails?\n\n<!-- [AI_INPUT_BOX_TRIGGER] Remove this line and the line below if you do not want an input box here -->\nExplain it in your own words."
+            },
+            {
+              "name": "Fix",
+              "content": "What type should `price` have if the goal is numeric addition?\n\n<!-- [AI_INPUT_BOX_TRIGGER] Remove this line and the line below if you do not want an input box here -->\nExplain it in your own words."
+            }
+          ]
+        },
+        {
+          "id": "07_3",
+          "type": "questions",
+          "title": "3️⃣ Fix, Retest, Change One Thing",
+          "time": "18:00",
+          "content": "## Apply the Engineering Loop\n\n1. inspect\n2. form a hypothesis\n3. change one thing\n4. run again\n5. compare\n6. test another input\n\nCorrect the numeric boundary.\n\nThen test:\n\n```text\n10\n25\n49.50\n```",
+          "diagram": {
+            "type": "debug_loop",
+            "title": "Fix → Retest",
+            "nodes": [
+              "Broken Code",
+              "Evidence",
+              "Hypothesis",
+              "One Change",
+              "Retest",
+              "New Evidence"
+            ],
+            "edges": "→"
+          },
+          "interaction": {
+            "mode": "task_native",
+            "show_response_box": false,
+            "show_understanding_check": false
+          },
+          "questions": [
+            {
+              "name": "Reasoning",
+              "content": "Why is changing one thing at a time useful when debugging a small Python program?\n\n<!-- [AI_INPUT_BOX_TRIGGER] Remove this line and the line below if you do not want an input box here -->\nExplain it in your own words."
+            }
+          ]
+        },
+        {
+          "id": "07_4",
+          "type": "doc",
+          "title": "4️⃣ Debugging Checklist",
+          "time": "10:00",
+          "content": "## Day 2 Debugging Checklist\n\n```text\nRead result/error\n ↓\nInspect value\n ↓\nInspect type\n ↓\nInspect operator\n ↓\nPredict\n ↓\nChange one thing\n ↓\nRun\n ↓\nCompare\n```\n\nThis is Day 1's evidence-first engineering habit applied to Python expressions.",
+          "diagram": {
+            "type": "cycle",
+            "title": "Debugging Loop",
+            "nodes": [
+              "Observe",
+              "Inspect",
+              "Predict",
+              "Change One Thing",
+              "Test",
+              "Compare"
+            ],
+            "edges": "→"
+          }
+        }
+      ],
+      "diagram": {
+        "type": "debug_loop",
+        "title": "Evidence-First Debugging",
+        "nodes": [
+          "Observe",
+          "Inspect",
+          "Predict",
+          "Change One Thing",
+          "Test",
+          "Compare"
+        ],
+        "edges": "→"
+      }
+    },
+    {
+      "id": "m_08",
+      "title": "08 🛠️ Core Project — Mini Checkout System",
+      "subtitle": "Build one complete Day 2 program from input to verified output.",
+      "icon": "terminal",
+      "tasks": [
+        {
+          "id": "08_1",
+          "type": "project",
+          "title": "1️⃣ Build: Mini Checkout Calculator",
+          "time": "45:00",
+          "content": "## Build a Small Command-Line Checkout System\n\nAsk for:\n\n```text\nItem name\nPrice\nQuantity\nDiscount percentage\n```\n\nCalculate:\n\n```text\nSubtotal\nDiscount amount\nFinal total\n```\n\nExample:\n\n```text\nItem: Notebook\nPrice: 80\nQuantity: 3\nDiscount: 10\n\nSubtotal: 240.00\nDiscount: 24.00\nFinal total: 216.00\n```\n\n### Requirements\n\n- use `input()`\n- price → `float`\n- quantity → `int`\n- discount → `float`\n- meaningful names\n- deliberate arithmetic\n- money to two decimal places\n- no loops\n- no functions\n\n### Runtime trace\n\n```text\nUser Input\n ↓\nText\n ↓\nType Conversion\n ↓\nTyped Values\n ↓\nArithmetic\n ↓\nFinal Result\n ↓\nOutput\n```\n\nBuild one piece at a time.",
+          "diagram": {
+            "type": "pipeline",
+            "title": "Checkout Runtime",
+            "nodes": [
+              "User Input",
+              "Conversion",
+              "Typed Values",
+              "Subtotal",
+              "Discount",
+              "Final Total",
+              "Output"
+            ],
+            "edges": "→"
+          }
+        },
+        {
+          "id": "08_2",
+          "type": "questions",
+          "title": "2️⃣ Project Test Matrix",
+          "time": "15:00",
+          "content": "## Test Your Program\n\n### Test A\n```text\nNotebook\n80\n3\n10\n```\n\n### Test B\n```text\nPen\n12.50\n4\n0\n```\n\n### Test C\n```text\nBag\n999.99\n1\n15\n```\n\nRecord:\n\n```text\ninput → prediction → actual result → pass/fail\n```",
+          "diagram": {
+            "type": "test_matrix",
+            "title": "Project Verification",
+            "nodes": [
+              "Input Case",
+              "Prediction",
+              "Run",
+              "Actual Result",
+              "Compare",
+              "Pass / Debug"
+            ],
+            "edges": "→"
+          }
+        },
+        {
+          "id": "08_3",
+          "type": "questions",
+          "title": "3️⃣ Project Trace",
+          "time": "12:00",
+          "content": "## Trace One Calculation\n\nUse:\n\n```python\nsubtotal = price * quantity\n```\n\nIdentify:\n\n```text\nprice + type\nquantity + type\noperator\nresult + type\n```\n\nThen trace the value from input to output.",
+          "diagram": {
+            "type": "trace",
+            "title": "Project Data Trace",
+            "nodes": [
+              "Input Text",
+              "Converted Value",
+              "Operation",
+              "Result",
+              "Output"
+            ],
+            "edges": "→"
+          },
+          "interaction": {
+            "mode": "task_native",
+            "show_response_box": false,
+            "show_understanding_check": false
+          },
+          "questions": [
+            {
+              "name": "Project Trace",
+              "content": "Trace `subtotal = price * quantity` from user input to the final result.\n\n<!-- [AI_INPUT_BOX_TRIGGER] Remove this line and the line below if you do not want an input box here -->\nExplain it in your own words."
+            }
+          ]
+        },
+        {
+          "id": "08_4",
+          "type": "doc",
+          "title": "4️⃣ Definition of Done",
+          "time": "8:00",
+          "content": "## Project Is Done When\n\n- all four inputs work\n- numeric inputs are converted intentionally\n- subtotal is correct\n- discount is correct\n- final total is correct\n- money is formatted clearly\n- three test cases pass\n- you can identify important value types\n- you can explain one calculation",
+          "diagram": {
+            "type": "gate",
+            "title": "Project Definition of Done",
+            "nodes": [
+              "Build",
+              "Run",
+              "Test",
+              "Debug",
+              "Explain"
+            ],
+            "edges": "→"
+          }
+        },
+        {
+          "id": "08_5",
+          "type": "practice_lab",
+          "title": "5️⃣ Engineering Practice Lab",
+          "time": "45:00",
+          "practice_config": {
+            "tasks": [
+              {
+                "id": "t1",
+                "title": "01 — Values & Types",
+                "goal": "Practice identifying and storing different Python values.",
+                "instructions": "Create four variables:\n- `age` (use 22)\n- `price` (use 49.5)\n- `name` (use \"Sachin\")\n- `is_student` (use True)\n\nThen print the value and type of each.",
+                "starter_code": "# Create your variables below\n\nage = \n\nprice = \n\nname = \n\nis_student = \n\n# Print each value and its type\n",
+                "expected_output_fragments": ["22", "int", "49.5", "float", "Sachin", "str", "True", "bool"],
+                "practices": {"day1": ["Values", "Names", "Types"], "day2": []}
+              },
+              {
+                "id": "t2",
+                "title": "02 — Input",
+                "goal": "Understand the boundary between the user and the program.",
+                "instructions": "Ask the user for their `name` and `age`.\n\nThen display:\nHello, <name>\nYou are <age> years old.\n\n(Do not force conversion yet, just practice input and output.)",
+                "starter_code": "# Ask for name and age\n\n\n# Print the output\n",
+                "expected_output_fragments": ["Hello,", "You are"],
+                "practices": {"day1": ["Input", "Program Model"], "day2": []}
+              },
+              {
+                "id": "t3",
+                "title": "03 — Convert Before Calculating",
+                "goal": "Intentional conversion.",
+                "instructions": "Ask the user for `age`.\nThen calculate `age + 5`.\nPrint:\nCurrent age: <age>\nFuture age: <future_age>",
+                "starter_code": "# Ask for age\n\n\n# Convert and calculate\n\n\n# Print\n",
+                "hints": ["What type does input() return?", "Look at the value's type before performing arithmetic.", "Consider converting the value before addition using int()."],
+                "expected_output_fragments": ["Current age", "Future age"],
+                "practices": {"day1": [], "day2": ["Conversion"]}
+              },
+              {
+                "id": "t4",
+                "title": "04 — Build an Expression",
+                "goal": "Expressions and Operations",
+                "instructions": "Create:\n`price = 50`\n`quantity = 3`\n\nCalculate `subtotal` using an expression, then print the price, quantity, and subtotal.",
+                "starter_code": "price = 50\nquantity = 3\n\n# Calculate subtotal\n\n\n# Print results\n",
+                "expected_output_fragments": ["50", "3", "150"],
+                "practices": {"day1": [], "day2": ["Expressions", "Arithmetic"]}
+              },
+              {
+                "id": "t5",
+                "title": "05 — Arithmetic Operators",
+                "goal": "Same Numbers, Different Operations",
+                "instructions": "Use 17 and 5.\nCalculate and print:\n- ordinary division\n- whole-number division\n- remainder",
+                "starter_code": "a = 17\nb = 5\n\n# Calculate and print the 3 operations\n",
+                "expected_output_fragments": ["3.4", "3", "2"],
+                "practices": {"day1": [], "day2": ["Arithmetic"]}
+              },
+              {
+                "id": "t6",
+                "title": "06 — Make Python Decide",
+                "goal": "Comparisons",
+                "instructions": "Create `age = 22`.\nProduce Boolean results for:\n`age > 18`\n`age == 18`\n`age < 30`\n\nThen create a variable `is_adult` that stores the result of `age >= 18` and print it.",
+                "starter_code": "age = 22\n\n# Print comparisons\n\n\n# Store and print is_adult\n",
+                "expected_output_fragments": ["True", "False", "True", "True"],
+                "practices": {"day1": [], "day2": ["Comparison"]}
+              },
+              {
+                "id": "t7",
+                "title": "07 — Debug Without Guessing",
+                "goal": "Debugging",
+                "instructions": "Something is wrong with this program.\n1. Run it.\n2. Observe the result.\n3. Inspect values/types.\n4. Form hypothesis.\n5. Change ONE thing and retest.",
+                "starter_code": "price = input(\"Price: \")\nquantity = 2\n\nsubtotal = price * quantity\n\nprint(subtotal)\n",
+                "enable_debugger": true,
+                "practices": {"day1": [], "day2": ["Debugging"]}
+              },
+              {
+                "id": "t8",
+                "title": "08 — Build the Checkout Logic",
+                "goal": "Integrated Practice",
+                "instructions": "BUILD WITHOUT INSTRUCTIONS\n\nAsk for:\n- product name\n- price\n- quantity\n- discount percentage\n\nCalculate:\n- subtotal\n- discount amount\n- final total\n\nTest multiple inputs.",
+                "starter_code": "# Build the mini checkout system from scratch\n",
+                "tests": [
+                  { "name": "Test Case 01", "inputs": {"Price": "100", "Quantity": "2", "Discount": "10"}, "expected": "180.0" },
+                  { "name": "Test Case 02", "inputs": {"Price": "50", "Quantity": "3", "Discount": "0"}, "expected": "150.0" },
+                  { "name": "Test Case 03", "inputs": {"Price": "99.99", "Quantity": "2", "Discount": "15"}, "expected": "169.983" }
+                ],
+                "practices": {"day1": ["Values", "Names", "Input"], "day2": ["Conversion", "Arithmetic", "Expressions"]}
+              }
+            ]
+          }
+        }
+      ],
+      "diagram": {
+        "type": "system",
+        "title": "Day 2 Core Project",
+        "nodes": [
+          "Input",
+          "Conversion",
+          "Calculation",
+          "Verification",
+          "Output"
+        ],
+        "edges": "→"
+      }
+    },
+    {
+      "id": "m_09",
+      "title": "09 🧠 Recall + Interview + Mastery",
+      "subtitle": "Lock the foundation before conditions and control flow.",
+      "icon": "shield",
+      "tasks": [
+        {
+          "id": "09_1",
+          "type": "flashcards",
+          "title": "1️⃣ Spaced Repetition: Day 2",
+          "time": "15:00",
+          "content": "## Progressive Recall\n\n1–8 → recognition\n9–16 → understanding\n17–20 → scenarios\n21–24 → interview / engineering judgment\n\nIf a card is uncertain, revisit the relevant lesson.",
+          "diagram": {
+            "type": "cycle",
+            "title": "Progressive Recall",
+            "nodes": [
+              "Recognize",
+              "Understand",
+              "Apply",
+              "Explain",
+              "Recall Again"
+            ],
+            "edges": "→"
+          },
+          "interaction": {
+            "mode": "task_native",
+            "show_response_box": false,
+            "show_understanding_check": false
+          },
+          "cards": [
+            {
+              "id": "d2_c_01",
+              "front": "What is an int?",
+              "back": "A Python type for whole-number values."
+            },
+            {
+              "id": "d2_c_02",
+              "front": "What is a float?",
+              "back": "A Python numeric type for decimal values."
+            },
+            {
+              "id": "d2_c_03",
+              "front": "What type is 22?",
+              "back": "int."
+            },
+            {
+              "id": "d2_c_04",
+              "front": "What type is 22.0?",
+              "back": "float."
+            },
+            {
+              "id": "d2_c_05",
+              "front": "What type is \"22\"?",
+              "back": "str."
+            },
+            {
+              "id": "d2_c_06",
+              "front": "What type is True?",
+              "back": "bool."
+            },
+            {
+              "id": "d2_c_07",
+              "front": "What does + do with numbers?",
+              "back": "Addition."
+            },
+            {
+              "id": "d2_c_08",
+              "front": "What does * do with numbers?",
+              "back": "Multiplication."
+            },
+            {
+              "id": "d2_c_09",
+              "front": "What does / do?",
+              "back": "Ordinary division."
+            },
+            {
+              "id": "d2_c_10",
+              "front": "What does // do?",
+              "back": "Floor division."
+            },
+            {
+              "id": "d2_c_11",
+              "front": "What does % return?",
+              "back": "The remainder after division."
+            },
+            {
+              "id": "d2_c_12",
+              "front": "What does ** do?",
+              "back": "Exponentiation."
+            },
+            {
+              "id": "d2_c_13",
+              "front": "What does == test?",
+              "back": "Whether two values compare equal."
+            },
+            {
+              "id": "d2_c_14",
+              "front": "What does != test?",
+              "back": "Whether two values compare not equal."
+            },
+            {
+              "id": "d2_c_15",
+              "front": "What does >= test?",
+              "back": "Whether the left value is greater than or equal to the right."
+            },
+            {
+              "id": "d2_c_16",
+              "front": "What does a comparison return?",
+              "back": "True or False."
+            },
+            {
+              "id": "d2_c_17",
+              "front": "What does 17 % 5 produce?",
+              "back": "2."
+            },
+            {
+              "id": "d2_c_18",
+              "front": "What is the difference between = and ==?",
+              "back": "= assigns/binds; == compares."
+            },
+            {
+              "id": "d2_c_19",
+              "front": "Why is 10 // 4 different from 10 / 4?",
+              "back": "10 / 4 is 2.5; 10 // 4 is 2."
+            },
+            {
+              "id": "d2_c_20",
+              "front": "Why might arithmetic fail after input()?",
+              "back": "input() returns str, so numeric arithmetic may require conversion."
+            },
+            {
+              "id": "d2_c_21",
+              "front": "Interview: Explain modulo.",
+              "back": "Modulo returns the remainder after division."
+            },
+            {
+              "id": "d2_c_22",
+              "front": "Interview: Explain an expression.",
+              "back": "An expression is code Python can evaluate to produce a value."
+            },
+            {
+              "id": "d2_c_23",
+              "front": "Scenario: price is '49.50'. What should you consider before multiplication?",
+              "back": "Convert the text to a suitable numeric type such as float."
+            },
+            {
+              "id": "d2_c_24",
+              "front": "Engineering: What should you inspect when a calculation is surprising?",
+              "back": "Inspect value, type and operator; predict, test one change and compare evidence."
+            }
+          ]
+        },
+        {
+          "id": "09_2",
+          "type": "questions",
+          "title": "2️⃣ Interview Lab",
+          "time": "15:00",
+          "content": "## Speak Without Notes\n\nPrepare concise answers for:\n\n1. `int` vs `float`\n2. `/` vs `//`\n3. `%`\n4. `=` vs `==`\n5. comparison results\n6. why `input()` may need conversion\n7. expression evaluation\n8. debugging a surprising calculation\n\nStrong answers follow:\n\n```text\nRule → Example → Consequence\n```",
+          "diagram": {
+            "type": "interview",
+            "title": "Day 2 Interview Framework",
+            "nodes": [
+              "Rule",
+              "Example",
+              "Reason",
+              "Consequence"
+            ],
+            "edges": "→"
+          },
+          "interaction": {
+            "mode": "task_native",
+            "show_response_box": false,
+            "show_understanding_check": false
+          },
+          "questions": [
+            {
+              "name": "Interview",
+              "content": "Give a concise interview-style explanation of why `input()` may require conversion before numeric arithmetic.\n\n<!-- [AI_INPUT_BOX_TRIGGER] Remove this line and the line below if you do not want an input box here -->\nExplain it in your own words."
+            }
+          ]
+        },
+        {
+          "id": "09_3",
+          "type": "questions",
+          "title": "3️⃣ Mastery Prediction",
+          "time": "15:00",
+          "content": "## Predict Before Running\n\n```python\nprice = 80\nquantity = 3\ndiscount = 10\n\nsubtotal = price * quantity\ndiscount_amount = subtotal * discount / 100\nfinal_total = subtotal - discount_amount\n\nprint(subtotal)\nprint(discount_amount)\nprint(final_total)\nprint(type(final_total))\n```\n\nPredict values and types, then run and compare.",
+          "diagram": {
+            "type": "prediction_loop",
+            "title": "Mastery Prediction",
+            "nodes": [
+              "Read",
+              "Predict",
+              "Run",
+              "Compare",
+              "Explain"
+            ],
+            "edges": "→"
+          },
+          "interaction": {
+            "mode": "task_native",
+            "show_response_box": false,
+            "show_understanding_check": false
+          },
+          "questions": [
+            {
+              "name": "Subtotal",
+              "content": "What do you predict `subtotal` will be?\n\n<!-- [AI_INPUT_BOX_TRIGGER] Remove this line and the line below if you do not want an input box here -->\nExplain it in your own words."
+            },
+            {
+              "name": "Discount",
+              "content": "What do you predict `discount_amount` will be?\n\n<!-- [AI_INPUT_BOX_TRIGGER] Remove this line and the line below if you do not want an input box here -->\nExplain it in your own words."
+            },
+            {
+              "name": "Final Type",
+              "content": "What type do you predict `final_total` will have?\n\n<!-- [AI_INPUT_BOX_TRIGGER] Remove this line and the line below if you do not want an input box here -->\nExplain it in your own words."
+            }
+          ]
+        },
+        {
+          "id": "09_4",
+          "type": "questions",
+          "title": "4️⃣ Mastery Debugging",
+          "time": "15:00",
+          "content": "## Diagnose Without Guessing\n\n```python\ndistance = input(\"Distance: \")\ntime = input(\"Time: \")\nspeed = distance / time\n```\n\nUser enters:\n\n```text\n120\n3\n```\n\nUse:\n\n```text\nObserve\n→ Inspect values\n→ Inspect types\n→ Inspect operation\n→ Predict fix\n→ Change one thing\n→ Retest\n```",
+          "diagram": {
+            "type": "debug_loop",
+            "title": "Mastery Debugging",
+            "nodes": [
+              "Failure",
+              "Values",
+              "Types",
+              "Operation",
+              "Fix",
+              "Retest"
+            ],
+            "edges": "→"
+          },
+          "interaction": {
+            "mode": "task_native",
+            "show_response_box": false,
+            "show_understanding_check": false
+          },
+          "questions": [
+            {
+              "name": "Diagnosis",
+              "content": "Explain the root cause of the `speed` failure and the type-aware fix.\n\n<!-- [AI_INPUT_BOX_TRIGGER] Remove this line and the line below if you do not want an input box here -->\nExplain it in your own words."
+            }
+          ]
+        },
+        {
+          "id": "09_5",
+          "type": "doc",
+          "title": "5️⃣ AI Engineering Bridge",
+          "time": "10:00",
+          "content": "## Why This Matters Later\n\nFuture systems may look like:\n\n```text\nUser → Agent → Tool → Python Function → Database → Result\n```\n\nEvery tool boundary still depends on ordinary Python values.\n\nA tool may expect:\n\n```text\ndays: int\n```\n\nSo the Python layer must establish that the input is actually an integer.\n\nToday you are not building an agent.\n\nYou are building the foundation:\n\n```text\nReliable values\n→ predictable operations\n→ clear debugging\n→ trustworthy programs\n```\n\n### Tomorrow\n\n```text\nBoolean Results\n ↓\nConditions\n ↓\nif / elif / else\n ↓\nProgram Decisions\n```\n\nDo not jump ahead.",
+          "diagram": {
+            "type": "bridge",
+            "title": "Python Foundation → Future Agents",
+            "nodes": [
+              "Typed Python",
+              "Tool Boundary",
+              "Data",
+              "LLMs",
+              "Agents"
+            ],
+            "edges": "→"
+          }
+        },
+        {
+          "id": "09_6",
+          "type": "doc",
+          "title": "6️⃣ Day 2 Definition of Done",
+          "time": "10:00",
+          "content": "## You Are Ready for Day 3 When\n\n### Knowledge\n- you distinguish `int`, `float`, `str`, `bool`\n- you explain arithmetic operators\n- you explain comparisons\n- you distinguish `=` from `==`\n- you can trace a basic expression\n\n### Coding\n- you convert input intentionally\n- you write small calculations\n- you completed the Mini Checkout System\n\n### Problem Solving\n- you predict before running\n- inspect values and types\n- diagnose type mismatches\n- change one thing and retest\n- verify with test cases\n\n### Interview\n- you can explain the above with a small example\n\n### Mastery thresholds\n\n**Knowledge ≥ 80%**\n\n**Coding ≥ 80%**\n\n**Problem Solving ≥ 75%**\n\n**Interview ≥ 75%**\n\nAll four are required.",
+          "diagram": {
+            "type": "gate",
+            "title": "Four-Dimension Mastery",
+            "nodes": [
+              "Knowledge ≥ 80%",
+              "Coding ≥ 80%",
+              "Problem Solving ≥ 75%",
+              "Interview ≥ 75%",
+              "Advance"
+            ],
+            "edges": "all required →"
+          }
+        }
+      ],
+      "diagram": {
+        "type": "gate",
+        "title": "Day 2 Mastery Gate",
+        "nodes": [
+          "Knowledge",
+          "Coding",
+          "Problem Solving",
+          "Interview",
+          "Day 3"
+        ],
+        "edges": "all required →"
+      }
     }
-  ]
+  ],
+  "learning_protocol": {
+    "core_loop": "Understand → Predict → Code → Run → Break → Debug → Test → Explain",
+    "career_switch_rule": "Assume zero prior CS knowledge. Teach the mental model before application.",
+    "project_rule": "Use only concepts already taught. No loops, functions, collections or DSA today.",
+    "diagram_rule": "Use diagrams for relationships, transformations, execution order, debugging, comparisons and boundaries."
+  },
+  "scope_boundaries": {
+    "today": [
+      "int",
+      "float",
+      "str",
+      "bool",
+      "type()",
+      "arithmetic operators",
+      "comparison operators",
+      "Boolean results",
+      "assignment vs comparison",
+      "expressions",
+      "parentheses",
+      "int()",
+      "float()",
+      "type-aware debugging",
+      "small calculations",
+      "testing",
+      "prediction"
+    ],
+    "explicitly_deferred": [
+      "if/elif/else in depth",
+      "logical operators in depth",
+      "loops",
+      "lists",
+      "dictionaries",
+      "functions",
+      "exceptions",
+      "files",
+      "OOP",
+      "DSA",
+      "Big-O",
+      "SQL",
+      "Linux",
+      "Git",
+      "LLM implementation",
+      "Agent implementation"
+    ]
+  },
+  "youtube_resources": [
+    {
+      "id": "yt_day2_01",
+      "provider": "youtube",
+      "channel": "Corey Schafer",
+      "title": "Python Tutorial for Beginners 3: Integers and Floats - Working with Numeric Data",
+      "url": "https://www.youtube.com/watch?v=khKv-8q7YmY",
+      "embed_url": "https://www.youtube.com/embed/khKv-8q7YmY",
+      "duration": "11:55",
+      "verified": true
+    }
+  ],
+  "mastery": {
+    "knowledge_threshold": 0.8,
+    "coding_threshold": 0.8,
+    "problem_solving_threshold": 0.75,
+    "interview_threshold": 0.75,
+    "rule": "All four dimensions are required. Completion clicks alone do not equal mastery."
+  },
+  "day2_definition_of_done": [
+    "Recognize int, float, str and bool.",
+    "Explain arithmetic and comparison operators.",
+    "Predict basic expressions before execution.",
+    "Distinguish = from ==.",
+    "Understand input as a string boundary.",
+    "Use int() and float() for basic conversion.",
+    "Diagnose type mismatches using value, type and operation.",
+    "Build and test the Mini Checkout System.",
+    "Explain one calculation from input to output.",
+    "Answer beginner Day 2 interview questions."
+  ],
+  "diagram_system": {
+    "enabled": true,
+    "render_rule": "Prefer diagrams that teach relationships, transformations, execution order, debugging, comparisons and boundaries. For core concepts, prefer realistic runtime visuals and step-by-step execution traces over decorative flowcharts.",
+    "supported_types": [
+      "flow",
+      "cycle",
+      "pipeline",
+      "comparison",
+      "relationship",
+      "boundary",
+      "debug_loop",
+      "gate",
+      "prediction_loop",
+      "trace",
+      "runtime_trace",
+      "transformation",
+      "mapping",
+      "problem_solving",
+      "challenge",
+      "bridge",
+      "interview",
+      "video_runtime",
+      "three_stage",
+      "test_matrix",
+      "live_execution"
+    ]
+  },
+  "frontend_contract": {
+    "interactive_answer_trigger": "AI_INPUT_BOX_TRIGGER",
+    "trigger_rule": "Only content ending with the exact two-line trigger snippet renders an interactive answer textbox.",
+    "solution_format": "Use **Answer:** or **Solution:** when intentionally revealing a solution.",
+    "no_accidental_triggers": true
+  },
+  "estimated_time": {
+    "core_learning": "approximately 5h 30m",
+    "project_and_challenges": "approximately 1h 45m",
+    "recall_interview_mastery": "approximately 1h 10m",
+    "target_total": "approximately 8h 25m",
+    "note": "This is a full learning day, not a requirement to sit continuously for 8+ hours. Breaks are expected."
+  }
 }

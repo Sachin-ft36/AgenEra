@@ -37,31 +37,11 @@
           "type": "questions",
           "title": "Practice Questions",
           "time": "30:00",
-          "content": "## 🎯 Objective: Build core mastery using `for` and `while` loops.\nSolve these 6 detailed practical problems by writing Python loop constructs.",
+          "content": "Test your knowledge on Dictionaries.",
           "tasks": [
             {
-              "name": "Problem 1 — Basic For Loop Range",
-              "content": "**Scenario:** Automate repetitive counting using a fixed-range `for` loop.\n\n**Task:** Write a `for` loop using `range()` to print numbers from `1 to 10` inclusive.\n\n**Expected Output:**\n```text\n1\n2\n3\n...\n10\n```\n\n**Solution Code:**\n```python\nfor i in range(1, 11):\n    print(i)\n```\n\n*Pro-Tip:* `range(start, stop)` excludes `stop`, so `range(1, 11)` generates numbers 1 through 10."
-            },
-            {
-              "name": "Problem 2 — Reverse While Loop Countdown",
-              "content": "**Scenario:** Implement a condition-driven countdown timer.\n\n**Task:** Write a `while` loop starting at 10 and printing numbers down to 1 in reverse order.\n\n**Expected Output:**\n```text\n10\n9\n8\n...\n1\n```\n\n**Solution Code:**\n```python\ncount = 10\nwhile count >= 1:\n    print(count)\n    count -= 1\n```\n\n*Pro-Tip:* Always update loop condition variable (`count -= 1`) inside the loop to avoid infinite execution."
-            },
-            {
-              "name": "Problem 3 — Even Number Filter Loop",
-              "content": "**Scenario:** Process data sequences with conditional filters.\n\n**Task:** Print only even numbers between `1 and 20` inclusive using a loop and modulo operator `%`.\n\n**Expected Output:**\n```text\n2, 4, 6, 8, 10, 12, 14, 16, 18, 20\n```\n\n**Solution Code:**\n```python\nfor i in range(1, 21):\n    if i % 2 == 0:\n        print(i)\n```\n\n*Alternative:* `for i in range(2, 21, 2): print(i)` steps by 2 directly."
-            },
-            {
-              "name": "Problem 4 — Accumulator Pattern Sum",
-              "content": "**Scenario:** Calculate cumulative financial or numerical totals.\n\n**Task:** Calculate the total sum of numbers from `1 to 100` using the accumulator pattern.\n\n**Expected Output:**\n```text\nTotal Sum: 5050\n```\n\n**Solution Code:**\n```python\ntotal = 0\nfor i in range(1, 101):\n    total += i\nprint(\"Total Sum:\", total)\n```"
-            },
-            {
-              "name": "Problem 5 — String Sequence Iteration",
-              "content": "**Scenario:** Process individual characters in string sequences.\n\n**Task:** Print every character of the string `\"Python\"` on a separate line.\n\n**Expected Output:**\n```text\nP\ny\nt\nh\no\nn\n```\n\n**Solution Code:**\n```python\nfor char in \"Python\":\n    print(char)\n```"
-            },
-            {
-              "name": "Problem 6 — Multiplication Table Generator",
-              "content": "**Scenario:** Generate dynamic mathematical tables.\n\n**Task:** Generate a multiplication table for $N = 5$ from 1 to 10 using formatted strings.\n\n**Expected Output:**\n```text\n5 x 1 = 5\n5 x 2 = 10\n...\n5 x 10 = 50\n```\n\n**Solution Code:**\n```python\nn = 5\nfor i in range(1, 11):\n    print(f\"{n} x {i} = {n * i}\")\n```"
+              "name": "Question 1",
+              "content": "Which method returns a list of all keys in a dictionary?\n\n**Solution:**\n`.keys()`"
             }
           ]
         },
@@ -70,11 +50,11 @@
           "type": "questions",
           "title": "Mini Challenge",
           "time": "20:00",
-          "content": "## 🎯 Number Pattern Generator\n\nPrint the following pattern:\n\n```text\n*\n**\n***\n****\n*****\n```\n\nThen print:\n\n```text\n*****\n****\n***\n**\n*\n```\n\n**Estimated Time:** 20 mins  \n**Reward:** +30 XP",
+          "content": "## 🚀 Scenario: Handling Missing Data\nYou are fetching a user's age from a dictionary, but some users don't have an age set.",
           "tasks": [
             {
-              "name": "Pattern Logic",
-              "content": "Use nested loops to print ascending and descending star triangles."
+              "name": "Decision: Dictionary Access",
+              "content": "### Option A: Direct Access\n`age = user['age']`\n\n### Option B: Get Method\n`age = user.get('age', 18)`\n\n---\n**📝 Final Decision:** Which is better to avoid app crashes?\n\n**Solution:**\n**Option B**. Using `user['age']` will throw a `KeyError` and crash the program if the key doesn't exist. `.get()` allows you to provide a safe default value."
             }
           ]
         },
@@ -83,7 +63,13 @@
           "type": "project",
           "title": "Code Assignment: Student Attendance Tracker ⭐",
           "time": "45:00",
-          "content": "## 🚀 Student Attendance Tracker\n\nCreate `attendance_tracker.py`\n\n### Features\n1. Add Total Students\n2. Mark Present Students\n3. Mark Absent Students\n4. Display Attendance Report\n5. Attendance Percentage\n6. Exit\n\n### Requirements\n- ✅ Use `for` loops\n- ✅ Use `while` loop for menu\n- ✅ Validate user input\n- ✅ Display formatted report\n\n### Bonus\n- ⭐ Highest Attendance\n- ⭐ Lowest Attendance\n- ⭐ Search Student\n- ⭐ Export Attendance Report\n\n**Estimated Time:** 45 mins | **Reward:** +120 XP"
+          "content": "## Objective\nBuild a User Database Manager.\n\n---\n\n### Problem Statement\nCreate a python dictionary `user = {'name': 'Alice', 'role': 'Admin'}`. Add a new key `email` and update `role` to `SuperAdmin`. Print the dict.",
+          "tasks": [
+            {
+              "name": "Implementation Steps",
+              "content": "1. `user = {'name': 'Alice', 'role': 'Admin'}`\n2. `user['email'] = 'alice@x.com'`\n3. `user['role'] = 'SuperAdmin'`"
+            }
+          ]
         },
         {
           "id": "06",
@@ -213,31 +199,11 @@
           "type": "questions",
           "title": "Practice Questions",
           "time": "30:00",
-          "content": "## 🎯 Objective: Master duplicate detection using arrays and Hash Sets.\nAnalyze array structures, time/space complexities, and Hash Set operations to solve these 6 problems.",
+          "content": "Test your Hash Map knowledge.",
           "tasks": [
             {
-              "name": "Problem 1 — Unique Array Trace",
-              "content": "**Scenario:** Given an array with distinct elements: `nums = [1, 2, 3, 4]`.\n\n**Task:** Trace the Hash Set algorithm and state the final boolean return value.\n\n**Dry Run:**\n`1 -> {1}`, `2 -> {1,2}`, `3 -> {1,2,3}`, `4 -> {1,2,3,4}`\n\n**Expected Return:** `False`"
-            },
-            {
-              "name": "Problem 2 — Duplicate Array Trace",
-              "content": "**Scenario:** Given an array containing duplicates: `nums = [5, 7, 8, 5]`.\n\n**Task:** Trace the Hash Set state at each index and identify where early termination occurs.\n\n**Dry Run:**\n`5 -> {5}`, `7 -> {5,7}`, `8 -> {5,7,8}`, `5 -> in seen set!`\n\n**Expected Return:** `True` (Terminates on index 3)"
-            },
-            {
-              "name": "Problem 3 — All Identical Elements",
-              "content": "**Scenario:** Given an array where every element is identical: `nums = [9, 9, 9]`.\n\n**Task:** Predict how many loop iterations execute before `contains_duplicate` returns.\n\n**Analysis:**\n1st `9` is added to `seen`. 2nd `9` triggers `if 9 in seen: return True` immediately on index 1.\n\n**Expected Output:** Exits after 2 iterations, returning `True`."
-            },
-            {
-              "name": "Problem 4 — Complexity Analysis Breakdown",
-              "content": "**Scenario:** Analyzing the time and space complexity trade-offs of duplicate detection.\n\n**Question:** What are the Time Complexity and Auxiliary Space Complexity of the optimal Hash Set solution?\n\n**Expected Answer:**\n- **Time Complexity:** $O(N)$ (Single traversal with $O(1)$ average set lookup)\n- **Space Complexity:** $O(N)$ (Storing up to $N$ unique elements in set)"
-            },
-            {
-              "name": "Problem 5 — Data Structure Selection",
-              "content": "**Scenario:** Choosing the optimal data structure during a technical coding interview.\n\n**Question:** Why is a Hash Set (`set()` in Python) preferred over a List (`list()`) for recording encountered values?\n\n**Expected Answer:**\nSet lookups (`if num in seen`) take $O(1)$ constant average time due to hashing, whereas List lookups take $O(N)$ linear search time."
-            },
-            {
-              "name": "Problem 6 — Hash Set vs Brute Force Comparison",
-              "content": "**Scenario:** Explaining algorithm optimizations to an interviewer.\n\n**Question:** Contrast the Brute Force nested loop approach with the Hash Set approach.\n\n**Comparison Table:**\n| Approach | Time Complexity | Space Complexity | Recommendation |\n|---|---|---|---|\n| Brute Force (Nested Loop) | $O(N^2)$ | $O(1)$ | Too slow for $N > 10,000$ |\n| Hash Set (Single Pass) | $O(N)$ | $O(N)$ | Optimal Industry Standard |"
+              "name": "Question 1",
+              "content": "What is the average time complexity for searching for a key in a Hash Map?\n\n**Solution:**\n`O(1)`"
             }
           ]
         },
@@ -246,14 +212,26 @@
           "type": "questions",
           "title": "Mini Challenge",
           "time": "20:00",
-          "content": "## 🎯 Duplicate Detector\n\nGiven `[12,7,9,18,5,7,10]`:\n\nWithout using Python's `set()`, write your own logic to determine whether duplicates exist.\n\nIf found display: `Duplicate Found`  \nElse display: `All Elements Unique`\n\n**Estimated Time:** 20 mins | **Reward:** +30 XP"
+          "content": "## 🚀 Scenario: Finding Duplicates\nYou have 1 million user IDs and need to quickly check if a new signup is using a duplicate ID.",
+          "tasks": [
+            {
+              "name": "Decision: Data Structure",
+              "content": "### Option A: List\n`if new_id in id_list:`\n\n### Option B: Hash Set\n`if new_id in id_set:`\n\n---\n**📝 Final Decision:** Which is faster?\n\n**Solution:**\n**Option B**. Searching a list is `O(N)` (slow). Searching a Set (which is powered by a Hash Map) is `O(1)` (instant)."
+            }
+          ]
         },
         {
           "id": "05",
           "type": "project",
           "title": "Code Assignment: Student Roll Number Validator ⭐",
           "time": "45:00",
-          "content": "## 🚀 Student Roll Number Validator\n\nCreate `roll_validator.py`\n\n### Features\n1. Add Roll Numbers\n2. Detect Duplicate Roll Numbers\n3. Display Duplicate Values\n4. Display Unique Roll Numbers\n5. Count Total Duplicates\n6. Exit\n\n### Requirements\n- ✅ Use loops\n- ✅ Use Hash Set\n- ✅ Handle invalid input\n- ✅ Display clean report\n\n### Bonus\n- ⭐ Remove Duplicates\n- ⭐ Sort Roll Numbers\n- ⭐ Count Frequency\n- ⭐ Show First Duplicate\n\n**Estimated Time:** 45 mins | **Reward:** +120 XP"
+          "content": "## Objective\nTwo Sum (Optimal `O(N)`).\n\n---\n\n### Problem Statement\nGiven an UNSORTED array `[4, 2, 8, 3, 1]` and target `11`, use a Hash Map (dictionary) to find the pair in `O(N)` time.",
+          "tasks": [
+            {
+              "name": "Implementation Steps",
+              "content": "1. Create an empty dict `seen = {}`.\n2. Iterate through array.\n3. Calculate `diff = target - num`.\n4. If `diff` in `seen`, return the pair. Else, add `num` to `seen`."
+            }
+          ]
         },
         {
           "id": "06",
@@ -383,31 +361,11 @@
           "type": "questions",
           "title": "Practice Questions",
           "time": "30:00",
-          "content": "## 🎯 Objective: Master `INNER JOIN` queries.\nApply relational table joining, filtering, sorting, and aggregate grouping to solve these 6 problems.",
+          "content": "Test your SQL JOIN skills.",
           "tasks": [
             {
-              "name": "Problem 1 — Student Course Join",
-              "content": "**Task:** Display every student's name alongside their enrolled course name using `INNER JOIN`.\n\n**Expected Query:**\n```sql\nSELECT students.name, courses.course\nFROM students\nINNER JOIN courses\nON students.course_id = courses.course_id;\n```"
-            },
-            {
-              "name": "Problem 2 — Python Students Filter",
-              "content": "**Task:** Display only the students who are enrolled in the **Python** course.\n\n**Expected Query:**\n```sql\nSELECT students.name, courses.course\nFROM students\nINNER JOIN courses\nON students.course_id = courses.course_id\nWHERE courses.course = 'Python';\n```"
-            },
-            {
-              "name": "Problem 3 — SQL Students Filter",
-              "content": "**Task:** Display only the students who are enrolled in the **SQL** course.\n\n**Expected Query:**\n```sql\nSELECT students.name, courses.course\nFROM students\nINNER JOIN courses\nON students.course_id = courses.course_id\nWHERE courses.course = 'SQL';\n```"
-            },
-            {
-              "name": "Problem 4 — Sort Results Alphabetically",
-              "content": "**Task:** Display all student names and courses, sorted alphabetically by student name using `ORDER BY`.\n\n**Expected Query:**\n```sql\nSELECT students.name, courses.course\nFROM students\nINNER JOIN courses\nON students.course_id = courses.course_id\nORDER BY students.name ASC;\n```"
-            },
-            {
-              "name": "Problem 5 — Group Count",
-              "content": "**Task:** Count how many students belong to each course using `COUNT()` and `GROUP BY`.\n\n**Expected Query:**\n```sql\nSELECT courses.course, COUNT(students.student_id) AS student_count\nFROM students\nINNER JOIN courses\nON students.course_id = courses.course_id\nGROUP BY courses.course;\n```"
-            },
-            {
-              "name": "Problem 6 — JOIN Dry Run",
-              "content": "**Task:** Given the following tables, predict the exact output of the query:\n\n**students**\n| student_id | name  | course_id |\n|-----------:|-------|----------:|\n| 1 | Aman | 101 |\n| 2 | Riya | 102 |\n| 3 | Rahul | 101 |\n| 4 | Neha | 103 |\n\n**courses**\n| course_id | course |\n|----------:|--------|\n| 101 | Python |\n| 102 | SQL |\n| 103 | DSA |\n\n```sql\nSELECT students.name, courses.course\nFROM students\nINNER JOIN courses\nON students.course_id = courses.course_id;\n```\n\n**Expected Result Table:**\n| name | course |\n|------|--------|\n| Aman | Python |\n| Riya | SQL |\n| Rahul | Python |\n| Neha | DSA |"
+              "name": "Question 1",
+              "content": "Which type of JOIN only returns rows where there is a match in BOTH tables?\n\n**Solution:**\n`INNER JOIN`"
             }
           ]
         },
@@ -416,14 +374,26 @@
           "type": "questions",
           "title": "Mini Challenge",
           "time": "20:00",
-          "content": "## 🎯 College Course Report\n\nWrite SQL queries to display:\n- ✅ Student Name\n- ✅ Course Name\n- ✅ Sort Alphabetically\n- ✅ Count Students Per Course\n\n**Estimated Time:** 20 mins | **Reward:** +30 XP"
+          "content": "## 🚀 Scenario: Fetching Data\nYou need to get data from both the `products` table and the `reviews` table.",
+          "tasks": [
+            {
+              "name": "Decision: Fetch Strategy",
+              "content": "### Option A: Multiple Queries\nRun one query to get products, then loop through them in Python and run a query for reviews for each product.\n\n### Option B: SQL JOIN\nRun a single query joining `products` and `reviews`.\n\n---\n**📝 Final Decision:** Which is the industry standard?\n\n**Solution:**\n**Option B**. Option A is known as the \"N+1 Query Problem\" and will absolutely destroy your database performance. Always let the database do the joining work."
+            }
+          ]
         },
         {
           "id": "05",
           "type": "project",
           "title": "Code Assignment: Student Course Dashboard ⭐",
           "time": "45:00",
-          "content": "## 🚀 Student Course Dashboard\n\nCreate `joins_dashboard.sql`\n\n### Queries\n1. Show Student Name + Course\n2. Display Python Students\n3. Display SQL Students\n4. Display AI Students\n5. Count Students Per Course\n6. Sort Students Alphabetically\n7. Search Student by Name\n8. Display Complete Student Report\n\n### Bonus\n- ⭐ Use GROUP BY\n- ⭐ Find Most Popular Course\n- ⭐ Count Total Students\n- ⭐ Search Using LIKE\n\n**Estimated Time:** 45 mins | **Reward:** +120 XP"
+          "content": "## Objective\nE-commerce Orders & Users Merge (INNER JOIN).\n\n---\n\n### Problem Statement\nYou have `users` and `orders`. Write a query to fetch the `users.name` and `orders.total_amount` for all matching records.",
+          "tasks": [
+            {
+              "name": "Implementation Steps",
+              "content": "1. `SELECT users.name, orders.total_amount`\n2. `FROM users`\n3. `INNER JOIN orders ON users.id = orders.user_id`"
+            }
+          ]
         },
         {
           "id": "06",
@@ -553,31 +523,11 @@
           "type": "questions",
           "title": "Practice Questions",
           "time": "20:00",
-          "content": "## 🎯 Objective: Master Git branch creation, switching, and branch status inspection.\nApply your knowledge of `git branch`, `git checkout`, and `git switch` to solve these practical problems.",
+          "content": "Test your Git Branching knowledge.",
           "tasks": [
             {
-              "name": "Problem 1 — Create a Branch",
-              "content": "**Task:** Create a new branch named `feature-login` (without switching to it).\n\n**Expected Command:**\n```bash\ngit branch feature-login\n```"
-            },
-            {
-              "name": "Problem 2 — Switch Branch",
-              "content": "**Task:** You are currently on `feature-login`. Switch back to `main`.\n\n**Expected Command:**\n```bash\ngit checkout main\n```\n*Modern alternative:*\n```bash\ngit switch main\n```"
-            },
-            {
-              "name": "Problem 3 — List Branches",
-              "content": "**Task:** Display all branches available in the current repository.\n\n**Expected Command:**\n```bash\ngit branch\n```\n**Question:** Which character in the output indicates the currently active branch?"
-            },
-            {
-              "name": "Problem 4 — Create + Switch in One Command",
-              "content": "**Task:** Create a branch named `feature-dashboard` and immediately switch to it using a single command.\n\n**Expected Command:**\n```bash\ngit checkout -b feature-dashboard\n```\n*Modern alternative:*\n```bash\ngit switch -c feature-dashboard\n```"
-            },
-            {
-              "name": "Problem 5 — Modern Command Alternative",
-              "content": "**Task:** What is the dedicated modern Git alternative for branch switching introduced in Git 2.23?\n\n**Expected Answer:**\n```bash\ngit switch\n```"
-            },
-            {
-              "name": "Problem 6 — Predict the Output",
-              "content": "**Task:** You are currently on `feature-login`. The repository contains `main`, `feature-login`, and `feature-dashboard`. Predict the output of `git branch`.\n\n**Expected Output:**\n```text\n* feature-login\n```\n*(An asterisk `*` appears next to the active `feature-login` branch)*"
+              "name": "Question 1",
+              "content": "Which command switches you back to the main branch?\n\n**Solution:**\n`git checkout main`"
             }
           ]
         },
@@ -586,14 +536,26 @@
           "type": "questions",
           "title": "Mini Challenge",
           "time": "20:00",
-          "content": "## 🎯 Branch Management Challenge\n\nPerform these operations:\n1. Create `feature-profile` branch\n2. Switch to `feature-profile`\n3. Create `README.md`\n4. Commit changes\n5. Return to `main` branch\n6. Verify both branches exist\n\n**Estimated Time:** 20 mins | **Reward:** +30 XP"
+          "content": "## 🚀 Scenario: Working in a Team\nYou are building a feature while your coworker is building another feature.",
+          "tasks": [
+            {
+              "name": "Decision: Branching Strategy",
+              "content": "### Option A: Push directly to main\nBoth of you write code and push directly to `main`.\n\n### Option B: Use Feature Branches\nCreate separate branches, then merge them into `main` via Pull Requests.\n\n---\n**📝 Final Decision:** Which is safer?\n\n**Solution:**\n**Option B**. Pushing directly to main causes merge conflicts and broken code in production. Feature branches isolate your work until it's ready."
+            }
+          ]
         },
         {
           "id": "05",
           "type": "project",
           "title": "Code Assignment: Git Branch Workflow Simulation ⭐",
           "time": "45:00",
-          "content": "## 🚀 Git Branch Workflow Simulation\n\nCreate a Git repository called `student-management`\n\n### Workflow Steps\n1. Initialize Git Repository (`git init`)\n2. Create `main` branch\n3. Create `feature-login` branch\n4. Add `login.py`\n5. Commit changes\n6. Create `feature-dashboard` branch\n7. Add `dashboard.py`\n8. Commit changes\n9. Switch back to `main`\n10. Display branch list\n\n### Bonus\n- ⭐ Rename a branch\n- ⭐ Delete an unused branch\n- ⭐ Use `git switch` instead of `checkout`\n- ⭐ View commit history with `git log`\n\n**Estimated Time:** 45 mins | **Reward:** +120 XP"
+          "content": "## Objective\nFeature Branch Workflow.\n\n---\n\n### Problem Statement\nCreate a new branch called `feature-login`, switch to it, make a change, and commit it.",
+          "tasks": [
+            {
+              "name": "Implementation Steps",
+              "content": "1. `git checkout -b feature-login`\n2. `touch login.py`\n3. `git add .`\n4. `git commit -m \"Add login file\"`"
+            }
+          ]
         },
         {
           "id": "06",

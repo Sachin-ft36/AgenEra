@@ -22,7 +22,7 @@ export const ContinueLearning: React.FC = () => {
       {/* Left Col: Python Graphic */}
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', position: 'relative' }}>
         <div style={{ position: 'absolute', top: '-5px', left: '-5px', color: '#fff', fontSize: '0.9rem', fontWeight: '800', display: 'flex', alignItems: 'center', gap: '8px', whiteSpace: 'nowrap', textShadow: '0 2px 4px rgba(0,0,0,0.5)' }}>
-          <div style={{ background: 'rgba(124, 58, 237, 0.2)', width: '32px', height: '32px', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#c4b5fd', boxShadow: '0 4px 10px rgba(124, 58, 237, 0.2)' }}><Target size={16} /></div>
+          <div style={{ background: 'rgba(124, 58, 237, 0.2)', width: '32px', height: '32px', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#c4b5fd', boxShadow: '0 1px 3px rgba(0,0,0,0.1)' }}><Target size={16} /></div>
           Continue Learning
         </div>
         <div style={{ filter: 'drop-shadow(0 0 30px rgba(124, 58, 237, 0.5))', marginTop: '15px', transform: 'translateX(-5px)' }}>
@@ -48,11 +48,11 @@ export const ContinueLearning: React.FC = () => {
             <span style={{ color: '#fff', fontWeight: 'bold' }}>{percent}%</span>
           </div>
           <div style={{ height: '6px', background: 'rgba(255,255,255,0.05)', borderRadius: '3px', overflow: 'hidden', boxShadow: 'inset 0 1px 3px rgba(0,0,0,0.3)' }}>
-            <div style={{ width: `${percent}%`, height: '100%', background: 'linear-gradient(90deg, #7c3aed 0%, #a78bfa 100%)', borderRadius: '3px', boxShadow: '0 0 8px rgba(124, 58, 237, 0.5)', transition: 'width 0.4s ease' }}></div>
+            <div style={{ width: `${percent}%`, height: '100%', background: 'linear-gradient(90deg, #7c3aed 0%, #a78bfa 100%)', borderRadius: '3px', boxShadow: '0 1px 3px rgba(0,0,0,0.1)', transition: 'width 0.4s ease' }}></div>
           </div>
         </div>
 
-        <button onClick={() => navigate('/learning?day=day001')} style={{ alignSelf: 'flex-start', background: 'var(--accent-color)', color: '#fff', border: 'none', padding: '8px 20px', borderRadius: '8px', fontWeight: 'bold', fontSize: '0.8rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', boxShadow: '0 4px 10px rgba(124, 58, 237, 0.2)', transition: 'transform 0.2s, box-shadow 0.2s' }} onMouseEnter={(e) => { e.currentTarget.style.transform='translateY(-2px)'; e.currentTarget.style.boxShadow='0 6px 15px rgba(124, 58, 237, 0.3)'; }} onMouseLeave={(e) => { e.currentTarget.style.transform='translateY(0)'; e.currentTarget.style.boxShadow='0 4px 10px rgba(124, 58, 237, 0.2)'; }}>
+        <button onClick={() => navigate('/learning?day=day001')} style={{ alignSelf: 'flex-start', background: 'var(--accent-color)', color: '#fff', border: 'none', padding: '8px 20px', borderRadius: '8px', fontWeight: 'bold', fontSize: '0.8rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', boxShadow: '0 1px 3px rgba(0,0,0,0.1)', transition: 'transform 0.2s, box-shadow 0.2s' }} onMouseEnter={(e) => { e.currentTarget.style.transform='translateY(-2px)'; e.currentTarget.style.boxShadow = '0 2px 5px rgba(0,0,0,0.2)'; }} onMouseLeave={(e) => { e.currentTarget.style.transform='translateY(0)'; e.currentTarget.style.boxShadow = '0 2px 5px rgba(0,0,0,0.2)'; }}>
           Continue Learning <PlayCircle size={14} />
         </button>
       </div>

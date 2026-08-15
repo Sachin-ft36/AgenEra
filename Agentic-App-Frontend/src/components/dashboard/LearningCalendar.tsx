@@ -60,7 +60,7 @@ export const LearningCalendar: React.FC = () => {
 
   return (
     <>
-      <div style={{ background: 'linear-gradient(145deg, rgba(11, 15, 25, 0.95) 0%, rgba(45, 27, 105, 0.15) 100%)', border: '1px solid rgba(157, 78, 221, 0.2)', borderRadius: '16px', padding: '16px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', boxShadow: '0 8px 30px rgba(0,0,0,0.3)', transition: 'all 0.3s', height: '100%', boxSizing: 'border-box' }} onMouseEnter={(e) => { e.currentTarget.style.boxShadow = '0 12px 40px rgba(157, 78, 221, 0.15)'; }} onMouseLeave={(e) => { e.currentTarget.style.boxShadow = '0 8px 30px rgba(0,0,0,0.3)'; }}>
+      <div style={{ background: 'linear-gradient(145deg, rgba(11, 15, 25, 0.95) 0%, rgba(45, 27, 105, 0.15) 100%)', border: '1px solid rgba(157, 78, 221, 0.2)', borderRadius: '16px', padding: '16px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', boxShadow: '0 8px 30px rgba(0,0,0,0.3)', transition: 'all 0.3s', height: '100%', boxSizing: 'border-box' }} onMouseEnter={(e) => { e.currentTarget.style.boxShadow = '0 2px 5px rgba(0,0,0,0.2)'; }} onMouseLeave={(e) => { e.currentTarget.style.boxShadow = '0 2px 5px rgba(0,0,0,0.2)'; }}>
         
         {/* Header Row */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', borderBottom: '1px solid rgba(157, 78, 221, 0.1)', paddingBottom: '10px', marginBottom: '10px' }}>

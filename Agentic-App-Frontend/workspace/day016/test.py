@@ -1,0 +1,1 @@
+import os; print('CWD:', os.getcwd()); print('FILES:', os.listdir('.'))

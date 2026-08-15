@@ -5,7 +5,10 @@ import { useRoadmapStore } from '../../store/useRoadmapStore';
 
 export const ActivePhaseCard: React.FC = () => {
   const navigate = useNavigate();
-  const { monthData, activeWeek, setActiveWeek, setShowLockModal } = useRoadmapStore();
+  const { phases, setShowLockModal } = useRoadmapStore();
+  const [activeWeek, setActiveWeek] = React.useState(0);
+  
+  const monthData = phases?.[0]; // Fallback to first phase as monthData representation
 
   const totalDays = monthData ? monthData.weeks.reduce((acc: number, w: any) => acc + w.days.length, 0) : 30;
   const completedDays = monthData ? monthData.weeks.reduce((acc: number, w: any) => acc + w.days.filter((d: any) => d.status === 'completed').length, 0) : 2;
@@ -29,7 +32,7 @@ export const ActivePhaseCard: React.FC = () => {
           <div style={{ flex: 1 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '8px' }}>
               <h2 style={{ fontSize: '1.2rem', color: '#fff', margin: 0, fontWeight: 800, textShadow: '0 2px 10px rgba(0,0,0,0.5)' }}>Phase 1: The Core</h2>
-              <span style={{ fontSize: '0.65rem', background: 'linear-gradient(90deg, #a855f7, #7e22ce)', color: '#fff', padding: '4px 10px', borderRadius: '12px', fontWeight: 'bold', boxShadow: '0 2px 10px rgba(168, 85, 247, 0.3)' }}>In Progress</span>
+              <span style={{ fontSize: '0.65rem', background: 'linear-gradient(90deg, #a855f7, #7e22ce)', color: '#fff', padding: '4px 10px', borderRadius: '12px', fontWeight: 'bold', boxShadow: '0 1px 3px rgba(0,0,0,0.1)' }}>In Progress</span>
             </div>
             <div style={{ color: '#e4e4e7', fontSize: '0.9rem', marginBottom: '8px', fontWeight: 600 }}>{monthData ? monthData.title : 'Month 1: Python Foundation'}</div>
             <p style={{ color: '#a1a1aa', fontSize: '0.8rem', margin: 0, maxWidth: '90%', lineHeight: '1.5' }}>Build strong programming fundamentals with Python, basic DSA, SQL and Git.</p>
@@ -42,7 +45,7 @@ export const ActivePhaseCard: React.FC = () => {
             </div>
             <div style={{ fontSize: '0.9rem', fontWeight: 'bold', color: '#a855f7', marginBottom: '8px' }}>{progressPercent}%</div>
             <div style={{ width: '100%', height: '8px', background: 'rgba(255,255,255,0.05)', borderRadius: '4px', overflow: 'hidden', boxShadow: 'inset 0 1px 3px rgba(0,0,0,0.3)' }}>
-              <div style={{ width: `${progressPercent}%`, height: '100%', background: 'linear-gradient(90deg, #a855f7, #d946ef)', borderRadius: '4px', boxShadow: '0 0 10px rgba(168, 85, 247, 0.5)' }}></div>
+              <div style={{ width: `${progressPercent}%`, height: '100%', background: 'linear-gradient(90deg, #a855f7, #d946ef)', borderRadius: '4px', boxShadow: '0 1px 3px rgba(0,0,0,0.1)' }}></div>
             </div>
           </div>
 
@@ -71,17 +74,18 @@ export const ActivePhaseCard: React.FC = () => {
                     return;
                   }
                   let subject = 'python';
-                  if (firstDay.subjects && Object.keys(firstDay.subjects).length > 0) {
-                    subject = Object.keys(firstDay.subjects)[0];
+                  const firstDayAny = firstDay as any;
+                  if (firstDayAny.subjects && Object.keys(firstDayAny.subjects).length > 0) {
+                    subject = Object.keys(firstDayAny.subjects)[0];
                   }
                   navigate(`/learning?day=${firstDay.id}&subject=${subject}`);
                 } else {
                   navigate('/learning');
                 }
               }} 
-              style={{ background: 'linear-gradient(135deg, #a855f7 0%, #7e22ce 100%)', color: '#fff', border: 'none', padding: '12px 20px', borderRadius: '10px', cursor: 'pointer', fontWeight: 'bold', fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '8px', boxShadow: '0 4px 12px rgba(168, 85, 247, 0.25)', transition: 'all 0.2s' }}
-              onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 6px 16px rgba(168, 85, 247, 0.4)'; }}
-              onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 4px 12px rgba(168, 85, 247, 0.25)'; }}
+              style={{ background: 'linear-gradient(135deg, #a855f7 0%, #7e22ce 100%)', color: '#fff', border: 'none', padding: '12px 20px', borderRadius: '10px', cursor: 'pointer', fontWeight: 'bold', fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '8px', boxShadow: '0 1px 3px rgba(0,0,0,0.1)', transition: 'all 0.2s' }}
+              onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 2px 5px rgba(0,0,0,0.2)'; }}
+              onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 2px 5px rgba(0,0,0,0.2)'; }}
             >
               Continue <ChevronRight size={16} />
             </button>
